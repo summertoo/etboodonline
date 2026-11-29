@@ -2,6 +2,356 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-11-29",
+    date: "2026-11-29",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-11-29",
+      en: "🤖 AI HOT Daily · Nov 29, 2026",
+    },
+    summary: {
+      zh: "MiniMax 评估内部模型的逆向工程能力，称可自主编排多智能体复刻闭源软件；补充条目覆盖谷歌 Gemini 4 Neon 创作案例与相册假期更新、AffrescoUI 和 Pippin 等新工具，Clay、Richpanel 与 OpenAI 法务案例展示企业落地，GGUF 恶意模型下载超 2400 次敲响安全警钟；任务表述对 Claude Code 的影响、语言建模即压缩、模型能力暗中降级争议与 TEE 加密推理指南则集中在研究与观点层面。",
+      en: "MiniMax assessed its model's reverse-engineering ability, saying agents can orchestrate replication of closed-source software; supplements cover Google's Gemini 4 Neon creator projects and Photos updates, new tools such as AffrescoUI and Pippin, enterprise cases from Clay, Richpanel and in-house legal teams, and a warning after malicious GGUF models reached over 2,400 downloads; research and opinion pieces look at task framing for Claude Code, language modeling as compression, silent model degradation and encrypted inference with TEEs.",
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: {
+          zh: "谷歌 Gemini 4 Neon 展示五个创作者项目",
+          en: "Google Shows Five Creator Projects Built with Gemini 4 Neon",
+        },
+        description: {
+          zh: "谷歌公布五个用 Gemini 4 Neon 完成的创作项目，包括发光的 3D 地球、Three.js 蝴蝶和交互式黑洞。",
+          en: "Google shared five projects made with Gemini 4 Neon, including a glowing 3D Earth, Three.js butterflies and an interactive black hole.",
+        },
+      },
+      {
+        title: {
+          zh: "Google Photos 五项假期更新加入 Gemini 视频处理",
+          en: "Google Photos Adds Gemini Video Tools in Five Holiday Updates",
+        },
+        description: {
+          zh: "谷歌相册推出五项假期功能更新，可用 Gemini 处理视频任务，并按人物筛选共享相册。",
+          en: "Google Photos rolled out five holiday updates, adding Gemini-powered video tasks and people filters for shared albums.",
+        },
+      },
+      {
+        title: {
+          zh: "AffrescoUI：让原生应用在运行中被你或 AI 用 Clojure 重编程",
+          en: "AffrescoUI: Reprogram Native Apps in Clojure While They Run",
+        },
+        description: {
+          zh: "开发者开源 AffrescoUI，可让原生应用在运行时直接用 Clojure 改写，方便人或 AI 智能体边运行边调整界面与逻辑。",
+          en: "AffrescoUI is an open-source tool that lets people or AI agents rewrite native apps in Clojure while they are running.",
+        },
+      },
+      {
+        title: {
+          zh: "Pippin：从任意设备给 AI 智能体发消息",
+          en: "Pippin: Message Your AI Agents from Any Device",
+        },
+        description: {
+          zh: "Pippin 提供轻量房间机制，创建后通过二维码即可在手机或平板上继续给 AI 智能体发消息，免注册且免费。",
+          en: "Pippin creates a room and a QR code so users can message their AI agents from phones or tablets without an account.",
+        },
+      },
+      {
+        title: {
+          zh: "Clay 用 Codex 与 ChatGPT 帮销售团队打磨商机",
+          en: "Clay Helps Sales Teams with Codex and ChatGPT",
+        },
+        description: {
+          zh: "OpenAI 客户案例显示，Clay 把 ChatGPT 与 Codex 集成进销售流程，由 GPT-6 模型负责推理，帮助团队调研商机并把数据转化为市场策略。",
+          en: "An OpenAI case study shows Clay integrating ChatGPT and Codex into sales workflows, using GPT-6 reasoning to research deals and turn data into go-to-market plays.",
+        },
+      },
+      {
+        title: {
+          zh: "OpenAI 探讨 AI 如何赋能企业法务团队",
+          en: "OpenAI Explores AI for In-House Legal Teams",
+        },
+        description: {
+          zh: "OpenAI 与 LECG、Cooley 的法务专家讨论 AI 如何帮助企业内部法务打通业务背景、沉淀可复用流程，并更高效地使用外部律师。",
+          en: "OpenAI and legal experts from LECG and Cooley discussed how AI helps in-house teams connect business context, build reusable workflows and work better with outside counsel.",
+        },
+      },
+      {
+        title: {
+          zh: "Richpanel 30 天内实现 50% 客服自动化",
+          en: "Richpanel Automates Half of Support Requests in 30 Days",
+        },
+        description: {
+          zh: "客服平台 Richpanel 用 GPT-6 Astra 与 GPT-6.1 Sol 为 AI 客服配备工具和流程，并用 GPT-6 Luna 负责对话，30 天内自动化约一半的支持请求。",
+          en: "Richpanel equipped AI support agents with tools and procedures using GPT-6 Astra and GPT-6.1 Sol, with GPT-6 Luna handling conversations, automating half of requests in 30 days.",
+        },
+      },
+      {
+        title: {
+          zh: "Gemini 进入金州勇士队与 Chase Center",
+          en: "Gemini Partners with Golden State and Chase Center",
+        },
+        description: {
+          zh: "谷歌宣布 Gemini 与金州球队合作，为勇士、女武神队及 Chase Center 的球迷体验和日常运营提供 AI 支持。",
+          en: "Google announced a Gemini partnership powering fan experiences and operations for the Warriors, Valkyries and Chase Center.",
+        },
+      },
+      {
+        title: {
+          zh: "印度独立影人用 Google Flow 创作大银幕故事",
+          en: "Indian Filmmakers Bring Big-Screen Stories to Life with Google Flow",
+        },
+        description: {
+          zh: "谷歌展示印度女性电影人电影马拉松的五部获奖短片，创作者借助 Google Flow 把原创故事搬上银幕。",
+          en: "Google showcased five award-winning shorts from its women-in-film hackathon in India, made with Google Flow.",
+        },
+      },
+      {
+        title: {
+          zh: "Hugging Face 上含恶意代码的 GGUF 模型累计下载超 2400 次",
+          en: "Malicious GGUF Models on Hugging Face Reached Over 2,400 Downloads",
+        },
+        description: {
+          zh: "安全研究发现 Hugging Face 上存在藏有恶意软件的 GGUF 大模型文件，累计影响约 2400 名下载者，提醒开发者谨慎获取第三方权重。",
+          en: "Security researchers found GGUF model files with hidden malware on Hugging Face, affecting about 2,400 downloads and urging caution with third-party weights.",
+        },
+      },
+      {
+        title: {
+          zh: "MiniMax 评估内部模型逆向能力：200 万行 Rust 克隆知名软件",
+          en: "MiniMax Tests Its Model's Ability to Reverse-Engineer Software",
+        },
+        description: {
+          zh: "MiniMax 发布内部评估称，模型可自主编排多智能体对闭源软件做端到端功能复刻，用 200 万行 Rust 克隆知名二进制分析软件，并绕过代码混淆与虚拟化保护。",
+          en: "MiniMax reported that its model can orchestrate agents to replicate closed-source software end to end, cloning a known binary-analysis tool in two million lines of Rust.",
+        },
+      },
+      {
+        title: {
+          zh: "初步研究：任务表述方式会改变 Claude Code 的工作效果吗",
+          en: "Does Task Framing Change How Claude Code Works?",
+        },
+        description: {
+          zh: "一项初步研究测试不同任务描述方式是否会影响 Claude Code 的行为表现，提示词措辞可能改变编码智能体的执行结果与可靠性。",
+          en: "A preliminary study tests whether different task framings change Claude Code's behavior, suggesting prompt wording can affect coding-agent results and reliability.",
+        },
+      },
+      {
+        title: {
+          zh: "《语言建模即压缩》论文再度受到关注",
+          en: "Language Modeling Is Compression Returns to the Spotlight",
+        },
+        description: {
+          zh: "ICLR 论文《语言建模即压缩》重新进入讨论，论证语言模型训练本质上是高效压缩数据的过程，为理解模型能力提供理论视角。",
+          en: "The ICLR paper Language Modeling Is Compression is back in discussion, arguing that training language models is essentially efficient data compression.",
+        },
+      },
+      {
+        title: {
+          zh: "观点：悄悄削弱模型能力等同于破坏行为",
+          en: "Silently Degrading Model Capabilities Is Sabotage",
+        },
+        description: {
+          zh: "一篇热议观点指出，服务商若在不告知用户的情况下暗中降低模型能力，本质上是一种破坏行为，透明度与可预期性应成为基本要求。",
+          en: "A widely shared opinion argues that quietly degrading model capabilities without telling users is sabotage, and that transparency should be a baseline requirement.",
+        },
+      },
+      {
+        title: {
+          zh: "TEE 加密推理全景指南",
+          en: "A Comprehensive Guide to Encrypted Inference with TEEs",
+        },
+        description: {
+          zh: "技术长文系统梳理可信执行环境（TEE）中的加密推理方案，讲解如何在保护模型与数据隐私的同时完成可信计算。",
+          en: "A technical guide surveys encrypted inference with trusted execution environments, explaining how to keep model and data privacy during computation.",
+        },
+      },
+    ],
+  },
+  {
+    id: "2026-11-29-hot",
+    date: "2026-11-29",
+    title: {
+      zh: "🔥 今日热点 · 2026-11-29",
+      en: "🔥 Hot Topics · Nov 29, 2026",
+    },
+    summary: {
+      zh: "沪深北交易所下调融资保证金比例，市场预期近 4000 亿元增量资金入场；DeepSeek 上线 Token 费用展示，大额存单门槛降至 10 万元，小米汽车由盈转亏，央行推出 26 年来首次存贷款利率新规。社会方面，果园摘橘拒绝和解、老楼电梯验收受阻与过街绿灯时长争议受到关注；马斯克谈 SpaceX 太空数据中心、宇树机器人登上达人秀决赛、冰雪季新玩法与国考开考也同样热度不低。",
+      en: "Chinese exchanges lowered the minimum margin ratio, with nearly 400 billion yuan of new funds expected; DeepSeek began showing token costs, the minimum for large certificates of deposit fell to 100,000 yuan, Xiaomi's EV unit swung to a loss, and the central bank overhauled deposit and loan rate rules for the first time in 26 years. Social stories included an orchard owner refusing a settlement, delayed elevator inspections and short pedestrian crossing lights, while Musk's space data-center vision, Unitree robots on America's Got Talent, new winter tourism experiences and the national civil service exam also drew heavy attention.",
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: {
+          zh: "A股近4000亿增量资金即将进场",
+          en: "Nearly 400 Billion Yuan of New Funds Set to Enter A-Shares",
+        },
+        description: {
+          zh: "沪深北交易所将融资保证金比例下限由 100% 降至 80%，11 月 30 日起实施，理论上可带来近 4000 亿元增量资金。",
+          en: "Exchanges will cut the minimum margin ratio from 100% to 80% starting November 30, potentially bringing nearly 400 billion yuan of new funds.",
+        },
+      },
+      {
+        title: {
+          zh: "一句「你好」0.000528元",
+          en: "A Single 'Hello' Costs 0.000528 Yuan",
+        },
+        description: {
+          zh: "DeepSeek 更新 App 后可查看对话 Token 与折算费用，一句「你好」折合约 0.000528 元；11 月中旬免费端输入上限缩至约 4 万字并设每日额度。",
+          en: "DeepSeek's app now shows token usage and costs, with a simple hello costing about 0.000528 yuan; free input limits were tightened in mid-November.",
+        },
+      },
+      {
+        title: {
+          zh: "冰雪季来了 解锁今年新玩法",
+          en: "Winter Season Brings New Ways to Play",
+        },
+        description: {
+          zh: "2026—2027 冰雪季已启幕，各地运用 AI 智能穿戴和 XR 沉浸体验拓展消费场景，为游客提供更多选择。",
+          en: "The 2026–2027 winter season has begun, with AI wearables and XR experiences expanding tourism options.",
+        },
+      },
+      {
+        title: {
+          zh: "50多人摘橘留10元 果园主人拒绝和解",
+          en: "Orchard Owner Refuses Settlement After 50+ People Picked Oranges",
+        },
+        description: {
+          zh: "湖北武汉 50 多人误入果园摘走数百斤蜜橘仅留 10 元，警方提级侦办，11 月 27 日果农表示拒绝和解。",
+          en: "More than 50 people picked hundreds of pounds of oranges in a Wuhan orchard, paying only 10 yuan; police escalated the case and the owner refused a settlement.",
+        },
+      },
+      {
+        title: {
+          zh: "韩国女主播直播时 iPhone Duo 当场爆屏",
+          en: "iPhone Duo Screen Cracks During Korean Streamer's Live Show",
+        },
+        description: {
+          zh: "一韩国女主播直播展开 iPhone Duo 时内屏当场爆裂漏液，苹果承认少量设备存在故障但未公布原因。",
+          en: "An iPhone Duo's inner screen cracked during a Korean streamer's livestream; Apple acknowledged a small number of faulty devices without disclosing the cause.",
+        },
+      },
+      {
+        title: {
+          zh: "30万亿市场大调整：大额存单10万能买",
+          en: "Large Certificates of Deposit Now Start at 100,000 Yuan",
+        },
+        description: {
+          zh: "央行发布新办法，将个人大额存单认购门槛由 20 万元降至 10 万元，并明确可通过第三方平台转让，2027 年施行。",
+          en: "The central bank lowered the minimum subscription for large certificates of deposit to 100,000 yuan and allowed third-party transfers starting in 2027.",
+        },
+      },
+      {
+        title: {
+          zh: "每台车亏3.2万 小米汽车由盈转亏",
+          en: "Xiaomi EV Swings to a Loss of 32,000 Yuan per Vehicle",
+        },
+        description: {
+          zh: "小米三季报显示汽车业务由盈转亏，前三季度交付 28.6 万台，经营亏损 91 亿元，相当于每台车亏损约 3.2 万元。",
+          en: "Xiaomi's EV business swung to a loss, with 286,000 deliveries in the first three quarters and an operating loss of 9.1 billion yuan.",
+        },
+      },
+      {
+        title: {
+          zh: "老楼换电梯 居民爬楼犯难",
+          en: "Elevator Replacement Delays Leave Residents Climbing Stairs",
+        },
+        description: {
+          zh: "北京丰台一社区免费更换 44 部电梯，因安全装置不规范首次质检未通过，停用超 40 天，居民爬楼出行不便。",
+          en: "A Beijing community replaced 44 elevators, but safety issues failed the first inspection and residents climbed stairs for over 40 days.",
+        },
+      },
+      {
+        title: {
+          zh: "「20万办篮球二级运动员证」系骗局",
+          en: "20,000-Yuan Basketball Certificate Scheme Is a Scam",
+        },
+        description: {
+          zh: "河南省球类运动中心声明，网传 20 万元代办篮球二级运动员证、预定参赛名额均为虚假骗局，不存在花钱买证渠道。",
+          en: "Henan's ball sports center said claims of paying 200,000 yuan for athlete certificates or tournament spots are false scams.",
+        },
+      },
+      {
+        title: {
+          zh: "新人新婚夜被20个闹钟连环叫醒",
+          en: "Newlyweds Woken by 20 Alarms on Their Wedding Night",
+        },
+        description: {
+          zh: "一对新人新婚之夜被房内 20 个闹钟连环吵醒，原来是伴郎团提前布置的恶作剧，引发网友对闹洞房玩法的讨论。",
+          en: "Newlyweds were woken by 20 alarms hidden in their room as a groomsmen prank, sparking discussion about wedding traditions.",
+        },
+      },
+      {
+        title: {
+          zh: "马斯克：SpaceX价值有望达全球百万倍",
+          en: "Musk Says SpaceX Could Be Worth a Million Times the Global Economy",
+        },
+        description: {
+          zh: "马斯克称若人类实现多星球生存并利用太阳能，SpaceX 市值有望达当前全球经济规模约 100 万倍；美 FCC 已批准部署最多 100 万颗卫星组建太空数据中心。",
+          en: "Musk said SpaceX could eventually be worth about a million times the global economy, after the FCC approved up to one million satellites for space data centers.",
+        },
+      },
+      {
+        title: {
+          zh: "黄金销量暴增",
+          en: "Gold Sales Surge as Prices Pull Back",
+        },
+        description: {
+          zh: "11 月 27 日现货黄金反弹，但仍较年初高点下跌超 30%，深圳水贝商户称客户采购量增长 50% 以上。",
+          en: "Spot gold rebounded on November 27 but remains over 30% below its early-year peak, while a Shenzhen wholesale hub reported buying up over 50%.",
+        },
+      },
+      {
+        title: {
+          zh: "这次的国务院常务会议很不寻常",
+          en: "State Council Meeting Marks Shift to Institutional Market Stabilization",
+        },
+        description: {
+          zh: "11 月 27 日国务院常务会议研究深化资本市场投融资综合改革，稳市逻辑由阶段性干预转向制度化安排，明确发挥国家队作用与强化全链条监管。",
+          en: "A November 27 State Council meeting on capital-market reform signaled a shift from ad hoc interventions to institutional arrangements and stronger oversight.",
+        },
+      },
+      {
+        title: {
+          zh: "宇树机器人杀进美国达人秀总决赛",
+          en: "Unitree Robots Reach America's Got Talent Finals",
+        },
+        description: {
+          zh: "中国宇树机器人登上美国达人秀总决赛，穿戏服、甩水袖表演舞蹈，评委惊呼壮观并调侃节目应改名科技秀。",
+          en: "Chinese Unitree robots reached the America's Got Talent finals, performing a costume dance that drew praise from the judges.",
+        },
+      },
+      {
+        title: {
+          zh: "白岩松呼吁各地算清行人过街时间",
+          en: "Bai Yansong Urges Cities to Recalculate Crossing Times",
+        },
+        description: {
+          zh: "成都一起行人因 34 米人行道绿灯仅 12 秒加速通过被撞身亡的案件引发关注，事发后绿灯延长至 28 秒，白岩松呼吁科学设置过街时间。",
+          en: "After a fatal crash on a 34-meter crosswalk with only 12 seconds of green light, the signal was extended to 28 seconds and Bai Yansong urged cities to recalculate crossing times.",
+        },
+      },
+      {
+        title: {
+          zh: "26年首次大修 存贷款利率新规来了",
+          en: "First Overhaul in 26 Years: New Deposit and Loan Rate Rules",
+        },
+        description: {
+          zh: "央行出台《人民币存贷款利率管理规定》，逾期罚息改由双方协商、计息按自然天数计算，并划定高息揽储红线，明年 3 月 21 日起对新办贷款生效。",
+          en: "The central bank overhauled deposit and loan rate rules, replacing fixed penalty interest with negotiated terms, natural-day interest calculation and red lines on high-rate deposit taking.",
+        },
+      },
+      {
+        title: {
+          zh: "国考今日开考",
+          en: "National Civil Service Exam Begins Today",
+        },
+        description: {
+          zh: "2027 年国家公务员考试公共科目笔试今天开考，考生迎来一年一度的重要选拔。",
+          en: "The 2027 national civil service written exam begins today for candidates across the country.",
+        },
+      },
+    ],
+  },
+  {
     id: "2026-11-28",
     date: "2026-11-28",
     title: {
