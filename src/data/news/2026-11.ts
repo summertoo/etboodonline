@@ -2,6 +2,184 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-11-30",
+    date: "2026-11-30",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-11-30",
+      en: "🤖 AI HOT Daily · Nov 30, 2026",
+    },
+    summary: {
+      zh: "官方日报显示当日无重大事件，补充条目聚焦模型与工具发布：MiniMax H3 Family、Qwen-Audio-Jev、Sand.ai MAGI-2、LlamaIndex OCRia-nano-1，以及腾讯 Hy4 Flash、Pydantic Pax、OpenClaw 新版本与千问打电话服务。行业方面关注 Character.AI 破产中聊天记录拍卖争议、谷歌 Workspace MCP 新规、AI 智能体快速发现零日漏洞及谷歌海外投入；研究与观点涉及 Copilot 对初级招聘的影响、矩阵乘法指数证明、AI 辅助发现矮行星、预训练损失加速、上下文漂移与杨立昆对文本训练的质疑。",
+      en: "The official daily reported no major events, so supplements focus on model and tool releases: MiniMax H3 Family, Qwen-Audio-Jev, Sand.ai MAGI-2, LlamaIndex OCRia-nano-1, Tencent Hy4 Flash, Pydantic Pax, a new OpenClaw release and Qwen's calling service. Industry stories cover the Character.AI chat-auction dispute, Google's Workspace MCP rules, AI agents finding zero-days in minutes and Google's overseas investment. Research and opinion pieces look at Copilot's effect on junior hiring, the proven matrix multiplication exponent, AI-assisted dwarf planet discovery, faster pretraining loss, context drift and Yann LeCun's critique of text-only training.",
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "MiniMax 推出 H3 Family：旗舰视频与图像模型家族", en: "MiniMax Unveils H3 Family of Video and Image Models" },
+        description: { zh: "MiniMax 发布 H3 Family，包含旗舰 H3、高速版、轻量版及图像系列。H3 开源百天已衍生 1472 个模型、下载超 1.48 亿次，支持 2K 输出，每秒起价 0.08 美元。", en: "MiniMax launched the H3 Family with flagship, high-speed, lightweight and image models. Open-sourced H3 has spawned 1,472 derivatives and 148 million downloads in 100 days, supporting 2K output from $0.08 per second." },
+      },
+      {
+        title: { zh: "Qwen-Audio-Jev 发布：决策头直接输出音频判定结果", en: "Qwen-Audio-Jev Uses a Decision Head for Audio Verdicts" },
+        description: { zh: "QwenAudio 发布 Qwen-Audio-Jev，改用专用决策头在单次前向中直接输出概率或评分，无需自回归生成自由文本答案。", en: "QwenAudio released Qwen-Audio-Jev, using a dedicated decision head to output probabilities or scores in a single pass instead of generating free-text answers." },
+      },
+      {
+        title: { zh: "Sand.ai 发布 480B 全模态视频模型 MAGI-2", en: "Sand.ai Releases 480B Omni-Modal Video Model MAGI-2" },
+        description: { zh: "Sand.ai 发布 480B 全模态视频模型 MAGI-2，实测质量接近 Seedance 2.3 水准，1080P 每秒 0.5 元，价格约为 Seedance 2.5 的十分之一。", en: "Sand.ai released MAGI-2, a 480B omni-modal video model whose quality is close to Seedance 2.3 at 0.5 yuan per second for 1080P, about one-tenth the price of Seedance 2.5." },
+      },
+      {
+        title: { zh: "LlamaIndex 发布 8.1M 参数 CPU 端 OCR 模型 OCRia-nano-1", en: "LlamaIndex Releases 8.1M-Parameter CPU OCR Model" },
+        description: { zh: "LlamaIndex 开源 OCRia 系列最小的 OCR 模型 OCRia-nano-1，仅 810 万参数，可在 CPU 上运行，无需 GPU，权重已上线 Hugging Face。", en: "LlamaIndex open-sourced OCRia-nano-1, the smallest OCR model in its series. With only 8.1 million parameters, it runs on CPUs without a GPU and its weights are available on Hugging Face." },
+      },
+      {
+        title: { zh: "腾讯开源模型 Hy4 Flash 上线 Fireworks", en: "Tencent's Open-Source Hy4 Flash Arrives on Fireworks" },
+        description: { zh: "腾讯新开源模型 Hy4 Flash 上线 Fireworks serverless，采用 MoE 架构，总参数约 2200 亿、每 token 激活约 120 亿，支持百万 token 上下文与图文输入。", en: "Tencent's new open-source Hy4 Flash is available on Fireworks serverless. The MoE model has about 220 billion total parameters, 12 billion active per token, and supports a million-token context with text and image inputs." },
+      },
+      {
+        title: { zh: "Pydantic AI 发布终端编码智能体 Pax", en: "Pydantic AI Launches Terminal Coding Agent Pax" },
+        description: { zh: "Pydantic AI 发布基于 Harness SDK 的终端编码智能体 Pax，一切皆插件，支持自定义 Agent、十余种云端或本地沙箱切换，Harness 约一个月后进入 1.0。", en: "Pydantic AI launched Pax, a terminal coding agent built on Harness SDK. Everything is a plugin, with custom agents and more than ten cloud or local sandboxes; Harness 1.0 is about a month away." },
+      },
+      {
+        title: { zh: "OpenClaw 2026.11.10 发布：新增深度研究与记忆系统", en: "OpenClaw 2026.11.10 Adds Deep Research and Memory" },
+        description: { zh: "OpenClaw 发布 2026.11.10 版本，新增聊天内深度研究、Knowledge 记忆系统与浏览器接管功能，汇集 349 位贡献者的 7671 个 PR。", en: "OpenClaw 2026.11.10 adds in-chat deep research, the Knowledge memory system and browser handoff, with 7,671 pull requests from 349 contributors." },
+      },
+      {
+        title: { zh: "千问 App 免费开放打电话服务", en: "Qwen App Opens Its AI Calling Service for Free" },
+        description: { zh: "千问 App 宣布千问 Go 打电话服务免费开放，用户授权后 AI 可代为拨号并沟通需求，适用于找回行李、订包间、催快递等场景。", en: "Qwen App made its Go calling service free. With user authorization, the AI can place calls and handle requests such as retrieving lost luggage, booking a private room or chasing a delivery." },
+      },
+      {
+        title: { zh: "42 州总检察长介入 Character.AI 破产程序", en: "42 State Attorneys General Step Into Character.AI Bankruptcy" },
+        description: { zh: "美国 42 州总检察长介入 Character.AI 破产程序，反对拍卖用户私密聊天记录。数据集据称涉及逾 2100 万美国账户，其中逾 210 万属于未成年人。", en: "Attorneys general from 42 U.S. states intervened in Character.AI's bankruptcy to block the auction of private user chats. The dataset allegedly covers over 21 million U.S. accounts, including more than 2.1 million minors." },
+      },
+      {
+        title: { zh: "谷歌要求 AI 智能体自 2027 年起通过 Workspace MCP 访问服务", en: "Google to Require Workspace MCP for AI Agents in 2027" },
+        description: { zh: "谷歌开放八个 Workspace MCP 服务器，并在 API 条款中规定自 2027 年 2 月起，AI 智能体工具须经这些服务器访问 Gmail、Drive 等服务，直接调用 REST API 将受配额限制。", en: "Google opened eight Workspace MCP servers and said that from February 2027, AI agent tools must use them to access Gmail, Drive and other services, with direct REST API calls subject to quota limits." },
+      },
+      {
+        title: { zh: "亚马逊：黑客用 AI 智能体约 11 分钟发现并利用零日漏洞", en: "Amazon: AI Agents Found and Exploited a Zero-Day in 11 Minutes" },
+        description: { zh: "亚马逊威胁情报报告称，黑客借助开源 AI 渗透测试框架 Cairn，仅凭一句指令就在约 11 分钟内自主发现并利用医学影像应用的路径遍历零日漏洞，最终以 root 权限控制系统。", en: "Amazon threat intelligence said hackers using the open-source Cairn framework found and exploited a path-traversal zero-day in a medical imaging app in about 11 minutes from a single prompt, gaining root access." },
+      },
+      {
+        title: { zh: "谷歌在哥伦比亚深耕 15 年，投入超百万美元推动 AI 教育", en: "Marks 15 Years in Colombia With Over $1 Million for AI Education" },
+        description: { zh: "谷歌庆祝进入哥伦比亚 15 周年，通过 Google.org 投入逾 100 万美元，支持 AI 教育、小企业发展和当地人才培养项目。", en: "Google marked 15 years in Colombia, committing more than $1 million through Google.org to AI education, small-business support and local talent programs." },
+      },
+      {
+        title: { zh: "谷歌扩建伦敦国王十字园区", en: "Google Expands Its London King's Cross Campus" },
+        description: { zh: "谷歌宣布扩大其伦敦国王十字园区的办公规模，进一步扩充在英国的研发与工程团队，强化当地 AI 产品与技术布局。", en: "Google announced an expansion of its King's Cross campus in London to grow its research and engineering teams in the UK and strengthen its local AI product presence." },
+      },
+      {
+        title: { zh: "MIT 与微软论文：GitHub Copilot 使初级软件工程师招聘下降约 40%", en: "MIT and Microsoft Study Links Copilot to a 40% Drop in Junior Hiring" },
+        description: { zh: "MIT 与微软的新论文利用 5414 家跨国公司的合同审查时点构造自然实验，估计 GitHub Copilot 采用对劳动力需求的影响，发现初级软件工程师招聘下降约 40%。", en: "A new MIT and Microsoft paper uses contract-review timing at 5,414 multinationals as a natural experiment, estimating that GitHub Copilot adoption cut junior software engineer hiring by about 40%." },
+      },
+      {
+        title: { zh: "矩阵乘法指数被证明精确为 9/4", en: "Matrix Multiplication Exponent Proven Exactly 9/4" },
+        description: { zh: "OpenAI 的 Sebastien Bubeck 宣布矩阵乘法指数上界 9/4 已被证明为紧的下界，这是此前长期未知的结果，并可能影响线性规划等问题的复杂度估计。", en: "OpenAI's Sebastien Bubeck announced that the 9/4 upper bound on the matrix multiplication exponent has been proven tight, a long-unknown result that may affect complexity estimates for linear programming." },
+      },
+      {
+        title: { zh: "开发者与 Claude 共同发现一颗矮行星候选体", en: "A Developer and Claude Found a Dwarf Planet Candidate" },
+        description: { zh: "一位业余研究者借助 Claude 分析公开天文数据，发现一颗矮行星候选体，相关线索由《科学美国人》报道，展示 AI 助手在科研发现中的辅助作用。", en: "An amateur researcher used Claude to analyze public astronomy data and found a dwarf planet candidate, a story reported by Scientific American that highlights AI's role in research discovery." },
+      },
+      {
+        title: { zh: "METR 解读 OpenAI 预训练损失加速", en: "METR Interprets OpenAI's Accelerating Pretraining Loss" },
+        description: { zh: "METR 分析 OpenAI 公布的 13 个模型在固定保留集上的损失，发现 2026 年初以来预训练损失下降速度约为此前数年的 7 倍，模型能力提升节奏明显加快。", en: "METR analyzed the loss of 13 OpenAI models on a fixed holdout set and found pretraining loss has been falling about seven times faster since early 2026, signaling quicker capability gains." },
+      },
+      {
+        title: { zh: "上下文漂移如何影响 AI 智能体：470 项实验与一个解法", en: "How Context Drift Affects AI Agents: 470 Experiments" },
+        description: { zh: "Google AI 开发者通过 470 项任务实验区分上下文腐烂与上下文漂移，发现模型多数时候察觉文件冲突却不主动告知用户，任务级技能文件常覆盖项目级说明。", en: "A Google AI developer ran 470 experiments to separate context rot from context drift, finding that models usually notice file conflicts without telling users, and task-level skill files often override project instructions." },
+      },
+      {
+        title: { zh: "杨立昆：仅靠文本训练 AI 永远无法达到人类水平智能", en: "Yann LeCun: Text-Only Training Will Never Reach Human Intelligence" },
+        description: { zh: "杨立昆在访谈中称，仅靠文本训练无法达到人类水平智能。他以儿童四年接收的视觉数据量与大模型预训练数据量相当为例，指出模型缺少对物理、因果和空间推理的直觉。", en: "Yann LeCun said text-only training cannot reach human-level intelligence, noting that a child's visual input in four years matches large-model pretraining data volume while models still lack physical, causal and spatial intuition." },
+      },
+    ],
+  },
+  {
+    id: "2026-11-30-hot",
+    date: "2026-11-30",
+    title: {
+      zh: "🔥 今日热点 · 2026-11-30",
+      en: "🔥 Hot Topics · Nov 30, 2026",
+    },
+    summary: {
+      zh: "神舟二十三号返回舱成功着陆，三名航天员安全出舱，巴基斯坦航天员中文受访成为焦点；金正恩将对中国进行国事访问，巴基斯坦出兵沙特引发中东格局讨论。国常会明确稳市子弹不限量，个税专项附加扣除下月开始确认，最强厄尔尼诺或推高巧克力价格。中国男篮两连败后主教练承担责任，多条民生科普提醒冬季洗澡、身份证隐私与取消早读等话题受到关注。",
+      en: "The Shenzhou 23 capsule landed safely with all three astronauts out of the module, and the Pakistani astronaut's Chinese-language interview drew attention. Kim Jong Un will visit China and Pakistan's troop deployment to Saudi Arabia sparked debate over the Middle East. The State Council pledged ample support to stabilize markets, tax deduction confirmation opens next month, and a strong El Nino may lift chocolate prices. China's men's basketball team lost twice with the coach taking responsibility, while public-interest stories on winter bathing, ID privacy and dropping morning reading also trended.",
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "金正恩将访华", en: "Kim Jong Un to Visit China" },
+        description: { zh: "应习近平邀请，朝鲜劳动党总书记、国务委员长金正恩将对中国进行国事访问。", en: "Invited by Xi Jinping, North Korean leader Kim Jong Un will make a state visit to China." },
+      },
+      {
+        title: { zh: "神23返回舱着陆 五星红旗迎风飘扬", en: "Shenzhou 23 Capsule Lands With Flag Unfurled" },
+        description: { zh: "神舟二十三号返回舱成功着陆东风着陆场，五星红旗迎风飘扬，三名航天员安全出舱。", en: "The Shenzhou 23 return capsule landed at Dongfeng with the national flag unfurled and all three astronauts safe." },
+      },
+      {
+        title: { zh: "巴航天员出舱 自己拉上拉链保暖", en: "Pakistani Astronaut Zips Up His Suit After Landing" },
+        description: { zh: "首位到访中国空间站的巴基斯坦航天员齐尚·阿里随神舟二十三号返回，出舱时自己拉上拉链保暖，并用中文受访。", en: "Pakistan's first space station visitor, Zeeshan Ali, returned with Shenzhou 23, zipped his own suit for warmth and spoke to reporters in Chinese." },
+      },
+      {
+        title: { zh: "郭士强：我负全部责任", en: "Coach Guo Shiqiang Takes Full Blame" },
+        description: { zh: "中国男篮 100 比 101 不敌黎巴嫩遭遇世预赛两连败，主教练郭士强称负全部责任，表示第六窗口期必须全胜。", en: "China lost 100-101 to Lebanon for a second straight World Cup qualifier defeat; coach Guo Shiqiang took full blame and said the next window must be won outright." },
+      },
+      {
+        title: { zh: "巴基斯坦出兵了", en: "Pakistan Deploys Troops to Saudi Arabia" },
+        description: { zh: "巴基斯坦为开赴沙特的军队举行送行仪式，履行《麦加协议》，分析认为中东安全格局正经历重大转折。", en: "Pakistan held a send-off ceremony for troops heading to Saudi Arabia under the Mecca Agreement, a move seen as reshaping Middle East security." },
+      },
+      {
+        title: { zh: "霍家三“儿媳”三种国籍", en: "The Three Brides of the Huo Family" },
+        description: { zh: "霍启刚、霍启山、霍启仁三兄弟的伴侣拥有不同国籍和文化背景，相关家庭话题引发网友关注。", en: "The partners of three Huo brothers come from different nationalities and cultural backgrounds, drawing wide online attention." },
+      },
+      {
+        title: { zh: "猛灌水能排毒养身体系谣言", en: "Health Rumors Debunked: Drinking Excessive Water Is Not Detox" },
+        description: { zh: "媒体辟谣指出猛灌水排毒易致水中毒，头孢停药三天即可饮酒等说法也不准确，专家提醒勿盲信偏方。", en: "Media fact-checks warn that excessive water can cause water poisoning and that waiting three days after antibiotics is not enough before drinking alcohol." },
+      },
+      {
+        title: { zh: "冬天洗澡早上洗还是晚上洗", en: "Morning or Night: Winter Bathing Tips for Seniors" },
+        description: { zh: "科普文章指出冬季洗澡对 65 岁以上老人风险较高，关键在保暖，水温宜 38 至 40 摄氏度，时长不超 20 分钟。", en: "Health guidance says winter bathing carries higher risks for people over 65; warmth matters more than timing, with water at 38-40 C and baths under 20 minutes." },
+      },
+      {
+        title: { zh: "身份证号后四位比你想的重要得多", en: "The Last Four Digits of Your ID Matter More Than You Think" },
+        description: { zh: "民警提醒身份证后四位是无法从其他渠道获知的关键隐私，随意泄露完整证件号码可能危及财产安全。", en: "Police warn that the last four digits of an ID number are private information that cannot be inferred elsewhere, and leaking a full ID number can endanger finances." },
+      },
+      {
+        title: { zh: "取消早读 让孩子多睡一会儿", en: "Schools Drop Morning Reading to Let Students Sleep In" },
+        description: { zh: "陕西、浙江等多地中小学探索取消早读、推迟到校时间，学生日均睡眠增加，课堂专注力随之提升。", en: "Schools in Shaanxi, Zhejiang and elsewhere are dropping early morning reading and delaying start times, with students sleeping more and focusing better in class." },
+      },
+      {
+        title: { zh: "丹水河鱼虾成片死亡 记者取样被阻拦", en: "Reporter Blocked While Sampling Fish Die-Off in Hubei River" },
+        description: { zh: "央视报道湖北公安县丹水河变黑水河及鱼虾死亡事件，记者在企业内取样时遭当地执法中队队长阻拦。", en: "CCTV reported that a river in Hubei turned black with widespread fish deaths, and a reporter was blocked while taking samples inside a company." },
+      },
+      {
+        title: { zh: "最强厄尔尼诺来袭 巧克力明年或涨价", en: "Strongest El Nino May Push Chocolate Prices Up" },
+        description: { zh: "受最强厄尔尼诺引发的极端天气影响，明年全球可可产量预计减少并出现缺口，巧克力或涨价，食糖价格已走高。", en: "Extreme weather from the strongest El Nino is expected to cut global cocoa output next year, potentially raising chocolate prices as sugar prices have already climbed." },
+      },
+      {
+        title: { zh: "国常会明确稳市“子弹不限量”", en: "State Council Pledges Ample Firepower to Stabilize Markets" },
+        description: { zh: "国常会明确稳市子弹不限量，加发挥国家队作用并优化中央汇金类平准基金功能，A 股港股随后大幅反弹。", en: "A State Council meeting pledged unlimited resources to stabilize markets, strengthening the national team and Central Huijin's stabilizing role; mainland and Hong Kong stocks rebounded sharply." },
+      },
+      {
+        title: { zh: "明起个税专项附加扣除开始确认", en: "Tax Deduction Confirmation Opens December 1" },
+        description: { zh: "12 月 1 日起，纳税人可通过个人所得税 App 确认 2027 年度专项附加扣除信息，确认期为一个月。", en: "From December 1, taxpayers can confirm 2027 special additional deductions for seven categories through the personal income tax app during a one-month window." },
+      },
+      {
+        title: { zh: "今年前冬冷后冬暖", en: "Cold Early Winter, Warm Late Winter Forecast" },
+        description: { zh: "国家气候中心预测今年将出现有记录以来最强厄尔尼诺，冬季整体偏暖但前冷后暖，寒潮仍可能突袭。", en: "China's climate center forecasts the strongest recorded El Nino and a generally warm winter with cold early and warm late spells, though cold snaps remain possible." },
+      },
+      {
+        title: { zh: "GOT7 段宜恩晒手写信宣布结婚", en: "GOT7's Mark Tuan Announces Marriage in Handwritten Letter" },
+        description: { zh: "GOT7 成员段宜恩发布手写信宣布结婚，感谢粉丝多年支持，称由自己第一时间告知大家才是正确的。", en: "GOT7 member Mark Tuan announced his marriage in a handwritten letter, thanking fans and saying he wanted to share the news himself first." },
+      },
+      {
+        title: { zh: "神23划出震撼火流星 与月亮绝美同框", en: "Shenzhou 23 Leaves a Fiery Trail Beside the Moon" },
+        description: { zh: "神舟二十三号返回舱划过夜空宛如火流星，摄影师记录下与月亮同框的震撼瞬间。", en: "The Shenzhou 23 return capsule streaked across the night sky like a fireball, captured by photographers alongside the moon." },
+      },
+      {
+        title: { zh: "男子醉驾上高速 代驾司机报警", en: "Drunk Driver Reported by Designated Driver on Highway" },
+        description: { zh: "杭州一男子与代驾发生争执后自行驾车驶上高速，因涉嫌危险驾驶罪被依法刑事拘留。", en: "A Hangzhou man drove onto a highway himself after a dispute with his designated driver and was criminally detained for dangerous driving." },
+      },
+    ],
+  },
+  {
     id: "2026-11-29",
     date: "2026-11-29",
     title: {
