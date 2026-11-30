@@ -40,6 +40,23 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "web-the-shearer",
+    title: "The Shearer",
+    titleKey: "game.shearerTitle",
+    localizedTitle: {
+      en: "The Shearer",
+      zh: "剪毛师",
+    },
+    descKey: "game.shearerDesc",
+    category: "webgame",
+    platform: "web",
+    status: "new",
+    logoUrl: "/avatars/jymlogo.png",
+    liveUrl: "/jym/index.html",
+    publishedAt: "2026-11-30T21:00:00+08:00",
+    tags: ["featured", "latest", "game"],
+  },
+  {
     id: "roblox-apex-mind",
     title: "Apex Mind",
     descKey: "game.apexMindDesc",

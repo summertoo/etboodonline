@@ -210,6 +210,9 @@ export const translations: Record<Lang, Record<string, string>> = {
     "game.tidewaterTitle": "🏝️ TideWater",
     "game.tidewaterDesc":
       "A relaxing beachside fishing game! Take the boat out, work the reef and the deep water, fight your catch, and sell it to Joe's fish stand before dark — with upgrades from Marta's boathouse and bilingual UI.",
+    "game.shearerTitle": "The Shearer",
+    "game.shearerDesc":
+      "Hold and drag the clippers to shear a fluffy sheep until its wool is gone! Real-time 3D wool, flying fleece, and satisfying shearing sounds — double-click to play.",
 
     // DApp descriptions
     "dapp.ruokDesc":
@@ -482,6 +485,9 @@ export const translations: Record<Lang, Record<string, string>> = {
     "game.tidewaterTitle": "🏝️ 海滩休闲钓鱼",
     "game.tidewaterDesc":
       "一款轻松休闲的海滩钓鱼游戏！驾船出海，在珊瑚礁与深水区下竿，搏斗大鱼，在日落前把渔获卖给码头乔伊的鱼摊 — 可在船屋玛尔塔处升级装备，支持中英双语界面。",
+    "game.shearerTitle": "剪毛师",
+    "game.shearerDesc":
+      "按住拖动推子，给毛茸茸的绵羊剪毛，直到把它剪秃！实时 3D 羊毛、飞舞的毛絮和剪毛音效，双击即玩。",
     "game.crazyBirdDesc":
       "用弹弓精准发射小鸟！撞倒顽固的猪头，冲破砖块堡垒，征服基于物理引擎的趣味关卡。",
     "game.threeDMatchTitle": "🧊 立体配对",
