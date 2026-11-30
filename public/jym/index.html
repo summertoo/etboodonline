@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <title>剪毛师 · 给长毛绵羊剪毛</title>
 <meta name="description" content="剪毛师：按住拖动，用推子把一只长毛绵羊剪秃的单文件小游戏。Three.js 实时羊毛、飞毛、剪毛音效，双击即玩。" />
-<meta name="theme-color" content="#e4ece7" />
+<meta name="theme-color" content="#8fd0ef" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="剪毛师" />
 <meta property="og:description" content="按住拖动给长毛绵羊剪毛，剪秃一只再来一只。" />
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #e4ece7;
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #8fd0ef;
     font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; }
   #stage { display: block; width: 100vw; height: 100vh; touch-action: none; }
   /* 手机浏览器用 dvh：Safari/Chrome 的工具栏一进一出，100vh 会多出一截，羊会被裁掉 */
@@ -115,7 +115,7 @@
     padding: calc(clamp(18px, 5vh, 56px) + env(safe-area-inset-top)) clamp(18px, 5vw, 72px)
              calc(clamp(18px, 5vh, 56px) + env(safe-area-inset-bottom));
     background: radial-gradient(112% 138% at 0% 42%,
-      rgba(240,246,241,.96) 0%, rgba(238,244,239,.92) 15%, rgba(236,242,237,.72) 24%, rgba(233,240,235,.32) 33%, rgba(230,237,232,.08) 42%, rgba(228,236,231,0) 50%);
+      rgba(242,249,255,.96) 0%, rgba(238,247,255,.92) 15%, rgba(234,245,255,.72) 24%, rgba(230,243,252,.32) 33%, rgba(226,240,248,.08) 42%, rgba(222,238,246,0) 50%);
     transition: opacity .45s ease, visibility .45s ease; }
   #intro.gone { opacity: 0; visibility: hidden; pointer-events: none; }
   /* 手机矮屏（比如 667 高度的老机型）：内容竖排下来可能顶到屏幕外，允许滚动，别把"开始"按钮挤出屏幕 */
@@ -85609,22 +85609,64 @@ prog(8, LT.s1);
 await nextFrame();
 
 const scene = new THREE.Scene();
-// 背景：棚拍式的柔和渐变（上冷下暖），比一整块平色更像真实环境
-{
+// 背景：晴空白云 + 右上角一轮暖阳。画在一张 canvas 上贴成屏幕背景，
+// 比几层半透明面片便宜得多——软件渲染下这点很关键。
+// 画布高度跟着屏幕比例走，横竖屏切换时云和太阳都不会被拉长。
+let skyTex = null;
+function makeSky() {
+  const W = 1024, H = Math.max(512, Math.round(W * innerHeight / innerWidth));
   const c = document.createElement('canvas');
-  c.width = 8; c.height = 256;
+  c.width = W; c.height = H;
   const g0 = c.getContext('2d');
-  const grad = g0.createLinearGradient(0, 0, 0, 256);
-  grad.addColorStop(0, '#dbe4dd');
-  grad.addColorStop(0.5, '#e8ede7');
-  grad.addColorStop(1, '#f4efe6');
+  const grad = g0.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, '#6ab6ef');
+  grad.addColorStop(0.42, '#a7d9f6');
+  grad.addColorStop(0.72, '#d9eefb');
+  grad.addColorStop(1, '#eaf6e2');
   g0.fillStyle = grad;
-  g0.fillRect(0, 0, 8, 256);
-  const bg = new THREE.CanvasTexture(c);
-  bg.colorSpace = THREE.SRGBColorSpace;
-  scene.background = bg;
+  g0.fillRect(0, 0, W, H);
+
+  // 太阳：中间一个小亮盘，外面一大圈柔光，别画成硬边黄圆圈
+  const sx = Math.round(W * 0.776), sy = Math.round(H * 0.14);
+  const sg = g0.createRadialGradient(sx, sy, 6, sx, sy, 165);
+  sg.addColorStop(0, 'rgba(255,253,224,1)');
+  sg.addColorStop(0.12, 'rgba(255,247,190,.92)');
+  sg.addColorStop(0.42, 'rgba(255,248,205,.34)');
+  sg.addColorStop(1, 'rgba(255,248,205,0)');
+  g0.fillStyle = sg;
+  g0.fillRect(sx - 165, sy - 165, 330, 330);
+  g0.beginPath();
+  g0.ellipse(sx, sy, 34, 22, 0, 0, Math.PI * 2);
+  g0.fillStyle = '#fff9d8';
+  g0.fill();
+
+  // 云：几颗径向渐变叠成软绵绵的一团，边缘自然化开
+  const cloud = (x, yFrac, s, alpha) => {
+    const y = H * yFrac;
+    const parts = [[0, 0, 1], [0.55, -0.18, 0.72], [-0.58, -0.12, 0.66],
+      [1.05, 0.12, 0.58], [-1.05, 0.10, 0.55], [0.2, 0.22, 0.78]];
+    for (const [dx, dy, r] of parts) {
+      const px = x + dx * s, py = y + dy * s, pr = r * s;
+      const rg = g0.createRadialGradient(px, py, pr * 0.12, px, py, pr);
+      rg.addColorStop(0, `rgba(255,255,255,${alpha})`);
+      rg.addColorStop(0.62, `rgba(255,255,255,${alpha * 0.82})`);
+      rg.addColorStop(1, 'rgba(255,255,255,0)');
+      g0.fillStyle = rg;
+      g0.beginPath(); g0.arc(px, py, pr, 0, Math.PI * 2); g0.fill();
+    }
+  };
+  cloud(150, 0.16, 52, 0.92);
+  cloud(375, 0.246, 38, 0.74);
+  cloud(610, 0.129, 46, 0.86);
+  cloud(935, 0.273, 34, 0.62);
+
+  if (skyTex) skyTex.dispose();
+  skyTex = new THREE.CanvasTexture(c);
+  skyTex.colorSpace = THREE.SRGBColorSpace;
+  scene.background = skyTex;
 }
-scene.fog = new THREE.Fog(0xe8ece5, 9, 26);
+makeSky();
+scene.fog = new THREE.Fog(0xd8ebcf, 14, 38);
 
 const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 60);
 camera.position.set(2.6, 1.5, 2.9);
@@ -85648,11 +85690,12 @@ controls.addEventListener('start', () => { userMoved = true; });
 /* ---------------------------------------------------------------- 灯光与环境 */
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.45;
+scene.environmentIntensity = 0.55;
 
-scene.add(new THREE.HemisphereLight(0xf4f7ff, 0xa89886, 1.05));
+// 户外天光：上面是蓝天冷光，地面反弹的是草地绿光，羊的白毛才不会脏灰
+scene.add(new THREE.HemisphereLight(0xe3f3ff, 0x6f9d55, 1.18));
 
-const key = new THREE.DirectionalLight(0xfff4e2, 0.9);
+const key = new THREE.DirectionalLight(0xfff1cc, 1.12);
 key.position.set(3.4, 6.2, 4.4);
 key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
@@ -85676,12 +85719,70 @@ const rim = new THREE.DirectionalLight(0xd8e8ff, 0.45);
 rim.position.set(-4.2, 3.6, -4.0);
 scene.add(rim);
 
+// 草原地面：一张程序化草皮贴图反复平铺，比摆一堆草叶模型便宜太多
+const grassTex = (() => {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#79b45c';
+  g.fillRect(0, 0, 256, 256);
+  // 大块浅深斑，远看像草场上晒得到/晒不到的起伏
+  for (let i = 0; i < 220; i++) {
+    const x = Math.random() * 256, y = Math.random() * 256, r = 9 + Math.random() * 27;
+    const rg = g.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, Math.random() > 0.5 ? 'rgba(168,214,124,.20)' : 'rgba(62,121,58,.15)');
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg;
+    g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  // 细碎草叶：一点点方向随机，近看不至于是一块纯色地毯
+  g.lineWidth = 1;
+  for (let i = 0; i < 700; i++) {
+    const x = Math.random() * 256, y = Math.random() * 256;
+    g.strokeStyle = Math.random() > 0.5 ? 'rgba(215,240,165,.30)' : 'rgba(48,104,48,.22)';
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x + (Math.random() - 0.5) * 3, y - 2 - Math.random() * 4);
+    g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(34, 34);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+})();
 const ground = new THREE.Mesh(
-  new THREE.CircleGeometry(70, 64).rotateX(-Math.PI / 2),
-  new THREE.MeshStandardMaterial({ color: 0xefeae0, roughness: 1, metalness: 0 })
+  new THREE.PlaneGeometry(160, 160).rotateX(-Math.PI / 2),
+  new THREE.MeshStandardMaterial({ map: grassTex, roughness: 1, metalness: 0 })
 );
 ground.receiveShadow = true;
 scene.add(ground);
+
+// 远山：三层圆柱环，顶边用正弦波揉成起伏的山脊。相机在环里，
+// 所以只用一圈低面数几何就把"绿山环绕"做出来了，比几十棵树立面省得多。
+function hillRing(radius, height, color, seed) {
+  const geo = new THREE.CylinderGeometry(radius, radius, 2, 72, 1, true);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    if (pos.getY(i) > 0) {
+      const a = Math.atan2(pos.getZ(i), pos.getX(i));
+      const wave = Math.sin(a * 3 + seed) * 0.38
+        + Math.sin(a * 7 + seed * 1.7) * 0.15
+        + Math.sin(a * 13 + seed * 0.6) * 0.06;
+      pos.setY(i, 1 + wave);
+    }
+  }
+  geo.computeVertexNormals();
+  const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, fog: true }));
+  mesh.scale.y = height / 2;
+  mesh.position.y = height / 2;
+  mesh.frustumCulled = false;
+  scene.add(mesh);
+  return mesh;
+}
+hillRing(30, 3.8, 0xb9dca4, 3.9);   // 最远一层，被雾洗得发白
+hillRing(22, 3.2, 0x93c878, 2.1);
+hillRing(15, 2.6, 0x6faa58, 0.7);   // 最近一层草坡，颜色最深
 
 // 接触阴影（径向渐变贴图）
 let shadowPlane = null;
@@ -85743,7 +85844,7 @@ const fleeceTex = (() => {
 })();
 
 const woolSkinMat = new THREE.MeshStandardMaterial({
-  color: 0xd8d0c0, bumpMap: fleeceTex, bumpScale: 0.008,
+  color: 0xe8d8c0, bumpMap: fleeceTex, bumpScale: 0.010,
   roughness: 0.96, metalness: 0, envMapIntensity: 0.3,
 });
 // 脸皮的细绒：不加这层噪点，脸是一块光滑的塑料，剪完毛的皮也是
@@ -85765,14 +85866,16 @@ const skinTex = (() => {
   t.repeat.set(6, 3);
   return t;
 })();
-const faceMat = new THREE.MeshStandardMaterial({ color: 0xe9dcc6, map: skinTex, roughness: 0.80, metalness: 0, envMapIntensity: 0.34 });
-const muzzleMat = new THREE.MeshStandardMaterial({ color: 0xc0ab97, map: skinTex, roughness: 0.80, metalness: 0, envMapIntensity: 0.35 });
-const noseMat = new THREE.MeshStandardMaterial({ color: 0x33291f, roughness: 0.55, metalness: 0, envMapIntensity: 0.5 });
-const hoofMat = new THREE.MeshStandardMaterial({ color: 0x231d19, roughness: 0.62, metalness: 0 });
-const eyeMat = new THREE.MeshStandardMaterial({ color: 0x0a0806, roughness: 0.22, metalness: 0.10, envMapIntensity: 1.8 });
-const scleraMat = new THREE.MeshStandardMaterial({ color: 0xe8dfcd, roughness: 0.44, metalness: 0, envMapIntensity: 0.7 });
-const irisMat = new THREE.MeshStandardMaterial({ color: 0x392a1e, roughness: 0.45, metalness: 0, envMapIntensity: 0.9 });
-const glintMat = new THREE.MeshBasicMaterial({ color: 0xfffdf5 });
+const faceMat = new THREE.MeshStandardMaterial({ color: 0xf6e8d5, map: skinTex, roughness: 0.82, metalness: 0, envMapIntensity: 0.34 });
+const muzzleMat = new THREE.MeshStandardMaterial({ color: 0xf0c9bb, map: skinTex, roughness: 0.82, metalness: 0, envMapIntensity: 0.35 });
+const noseMat = new THREE.MeshStandardMaterial({ color: 0xe89c9c, roughness: 0.62, metalness: 0, envMapIntensity: 0.5 });
+const hoofMat = new THREE.MeshStandardMaterial({ color: 0x6b4a38, roughness: 0.62, metalness: 0 });
+const eyeMat = new THREE.MeshStandardMaterial({ color: 0x2a1a14, roughness: 0.16, metalness: 0.05, envMapIntensity: 1.6 });
+const scleraMat = new THREE.MeshStandardMaterial({ color: 0xfffaf0, roughness: 0.38, metalness: 0, envMapIntensity: 0.7 });
+const irisMat = new THREE.MeshStandardMaterial({ color: 0x5a3828, roughness: 0.34, metalness: 0, envMapIntensity: 0.9 });
+const glintMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const blushMat = new THREE.MeshBasicMaterial({ color: 0xf4b3aa, transparent: true, opacity: 0.42, depthWrite: false });
+const smileMat = new THREE.MeshStandardMaterial({ color: 0xa86c5e, roughness: 0.85, metalness: 0 });
 
 const sphereGeo = new THREE.SphereGeometry(1, 44, 30);
 const woolMeshes = [];          // 要长羊毛的皮面
@@ -85792,52 +85895,49 @@ function blob(mat, sx, sy, sz, x, y, z, rx = 0, ry = 0, rz = 0, parent = sheepRi
 }
 
 // 躯干 / 脖子 / 头 / 尾巴
-// 身子不是一颗球：前胸、后臀各垫一坨，羊才有"前胸深、后臀圆"的体型，不然就是一个长腿土豆。
-// 竖向也压扁了一点（0.365）：太圆会变胖猪，绵羊的身子其实是个横躺的蛋。
-// 真羊的比例：身子长而深、腿细长、头小而窄、脖子短且压低。
-// 身子拆成胸、腹、臀、肩四坨，侧看才有"前胸深、肚皮垂、后臀圆"的真实轮廓。
-const bodyMesh = blob(woolSkinMat, 0.600, 0.320, 0.350, 0.020, 0.880, 0);
+// 参考图是圆滚滚的 Q 版小羊：身子像一颗蓬松的棉花糖，腿短、头大、脸圆。
+// 依然用几颗椭球拼出剪毛用的皮面，但比例全部往"圆、短、软"调。
+const bodyMesh = blob(woolSkinMat, 0.585, 0.415, 0.425, 0.010, 0.830, 0);
 bodyMesh.userData.K = 1;                      // 1 躯干（剪得最狠）2 脖子毛领 3 尾巴绒球
 woolMeshes.push(bodyMesh);
-const chestMesh = blob(woolSkinMat, 0.300, 0.290, 0.330, 0.390, 0.900, 0);
+const chestMesh = blob(woolSkinMat, 0.300, 0.330, 0.360, 0.385, 0.855, 0);
 chestMesh.userData.K = 1;
-chestMesh.userData.dens = 1.7;    // 前胸正对镜头，毛最稀，单独加密，不然胸口是一片光板
+chestMesh.userData.dens = 1.6;    // 前胸正对镜头，单独加密，不然圆脸旁边是一片光板
 woolMeshes.push(chestMesh);
-// 肩背：脖子根到背之间要有一段过渡，不然脖子像插在蛋上
-const withersMesh = blob(woolSkinMat, 0.275, 0.250, 0.300, 0.265, 1.005, 0, 0, 0, -0.35);
+// 肩背：脖子根到背之间要有一段过渡，不然脑袋像插在球上
+const withersMesh = blob(woolSkinMat, 0.275, 0.270, 0.310, 0.235, 1.045, 0, 0, 0, -0.25);
 withersMesh.userData.K = 1;
-withersMesh.userData.dens = 1.45;
+withersMesh.userData.dens = 1.35;
 woolMeshes.push(withersMesh);
-// 肚皮：绵羊的毛是从肚子往下垂的，单独一坨才有"毛拖到膝盖"的重量感
-const bellyMesh = blob(woolSkinMat, 0.400, 0.215, 0.290, 0.020, 0.735, 0);
+// 肚皮：圆肚子比身子还低一点，才有"毛团蹲在地上"的重量感
+const bellyMesh = blob(woolSkinMat, 0.410, 0.255, 0.350, 0.010, 0.620, 0);
 bellyMesh.userData.K = 1;
 bellyMesh.userData.dens = 1.25;
 woolMeshes.push(bellyMesh);
-const rumpMesh = blob(woolSkinMat, 0.280, 0.310, 0.340, -0.400, 0.875, 0);
+const rumpMesh = blob(woolSkinMat, 0.305, 0.355, 0.385, -0.385, 0.825, 0);
 rumpMesh.userData.K = 1;
 woolMeshes.push(rumpMesh);
-// 脖子：粗短，往前方压下去（真羊低头吃草就是这个姿态）
-const neckMesh = blob(woolSkinMat, 0.170, 0.185, 0.165, 0.520, 1.020, 0, 0, 0, -0.55);
+// 脖子：粗短，藏在脑袋和下巴之间
+const neckMesh = blob(woolSkinMat, 0.175, 0.195, 0.190, 0.485, 1.095, 0, 0, 0, -0.35);
 neckMesh.userData.K = 2;
-neckMesh.userData.dens = 2.2;
+neckMesh.userData.dens = 2.0;
 woolMeshes.push(neckMesh);
-// 脑袋比上一版小一档、抬到肩高之上：Q 版的大头是"卡通"最明显的信号
-const HEAD_C = new THREE.Vector3(0.865, 1.075, 0);
-const HEAD_R = new THREE.Vector3(0.235, 0.146, 0.126);
-const HEAD_TILT = -0.10;
-/* 头单独转一点：相机在 +x/+z 一侧，身子保持侧身（四条腿都看得见），
-   只有脑袋偏过来朝镜头——参考图那种"回头看你"的萌感就是这么来的。
+// 大圆脑袋：参考图的萌感全靠这张圆脸，头身比刻意做大
+const HEAD_C = new THREE.Vector3(0.690, 1.190, 0);
+const HEAD_R = new THREE.Vector3(0.290, 0.250, 0.225);
+const HEAD_TILT = -0.04;
+/* 头单独转一点：相机在 +x/-z 一侧，头偏过来正对镜头，两只眼睛都看得见。
    注意 headPoint 返回的是"羊本地坐标"，挂进 headPivot 之前要先减掉 HEAD_C。 */
-const HEAD_TURN = 0.62;
+const HEAD_TURN = 0.82;
 const Z_AXIS = new THREE.Vector3(0, 0, 1);
 const Y_AXIS = new THREE.Vector3(0, 1, 0);
-// 头不是一颗球：羊的脸是"楔形"——额头宽、越往前越窄，鼻梁还稍微往下走。
-// 直接把球体顶点按"前脸收窄 + 前脸略低"变形，比"球 + 挂一个口鼻球"像羊得多（后者一眼是狗/猪）。
-const HEAD_TAPER = 0.66;        // 前端收窄多少
+// 只保留一点点楔形：脸整体是圆的，鼻子那一头微微收窄就好。
+// 之前的强收窄 + 下垂把脸变成窄长的狗脸，完全丢了参考图那种奶乎乎的圆。
+const HEAD_TAPER = 0.10;        // 前端收窄多少
 function headDeform(ux, uy, uz) {
   const t = Math.max(0, ux);
-  const sc = 1 - HEAD_TAPER * Math.pow(t, 1.7);
-  return [ux * 1.08, uy * sc - 0.14 * Math.pow(t, 2.2), uz * sc];
+  const sc = 1 - HEAD_TAPER * t * t;
+  return [ux * 1.02, uy * sc - 0.035 * t * t, uz * sc];
 }
 const headGeo = (() => {
   const g = new THREE.SphereGeometry(1, 54, 38);
@@ -85893,99 +85993,103 @@ headMesh.frustumCulled = false;
 headPivot.add(headMesh);
 headMesh.userData.dens = 4.0;   // 脑袋面积小，按面积分到的毛太少，顶上一撮撮的像秃
 woolMeshes.push(headMesh);
-const tailMesh = blob(woolSkinMat, 0.078, 0.130, 0.072, -0.575, 0.790, 0, 0.22, 0, 0.30);
+const tailMesh = blob(woolSkinMat, 0.095, 0.125, 0.095, -0.605, 0.925, 0, 0.22, 0, 0.30);
 tailMesh.userData.K = 3;
 woolMeshes.push(tailMesh);
 
 
-// 脸：真羊不是"圆脸 + 粉鼻子 + 腮红"，而是窄长的一张脸，前面接一张浅灰褐的口鼻，
-// 鼻镜是一小块深色皮，鼻翼是两道细缝。粉腮红、粉鼻头、小微笑这类"卡通信号"全部去掉。
-const noseLeatherMat = new THREE.MeshStandardMaterial({ color: 0x4a3f36, roughness: 0.52, metalness: 0, envMapIntensity: 0.55 });
-const lipMat = new THREE.MeshStandardMaterial({ color: 0x7d6d5e, roughness: 0.82, metalness: 0 });
+// 脸：参考图是奶乎乎的圆脸——大眼睛、粉鼻子、粉腮红和一点点笑意。
+// 之前那套窄长口鼻 + 深色鼻镜一眼就是狗脸，这次全部换成软萌画法。
+const EYE_A = headSurface(29, 9, 0.004);
+const EYE_B = headSurface(-29, 9, 0.004);
 
-// 口鼻从脸的前下方斜着伸出去，末端收窄——这一块决定了是"羊脸"还是"狗脸"
-const muzzlePivot = new THREE.Group();
-muzzlePivot.position.copy(hlocal(headPoint(0, -25, -0.030)));
-muzzlePivot.rotation.z = HEAD_TILT - 0.06;
-headPivot.add(muzzlePivot);
-// 口鼻只从脸前探出一小段：整张脸是"楔形"往前收，不是挂着一个球
-const muzzleBridge = blob(faceMat, 0.062, 0.052, 0.048, 0.008, -0.002, 0, 0, 0, 0, muzzlePivot);
-muzzleBridge.castShadow = false;
-const muzzleTip = blob(muzzleMat, 0.036, 0.033, 0.037, 0.050, -0.005, 0, 0, 0, 0, muzzlePivot);
-muzzleTip.castShadow = false;
-// 鼻镜：一小块深色皮（不是一颗棕球），中间一道浅沟
-const noseLeather = blob(noseLeatherMat, 0.016, 0.008, 0.019, 0.071, -0.008, 0, 0, 0, 0, muzzlePivot);
-noseLeather.castShadow = false;
-for (const s of [1, -1]) {                    // 两个鼻孔：斜着的细缝，不是粉色小球
-  const nl = blob(eyeMat, 0.0045, 0.003, 0.006, 0.074, -0.012, 0.011 * s, 0.4, 0.2 * s, 0, muzzlePivot);
-  nl.castShadow = false;
-}
-// 嘴：口鼻下面一道很淡的缝，嘴角略往下垂
+// 耳朵：横向伸出的圆耳，外层奶油色、内层粉色，比写实羊的细长耳更贴近参考图
+const EAR_P = hlocal(headSurface(86, 10, 0));
+const earZ = Math.abs(EAR_P.z) + 0.055;
+const earL = blob(faceMat, 0.030, 0.060, 0.125, EAR_P.x - 0.018, EAR_P.y - 0.004, earZ, 0.10, 0.08, -0.10, headPivot);
+const earR = blob(faceMat, 0.030, 0.060, 0.125, EAR_P.x - 0.018, EAR_P.y - 0.004, -earZ, 0.10, -0.08, 0.10, headPivot);
+const earInnerMat = new THREE.MeshStandardMaterial({ color: 0xeaa9a2, roughness: 0.88 });
 for (const s of [1, -1]) {
-  const m = blob(lipMat, 0.015, 0.0035, 0.004, 0.058, -0.026, 0.011 * s, 0, 0.18 * s, 0, muzzlePivot);
-  m.castShadow = false;
-}
-
-// 眼睛放在脸的两侧偏前（羊的视野接近 300°），比 Q 版那对大眼珠小一半，且压进眼窝里
-const EYE_A = headSurface(44, 18, 0.004);
-const EYE_B = headSurface(-44, 18, 0.004);
-const NOSE_P = hlocal(headPoint(0, -12, 0.004));
-// 耳朵：细长、向外横伸、梢往下垂——Q 版那种圆耳朵像米老鼠
-const EAR_P = hlocal(headSurface(84, 8, 0.0));
-const earL = blob(faceMat, 0.013, 0.030, 0.078, EAR_P.x - 0.020, EAR_P.y - 0.006, Math.abs(EAR_P.z) + 0.020, 1.16, 0.10, -0.05, headPivot);
-const earR = blob(faceMat, 0.013, 0.030, 0.078, EAR_P.x - 0.020, EAR_P.y - 0.006, -(Math.abs(EAR_P.z) + 0.020), 1.16, -0.10, 0.05, headPivot);
-const pinkMat = new THREE.MeshStandardMaterial({ color: 0xa8978c, roughness: 0.88 });
-for (const s of [1, -1]) {
-  const inner = blob(pinkMat, 0.004, 0.012, 0.040, EAR_P.x - 0.008, EAR_P.y - 0.006,
-    (Math.abs(EAR_P.z) + 0.026) * s, 0.70, 0.12 * s, -0.08 * s, headPivot);
+  const inner = blob(earInnerMat, 0.019, 0.038, 0.088, EAR_P.x - 0.006, EAR_P.y - 0.006,
+    (Math.abs(EAR_P.z) + 0.080) * s, 0.08, 0.10 * s, -0.08 * s, headPivot);
   inner.castShadow = false;
 }
-// 眼睛：羊眼是深褐近黑的杏仁，压进眼窝，只有一点高光——大棕眼 + 两团大白高光是卡通画法
-const eyeLocal = (th, ph, out) => hlocal(headSurface(th, ph, out));
-const socketMat = new THREE.MeshStandardMaterial({ color: 0xd2c2ac, roughness: 0.9, metalness: 0 });
+
+// 额头/下巴的卷毛：参考图那种脑袋被棉花糖包住的感觉，单靠采样的毛太稀，
+// 在脸边缘补一圈小球当刘海和毛领，眼睛上方留空，不挡眼神。
+const forelockMat = new THREE.MeshStandardMaterial({ color: 0xfff3e2, roughness: 1, metalness: 0 });
+for (let i = 0; i < 13; i++) {
+  const th = -72 + i * 12;
+  const ph = 40 + (i % 3) * 5;
+  const c = hlocal(headSurface(th, ph, 0.012));
+  const r = 0.052 + (i % 3) * 0.006;
+  const puff = blob(forelockMat, r, r * 0.88, r, c.x, c.y, c.z, 0, 0, 0, headPivot);
+  puff.castShadow = false;
+}
+for (let i = 0; i < 9; i++) {
+  const th = 120 + i * 15;
+  const ph = -18 + (i % 2) * 12;
+  const c = hlocal(headSurface(th, ph, 0.010));
+  const r = 0.050 + (i % 3) * 0.007;
+  const puff = blob(forelockMat, r, r * 0.92, r, c.x, c.y, c.z, 0, 0, 0, headPivot);
+  puff.castShadow = false;
+}
+
+// 粉鼻头：两瓣小鼻子 + 一个小鼻尖，下面配一道浅浅的笑嘴
+const noseRoot = new THREE.Group();
+noseRoot.position.copy(hlocal(headSurface(0, -7, 0.016)));
+headPivot.add(noseRoot);
 for (const s of [1, -1]) {
-  const th = 44 * s;
-  const ic = eyeLocal(th, 18, 0.002);
-  blob(irisMat, 0.020, 0.013, 0.011, ic.x, ic.y, ic.z, 0, 0, 0.10 * s, headPivot);
-  const pc = eyeLocal(th, 18, 0.010);
-  blob(eyeMat, 0.009, 0.006, 0.005, pc.x, pc.y, pc.z, 0, 0.3 * s, 0, headPivot);
-  const g1 = eyeLocal(th - 4 * s, 20, 0.015);
-  const glint = new THREE.Mesh(new THREE.SphereGeometry(0.0040, 12, 10), glintMat);
-  glint.position.copy(g1); headPivot.add(glint);
+  const lobe = blob(noseMat, 0.016, 0.013, 0.014, 0.008, 0.003, 0.013 * s, 0, 0, 0.12 * s, noseRoot);
+  lobe.castShadow = false;
+}
+const noseTip = blob(noseMat, 0.017, 0.013, 0.018, 0.014, -0.007, 0, 0, 0, 0, noseRoot);
+noseTip.castShadow = false;
+for (const s of [1, -1]) {
+  const mouth = blob(smileMat, 0.010, 0.0028, 0.0035, 0.006, -0.030, 0.011 * s, 0, 0, 0.35 * s, noseRoot);
+  mouth.castShadow = false;
+}
+
+// 大眼睛：白眼底 + 深棕虹膜 + 黑瞳孔 + 两颗高光，参考图那种圆溜溜的眼神
+const eyeLocal = (th, ph, out) => hlocal(headSurface(th, ph, out));
+for (const s of [1, -1]) {
+  const th = 29 * s;
+  const wc = eyeLocal(th, 9, 0.020);
+  const white = blob(scleraMat, 0.020, 0.046, 0.038, wc.x, wc.y, wc.z, 0, 0, 0, headPivot);
+  white.castShadow = false;
+  const ic = eyeLocal(th, 9, 0.033);
+  const iris = blob(irisMat, 0.016, 0.036, 0.030, ic.x, ic.y, ic.z, 0, 0, 0, headPivot);
+  iris.castShadow = false;
+  const pc = eyeLocal(th, 9, 0.043);
+  blob(eyeMat, 0.011, 0.023, 0.017, pc.x, pc.y, pc.z, 0, 0, 0, headPivot).castShadow = false;
+  for (const [dth, dph, r] of [[-6, 15, 0.0080], [4, 3, 0.0042]]) {
+    const gc = eyeLocal(th + dth * s, dph, 0.049);
+    const glint = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), glintMat);
+    glint.position.copy(gc);
+    headPivot.add(glint);
+  }
+  // 腮红：淡淡的粉色椭圆，贴着脸颊，不抢眼睛
+  const bc = hlocal(headSurface(52 * s, -4, 0.014));
+  const blush = blob(blushMat, 0.044, 0.022, 0.006, bc.x, bc.y, bc.z, 0, 0, 0, headPivot);
+  blush.castShadow = false;
 }
 // 采毛剔掉眼睛周围时要用"转过头的"眼睛位置：毛存的是羊本地坐标，头转了但 headPoint 没转
 const eyeTurn = (v) => v.clone().sub(HEAD_C).applyAxisAngle(Y_AXIS, HEAD_TURN).add(HEAD_C);
 const EYE_AT = eyeTurn(EYE_A), EYE_BT = eyeTurn(EYE_B);
 
-/* 四条腿：细长、上粗下细，蹄子是分瓣的两趾。
-   上一版是一根 0.36 长的矮圆柱 + 一个比腿还宽的黑帽子，整只羊像趴在地上；
-   真羊腿占全身高度一半左右，剪完毛的羊站起来是"高脚"的。 */
-const legMat = new THREE.MeshStandardMaterial({ color: 0xd0c5b0, map: skinTex, roughness: 0.94, metalness: 0 });
-const hoofMat2 = new THREE.MeshStandardMaterial({ color: 0x2f2721, roughness: 0.72, metalness: 0 });
-const legGeo = new THREE.CylinderGeometry(0.058, 0.032, 0.480, 14);
-const hoofGeo = new THREE.SphereGeometry(1, 14, 10);
-for (const lx of [0.305, -0.350]) {
-  for (const lz of [0.150, -0.150]) {
-    const leg = new THREE.Mesh(legGeo, legMat);
-    leg.position.set(lx, 0.278, lz);
-    leg.rotation.z = lx > 0 ? -0.022 : 0.030;
-    leg.rotation.x = lz > 0 ? 0.026 : -0.026;
-    leg.castShadow = true;
-    leg.receiveShadow = false;
-    sheepRig.add(leg);
-    // 膝盖/飞节的小骨节
-    const knee = blob(legMat, 0.038, 0.030, 0.036, lx, lx > 0 ? 0.230 : 0.300, lz);
-    knee.castShadow = false;
-    // 腿根垫一团绒：腿顶的圆柱切面直接露在毛边上，看着像木棍；垫一团毛就顺成羊毛垂下来
-    const cuff = blob(woolSkinMat, 0.078, 0.086, 0.078, lx, 0.520, lz);
+/* 四条腿：参考图那种藏在圆肚子下面的小短腿，只露一截奶油色小腿和棕色蹄子。
+   上一版细长腿 + 黑帽子似的蹄子，把羊拉成了"长腿土豆"；这次腿短、蹄圆、整体矮墩墩。 */
+const legMat = new THREE.MeshStandardMaterial({ color: 0xe6d3b9, map: skinTex, roughness: 0.94, metalness: 0 });
+for (const lx of [0.300, -0.330]) {
+  for (const lz of [0.190, -0.190]) {
+    const leg = blob(legMat, 0.052, 0.175, 0.052, lx, 0.205, lz);
+    leg.rotation.z = lx > 0 ? -0.03 : 0.03;
+    // 腿根垫一团绒，让短腿顺着羊毛垂下来，不像插了四根棍子
+    const cuff = blob(woolSkinMat, 0.085, 0.095, 0.085, lx, 0.385, lz);
     cuff.castShadow = false;
-    const hoofY = 0.038;
-    for (const t of [1, -1]) {          // 两趾分开的小蹄子
-      const hoof = new THREE.Mesh(hoofGeo, hoofMat2);
-      hoof.scale.set(0.030, 0.036, 0.026);
-      hoof.position.set(lx + (lx > 0 ? 0.006 : -0.008), hoofY, lz + 0.022 * t);
+    for (const t of [1, -1]) {          // 两瓣圆润的棕色小蹄
+      const hoof = blob(hoofMat, 0.031, 0.045, 0.030, lx + (lx > 0 ? 0.004 : -0.004), 0.055, lz + 0.024 * t);
       hoof.castShadow = true;
-      sheepRig.add(hoof);
     }
   }
 }
@@ -86009,7 +86113,7 @@ function fitCamera() {
   const vf = THREE.MathUtils.degToRad(camera.fov);
   const hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
   const dist = (R / Math.sin(Math.min(vf, hf) / 2)) * 1.05;
-  const dir = new THREE.Vector3(0.74, 0.30, -0.66).normalize();
+  const dir = new THREE.Vector3(0.74, 0.14, -0.66).normalize();   // 视角抬平一些，留出蓝天白云
   camera.position.copy(target).addScaledVector(dir, dist);
   controls.target.copy(target);
   controls.minDistance = dist * 0.55;
@@ -86024,11 +86128,10 @@ function fitCamera() {
 const hairData = [];
 const rnd = (a, b) => a + Math.random() * (b - a);
 
-// 奶油色羊毛：只在很窄的区间里抖，才不会剪出"花斑羊"
-// 灰白羊毛：偏冷一点、脏一点。纯白一眼就是塑料，真实的羊毛总有灰、有脏、有阴影的层次
-const WOOL = [0xe4e1d9, 0xdad7cd, 0xd1cdc3, 0xeae8df, 0xc9c5bb];
-const DEEP_WOOL = new THREE.Color(0xbdb6a6);   // 毛根、毛肚子里的阴影
-const GREY_WOOL = new THREE.Color(0x9a958a);   // 冷灰：一部分毛往这里偏，才有灰白的层次
+// 参考图是暖奶油色的羊毛：只留一点暖调层次，不再掺冷灰，不然一身毛会发脏发旧。
+const WOOL = [0xfff4e5, 0xfae9d4, 0xf6e3cc, 0xfff8ec, 0xf2dec6];
+const DEEP_WOOL = new THREE.Color(0xd9c2a3);   // 毛根里的暖色阴影
+const GREY_WOOL = new THREE.Color(0xe9dbc6);   // 很淡的暖灰，只用来压一点纯白塑料感
 
 function coatColor(arr) {
   const c = new THREE.Color(arr[Math.floor(Math.random() * arr.length)]);
@@ -86068,7 +86171,9 @@ function groomDir(n) {
 // 脑袋的椭球（只比实际大一点点）：<0 表示这根毛根扎在脸里，不该长。
 // 别放太大，放大了会连肩上的毛一起剔掉，背上就秃一块。
 function headDist(p) {
-  const dx = (p.x - 0.865) / 0.250, dy = (p.y - 1.078) / 0.152, dz = p.z / 0.134;
+  const dx = (p.x - HEAD_C.x) / (HEAD_R.x + 0.085);
+  const dy = (p.y - HEAD_C.y) / (HEAD_R.y + 0.085);
+  const dz = p.z / (HEAD_R.z + 0.085);
   return Math.sqrt(dx * dx + dy * dy + dz * dz) - 1;
 }
 
@@ -86143,41 +86248,37 @@ async function sampleWool(list, total) {
       // 眼睛周围单独掏空，毛不能盖住眼睛
       if (isHead) {
         const lp = p.clone().sub(HEAD_C).applyAxisAngle(Y_AXIS, -HEAD_TURN);
-        if (lp.x > 0.005 && lp.y < 0.068 && Math.abs(lp.z) < 0.110) continue;   // 正脸那一窄条是光皮，两侧脸颊照长毛
-        if (p.distanceTo(EYE_AT) < 0.048 || p.distanceTo(EYE_BT) < 0.048) continue;
+        if (lp.x > -0.010 && lp.y < 0.055 && Math.abs(lp.z) < 0.190) continue;  // 圆脸露出来，额头以上才留毛
+        if (p.distanceTo(EYE_AT) < 0.105 || p.distanceTo(EYE_BT) < 0.105) continue;
       }
-      // 脖子上的毛紧挨着脑袋，会长到脸上变成一片白点，先剔掉
-      if (!isHead && p.x > 0.72 && headDist(p) < 0) continue;
+      // 脖子/前胸的毛会糊到脸上：把头周围一圈都清空，别让刘海帘子盖住眼睛
+      if (!isHead && p.x > HEAD_C.x - 0.18 &&
+          (headDist(p) < 0 || p.distanceTo(EYE_AT) < 0.16 || p.distanceTo(EYE_BT) < 0.16)) continue;
 
       const puff = puffAt(p);
-      // 身子上的毛分两层：一层短的"毡"打底，一层长的"卷"盖在外面。
-      // 只有一层长短均匀的毛，远看就是一身硬邦邦的草，像扫把不像羊毛
-      // 真羊毛比上一版厚一档（身子上 5–11cm），肚子一圈更长，才有"毛垂过膝盖"的形
+      // 一疙瘩一疙瘩的卷毛：用空间噪声把长度拉开，远看是一朵朵棉花糖，不是一片齐刷刷的草。
       const len = isHead
-        ? (p.x > 0.855 ? rnd(0.028, 0.046) : rnd(0.056, 0.092))
-        : (Math.random() < 0.50 ? rnd(0.030, 0.048) : rnd(0.050, 0.074))
-          * (0.84 + 0.32 * puff) * (p.y < 0.60 ? 1.06 : 1);
+        ? (p.x > HEAD_C.x - 0.02 ? rnd(0.035, 0.058) : rnd(0.060, 0.095))
+        : (Math.random() < 0.45 ? rnd(0.048, 0.072) : rnd(0.072, 0.105))
+          * (0.78 + 0.46 * puff);
 
       tmpT.set(rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)).normalize();
       const clump = clumpAt(p);
-      // 长羊毛是"垂"下来的：以贴着皮面的毛流为主，再抬一点法线方向。
-      // 如果全按法线支棱出去，正对镜头的那片每根毛都缩成一点，又会糊成光板。
+      // 卷毛往外蓬，不再顺着重力往下耷拉；重力只留一点点，轮廓才圆滚滚。
       const flow = groomDir(n);
-      const dir = flow.multiplyScalar(1.0)
-        .addScaledVector(n, 0.38)
-        .addScaledVector(clump, rnd(0.20, 0.42))
-        .addScaledVector(tmpT, rnd(0.05, 0.13));
-      // 额前的刘海一律往上撩：让它们顺着重力垂下来会盖到眼睛和脸上，变成一片白点
-      if (isHead && p.x > 0.86) dir.addScaledVector(up, 1.15);
+      const dir = n.clone().multiplyScalar(0.92)
+        .addScaledVector(flow, 0.20)
+        .addScaledVector(clump, rnd(0.16, 0.30))
+        .addScaledVector(tmpT, rnd(0.04, 0.10));
+      // 额前刘海向上撩，别盖住大眼睛
+      if (isHead && p.x > HEAD_C.x - 0.02) dir.addScaledVector(up, 0.95);
       dir.normalize();
 
-      // 毛根埋得深、越靠肚子越暗，整身毛才有厚度
       const col = coatColor(WOOL);
-      const lift = THREE.MathUtils.clamp((p.y - 0.44) / 1.00, 0, 1);
-      col.lerp(DEEP_WOOL, 0.30 * (1 - lift));
-      // 一部分毛往冷灰偏：整身毛才有脏白的层次，而不是一片纯白
-      col.lerp(GREY_WOOL, 0.09 + 0.13 * Math.random() + 0.07 * (1 - puff));
-      col.multiplyScalar(0.92 + 0.12 * puff);
+      const lift = THREE.MathUtils.clamp((p.y - 0.35) / 0.95, 0, 1);
+      col.lerp(DEEP_WOOL, 0.18 * (1 - lift));
+      col.lerp(GREY_WOOL, 0.03 + 0.06 * Math.random() + 0.04 * (1 - puff));
+      col.multiplyScalar(0.96 + 0.08 * puff);
 
       hairData.push({
         kind: isHead ? 'h' : 'w',
@@ -86188,7 +86289,7 @@ async function sampleWool(list, total) {
         dir,
         smooth: groomDir(n),
         len,
-        wid: isHead ? rnd(0.006, 0.011) : rnd(0.009, 0.0155),
+        wid: isHead ? rnd(0.013, 0.020) : rnd(0.018, 0.027),
         color: col,
       });
     }
@@ -86214,8 +86315,8 @@ for (const d of hairData) d.roll = rnd(-1.9, 1.9);
 const strandGeo = (() => {
   const P = [
     [-0.5, 0, 0], [0.5, 0, 0],
-    [0.44, 0.50, 0.28], [-0.44, 0.50, 0.28],
-    [0.05, 1, 0.62], [-0.05, 1, 0.62],
+    [0.46, 0.46, 0.34], [-0.46, 0.46, 0.34],
+    [0.30, 0.92, 0.52], [-0.30, 0.92, 0.52],   // 毛梢往回卷一点，收成圆头而不是尖针
   ];
   const idx = [0, 1, 2, 0, 2, 3, 3, 2, 4, 3, 4, 5];
   const UV = [[0, 0], [1, 0], [1, 0.55], [0, 0.55], [1, 1], [0, 1]];
@@ -86253,13 +86354,13 @@ const hairAlpha = (() => {
   for (let y = 0; y < H; y++) {
     const s = (H - 1 - y) / (H - 1);              // 0 = 毛根，1 = 毛梢
     // 根实、梢虚，但过渡要长：一下子收尖的毛像一张张纸片，慢慢化开的才像绒
-    const fade = s < 0.30 ? 1 - 0.06 * (s / 0.30)
-      : s < 0.78 ? 0.94 - 0.44 * ((s - 0.30) / 0.48)
-        : 0.50 * (1 - (s - 0.78) / 0.22);
+    const fade = s < 0.30 ? 1 - 0.04 * (s / 0.30)
+      : s < 0.78 ? 0.96 - 0.32 * ((s - 0.30) / 0.48)
+        : 0.40 * (1 - (s - 0.78) / 0.22);
     for (let x = 0; x < W; x++) {
       const t = (x + 0.5) / W;
-      const prof = Math.pow(Math.sin(Math.PI * t), 0.86);   // 中间实、两侧虚（比原来柔一档）
-      const dither = 0.72 + Math.random() * 0.22;           // 逐像素稀薄，边缘才有毛絮感
+      const prof = Math.pow(Math.sin(Math.PI * t), 0.72);   // 中间实、两侧虚，毛片更像一团绒
+      const dither = 0.82 + Math.random() * 0.16;           // 逐像素稀薄，边缘才有毛絮感
       const a = Math.max(0, Math.min(1, fade * prof * dither));
       const i = (y * W + x) * 4;
       img.data[i] = img.data[i + 1] = img.data[i + 2] = 255;
@@ -86280,8 +86381,8 @@ const hairTex = (() => {
   const g2 = c.getContext('2d');
   const img = g2.createImageData(N2, N2);
   for (let i = 0; i < img.data.length; i += 4) {
-    const n = 216 + Math.random() * 34;
-    img.data[i] = n; img.data[i + 1] = n - 2; img.data[i + 2] = n - 8;
+    const n = 238 + Math.random() * 17;
+    img.data[i] = n; img.data[i + 1] = n - 1; img.data[i + 2] = n - 4;
     img.data[i + 3] = 255;
   }
   g2.putImageData(img, 0, 0);
@@ -86364,8 +86465,8 @@ for (let i = 0; i < N; i++) {
   const nKey = Math.max(0, d.normal.dot(KDIR));
   const nFill = Math.max(0, d.normal.dot(FDIR));
   // 背光那边别压得太狠：压狠了奶油色的毛会发灰发脏，像蹭了一层灰
-  const shade = (0.84 + 0.22 * nY) * (0.74 + 0.52 * nKey + 0.16 * nFill)
-    * (0.94 + Math.random() * 0.12);   // 每根毛再抖一点亮度，免得整身像一张白纸
+  const shade = (0.92 + 0.14 * nY) * (0.86 + 0.26 * nKey + 0.10 * nFill)
+    * (0.96 + Math.random() * 0.08);   // 每根毛再抖一点亮度，免得整身像一张白纸
   colors[i * 3] = col.r * shade; colors[i * 3 + 1] = col.g * shade; colors[i * 3 + 2] = col.b * shade;
 }
 /* 打乱毛的排列顺序（一次性的）。
@@ -86396,7 +86497,7 @@ for (let i = 0; i < N; i++) {
 const colNow = new Float32Array(colors);   // 当前颜色：剪过之后越来越干净、越来越亮
 hairMesh.instanceColor = new THREE.InstancedBufferAttribute(colNow, 3);
 
-const SHORN = new THREE.Color(0xf2ebdc);   // 剪过的新羊毛：干净、偏冷一点的白
+const SHORN = new THREE.Color(0xfff2e0);   // 剪过的新羊毛：干净的暖奶油白
 const colTmp = new THREE.Color();
 // 每只羊的白度略有差别（换羊时重设），不然剪完十只都像同一只
 let lookMul = 1, lookWarm = 0;
@@ -86938,8 +87039,8 @@ function setLang(l) {
 
 // 毛底下的皮面：没剪的时候要暗（毛缝里是见不到光的暗影，整身毛才有厚度感），
 // 剪完慢慢亮成短毛皮的颜色——不然一身白毛白皮，怎么都像塑料。
-const SKIN_DEEP = new THREE.Color(0xd6cdba);
-const SKIN_SHORN = new THREE.Color(0xeadfd0);
+const SKIN_DEEP = new THREE.Color(0xe2d0b6);
+const SKIN_SHORN = new THREE.Color(0xf5e7d2);
 let skinMix = -1;
 function updateSkin() {
   const avg = groomSum / Math.max(1, hairMesh.count);
@@ -87339,6 +87440,7 @@ function animate() {
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
+  makeSky();   // 横竖屏切换时重画天空，云和太阳才不会被拉变形
   if (qTier >= 0) renderer.setPixelRatio(prFor(QUALITY[qTier].px));
   renderer.setSize(innerWidth, innerHeight);
   if (!userMoved) fitCamera();
