@@ -223,14 +223,6 @@
     .intro-card p { font-size: 13px; }
   }
 </style>
-<script type="importmap">
-{
-  "imports": {
-    "three": "./vendor/three/build/three.module.js",
-    "three/addons/": "./vendor/three/examples/jsm/"
-  }
-}
-</script>
 </head>
 <body class="intro">
 <canvas id="stage"></canvas>
@@ -85690,12 +85682,12 @@ controls.addEventListener('start', () => { userMoved = true; });
 /* ---------------------------------------------------------------- 灯光与环境 */
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.55;
+scene.environmentIntensity = 0.42;
 
 // 户外天光：上面是蓝天冷光，地面反弹的是草地绿光，羊的白毛才不会脏灰
-scene.add(new THREE.HemisphereLight(0xe3f3ff, 0x6f9d55, 1.18));
+scene.add(new THREE.HemisphereLight(0xe8f4ff, 0xa9a697, 0.92));
 
-const key = new THREE.DirectionalLight(0xfff1cc, 1.12);
+const key = new THREE.DirectionalLight(0xfff1cc, 0.98);
 key.position.set(3.4, 6.2, 4.4);
 key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
@@ -85710,12 +85702,13 @@ key.shadow.normalBias = 0.022;
 key.shadow.radius = 4;
 scene.add(key);
 
-// 冷色补光 + 背后轮廓光：把羊的体积和羊毛边缘勾出来
-const fill = new THREE.DirectionalLight(0xcfe0f2, 0.32);
+// 冷色补光 + 背后轮廓光：把羊的体积和羊毛边缘勾出来。
+// 补光别太强，否则背对主光的那一侧（画面右侧）会被补得一片死白、看不出羊毛纹理。
+const fill = new THREE.DirectionalLight(0xcfe0f2, 0.20);
 fill.position.set(-5.0, 2.4, 2.2);
 scene.add(fill);
 
-const rim = new THREE.DirectionalLight(0xd8e8ff, 0.45);
+const rim = new THREE.DirectionalLight(0xd8e8ff, 0.32);
 rim.position.set(-4.2, 3.6, -4.0);
 scene.add(rim);
 
@@ -85844,7 +85837,7 @@ const fleeceTex = (() => {
 })();
 
 const woolSkinMat = new THREE.MeshStandardMaterial({
-  color: 0xe8d8c0, bumpMap: fleeceTex, bumpScale: 0.010,
+  color: 0xf3e7d3, bumpMap: fleeceTex, bumpScale: 0.010,
   roughness: 0.96, metalness: 0, envMapIntensity: 0.3,
 });
 // 脸皮的细绒：不加这层噪点，脸是一块光滑的塑料，剪完毛的皮也是
@@ -85897,15 +85890,18 @@ function blob(mat, sx, sy, sz, x, y, z, rx = 0, ry = 0, rz = 0, parent = sheepRi
 // 躯干 / 脖子 / 头 / 尾巴
 // 参考图是圆滚滚的 Q 版小羊：身子像一颗蓬松的棉花糖，腿短、头大、脸圆。
 // 依然用几颗椭球拼出剪毛用的皮面，但比例全部往"圆、短、软"调。
-const bodyMesh = blob(woolSkinMat, 0.585, 0.415, 0.425, 0.010, 0.830, 0);
+// 背线要平缓：以前肩背单独顶出一颗球（最高 1.315，快和头顶 1.44 齐平），
+// 侧看就像驼峰/第二个脑袋。现在把躯干上半球压低一档，肩背改成一条扁过渡带，
+// 脖子毛领和臀部也跟着收，整条背从头后到臀只有很缓的弧，不再鼓起来。
+const bodyMesh = blob(woolSkinMat, 0.585, 0.382, 0.425, 0.010, 0.815, 0);
 bodyMesh.userData.K = 1;                      // 1 躯干（剪得最狠）2 脖子毛领 3 尾巴绒球
 woolMeshes.push(bodyMesh);
 const chestMesh = blob(woolSkinMat, 0.300, 0.330, 0.360, 0.385, 0.855, 0);
 chestMesh.userData.K = 1;
-chestMesh.userData.dens = 1.6;    // 前胸正对镜头，单独加密，不然圆脸旁边是一片光板
+chestMesh.userData.dens = 2.4;    // 前胸正对镜头，单独加密，不然圆脸旁边是一片光板
 woolMeshes.push(chestMesh);
-// 肩背：脖子根到背之间要有一段过渡，不然脑袋像插在球上
-const withersMesh = blob(woolSkinMat, 0.275, 0.270, 0.310, 0.235, 1.045, 0, 0, 0, -0.25);
+// 肩背：扁、宽、低，只负责脖子根到背的平滑过渡，绝不再顶出一个包
+const withersMesh = blob(woolSkinMat, 0.320, 0.205, 0.320, 0.230, 0.945, 0, 0, 0, -0.18);
 withersMesh.userData.K = 1;
 withersMesh.userData.dens = 1.35;
 woolMeshes.push(withersMesh);
@@ -85914,13 +85910,13 @@ const bellyMesh = blob(woolSkinMat, 0.410, 0.255, 0.350, 0.010, 0.620, 0);
 bellyMesh.userData.K = 1;
 bellyMesh.userData.dens = 1.25;
 woolMeshes.push(bellyMesh);
-const rumpMesh = blob(woolSkinMat, 0.305, 0.355, 0.385, -0.385, 0.825, 0);
+const rumpMesh = blob(woolSkinMat, 0.305, 0.330, 0.385, -0.385, 0.815, 0);
 rumpMesh.userData.K = 1;
 woolMeshes.push(rumpMesh);
 // 脖子：粗短，藏在脑袋和下巴之间
-const neckMesh = blob(woolSkinMat, 0.175, 0.195, 0.190, 0.485, 1.095, 0, 0, 0, -0.35);
+const neckMesh = blob(woolSkinMat, 0.180, 0.180, 0.195, 0.485, 1.060, 0, 0, 0, -0.35);
 neckMesh.userData.K = 2;
-neckMesh.userData.dens = 2.0;
+neckMesh.userData.dens = 3.0;
 woolMeshes.push(neckMesh);
 // 大圆脑袋：参考图的萌感全靠这张圆脸，头身比刻意做大
 const HEAD_C = new THREE.Vector3(0.690, 1.190, 0);
@@ -85991,7 +85987,7 @@ headMesh.castShadow = true;
 headMesh.receiveShadow = false;
 headMesh.frustumCulled = false;
 headPivot.add(headMesh);
-headMesh.userData.dens = 4.0;   // 脑袋面积小，按面积分到的毛太少，顶上一撮撮的像秃
+headMesh.userData.dens = 7.5;   // 头顶毛加密：脑袋面积小，按面积分到的毛太少，顶上一撮撮的像秃
 woolMeshes.push(headMesh);
 const tailMesh = blob(woolSkinMat, 0.095, 0.125, 0.095, -0.605, 0.925, 0, 0.22, 0, 0.30);
 tailMesh.userData.K = 3;
@@ -86015,25 +86011,24 @@ for (const s of [1, -1]) {
   inner.castShadow = false;
 }
 
-// 额头/下巴的卷毛：参考图那种脑袋被棉花糖包住的感觉，单靠采样的毛太稀，
-// 在脸边缘补一圈小球当刘海和毛领，眼睛上方留空，不挡眼神。
+// 头顶卷毛帽：只在头顶正上方，绝不落到额头和脸侧（脸要光洁）。
+// 这些独立小球不在 instanced 剪毛系统里，剪到 100% 还挂在头顶上，
+// 看着就是"剃不掉的云朵"——登记进 decorPuffs，按剪毛进度一起缩没。
+const decorPuffs = [];
+const decorBase = [];
+function addDecor(m) { decorPuffs.push(m); decorBase.push(m.scale.clone()); }
 const forelockMat = new THREE.MeshStandardMaterial({ color: 0xfff3e2, roughness: 1, metalness: 0 });
-for (let i = 0; i < 13; i++) {
-  const th = -72 + i * 12;
-  const ph = 40 + (i % 3) * 5;
-  const c = hlocal(headSurface(th, ph, 0.012));
-  const r = 0.052 + (i % 3) * 0.006;
+for (let i = 0; i < 16; i++) {
+  const th = -80 + i * 10.7;
+  const ph = 68 + (i % 3) * 5;
+  const c = hlocal(headSurface(th, ph, 0.010));
+  const r = 0.044 + (i % 3) * 0.005;
   const puff = blob(forelockMat, r, r * 0.88, r, c.x, c.y, c.z, 0, 0, 0, headPivot);
   puff.castShadow = false;
+  addDecor(puff);
 }
-for (let i = 0; i < 9; i++) {
-  const th = 120 + i * 15;
-  const ph = -18 + (i % 2) * 12;
-  const c = hlocal(headSurface(th, ph, 0.010));
-  const r = 0.050 + (i % 3) * 0.007;
-  const puff = blob(forelockMat, r, r * 0.92, r, c.x, c.y, c.z, 0, 0, 0, headPivot);
-  puff.castShadow = false;
-}
+// 下巴/围脖不再用独立小球堆——那看着像胡须、像瘤子，不自然。
+// 改用采样羊毛本身覆盖：脸部剔毛范围收窄、胸前毛加密加长，让毛真正长到那里。
 
 // 粉鼻头：两瓣小鼻子 + 一个小鼻尖，下面配一道浅浅的笑嘴
 const noseRoot = new THREE.Group();
@@ -86082,11 +86077,12 @@ const EYE_AT = eyeTurn(EYE_A), EYE_BT = eyeTurn(EYE_B);
 const legMat = new THREE.MeshStandardMaterial({ color: 0xe6d3b9, map: skinTex, roughness: 0.94, metalness: 0 });
 for (const lx of [0.300, -0.330]) {
   for (const lz of [0.190, -0.190]) {
-    const leg = blob(legMat, 0.052, 0.175, 0.052, lx, 0.205, lz);
+    // 腿一整根直接插进肚子皮面：以前在腿根垫一颗 0.085 的大白球做过渡，
+    // 看着像关节鼓了个包，还被登记进 decorPuffs 随剪毛进度一点点瘪下去。
+    // 现在没有独立球了——腿从蹄子一直长到身体内部（顶 0.63 > 皮面下缘 0.52），
+    // 可见段粗细基本均匀，任何剪毛进度下形状都不变，剪完也不会和身体脱节。
+    const leg = blob(legMat, 0.052, 0.300, 0.052, lx, 0.330, lz);
     leg.rotation.z = lx > 0 ? -0.03 : 0.03;
-    // 腿根垫一团绒，让短腿顺着羊毛垂下来，不像插了四根棍子
-    const cuff = blob(woolSkinMat, 0.085, 0.095, 0.085, lx, 0.385, lz);
-    cuff.castShadow = false;
     for (const t of [1, -1]) {          // 两瓣圆润的棕色小蹄
       const hoof = blob(hoofMat, 0.031, 0.045, 0.030, lx + (lx > 0 ? 0.004 : -0.004), 0.055, lz + 0.024 * t);
       hoof.castShadow = true;
@@ -86171,9 +86167,9 @@ function groomDir(n) {
 // 脑袋的椭球（只比实际大一点点）：<0 表示这根毛根扎在脸里，不该长。
 // 别放太大，放大了会连肩上的毛一起剔掉，背上就秃一块。
 function headDist(p) {
-  const dx = (p.x - HEAD_C.x) / (HEAD_R.x + 0.085);
-  const dy = (p.y - HEAD_C.y) / (HEAD_R.y + 0.085);
-  const dz = p.z / (HEAD_R.z + 0.085);
+  const dx = (p.x - HEAD_C.x) / (HEAD_R.x + 0.018);
+  const dy = (p.y - HEAD_C.y) / (HEAD_R.y + 0.018);
+  const dz = p.z / (HEAD_R.z + 0.018);
   return Math.sqrt(dx * dx + dy * dy + dz * dz) - 1;
 }
 
@@ -86199,6 +86195,7 @@ function clumpAt(p) {
   return v;
 }
 
+const earLWorld = new THREE.Vector3(), earRWorld = new THREE.Vector3();  // 采毛时判断耳根用
 const puffCache = new Map();
 function puffAt(p) {
   // 更粗一档的空间噪声：让毛长得一疙瘩一疙瘩，剪完也留起伏
@@ -86209,6 +86206,12 @@ function puffAt(p) {
   return v;
 }
 
+// 云朵卷毛团：参考图的羊毛是一串串圆润的球状云朵，细毛片做不出那个体量。
+// 在采样皮面时顺带撒一批"云朵团"，剪毛时按进度整体缩小，露出底层短绒毛。
+const CURL_N = PC ? 1560 : 980;   // 球小了，数量再补一档，别让球缝里露出底层暗毛
+const curlData = [];
+const CURL_KEY_DIR = new THREE.Vector3(3.4, 6.2, 4.4).normalize();
+
 async function sampleWool(list, total) {
   // 按表面积分配毛量：头、脖子、身子密度一致，不然头会秃一块
   const areas = list.map((m) => {
@@ -86216,6 +86219,11 @@ async function sampleWool(list, total) {
     return 4 * Math.PI * Math.pow((Math.pow(a * b, 1.6) + Math.pow(b * c, 1.6) + Math.pow(c * a, 1.6)) / 3, 1 / 1.6);
   });
   const areaSum = areas.reduce((s, v) => s + v, 0);
+  // 云朵按网格面积分配配额：以前用"全局总数上限 + 固定概率"，前面的大网格
+  // 会把配额吃光，轮到脑袋时一朵都不剩（头顶只靠独立小球撑着）。
+  // 现在每个网格各有自己的份额，脑袋权重加倍，头顶才真能长出小云朵。
+  const curlW = areas.map((a, i) => (a / areaSum) * (list[i] === headMesh ? 2.0 : 1));
+  const curlWSum = curlW.reduce((s, v) => s + v, 0);
   const p = new THREE.Vector3();
   const n = new THREE.Vector3();
   const nm = new THREE.Matrix3();
@@ -86236,6 +86244,10 @@ async function sampleWool(list, total) {
     nm.getNormalMatrix(m4);
     const cnt = Math.max(1, Math.round((areas[mi] / areaSum) * total * (mesh.userData.dens || 1)));
     const isHead = mesh === headMesh;
+    const curlQuota = Math.max(6, Math.round(CURL_N * curlW[mi] / curlWSum));
+    // 概率留 3 倍冗余：脸/耳/眼会剔掉一批采样点，有冗余才凑得满本网格配额
+    const curlP = Math.min(0.95, (curlQuota / cnt) * 3.0 + 0.002);
+    let curlMade = 0;
 
     for (let i = 0; i < cnt; i++) {
       // 每 4096 根让一帧：手机上这段循环要一秒多，不让帧的话进度条是死的
@@ -86244,34 +86256,69 @@ async function sampleWool(list, total) {
       p.applyMatrix4(m4);
       n.applyNormalMatrix(nm).normalize();
       if (n.dot(rayToCam(p)) > 0) n.negate();      // 法线朝外
+      // 耳朵在羊本地的位置（耳根剔除对头部毛和身体毛都要生效——身体侧的云朵也会盖住耳朵）
+      earLWorld.copy(earL.position).applyAxisAngle(Y_AXIS, HEAD_TURN).add(HEAD_C);
+      earRWorld.copy(earR.position).applyAxisAngle(Y_AXIS, HEAD_TURN).add(HEAD_C);
+      // 脸保护（头部和身体网格通用）：把采样点转回头本地（撤销 HEAD_TURN），
+      // fv.x 指向正前方≈相机，fv.z>0 是画面左，fv.y 向上。
+      // 以前只清了 |lp.z|<0.145 的中间一条：左脸颊、额头侧、以及从身体侧
+      // 挤到脸前的云朵全都漏了进来，糊住半张脸。现在整个可见脸半球连同
+      // 脸前一小圈一律不长毛/云朵，只留头顶和脑后的卷毛；左右同一套判定，对称。
+      const fv = p.clone().sub(HEAD_C).applyAxisAngle(Y_AXIS, -HEAD_TURN);
+      const fR2 = fv.y * fv.y + fv.z * fv.z;
+      const faceHair = fv.x > -0.045 && fv.y < 0.105 && fR2 < 0.335 * 0.335;
+      // 云朵球半径 ~0.066，剔除面比细毛再往外扩一圈，球才不会伸到脸上
+      const faceCurl = fv.x > -0.115 && fv.y < 0.150 && fR2 < 0.405 * 0.405;
+      if (faceHair) continue;
       // 脸要露出来：正前方那一片（口鼻、下巴）不长毛，头顶、脑后、脸颊照长；
       // 眼睛周围单独掏空，毛不能盖住眼睛
+      let lp = null;
       if (isHead) {
-        const lp = p.clone().sub(HEAD_C).applyAxisAngle(Y_AXIS, -HEAD_TURN);
-        if (lp.x > -0.010 && lp.y < 0.055 && Math.abs(lp.z) < 0.190) continue;  // 圆脸露出来，额头以上才留毛
-        if (p.distanceTo(EYE_AT) < 0.105 || p.distanceTo(EYE_BT) < 0.105) continue;
+        lp = fv;
+        // 整张正脸留光皮（参考图就是光脸），只有头顶、脑后、脸颊两侧长毛。
+        // 剔除范围放宽一档：脸颊边缘也不长毛，五官保持干净，不让绒毛糊到眼睛鼻子。
+        // 注意：这里剔的是"脸"的毛，不会动到身体——身体那块光板是胸口皮面，另算。
+        // 脸区（含左右脸颊）已在外层 faceHair 统一剔除，不再只清中间一条
+        if (p.distanceTo(EYE_AT) < 0.108 || p.distanceTo(EYE_BT) < 0.108) continue;
+        // 耳根不长毛：细毛也别盖到耳朵上，耳朵要整只露出来
+        if (p.distanceTo(earLWorld) < 0.13 || p.distanceTo(earRWorld) < 0.13) continue;
       }
-      // 脖子/前胸的毛会糊到脸上：把头周围一圈都清空，别让刘海帘子盖住眼睛
-      if (!isHead && p.x > HEAD_C.x - 0.18 &&
-          (headDist(p) < 0 || p.distanceTo(EYE_AT) < 0.16 || p.distanceTo(EYE_BT) < 0.16)) continue;
+      // 只在真正贴着眼睛的地方剔毛，别用大椭球把整个脖子/胸口一起剃光
+      if (!isHead && p.x > HEAD_C.x - 0.10 &&
+          (p.distanceTo(EYE_AT) < 0.12 || p.distanceTo(EYE_BT) < 0.12)) continue;
 
       const puff = puffAt(p);
-      // 一疙瘩一疙瘩的卷毛：用空间噪声把长度拉开，远看是一朵朵棉花糖，不是一片齐刷刷的草。
-      const len = isHead
-        ? (p.x > HEAD_C.x - 0.02 ? rnd(0.035, 0.058) : rnd(0.060, 0.095))
-        : (Math.random() < 0.45 ? rnd(0.048, 0.072) : rnd(0.072, 0.105))
-          * (0.78 + 0.46 * puff);
+      // 背上那圈毛别往上支棱出一道拱：只按"离地高度"渐变收短、贴伏，
+      // 左右完全对称，皮面骨架一点不动，不会压成扁羊也不会剃出秃块。
+      const backFlat = (!isHead && p.y > 1.00)
+        ? THREE.MathUtils.clamp((p.y - 1.00) / 0.22, 0, 1) : 0;
+      // 脸颊下半部的毛：之前又长又顺着重力垂，挂到了脖子上（诊断染红确认）。
+      // 这块按头的本地坐标 lp.y<0 判定，缩短并让它收着长，别垂过下巴。
+      const cheekLow = isHead && lp && lp.y < -0.02 && Math.abs(lp.z) > 0.055;
+      // 全身毛统一参数：之前给前胸单独 ×1.75 加长，导致前半身长、后半身短，
+      // 一眼看过去左右不对称。现在厚薄只由 puff 空间噪声决定，全身一致。
+      const len = (isHead
+        ? (p.x > HEAD_C.x - 0.02 ? rnd(0.040, 0.062)
+          : cheekLow ? rnd(0.030, 0.046)            // 腮帮子的毛收短，不垂到脖子
+            : rnd(0.062, 0.092))
+        : (Math.random() < 0.45 ? rnd(0.070, 0.095) : rnd(0.095, 0.125))
+          * (0.82 + 0.36 * puff)) * (1 - 0.15 * backFlat);
 
       tmpT.set(rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)).normalize();
       const clump = clumpAt(p);
-      // 卷毛往外蓬，不再顺着重力往下耷拉；重力只留一点点，轮廓才圆滚滚。
+      // 毛顺着皮面躺下再抬起：切向保证正面不缩成点、盖住皮面，法线方向给蓬松厚度。
+      // 全身同一套参数，厚薄起伏交给 puff，不再对某个区域搞特殊。
       const flow = groomDir(n);
-      const dir = n.clone().multiplyScalar(0.92)
-        .addScaledVector(flow, 0.20)
+      const dir = flow.multiplyScalar(0.62)
+        .addScaledVector(n, 0.72)
         .addScaledVector(clump, rnd(0.16, 0.30))
         .addScaledVector(tmpT, rnd(0.04, 0.10));
       // 额前刘海向上撩，别盖住大眼睛
       if (isHead && p.x > HEAD_C.x - 0.02) dir.addScaledVector(up, 0.95);
+      // 腮帮子的毛也往上收：默认 groomDir 是顺重力朝下，长毛会垂过下巴挂到脖子上。
+      if (cheekLow) dir.addScaledVector(up, 1.10);
+      // 背上的毛贴着皮面躺，不往上冲，背线才不会支棱出一道拱
+      if (backFlat > 0) dir.y -= 0.30 * backFlat;
       dir.normalize();
 
       const col = coatColor(WOOL);
@@ -86289,9 +86336,44 @@ async function sampleWool(list, total) {
         dir,
         smooth: groomDir(n),
         len,
-        wid: isHead ? rnd(0.013, 0.020) : rnd(0.018, 0.027),
+        wid: isHead ? rnd(0.014, 0.022) : rnd(0.020, 0.030),
         color: col,
       });
+
+      // 云朵团：按概率稀疏采样一批，位置贴在皮面外侧。
+      // 避开整张脸和眼睛（脸要光洁），头顶/脑后/身体照放。
+      // 头顶（fv.y>0.15，脸区之外）采样概率翻倍：头顶毛要更茂密，
+      // 但加密只发生在头顶，绝不会往额头/脸颊/耳朵方向扩。
+      const onCrown = isHead && fv.y > 0.15;
+      if (curlMade < curlQuota && curlData.length < CURL_N + 80 &&
+          Math.random() < curlP * (onCrown ? 1.8 : 1)) {
+        let ok = true;
+        // 脸区（头部和身体网格）一律不放云朵：以前只判头部、且限制 |lp.z|<0.21，
+        // 画面左脸颊和从身体侧挤过来的云朵就漏了进来，把半张脸糊住。
+        if (faceCurl) ok = false;
+        // 耳朵：头侧和身体侧的云朵都会盖住耳朵，两边都要剔。
+        // 半径给足：云朵球有 ~0.066 的半径，判定面要往外扩，耳朵才不会被压住。
+        if (p.distanceTo(earLWorld) < 0.22 || p.distanceTo(earRWorld) < 0.22) ok = false;
+        if (p.distanceTo(EYE_AT) < 0.175 || p.distanceTo(EYE_BT) < 0.175) ok = false;
+        if (ok) {
+          const puff = puffAt(p);
+          curlData.push({
+            // 球小了，外抬量也按比例收：不然小球浮在皮面上，像一身疙瘩
+            pos: p.clone().addScaledVector(n, 0.020 * (1 - 0.30 * backFlat)),
+            normal: n.clone(),
+            // 云朵再缩一档：身上 0.068~0.094 → 0.046~0.066，头顶 0.052~0.070 → 0.044~0.058。
+            // 一颗颗不再像粘了一身大棉花球；靠数量补覆盖，表面更细腻，也更好成片剃掉。
+            r: (isHead ? rnd(0.044, 0.058) : rnd(0.046, 0.066))
+              * (0.88 + 0.24 * puff) * (1 - 0.10 * backFlat),
+            K: isHead ? 4 : (mesh.userData.K || 0),
+            col: col.clone(),
+            nY: n.y * 0.5 + 0.5,
+            nKey: Math.max(0, n.dot(CURL_KEY_DIR)),
+            hi: hairData.length - 1,   // 绑定生成处的毛发索引，剪毛时局部响应
+          });
+          curlMade++;
+        }
+      }
     }
   }
 }
@@ -86299,7 +86381,7 @@ async function sampleWool(list, total) {
 // 采样要用世界坐标，先把羊的变换矩阵算出来，不然毛会全撒在原点附近
 sheepRig.updateMatrixWorld(true);
 // 手机 GPU 和内存都比电脑紧张：毛量砍掉三分之一，剪起来不卡、加载也快一半
-const WOOL_TOTAL = PC ? 72000 : 46000;
+const WOOL_TOTAL = PC ? 52000 : 34000;   // 底层绒毛：填充用，云朵卷靠单独的球体层做
 await sampleWool(woolMeshes, WOOL_TOTAL);
 prog(72, LT.s4);
 await nextFrame();
@@ -86313,24 +86395,44 @@ for (const d of hairData) d.roll = rnd(-1.9, 1.9);
 // 单片毛有个天生缺陷：毛片平面正好平行于视线时，它就细成一条线、甚至消失，
 // 于是"正对镜头的那半身光洁、侧过去的那半身有毛"。十字两片互相兜底，任何角度看都有厚度。
 const strandGeo = (() => {
-  const P = [
-    [-0.5, 0, 0], [0.5, 0, 0],
-    [0.46, 0.46, 0.34], [-0.46, 0.46, 0.34],
-    [0.30, 0.92, 0.52], [-0.30, 0.92, 0.52],   // 毛梢往回卷一点，收成圆头而不是尖针
+  // 底层细绒毛：轻微 S 卷，负责填缝和剪毛时的绒毛感。
+  // 参考图那种云朵大卷由单独的球体卷毛团层做，这层不必抢戏。
+  const seg = [
+    // halfW,  y,   cx,   cz
+    [0.50, 0.00,  0.00, 0.00],
+    [0.50, 0.13,  0.10, 0.10],
+    [0.46, 0.26,  0.20, 0.22],
+    [0.40, 0.40,  0.14, 0.34],
+    [0.34, 0.54, -0.02, 0.40],
+    [0.28, 0.68, -0.18, 0.36],
+    [0.20, 0.82, -0.22, 0.24],
+    [0.10, 0.94, -0.12, 0.14],
   ];
-  const idx = [0, 1, 2, 0, 2, 3, 3, 2, 4, 3, 4, 5];
-  const UV = [[0, 0], [1, 0], [1, 0.55], [0, 0.55], [1, 1], [0, 1]];
-  const SH = [0.86, 0.86, 0.93, 0.93, 1.00, 1.00];
+  const P = [], UV = [], SH = [], idx = [];
+  const M = seg.length;
+  for (let s = 0; s < M; s++) {
+    const [hw, y, cx, cz] = seg[s];
+    const v = s / (M - 1);
+    // 左右两条边 = 中心 ± 半宽；卷的开口随高度微微转，避免所有卷一个朝向
+    P.push([cx - hw, y, cz], [cx + hw, y, cz]);
+    UV.push([0, v], [1, v]);
+    const shade = 0.84 + 0.16 * v;
+    SH.push(shade, shade);
+  }
+  for (let s = 0; s < M - 1; s++) {
+    const a = 2 * s, b = a + 1, c = a + 2, d = a + 3;
+    idx.push(a, b, c, b, d, c);
+  }
   const pos = [], uv = [], col = [], ids = [];
-  // 第二片绕自身轴（局部 +Y）转 90°：(x,y,z) → (z,y,-x)
+  // 第二片绕自身轴（局部 +Y）转 90°：(x,y,z) → (z,y,-x)，十字交叉兜底任何视角
   [[0, 1], [1, -1]].forEach(([swap, sign], pass) => {
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < P.length; i++) {
       const [x, y, z] = P[i];
       if (swap) pos.push(z * sign, y, -x * sign); else pos.push(x, y, z);
       uv.push(UV[i][0], UV[i][1]);
       col.push(SH[i], SH[i], SH[i]);
     }
-    for (const v of idx) ids.push(v + pass * 6);
+    for (const v of idx) ids.push(v + pass * P.length);
   });
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -86415,6 +86517,119 @@ if (new URLSearchParams(location.search).has('nohair')) hairMesh.visible = false
   if (q) hairMesh.count = Math.max(1, Math.min(N, parseInt(q, 10) || N));
 }
 
+// ── 云朵卷毛团层 ──────────────────────────────────────────────
+// 参考图的羊毛是一串串圆润的云朵球，靠细毛片堆不出那个体量。
+// 这一层把球状云朵贴在皮面上，构成蓬松的花边轮廓；细毛仍铺底，负责缝隙和剪后的绒毛。
+const curlGeo = (() => {
+  // 高细分的圆球：参考图的云朵是圆润光滑的，低面数会显出碎石棱面。
+  const g = new THREE.SphereGeometry(1, 20, 14);
+  const pos = g.attributes.position;
+  // 只留极轻的起伏，避免一颗颗像玻璃珠；但不能重，否则又是碎石感
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    const d = 1 + 0.035 * Math.sin(x * 3.3 + y * 2.1) + 0.030 * Math.cos(z * 4.1 - y * 2.7);
+    pos.setXYZ(i, x * d, y * d, z * d);
+  }
+  pos.needsUpdate = true;
+  g.computeVertexNormals();
+  return g;
+})();
+// 绒毛法线：细密噪点让光滑球在光照下显出细微起伏，像绒不像塑料
+const curlNormalTex = (() => {
+  const S = 128;
+  const c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d');
+  const img = g.createImageData(S, S);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const i = (y * S + x) * 4;
+    // 法线贴图：R/G 是 x/y 扰动（围绕 128），B 接近 255
+    img.data[i] = 128 + (Math.random() - 0.5) * 46;
+    img.data[i + 1] = 128 + (Math.random() - 0.5) * 46;
+    img.data[i + 2] = 250;
+    img.data[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(4, 4);
+  return t;
+})();
+const curlMat = new THREE.MeshStandardMaterial({
+  color: 0xffffff, roughness: 1, metalness: 0, envMapIntensity: 0.25, flatShading: false,
+  normalMap: curlNormalTex, normalScale: new THREE.Vector2(0.45, 0.45),
+  // 云朵缩小后球缝变多，背光的球底会被环境光压成灰绿脏斑；给一点极轻的
+  // 奶白自发光把暗面提回来，同时保留球与球之间的明暗层次（不加就糊成一片白）。
+  emissive: 0xfff2e2, emissiveIntensity: 0.07,
+});
+const curlMesh = new THREE.InstancedMesh(curlGeo, curlMat, curlData.length);
+curlMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+curlMesh.frustumCulled = false;
+curlMesh.castShadow = true;
+// 接收自己的投影：球与球之间才有遮挡阴影，受光面亮、背光面暗，纹理读得出来。
+// 之前关掉是为了防脏斑，但关掉后整片被均匀照亮、白成一片，反而更糟。
+curlMesh.receiveShadow = true;
+sheepRig.add(curlMesh);
+const curlCol = new THREE.InstancedBufferAttribute(new Float32Array(curlData.length * 3), 3);
+curlMesh.instanceColor = curlCol;
+const curlBaseScale = new Float32Array(curlData.length);
+const curlRoot = [], curlNormal = [];
+{
+  const upV = new THREE.Vector3(0, 1, 0);
+  const q = new THREE.Quaternion(), m = new THREE.Matrix4(), s = new THREE.Vector3();
+  const tintC = new THREE.Color();
+  for (let i = 0; i < curlData.length; i++) {
+    const d = curlData[i];
+    curlRoot.push(d.pos.clone());
+    curlNormal.push(d.normal.clone());
+    curlBaseScale[i] = d.r;
+    // 云朵的朝向：局部 +Y 顺着皮面法线往外，其余绕它随机转，起伏不重样
+    q.setFromUnitVectors(upV, d.normal);
+    const spin = new THREE.Quaternion().setFromAxisAngle(upV, Math.random() * Math.PI * 2);
+    q.multiply(spin);
+    s.set(d.r, d.r * (0.92 + Math.random() * 0.16), d.r);
+    m.compose(d.pos, q, s);
+    curlMesh.setMatrixAt(i, m);
+    // 恢复一点明暗层次：之前压得太平，受光面和背光面几乎一个色，羊毛糊成一片白。
+    // 现在靠 nKey/nY 拉开适度反差，配合自阴影，纹理才看得清；幅度控制在不会"一颗颗球"。
+    const shade = (0.90 + 0.10 * d.nY) * (0.88 + 0.18 * d.nKey);
+    tintC.copy(d.col).multiplyScalar(shade);
+    // 云朵基调统一到暖奶白，但保留一份原本的毛色差——完全统一会失去立体感
+    tintC.lerp(new THREE.Color(0xfff6e8), 0.42);
+    curlCol.setXYZ(i, tintC.r, tintC.g, tintC.b);
+  }
+  curlMesh.instanceMatrix.needsUpdate = true;
+  curlCol.needsUpdate = true;
+}
+if (new URLSearchParams(location.search).has('nocurl')) curlMesh.visible = false;
+// 每朵云自己的剪除程度：0 饱满 → 1 完全消失。
+// 之前只靠"绑定那一根毛"的 groom，一刀扫过只碰到零星几根，云朵几乎不动，剪了看不出效果。
+// 现在云朵像细毛一样参与屏幕刀口判定：刀口扫过的云朵直接成片剪除，才有"一剃一大片"的爽感。
+const curlG = new Float32Array(curlData.length);
+function updateCurls() {
+  const q = new THREE.Quaternion(), m = new THREE.Matrix4(), s = new THREE.Vector3();
+  const upV = new THREE.Vector3(0, 1, 0);
+  // 收尾兜底：进度过 90% 后，给所有云朵一个随全局进度上升的保底剪除值。
+  // 前期完全是局部剪毛（不受影响），最后一点点把漏网的云朵也收干净，
+  // 避免"划到了却有几朵怎么都剃不掉"。
+  const prog = Math.min(1, (groomSum / Math.max(1, hairMesh.count)) / 0.72);
+  const tailCut = prog > 0.90 ? (prog - 0.90) / 0.10 : 0;
+  for (let i = 0; i < curlData.length; i++) {
+    const d = curlData[i];
+    // 取"自己的剪除值""绑定毛 groom""收尾保底"里最大的那个：
+    // 前者负责真实拖拽剪毛的成片反馈，后两者保证调试态和收尾不残留。
+    const g = Math.max(curlG[i], (groom[d.hi] || 0), tailCut);
+    // 云朵对剪毛反应要干脆：g 到 0.4 就基本瘪没，让被剃的区域一眼看出空了一片、露出短绒，
+    // 而不是留一地小疙瘩（那看着像没剪干净）。
+    const keep = 1 - 0.98 * Math.min(1, g / 0.40);
+    q.setFromUnitVectors(upV, curlNormal[i]);
+    const r = curlBaseScale[i] * Math.max(0.02, keep);
+    s.set(r, r, r);
+    m.compose(curlRoot[i], q, s);
+    curlMesh.setMatrixAt(i, m);
+  }
+  curlMesh.instanceMatrix.needsUpdate = true;
+}
+
 const baseQ = [];
 const smoothQ = [];
 const roots = [];
@@ -86484,14 +86699,18 @@ for (let i = 0; i < N; i++) {
   const sLens = lens.slice(), sJit = lenJit.slice(), sWids = wids.slice();
   const sHead = headWoolFlag.slice(), sK = Kflag.slice();
   const sCol = colors.slice();
+  // oldToNew[旧索引] = 打乱后的新索引：云朵团绑定的是旧位置那根毛，重映射后才能局部响应剪毛
+  const oldToNew = new Uint32Array(N);
   for (let i = 0; i < N; i++) {
-    const s = ord[i];
+    const s = ord[i];          // 新位置 i 放的是旧的 s
+    oldToNew[s] = i;
     roots[i] = sRoots[s]; normals[i] = sNormals[s]; dirs[i] = sDirs[s];
     baseQ[i] = sBaseQ[s]; smoothQ[i] = sSmoothQ[s];
     lens[i] = sLens[s]; lenJit[i] = sJit[s]; wids[i] = sWids[s];
     headWoolFlag[i] = sHead[s]; Kflag[i] = sK[s];
     colors[i * 3] = sCol[s * 3]; colors[i * 3 + 1] = sCol[s * 3 + 1]; colors[i * 3 + 2] = sCol[s * 3 + 2];
   }
+  for (const d of curlData) d.hi = oldToNew[d.hi];
 }
 
 const colNow = new Float32Array(colors);   // 当前颜色：剪过之后越来越干净、越来越亮
@@ -86524,9 +86743,10 @@ function writeMatrix(i, g) {
   let keep = Math.max(0.28, 1 - 1.15 * g) * (0.88 + 0.26 * lenJit[i]);
   // 头顶那片毛留个短毛茬当"刘海"，别跟着身体一起剃秃：剃秃了额头上会剩一层白麻点
   if (headWoolFlag[i]) keep = Math.max(keep, 0.66);
-  // 脖子一圈毛领、尾巴绒球是"造型"，剪短但留着，剃成一只光蛋就不像剪毛了
-  if (Kflag[i] === 2) keep = Math.max(keep, 0.62);
-  else if (Kflag[i] === 3) keep = Math.max(keep, 0.70);
+  // 脖子毛领、尾巴绒球以前硬留 62%/70% 的长度，剪完在后腿之间和脖子
+  // 各剩一撮长毛，看着就是"没剃干净"。现在只比普通毛茬略长一丝，
+  // 留一点层次但不留突兀的一撮。
+  if (Kflag[i] === 2 || Kflag[i] === 3) keep = Math.max(keep, 0.34);
   // 毛片自身的弯（局部 +Z）也按长度缩放：剪短之后那点弯也不能剩，
   // 否则会留下一个个小碎点，剪完的羊身上全是麻点
   const h = lens[i] * keep;
@@ -86604,6 +86824,8 @@ if (debugGroom > 0) setTimeout(() => {
   groomSum = debugGroom * hairMesh.count;
   hairMesh.instanceMatrix.needsUpdate = true;
   hairMesh.instanceColor.needsUpdate = true;
+  curlG.fill(debugGroom);       // 诊断剪完状态：云朵也按进度瘪掉
+  updateCurls();                // 诊断用的剪完状态也要同步云朵团
   lastPct = -1;
   updateProgress();
 }, 0);
@@ -86655,26 +86877,33 @@ scene.add(ring);   // 准心用世界坐标，别再挂进会转的羊身上
 const FLUFF_N = 720;
 const puffTex = (() => {
   const c = document.createElement('canvas');
-  c.width = c.height = 64;
+  c.width = c.height = 96;
   const g = c.getContext('2d');
-  g.clearRect(0, 0, 64, 64);
-  // 中心一团，边缘撒一把小毛丝，剪影才是"毛"不是"圆点"
-  for (let k = 0; k < 26; k++) {
-    const a = Math.random() * 6.28, r = 8 + Math.random() * 14;
-    const x = 32 + Math.cos(a) * r, y = 32 + Math.sin(a) * r * 0.9;
-    const rad = 2.5 + Math.random() * 5.5;
+  g.clearRect(0, 0, 96, 96);
+  const C = 48;
+  // 一小团卷毛：几瓣云朵似的软团围成一簇，剪影是"一团毛"而不是一个圆点
+  const lobes = [[0, 0, 17], [-11, -6, 12], [12, -7, 13], [-9, 10, 12],
+    [10, 9, 11], [0, -14, 11], [0, 15, 10]];
+  for (const [dx, dy, r] of lobes) {
+    const x = C + dx, y = C + dy;
+    const rg = g.createRadialGradient(x - r * 0.25, y - r * 0.3, r * 0.1, x, y, r);
+    rg.addColorStop(0, 'rgba(255,255,255,0.98)');
+    rg.addColorStop(0.55, 'rgba(252,249,240,0.80)');
+    rg.addColorStop(1, 'rgba(248,244,232,0)');
+    g.fillStyle = rg;
+    g.beginPath(); g.arc(x, y, r, 0, 6.29); g.fill();
+  }
+  // 边缘再挑几根细毛丝，飘起来轮廓有毛感
+  for (let k = 0; k < 18; k++) {
+    const a = Math.random() * 6.28, r = 16 + Math.random() * 12;
+    const x = C + Math.cos(a) * r, y = C + Math.sin(a) * r;
+    const rad = 1.8 + Math.random() * 3.2;
     const rg = g.createRadialGradient(x, y, 0, x, y, rad);
-    rg.addColorStop(0, 'rgba(255,255,255,0.95)');
+    rg.addColorStop(0, 'rgba(255,255,255,0.85)');
     rg.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = rg;
     g.beginPath(); g.arc(x, y, rad, 0, 6.29); g.fill();
   }
-  const core = g.createRadialGradient(32, 32, 2, 32, 32, 22);
-  core.addColorStop(0, 'rgba(255,255,255,1)');
-  core.addColorStop(0.55, 'rgba(255,255,255,0.92)');
-  core.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = core;
-  g.beginPath(); g.arc(32, 32, 22, 0, 6.29); g.fill();
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
@@ -86699,6 +86928,7 @@ const fSize = new Float32Array(FLUFF_N);
 const fSpin = new Float32Array(FLUFF_N);
 const fSpinV = new Float32Array(FLUFF_N);
 const fCol = new Float32Array(FLUFF_N * 3);
+const fPhase = new Float32Array(FLUFF_N);   // 每片飘落的摆动相位，免得整批毛同步摆
 let fHead = 0, fActive = 0, fBudget = 0;
 
 const camRight = new THREE.Vector3(), camUp = new THREE.Vector3(), camFwd = new THREE.Vector3();
@@ -86725,22 +86955,57 @@ function emitFluff(i, mvx, mvy) {
     const slot = fHead % FLUFF_N;
     fHead++; fBudget -= 1;
     fBudget = Math.max(fBudget, 0);
-    const sp = 0.55 + Math.random() * 1.1;
-    let vx = camRight.x * px * sp + (Math.random() - 0.5) * 0.5;
-    let vy = camRight.y * px * sp + camUp.y * (0.9 + Math.random() * 1.1) + (Math.random() - 0.5) * 0.5;
-    let vz = camRight.z * px * sp + camUp.z * (0.9 + Math.random() * 1.1) + (Math.random() - 0.5) * 0.5;
+    // 轻轻一弹：毛絮很轻，初速小、飘得慢，靠空气托着慢慢落
+    const sp = 0.42 + Math.random() * 0.75;
+    const lift = 0.55 + Math.random() * 0.75;
+    const vx = camRight.x * px * sp + (Math.random() - 0.5) * 0.4;
+    const vy = camRight.y * px * sp + camUp.y * lift + (Math.random() - 0.5) * 0.4;
+    const vz = camRight.z * px * sp + camUp.z * lift + (Math.random() - 0.5) * 0.4;
     fPos[slot * 3] = fTmpV.x + (Math.random() - 0.5) * 0.05;
     fPos[slot * 3 + 1] = fTmpV.y + (Math.random() - 0.5) * 0.05;
     fPos[slot * 3 + 2] = fTmpV.z + (Math.random() - 0.5) * 0.05;
     fVel[slot * 3] = vx; fVel[slot * 3 + 1] = vy; fVel[slot * 3 + 2] = vz;
-    fLifeMax[slot] = 1.1 + Math.random() * 0.9;
+    fLifeMax[slot] = 1.9 + Math.random() * 1.1;
     fLife[slot] = fLifeMax[slot];
-    fSize[slot] = 0.7 + Math.random() * 0.9;
+    fSize[slot] = 0.65 + Math.random() * 0.85;
     fSpin[slot] = Math.random() * 6.28;
-    fSpinV[slot] = (Math.random() - 0.5) * 9;
-    // 剪下来的毛比身上的毛暗一点：一片白对一片白，飞毛看不见
-    const warm = 0.62 + Math.random() * 0.12;
-    fCol[slot * 3] = warm * 1.00; fCol[slot * 3 + 1] = warm * 0.93; fCol[slot * 3 + 2] = warm * 0.83;
+    fSpinV[slot] = (Math.random() - 0.5) * 6;
+    fPhase[slot] = Math.random() * 6.28;
+    // 剪下来的毛是奶白的，比身上略暖一点：一片白毛飘在绿草蓝天上才看得见
+    const warm = 0.86 + Math.random() * 0.12;
+    fCol[slot * 3] = warm * 1.00; fCol[slot * 3 + 1] = warm * 0.96; fCol[slot * 3 + 2] = warm * 0.87;
+  }
+  fActive = Math.min(FLUFF_N, fActive + n);
+  fluff.count = FLUFF_N;
+}
+
+// 云朵被成片剪掉时喷一蓬毛：从云朵的世界坐标起，比单根毛的飞毛更密一点。
+function emitCurlFluff(j, mvx, mvy) {
+  camera.matrixWorld.extractBasis(camRight, camUp, camFwd);
+  const lx = Math.hypot(mvx, mvy) || 1;
+  const side = Math.random() < 0.5 ? -1 : 1;
+  const px = (-mvy / lx) * side, py = (mvx / lx) * side;
+  fTmpV.set(curlScrW[j * 3], curlScrW[j * 3 + 1], curlScrW[j * 3 + 2]);
+  const n = Math.min(10, fBudget + 4);
+  for (let k = 0; k < n; k++) {
+    const slot = fHead % FLUFF_N;
+    fHead++; fBudget = Math.max(0, fBudget - 1);
+    const sp = 0.5 + Math.random() * 0.9;
+    const lift = 0.7 + Math.random() * 0.9;
+    fPos[slot * 3] = fTmpV.x + (Math.random() - 0.5) * 0.14;
+    fPos[slot * 3 + 1] = fTmpV.y + (Math.random() - 0.5) * 0.14;
+    fPos[slot * 3 + 2] = fTmpV.z + (Math.random() - 0.5) * 0.14;
+    fVel[slot * 3] = camRight.x * px * sp + (Math.random() - 0.5) * 0.5;
+    fVel[slot * 3 + 1] = camRight.y * px * sp + camUp.y * lift + (Math.random() - 0.5) * 0.5;
+    fVel[slot * 3 + 2] = camRight.z * px * sp + camUp.z * lift + (Math.random() - 0.5) * 0.5;
+    fLifeMax[slot] = 2.0 + Math.random() * 1.1;
+    fLife[slot] = fLifeMax[slot];
+    fSize[slot] = 0.85 + Math.random() * 0.8;
+    fSpin[slot] = Math.random() * 6.28;
+    fSpinV[slot] = (Math.random() - 0.5) * 6;
+    fPhase[slot] = Math.random() * 6.28;
+    const warm = 0.88 + Math.random() * 0.10;
+    fCol[slot * 3] = warm; fCol[slot * 3 + 1] = warm * 0.96; fCol[slot * 3 + 2] = warm * 0.88;
   }
   fActive = Math.min(FLUFF_N, fActive + n);
   fluff.count = FLUFF_N;
@@ -86754,26 +87019,34 @@ function updateFluff(dt) {
     any = true;
     fLife[s] -= dt;
     const k = fLife[s] / fLifeMax[s];
-    fVel[s * 3 + 1] -= dt * 1.6;                 // 重力
-    const drag = Math.exp(-dt * 2.1);
+    const age = fLifeMax[s] - fLife[s];
+    fVel[s * 3 + 1] -= dt * 0.70;                // 轻毛：重力小，慢慢飘落
+    const drag = Math.exp(-dt * 1.45);
     fVel[s * 3] *= drag; fVel[s * 3 + 1] *= drag; fVel[s * 3 + 2] *= drag;
-    fPos[s * 3] += fVel[s * 3] * dt;
-    fPos[s * 3 + 1] += fVel[s * 3 + 1] * dt;
-    fPos[s * 3 + 2] += fVel[s * 3 + 2] * dt;
+    // 空气里的左右飘摆：越飘越慢，摆幅也随速度衰减，像真毛絮打旋
+    const sway = Math.sin(age * 6.5 + fPhase[s]) * 0.42 * k;
+    fPos[s * 3] += (fVel[s * 3] + camRight.x * sway) * dt;
+    fPos[s * 3 + 1] += (fVel[s * 3 + 1] + Math.sin(age * 4.0 + fPhase[s]) * 0.12 * k) * dt;
+    fPos[s * 3 + 2] += (fVel[s * 3 + 2] + camRight.z * sway) * dt;
     fSpin[s] += fSpinV[s] * dt;
     // 快没的时候缩成一点，别硬切
-    const sc = k > 0.25 ? 1 : Math.max(0, k / 0.25);
+    const sc = k > 0.28 ? 1 : Math.max(0, k / 0.28);
     if (fLife[s] <= 0 || sc <= 0) {
       fLife[s] = 0;
       fTmpM.makeScale(0, 0, 0);
     } else {
-      // 一片软边毛团，永远正对镜头，只有自转
-      fTmpE.set(0, 0, fSpin[s]);
+      // 翻滚：正对镜头自转，再叠一点绕横轴的翻转 —— 压扁模拟"翻面"的透视
+      const flip = Math.sin(age * 5.2 + fPhase[s] * 0.5);
+      fTmpE.set(flip * 0.85, 0, fSpin[s]);
       fTmpQ2.setFromEuler(fTmpE);
       fTmpQ.copy(camera.quaternion).multiply(fTmpQ2);
       fTmpV.set(fPos[s * 3], fPos[s * 3 + 1], fPos[s * 3 + 2]);
-      const sz = fSize[s] * 0.105 * (0.55 + 0.45 * sc);
-      fTmpS.set(sz, sz * (0.85 + 0.3 * fSize[s] / 1.6), 1);
+      // 刚剪下来先蓬松开（0→1 用一个快速 ease-out），再随寿命慢慢收
+      const pop = Math.min(1, age / 0.14);
+      const bloom = 0.45 + 0.55 * (1 - Math.pow(1 - pop, 2));
+      const sz = fSize[s] * 0.098 * bloom * (0.60 + 0.40 * sc);
+      const squash = 0.55 + 0.45 * Math.abs(Math.cos(flip));   // 翻转时窄、正对时宽
+      fTmpS.set(sz, sz * squash * (0.85 + 0.3 * fSize[s] / 1.5), 1);
       fTmpM.compose(fTmpV, fTmpQ, fTmpS);
     }
     fluff.setMatrixAt(s, fTmpM);
@@ -86808,6 +87081,10 @@ const CELL = 48;           // 网格格子（px）
 const scrX = new Float32Array(N);
 const scrY = new Float32Array(N);
 const scrW = new Float32Array(N * 3);   // 世界坐标，用来放光圈和飞毛
+// 云朵中心的屏幕坐标：让云朵也能被屏幕刀口直接剪，而不是只跟一根毛绑死
+const curlScrX = new Float32Array(curlData.length);
+const curlScrY = new Float32Array(curlData.length);
+const curlScrW = new Float32Array(curlData.length * 3);
 let grid = null;
 let gridW = 0, gridH = 0;
 const gridCam = new THREE.Matrix4();
@@ -86828,10 +87105,12 @@ function buildGrid() {
     // 拿毛根去判会让剪痕整体偏上，指针明明压在毛上却剪不到。
     tmpP.copy(r).addScaledVector(dirs[i], lens[i] * 0.55);
     tmpP.applyMatrix4(worldMat);
-    tmpN.copy(normals[i]).transformDirection(worldMat);
-    tmpD.copy(tmpP).sub(camera.position);
-    if (tmpN.dot(tmpD) > -0.04) { scrX[i] = NaN; continue; }   // 背面不剪
     tmpP.project(camera);
+    // 以前按毛的法线判"背面"（n·视线 > -0.04 就标 NaN 跳过）：法线朝下、朝后的毛
+    // ——肚皮底下、后腿之间、身体侧面——明明看得见却被当成背面，来回划满也剃不到，
+    // 进度卡在 69%。剪毛本来就是屏幕空间操作：和云朵一样只按视锥判断，
+    // 投影落在画面里就一律可剪，不再留"怎么都剃不干净"的死角。
+    if (tmpP.z < -1 || tmpP.z > 1) { scrX[i] = NaN; continue; }
     const sx = (tmpP.x + 1) * 0.5 * W;
     const sy = (1 - tmpP.y) * 0.5 * H;
     scrX[i] = sx; scrY[i] = sy;
@@ -86846,6 +87125,21 @@ function buildGrid() {
     let arr = map.get(key);
     if (!arr) { arr = []; map.set(key, arr); }
     arr.push(i);
+  }
+  // 云朵中心投影：数量少（几百），直接全投，不进网格也够快。
+  // 用羊本地坐标 curlRoot → 世界：云朵和毛发都是 sheepRig 的子物体，矩阵同源。
+  sheepRig.updateMatrixWorld();
+  const rigMat = sheepRig.matrixWorld;
+  for (let i = 0; i < curlData.length; i++) {
+    tmpP.copy(curlRoot[i]).applyMatrix4(rigMat);
+    curlScrW[i * 3] = tmpP.x; curlScrW[i * 3 + 1] = tmpP.y; curlScrW[i * 3 + 2] = tmpP.z;
+    // 以前按皮面法线判背面：法线侧着的云朵明明看得见却被标成"背面"跳过，
+    // 刀口划过去也不掉——这就是"有些云朵剃不掉"。改成只按视锥判断：
+    // 只要投影落在屏幕范围内，一律可被剪。
+    tmpP.project(camera);
+    if (tmpP.z < -1 || tmpP.z > 1) { curlScrX[i] = NaN; continue; }
+    curlScrX[i] = (tmpP.x + 1) * 0.5 * W;
+    curlScrY[i] = (1 - tmpP.y) * 0.5 * H;
   }
   grid = map;
   gridCam.copy(camera.matrixWorld);
@@ -86886,6 +87180,27 @@ function cutBand(x0, y0, x1, y1, strength, probeOnly) {
   let nearest = Infinity, hit = false, changed = false, cutCount = 0;
   let hIdx = -1;
 
+  // 云朵成片剪除：云朵中心落在刀口带里就直接剪掉它。
+  // 判定半径比细毛宽一档——云朵是蓬松的一坨，刀口擦到边就该整朵掉，才有一大片一起没的爽感。
+  const curlR = BRUSH_PX * 1.5;   // 云朵变小后中心更散，判定半径放宽一档，擦到边就整朵掉
+  let curlCut = 0, curlIdx = -1;
+  if (!probeOnly) {
+    for (let j = 0; j < curlData.length; j++) {
+      const cx = curlScrX[j];
+      if (!(cx === cx)) continue;   // 背面（NaN）：跳过
+      const d = segDist(cx, curlScrY[j], x0, y0, x1, y1);
+      if (d > curlR) continue;
+      const g0 = curlG[j];
+      if (g0 >= 1) continue;
+      const falloff = Math.max(0, 1 - d / curlR);
+      // 一刀就剪到 0.45 以上（updateCurls 里 keep 归零的阈值），刀口中心一刀见底、边缘渐薄
+      const next = Math.min(1, g0 + strength * (1.35 + falloff * 1.6));
+      curlG[j] = next;
+      curlCut++;
+      if (next > (curlIdx >= 0 ? curlG[curlIdx] : -1)) curlIdx = j;
+    }
+  }
+
   for (let cy = cy0; cy <= cy1; cy++) {
     for (let cx = cx0; cx <= cx1; cx++) {
       const arr = grid.get(cx + cy * gridW);
@@ -86921,14 +87236,17 @@ function cutBand(x0, y0, x1, y1, strength, probeOnly) {
     }
   }
 
-  if (changed) {
+  if (changed || curlCut) {
     hairMesh.instanceMatrix.needsUpdate = true;
     hairMesh.instanceColor.needsUpdate = true;
+    updateCurls();                // 云朵团跟着被剪区域的毛局部瘪下去
     snip();
     if (react < 1) { react = Math.min(1, react + 0.10); twitch = Math.min(1, twitch + 0.36); earSide = -earSide; }
     updateProgress();
-    // 剪下来的毛飞出去：从被剪得最狠的地方起，往推子两侧、往上飘
-    if (hIdx >= 0 && cutCount > 6) emitFluff(hIdx, x1 - x0, y1 - y0);
+    // 剪下来的毛飞出去：从被剪得最狠的地方起，往推子两侧、往上飘。
+    // 云朵被成片剪掉时，从掉得最狠的那朵位置喷一大蓬——"一剃一大片"的视觉反馈。
+    if (curlIdx >= 0 && curlCut > 0) emitCurlFluff(curlIdx, x1 - x0, y1 - y0);
+    else if (hIdx >= 0 && cutCount > 6) emitFluff(hIdx, x1 - x0, y1 - y0);
   }
   return { hit, hIdx };
 }
@@ -87039,11 +87357,18 @@ function setLang(l) {
 
 // 毛底下的皮面：没剪的时候要暗（毛缝里是见不到光的暗影，整身毛才有厚度感），
 // 剪完慢慢亮成短毛皮的颜色——不然一身白毛白皮，怎么都像塑料。
-const SKIN_DEEP = new THREE.Color(0xe2d0b6);
-const SKIN_SHORN = new THREE.Color(0xf5e7d2);
+const SKIN_DEEP = new THREE.Color(0xf0e3cd);
+const SKIN_SHORN = new THREE.Color(0xf8ecda);
 let skinMix = -1;
 function updateSkin() {
   const avg = groomSum / Math.max(1, hairMesh.count);
+  // 头顶刘海球是独立 mesh，不在 instanced 剪毛系统里。
+  // 按整体剪毛进度一起缩没，剪到 100% 不留"剃不掉的云朵"；换羊时 avg=0 自动复原。
+  // 四条腿是固定的身体结构（一整根插进身体），不参与任何剪毛缩放。
+  const keepDecor = 1 - 0.92 * Math.min(1, avg / 0.72);
+  for (let i = 0; i < decorPuffs.length; i++) {
+    decorPuffs[i].scale.copy(decorBase[i]).multiplyScalar(keepDecor);
+  }
   const m = Math.min(1, 0.12 + avg * 1.6);
   if (Math.abs(m - skinMix) < 0.02) return;
   skinMix = m;
@@ -87303,6 +87628,8 @@ function resetGame() {
   for (let i = 0; i < N; i++) { writeMatrix(i, 0); tint(i, 0); }
   hairMesh.instanceMatrix.needsUpdate = true;
   hairMesh.instanceColor.needsUpdate = true;
+  curlG.fill(0);
+  updateCurls(0);               // 云朵卷毛团恢复饱满
   fillEl.style.width = '0%';
   pctEl.textContent = '0%';
   toastEl.classList.remove('on');
@@ -87481,6 +87808,18 @@ const bandAt = new URLSearchParams(location.search).get('band');
 if (bandAt) setTimeout(() => {
   const [x0, y0, x1, y1] = bandAt.split(',').map(Number);
   cutBand(x0, y0, x1, y1, 0.45, false);
+}, 1050);
+
+// 调试用：?sweep 模拟玩家把整只羊来回划满，专门检查"哪一块剃不干净"。
+// 走的是真实拖拽的 cutBand 路径（?groom 那种强制赋值会掩盖被判背面的毛）。
+if (new URLSearchParams(location.search).has('sweep')) setTimeout(() => {
+  const W = innerWidth, H = innerHeight;
+  for (let y = H * 0.16; y < H * 0.84; y += 26) {
+    for (let x = W * 0.16; x < W * 0.84; x += 24) {
+      cutBand(x, y, x + 22, y + 2, 0.8, false);
+    }
+  }
+  updateProgress();
 }, 1050);
 
 const fluffAt = new URLSearchParams(location.search).get('fluff');
