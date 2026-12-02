@@ -2,6 +2,196 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-02",
+    date: "2026-12-02",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-02",
+      en: "🤖 AI HOT Daily · Dec 2, 2026",
+    },
+    summary: {
+      zh: "今日 AI 日报涵盖 22 条要闻：CellGemma、Step 5、DR Tulu 2 等模型发布，SGLang 与 vLLM 对 Amazon Ergo 的首日支持、DeepSeek 昇腾推理代码与 NVIDIA 太空计算平台等产品更新；OpenAI 融资受阻与现金消耗、NVIDIA 与 Cerebras 合作等行业动态；GPT-6 Astra 攻克网络靶场、Gemini 4 解决 3D 覆盖猜想、后量子加密安全性等论文研究，以及降低 token 用量、缓存成本等实践快讯。",
+      en: "Today's AI digest covers 22 stories: model releases including CellGemma, Step 5 and DR Tulu 2; product news such as SGLang and vLLM's day-one support for Amazon Ergo, DeepSeek's Ascend inference code and NVIDIA's space computing platform; industry updates on OpenAI's fundraising and cash burn, plus the NVIDIA-Cerebras partnership; research highlights on GPT-6 Astra solving a cyber range, Gemini 4's 3D covering conjecture result and post-quantum security, along with practical briefs on cutting token usage and cache costs.",
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "Google DeepMind 开源 CellGemma 细胞响应预测模型", en: "Google DeepMind Open-Sources CellGemma for Cell Response Prediction" },
+        description: { zh: "Google DeepMind 开源基础模型 CellGemma，用于预测人类细胞对候选治疗的响应，采用 Apache 2.0 许可。模型基于 Gemma 4 E4B 架构，训练超过 5.64 亿个细胞状态，可在单张工作站 GPU 上本地运行，覆盖小分子药物、细胞因子、基因扰动和真实治疗四类干预。", en: "Google DeepMind open-sourced CellGemma, a foundation model that predicts how human cells respond to candidate treatments under Apache 2.0. Built on Gemma 4 E4B and trained on over 564 million cell states, it runs on a single workstation GPU and covers small molecules, cytokines, CRISPR perturbations and real therapies." },
+      },
+      {
+        title: { zh: "阶跃星辰发布 Step 5 旗舰模型，600B 参数 Sparse MoE 架构", en: "StepFun Releases Step 5 Flagship Model With 600B Sparse MoE Architecture" },
+        description: { zh: "阶跃星辰正式发布旗舰模型 Step 5，采用 6000 亿参数稀疏混合专家架构，主打智能体与日常生产力场景，早期版本曾以 HungerG 名称内测。", en: "StepFun released its flagship Step 5 model, a 600B-parameter sparse mixture-of-experts system aimed at agents and everyday productivity. Early builds were tested under the name HungerG." },
+      },
+      {
+        title: { zh: "Ai2 发布开源深度研究智能体 DR Tulu 2 及模拟训练框架 DR-Anything", en: "Ai2 Releases Open-Source Deep Research Agent DR Tulu 2" },
+        description: { zh: "Ai2 发布开源深度研究智能体 DR Tulu 2，同时推出可自动构建模拟搜索环境的 DR-Anything 框架，用于训练和评估研究型智能体。", en: "Ai2 released DR Tulu 2, an open-source deep research agent, alongside DR-Anything, a framework that automatically builds simulated search environments for training and evaluating research agents." },
+      },
+      {
+        title: { zh: "SGLang 与 Miles 为 Amazon FMR 开源权重模型 Ergo 提供 Day-0 支持", en: "SGLang and Miles Add Day-0 Support for Amazon Ergo" },
+        description: { zh: "Amazon Frontier Model Research 在 AWS re:Invent 发布首个开源权重 MoE 模型 Ergo，总参数 1.1 万亿、激活参数 550 亿，面向智能体编程与专业工作，支持 100 万上下文；SGLang 与 Miles 当天即支持推理和强化学习后训练。", en: "Amazon Frontier Model Research unveiled Ergo at AWS re:Invent, its first open-weight MoE model with 1.1T total and 55B active parameters, built for agentic coding and professional work with a 1M context window. SGLang and Miles added inference and RL post-training support on day one." },
+      },
+      {
+        title: { zh: "DeepSeek 开源 DeepInfer 在华为昇腾上的生产级推理代码", en: "DeepSeek Open-Sources Production-Grade DeepInfer Code for Huawei Ascend" },
+        description: { zh: "深度求索开源 DeepInfer 在华为昇腾平台上的生产级推理代码，系统性优化核心算子、通信与内存管理、推理流程与任务调度，已承接 DeepSeek V4.1 Flash 的大规模用户流量。", en: "DeepSeek open-sourced production-grade DeepInfer code for Huawei Ascend, optimizing core operators, communication, memory management, inference flow and scheduling. It already serves large-scale traffic for DeepSeek V4.1 Flash." },
+      },
+      {
+        title: { zh: "NVIDIA 联合 SpaceX 发布 Vera Rubin NVL72 太空计算平台", en: "NVIDIA and SpaceX Announce Vera Rubin NVL72 Space Computing Platform" },
+        description: { zh: "NVIDIA 在 GTC Washington, D.C. 宣布推出 Space Computing 平台，与 SpaceX 合作设计 Kyber Galaxy 轨道数据中心基础设施，把 Vera Rubin NVL72 的计算能力带入轨道。", en: "NVIDIA announced its Space Computing platform at GTC Washington, D.C., teaming with SpaceX on Kyber Galaxy orbital data center infrastructure to bring Vera Rubin NVL72 computing power into orbit." },
+      },
+      {
+        title: { zh: "OpenAI 2000 亿美元融资推进受阻，上季度亏损约 135 亿美元令投资者迟疑", en: "OpenAI's $200 Billion Fundraising Faces Investor Hesitation" },
+        description: { zh: "据《金融时报》报道，OpenAI 计划中的 2000 亿美元融资推进困难，目标已从最初的 3000 亿美元下调，估值从至少 1.4 万亿美元降至 1.25 万亿美元，投资者决定期限也被延长。", en: "The Financial Times reported that OpenAI's planned $200 billion funding round is struggling. The target was cut from an initial $300 billion, valuation fell from at least $1.4 trillion to $1.25 trillion, and investors were given more time to decide." },
+      },
+      {
+        title: { zh: "The Information：OpenAI 预计今年现金消耗达 450 亿美元，比 2 月预测高出 80%", en: "The Information: OpenAI Cash Burn Seen at $45 Billion This Year" },
+        description: { zh: "据 The Information 报道，OpenAI 预计今年现金消耗 450 亿美元，比 2 月预测的 250 亿美元高出 80%，主要受 2030 年前约 7500 亿美元计算支出计划、定制芯片与消费设备推动；营收预计 2026 年 350 亿美元、2027 年约 1050 亿美元。", en: "The Information reported that OpenAI now expects $45 billion in cash burn this year, 80% above its February forecast of $25 billion, driven by roughly $750 billion in compute spending plans through 2030, custom chips and a consumer device. Revenue is projected at $35 billion in 2026 and about $105 billion in 2027." },
+      },
+      {
+        title: { zh: "NVIDIA 与 Cerebras 达成多年期合作，用分离式推理加速 Agent", en: "NVIDIA and Cerebras Partner to Speed Up Agent Inference" },
+        description: { zh: "NVIDIA 与 Cerebras 宣布多年期战略合作，将 NVIDIA 加速计算与 Dynamo 推理软件同 Cerebras 晶圆级引擎结合，通过分离式推理加速智能体应用。", en: "NVIDIA and Cerebras announced a multi-year strategic partnership combining NVIDIA accelerated computing and Dynamo inference software with Cerebras wafer-scale engines to speed up agentic applications through disaggregated inference." },
+      },
+      {
+        title: { zh: "AISI：GPT-6 Astra 与 GPT-6.2 Astra 攻破迄今最难网络靶场 Zero Energy", en: "AISI: GPT-6 Astra Models Solve Hardest Cyber Range to Date" },
+        description: { zh: "英国 AI Security Institute 称，GPT-6 Astra 和 GPT-6.2 Astra 在所有完成的运行中攻破了迄今最难的仿真网络靶场 Zero Energy；该靶场无预设攻击路径并与 NCSC 协商设计，GPT-5.6 Sol 则全部尝试失败。", en: "The UK AI Security Institute said GPT-6 Astra and GPT-6.2 Astra solved Zero Energy, its hardest simulated cyber range to date, in every completed run. The range had no preset attack path and was designed with the NCSC; GPT-5.6 Sol failed all attempts." },
+      },
+      {
+        title: { zh: "Google Gemini 4 求解 3D Hadwiger 覆盖猜想，证明 8 个小副本足够覆盖任意 3D 凸体", en: "Gemini 4 Solves the 3D Hadwiger Covering Conjecture" },
+        description: { zh: "Google Research 宣布 3D Hadwiger 覆盖猜想被解决：8 个更小的副本总能覆盖任意 3D 凸体，此前最优上界为 14，这一数学问题自 1957 年开放至今。", en: "Google Research announced a solution to the 3D Hadwiger covering conjecture: eight smaller copies always suffice to cover any 3D convex body, improving the previous upper bound of 14. The problem had been open since 1957." },
+      },
+      {
+        title: { zh: "Cloudflare 解释 Anthropic 格密码研究为何不影响现有后量子加密安全", en: "Cloudflare: Anthropic Lattice Research Does Not Break Post-Quantum Encryption" },
+        description: { zh: "Cloudflare 发文解释 Anthropic 关于格密码的四篇论文与 Lean 形式化结果为何不构成现实威胁，指出相关研究纯属理论，不影响已部署的 ML-KEM 和 ML-DSA 等后量子密码系统的安全。", en: "Cloudflare explained why Anthropic's four papers on lattice cryptography and Lean formalization results pose no practical threat: the work is purely theoretical and does not affect the security of deployed post-quantum systems such as ML-KEM and ML-DSA." },
+      },
+      {
+        title: { zh: "OpenRouter 实测如何降低 AI Agent 的 token 用量", en: "OpenRouter Shares Practical Tips to Cut AI Agent Token Usage" },
+        description: { zh: "快讯：OpenRouter 分享实测经验，介绍如何通过优化调用与上下文管理降低 AI 智能体的 token 消耗。", en: "Brief: OpenRouter shared hands-on advice on cutting token consumption in AI agents through better calls and context management." },
+      },
+      {
+        title: { zh: "Artificial Analysis 评测 Amazon Ergo：38 分登顶美国开放权重模型", en: "Artificial Analysis Ranks Amazon Ergo Top Open-Weight Model at 38" },
+        description: { zh: "快讯：Artificial Analysis 的评测显示，Amazon Ergo 以 38 分登上美国开放权重模型榜首。", en: "Brief: Artificial Analysis scored Amazon Ergo at 38, ranking it the top open-weight model in the United States." },
+      },
+      {
+        title: { zh: "实测数据称 Claude 5 分钟缓存 TTL 吃掉编码账单的 23%", en: "Test: Claude's 5-Minute Cache TTL Accounts for 23% of Coding Bills" },
+        description: { zh: "快讯：实测数据显示，Claude 的 5 分钟提示缓存有效期使编码账单中约 23% 的费用与缓存相关开销有关。", en: "Brief: Measured data suggests Claude's five-minute prompt cache TTL drives about 23% of costs in coding bills." },
+      },
+      {
+        title: { zh: "vLLM 实现 Amazon Ergo 1.1T MoE 模型 Day-0 支持", en: "vLLM Adds Day-0 Support for the 1.1T MoE Model Amazon Ergo" },
+        description: { zh: "快讯：vLLM 宣布首日即支持 Amazon Ergo 1.1T MoE 模型的推理部署。", en: "Brief: vLLM announced day-one inference support for the 1.1T-parameter MoE model Amazon Ergo." },
+      },
+      {
+        title: { zh: "破产的 Character.AI 拟以 1000 万美元向匿名买家出售 2100 万美国账户数据", en: "Bankrupt Character.AI Said to Sell 21 Million US Account Data for $10 Million" },
+        description: { zh: "快讯：据媒体报道，已破产的 Character.AI 计划以 1000 万美元向匿名买家出售约 2100 万个美国账户的数据，引发用户隐私担忧。", en: "Brief: Media reports say the bankrupt Character.AI plans to sell data on about 21 million US accounts to an anonymous buyer for $10 million, raising privacy concerns." },
+      },
+      {
+        title: { zh: "Gemini 4 Hydrogen 登陆 Google Antigravity，面向付费用户开放", en: "Gemini 4 Hydrogen Comes to Google Antigravity for Paid Users" },
+        description: { zh: "快讯：Gemini 4 Hydrogen 已上线 Google Antigravity，并向付费用户开放使用。", en: "Brief: Gemini 4 Hydrogen is now available in Google Antigravity for paid users." },
+      },
+      {
+        title: { zh: "Claude 上线 Apple Watch 语音对话并在月度回顾中显示使用时长", en: "Claude Adds Apple Watch Voice Chat and Monthly Usage Review" },
+        description: { zh: "快讯：Claude 应用新增 Apple Watch 语音对话支持，并在月度使用回顾中展示用户的使用时长。", en: "Brief: The Claude app added voice conversations on Apple Watch and now shows usage time in monthly reviews." },
+      },
+      {
+        title: { zh: "OpenAI 与 AWS 扩大合作，Cyber 模型登陆 Amazon Bedrock 并推出 Daybreak 安全方案", en: "OpenAI Expands AWS Partnership With Cyber on Bedrock and Daybreak" },
+        description: { zh: "快讯：OpenAI 与 AWS 扩大合作，Cyber 模型上线 Amazon Bedrock，双方同时推出 Daybreak 安全方案。", en: "Brief: OpenAI and AWS expanded their partnership, bringing the Cyber model to Amazon Bedrock and launching the Daybreak security offering." },
+      },
+      {
+        title: { zh: "Google Antigravity 发布 Dataset Curator 和 Citation Checker 科学文献定制功能", en: "Google Antigravity Adds Dataset Curator and Citation Checker" },
+        description: { zh: "快讯：Google Antigravity 推出 Dataset Curator 与 Citation Checker，面向科研文献提供数据整理与引用核验功能。", en: "Brief: Google Antigravity introduced Dataset Curator and Citation Checker to help with scientific data curation and citation verification." },
+      },
+      {
+        title: { zh: "NVIDIA 发布 Space 平台：Kyber Galaxy 轨道数据中心与 GeoNeMo 地理空间智能体工具包", en: "NVIDIA Launches Space Platform With Orbital Data Centers" },
+        description: { zh: "快讯：NVIDIA 发布 Space 计算平台，推出 Kyber Galaxy 轨道数据中心计划与 GeoNeMo 地理空间智能体工具包。", en: "Brief: NVIDIA launched its Space computing platform, including the Kyber Galaxy orbital data center initiative and the GeoNeMo toolkit for geospatial agents." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-02-hot",
+    date: "2026-12-02",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-02",
+      en: "🔥 Hot Topics · Dec 2, 2026",
+    },
+    summary: {
+      zh: "今日百度热搜聚焦巴菲特去世及遗产安排、雷克萨斯门店收缩、迈克尔·凯恩离世与异常回暖天气；体育方面 U17 国足无缘 16 强、混团世界杯激战；民生与社会话题包括哈尔滨初中新生仅 3 人、巩俐首部电视剧、董明珠谈造车企业、三蹦子在美国走红等。",
+      en: "Today's Baidu trending list features Buffett's death and estate plans, Lexus dealership closures, Michael Caine's passing and an unseasonable warm spell. In sports, China's U17 football team exited the World Cup and the Mixed Team World Cup continued. Social topics include a Harbin middle school with three new students, Gong Li's first TV series, Dong Mingzhu on carmakers and Chinese three-wheelers becoming popular in the US.",
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "雷克萨斯卖不动了", en: "Lexus Sales Slump in China" },
+        description: { zh: "今年 8 月以来，雷克萨斯全国已有超 8 家门店关停或终止授权。受一线豪华品牌和造车新势力两头挤压，其产品在智驾与电动化上落后，终端不得不大幅降价。", en: "More than eight Lexus dealerships in China have closed or lost authorization since August. Squeezed by established luxury brands and EV startups, the brand lags in autonomous driving and electrification and has been forced to cut prices sharply." },
+      },
+      {
+        title: { zh: "巴菲特去世：只把 0.5% 遗产留给孩子", en: "Buffett Dies at 96, Leaving Only 0.5% of Estate to His Children" },
+        description: { zh: "12 月 1 日，伯克希尔·哈撒韦前董事长兼首席执行官沃伦·巴菲特在美国去世，终年 96 岁。他曾明确将约 99.5% 的个人财富捐给家族慈善基金，仅留 0.5% 给三个孩子。", en: "Warren Buffett, former chairman and CEO of Berkshire Hathaway, died in the United States on December 1 at age 96. He had said about 99.5% of his wealth would go to a family foundation, with only 0.5% for his three children." },
+      },
+      {
+        title: { zh: "中国人的三餐四季 正被世界看见", en: "China's Everyday Food Culture Wins Global Attention" },
+        description: { zh: "中餐承载着中国人重要时刻与平凡日常，柴米油盐中的相守与三餐四季的归处，正随着中国文化走向世界而被更多人看见。", en: "Chinese cuisine, central to both celebrations and ordinary daily life, is reaching a wider global audience as the country's culture travels abroad." },
+      },
+      {
+        title: { zh: "影坛传奇迈克尔·凯恩去世", en: "Screen Legend Michael Caine Dies at 93" },
+        description: { zh: "12 月 1 日，英国演员迈克尔·凯恩去世，享年 93 岁。他活跃影坛七十余年，两度获得奥斯卡最佳男配角，并因在《蝙蝠侠》三部曲中饰演管家阿尔弗雷德而深入人心。", en: "British actor Michael Caine died on December 1 at age 93. Active for more than seven decades, he won two Academy Awards for best supporting actor and is widely known as Alfred the butler in the Batman trilogy." },
+      },
+      {
+        title: { zh: "坏回暖的「大后果」来了", en: "An Unseasonable Warm Spell Has Strange Consequences" },
+        description: { zh: "12 月仍有蚊子叮人，异常的超级回暖让公众担忧。此前已有观点认为 2026 年蚊虫会异常活跃，如今这种影响甚至延续到了冬季。", en: "Mosquitoes are still biting in December, and the unusually warm weather is raising concerns. Earlier forecasts warned of a strong mosquito season in 2026, and the effects now appear to have stretched into winter." },
+      },
+      {
+        title: { zh: "U17 国足遗憾谢幕，队长两次痛哭", en: "China's U17 Football Team Exits, Captain Breaks Down in Tears" },
+        description: { zh: "12 月 2 日，U17 世界杯 1/16 决赛中，中国 U17 男足 2 比 4 不敌塞尔维亚队，无缘 16 强。赛后队长周雨诺两次落泪，感谢教练让自己成长。", en: "On December 2, China's U17 side lost 4-2 to Serbia in the World Cup round of 32 and missed the last 16. Captain Zhou Yuno cried twice after the match, thanking his coaches for helping him grow." },
+      },
+      {
+        title: { zh: "曾亮相九三阅兵的无人机来中国航展了", en: "Stealth Drone From National Day Parade Arrives at Airshow China" },
+        description: { zh: "第 16 届中国航展即将开幕，记者在探馆时发现，一款曾在九三阅兵中亮相的隐身无人机已抵达现场。该机型外形神秘、型号尚未公开，引发军事爱好者关注。", en: "Ahead of the 16th Airshow China, a stealth drone previously seen at the September 3 military parade was spotted on site. Its model remains undisclosed, drawing attention from military enthusiasts." },
+      },
+      {
+        title: { zh: "王力宏子女近况惹人担忧", en: "Concerns Grow Over Wang Leehom's Children" },
+        description: { zh: "11 月 30 日，王力宏与李靓蕾在台北地院闭门调解，双方全程无交流，争议焦点是子女探视与教育。外界对其 12 岁女儿的就学情况及李靓蕾的身体状况表示担忧。", en: "Wang Leehom and Li Jinglei held closed-door mediation in Taipei on November 30 with no exchange between them, focusing on visitation and education. Observers have raised concerns about their 12-year-old daughter's schooling and Li's health." },
+      },
+      {
+        title: { zh: "巴菲特离世留下的「天问」", en: "The Enduring Questions Behind Buffett's Legacy" },
+        description: { zh: "96 岁的巴菲特去世后，其长期主义投资哲学再度被讨论。对普通人而言，难点不在于知道公式，而在于公式简单到反人性、条件特殊到难以复制。", en: "After Buffett's death at 96, his long-term investment philosophy is being revisited. For ordinary investors, the challenge is not knowing the rules but that they are too simple to follow and too dependent on unusual conditions to copy." },
+      },
+      {
+        title: { zh: "哈尔滨一初中 2026 级新生仅 3 人", en: "A Harbin Middle School Has Only Three New Students" },
+        description: { zh: "哈尔滨一所初中公示 2026 级新生仅 3 人，且无人同意购买校服，学校决定不采购。12 月 1 日校长回应称，此举尊重家长意愿并执行上级规定，教学正常进行。", en: "A middle school in Harbin announced only three students in its 2026 entering class, and none agreed to buy uniforms, so the school decided not to purchase any. The principal said on December 1 that the decision respects parents and follows regulations, with teaching unaffected." },
+      },
+      {
+        title: { zh: "子女需在巴菲特过世后 10 年内捐出 1500 亿美元", en: "Buffett's Children Must Donate $150 Billion Within a Decade" },
+        description: { zh: "巴菲特去世，终年 96 岁，积累约 1600 亿美元财富，并曾宣布到 2034 年底捐出剩余股票。其子女透露，需在父亲过世后 10 年内捐出约 1500 亿美元。", en: "Buffett died at 96 with roughly $160 billion in wealth and had pledged to donate remaining shares by the end of 2034. His children said they must give away about $150 billion within ten years of his death." },
+      },
+      {
+        title: { zh: "巩俐首部电视剧官宣", en: "Gong Li's First TV Series Announced" },
+        description: { zh: "12 月 2 日，演员巩俐的首部剧集作品官宣。她将领衔主演并担任创意总监，故事聚焦母子情感关系，根植东方人文底色并兼具国际化叙事。", en: "On December 2, Gong Li's first television series was announced. She will star and serve as creative director on a story about the bond between mother and child, rooted in Chinese humanistic values with a global narrative approach." },
+      },
+      {
+        title: { zh: "中国大使分享美国人用三蹦子接娃视频", en: "Chinese Ambassador Shares Video of Three-Wheelers Picking Up Kids in the US" },
+        description: { zh: "12 月 1 日，中国驻美国大使谢锋发文分享视频，称中国产「三蹦子」正成为美国当下流行的接娃工具。", en: "On December 1, Chinese Ambassador to the United States Xie Feng shared a video saying Chinese-made three-wheeled vehicles have become a popular way to pick up children in the US." },
+      },
+      {
+        title: { zh: "段永平回应巴菲特去世", en: "Duan Yongping Mourns Buffett's Death" },
+        description: { zh: "12 月 2 日，曾拍下巴菲特午餐的华人企业家段永平发文回应其去世：「很意外！他看着还是很好的样子啊！」2006 年，他以 62.01 万美元拍下与巴菲特共进午餐的机会。", en: "On December 2, Chinese entrepreneur Duan Yongping, who once won a lunch with Buffett, wrote: \"I was surprised! He still looked so well.\" In 2006 he paid $620,100 for the charity lunch." },
+      },
+      {
+        title: { zh: "巴菲特最后一封股东信的投资忠告", en: "Investing Lessons From Buffett's Final Shareholder Letter" },
+        description: { zh: "巴菲特去世，终年 96 岁。他在最后一封股东信中建议：假设人生只有 20 次投资机会，坚守能力圈、坚持长期主义、牢记安全边际，核心是少犯错、不亏损、守边界、看长远。", en: "Buffett died at 96. In his final shareholder letter he advised treating life as having only 20 investment opportunities, staying within one's circle of competence, being long-term and respecting margin of safety: make fewer mistakes, avoid losses and keep boundaries in view." },
+      },
+      {
+        title: { zh: "女儿拒生三胎，父亲称晚年没盼头", en: "Daughter Refuses a Third Child, Father Says He Has Nothing to Look Forward To" },
+        description: { zh: "在《金牌调解》节目中，38 岁已育两孩的女儿拒绝父亲让其再生三胎且随父姓的要求，坦言养育成本太高可能负债。父亲则以断绝父女关系相威胁。", en: "On a mediation show, a 38-year-old mother of two refused her father's demand for a third child carrying his surname, saying the cost of raising another child could leave her in debt. Her father threatened to cut off the relationship." },
+      },
+      {
+        title: { zh: "董明珠痛骂的「造车害虫」到底是谁", en: "Who Are the 'Car-Making Pests' Dong Mingzhu Criticized?" },
+        description: { zh: "董明珠与魏建军在直播对谈中痛批部分车企亏本走量，称其为产业害虫。分析认为，市场最终清退的将是现金流断裂、靠补贴维持利润及账期撑不住的企业。", en: "Dong Mingzhu and Wei Jianjun criticized some carmakers for selling below cost to chase volume, calling them industry pests. Analysts say the market will eventually weed out firms with broken cash flow, subsidy-dependent profits and unsustainable payment terms." },
+      },
+      {
+        title: { zh: "混团世界杯：法国 vs 克罗地亚", en: "Mixed Team World Cup: France vs Croatia" },
+        description: { zh: "混团世界杯小组赛中，法国与克罗地亚展开较量，同组对手韩国与新加坡也进行对决，相关比赛视频引发球迷关注。", en: "In the Mixed Team World Cup group stage, France faced Croatia while group rivals South Korea and Singapore also played, with match videos drawing fan attention." },
+      },
+    ],
+  },
+  {
     id: "2026-12-01",
     date: "2026-12-01",
     title: {
