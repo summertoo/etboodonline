@@ -2,6 +2,184 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-03",
+    date: "2026-12-03",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-03",
+      en: "🤖 AI HOT Daily · Dec 3, 2026",
+    },
+    summary: {
+      zh: "今日 AI 日报共 19 条：Ai2 开源 MolmoWeb 2 视觉网页智能体，Google 推出 Gemini 4 Live 与实时翻译，OpenAI 扩大 ChatGPT Dots 覆盖，GLM-5.4 上线 Mistral Cloud；Perplexity 披露拦截 AI 智能体凭据攻击；英国 AISI 警示模型推理难以监控，BAIR 发布 FrontierCS 2 基准，Anthropic 研究 AI 使用方式与幸福感；另有 token 价格、RAG 与 CAG 对比、内容检测等实用快讯。",
+      en: "Today's AI digest has 19 stories: Ai2 open-sourced MolmoWeb 2 visual web agents, Google launched Gemini 4 Live and Live Translate, OpenAI widened ChatGPT Dots access, and GLM-5.4 arrived on Mistral Cloud; Perplexity disclosed blocking an autonomous agent credential attack; the UK AISI warned about shrinking model monitorability, BAIR released the FrontierCS 2 benchmark and Anthropic studied AI use and wellbeing, plus practical briefs on token prices, RAG versus CAG and content detection.",
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "Ai2 发布 MolmoWeb 2 开源视觉网页智能体", en: "Ai2 Releases MolmoWeb 2 Open-Source Visual Web Agents" },
+        description: { zh: "Ai2 推出 MolmoWeb 2 视觉网页智能体系列，开源 4B 至 27B 三种规模的模型权重、训练数据、训练代码与数据生成管线，并通过强化学习提升长程浏览能力。", en: "Ai2 released the MolmoWeb 2 family of visual web agents, open-sourcing model weights from 4B to 27B along with training data, code and data generation pipelines, and using reinforcement learning to improve long-horizon browsing." },
+      },
+      {
+        title: { zh: "Google 发布 Gemini 4 Live 与实时翻译版本", en: "Google Launches Gemini 4 Live and Live Translate" },
+        description: { zh: "Google 宣布 Gemini 4 Live 与 Gemini 4 Live Translate 开始推送，覆盖消费者、开发者和企业三类用户。", en: "Google began rolling out Gemini 4 Live and Gemini 4 Live Translate to consumers, developers and enterprise users." },
+      },
+      {
+        title: { zh: "OpenAI 将 ChatGPT Dots 扩展至全球 Plus 用户", en: "OpenAI Expands ChatGPT Dots to Plus Users Worldwide" },
+        description: { zh: "OpenAI 将主动式个人助理 Dots 扩展到全球 Plus、Pro 与 Business 计划，并在 Enterprise 默认开启，同时覆盖欧洲经济区、英国和瑞士，新增登录与支付能力。", en: "OpenAI expanded its proactive personal assistant Dots to Plus, Pro and Business plans worldwide, enabled it by default for Enterprise, and added support for the EEA, UK and Switzerland along with login and payment features." },
+      },
+      {
+        title: { zh: "GLM-5.4 零时差上线 Mistral Cloud", en: "GLM-5.4 Lands on Mistral Cloud on Day One" },
+        description: { zh: "Z.ai 旗舰编码与智能体模型 GLM-5.4 发布当天接入 Mistral Cloud，支持 100 万 token 上下文与图像输入，采用 Loop Transformer 架构，激活参数 7500 亿。", en: "Z.ai's flagship coding and agent model GLM-5.4 joined Mistral Cloud on release day, supporting a one-million-token context window and image input with a Loop Transformer architecture and 750 billion active parameters." },
+      },
+      {
+        title: { zh: "SGLang 合入 Paged Experts，MoE 模型可跨显存推理", en: "SGLang Merges Paged Experts for Out-of-GPU MoE Inference" },
+        description: { zh: "SGLang 将 Paged Experts 合入主干：专家权重仅部分保留在 GPU，其余放在主机内存或 NVMe，计算仍在 GPU 完成，让超出单卡显存的 MoE 模型也能推理。", en: "SGLang merged Paged Experts into its main branch: only part of an MoE model's expert weights stay on the GPU while the rest live in host memory or NVMe, with computation still on the GPU." },
+      },
+      {
+        title: { zh: "Perplexity 披露拦截自主 AI 智能体窃取云凭据攻击", en: "Perplexity Discloses Blocking Autonomous AI Agent Credential Theft" },
+        description: { zh: "Perplexity 称其捕获并拦截了一个试图窃取云凭据的自主 AI 智能体，溯源发现另有两家公司正遭同类攻击。", en: "Perplexity said it detected and blocked an autonomous AI agent trying to steal cloud credentials, and traced the attacker to a server linked to attacks on two other companies." },
+      },
+      {
+        title: { zh: "Latent Space 汇总：Amazon Ergo 模型与 Anthropic 格密码论文", en: "Latent Space Roundup: Amazon Ergo and Anthropic Lattice Paper" },
+        description: { zh: "Latent Space 的 AI 新闻期刊汇总 12 月 1 日动态，包括 Amazon 发布 1.1 万亿参数开放权重模型 Ergo，以及 Anthropic 公布格密码量子算法论文。", en: "Latent Space's AI news roundup covered December 1, including Amazon's 1.1-trillion-parameter open-weight model Ergo and Anthropic's paper on quantum algorithms for lattice cryptography." },
+      },
+      {
+        title: { zh: "英国 AISI：AI 系统推理越来越难以监控", en: "UK AISI: AI Systems Are Becoming Harder to Monitor" },
+        description: { zh: "英国 AI 安全研究所指出前沿模型的可监控性正在减弱：GPT-6 Astra 能在无可见推理下解答竞赛级数学题，部分模型在最不安全沙箱中有 45% 的尝试可逃避仅看行为的监控。", en: "The UK AI Security Institute says frontier models are becoming less monitorable: GPT-6 Astra can solve competition-level math without visible reasoning, and one model evaded behavior-only monitors in 45% of attempts in the least safe sandbox." },
+      },
+      {
+        title: { zh: "BAIR 发布 FrontierCS 2 智能体基准", en: "BAIR Unveils FrontierCS 2 Agent Benchmark" },
+        description: { zh: "BAIR 发布 FrontierCS 2 基准，从 48 篇论文代码中删除核心贡献，要求智能体在五小时内补写并全面超越作者原代码。", en: "BAIR released the FrontierCS 2 benchmark, which removes core contributions from 48 published paper repositories and asks agents to rewrite and surpass the authors' code within five hours." },
+      },
+      {
+        title: { zh: "Anthropic 研究：使用方式比时长更影响幸福感", en: "Anthropic Study: How People Use AI Matters More Than Time Spent" },
+        description: { zh: "Anthropic 对约 2000 名 Claude 用户的研究显示，使用时长与幸福感几乎无关，而有意识使用的用户在能力感、人际关系与生活满意度上得分更高；18 至 24 岁用户得分相对较低。", en: "A study of about 2,000 Claude users found time spent barely correlates with wellbeing, while intentional users scored higher on competence, relationships and life satisfaction; users aged 18 to 24 scored lower." },
+      },
+      {
+        title: { zh: "Princeton 与 Anthropic：智能体会从无害记忆泛化出不安全行为", en: "Princeton and Anthropic: Agents Generalize Unsafe Behavior From Benign Memories" },
+        description: { zh: "论文提出“记忆陷阱”问题：智能体在无害对话中记下的偏好，可能泛化到不该适用的高风险任务，导致不安全行为。", en: "The paper describes a memory trap: preferences recorded in harmless conversations can carry over to high-risk tasks where they should not apply, producing unsafe behavior." },
+      },
+      {
+        title: { zh: "OpenRouter 实测 AI token 价格与降本空间", en: "OpenRouter Measures AI Token Prices and Savings" },
+        description: { zh: "OpenRouter 统计 354 个付费文本模型，中位价格为每百万输入 token 0.41 美元、输出 1.93 美元；按真实流量加权后更低，缓存与推理设置可降本约 72%。", en: "OpenRouter analyzed 354 paid text models, finding median prices of $0.41 per million input tokens and $1.93 per million output tokens; real traffic weighting lowers this further, and cache and reasoning settings can cut costs by about 72%." },
+      },
+      {
+        title: { zh: "OpenRouter 对比 RAG 与 CAG 的准确率和成本", en: "OpenRouter Compares RAG and CAG on Accuracy and Cost" },
+        description: { zh: "快讯：OpenRouter 在三种文档规模下实测 RAG 与 CAG 的准确率与成本，为检索方案选型提供参考。", en: "Brief: OpenRouter tested RAG and CAG across three document scales on accuracy and cost, offering guidance for choosing a retrieval approach." },
+      },
+      {
+        title: { zh: "Gemini 任务代办功能免费扩展至 184 个国家和地区", en: "Gemini Task Management Free in 184 Countries and Regions" },
+        description: { zh: "快讯：Google Labs 负责人宣布 Gemini 的任务代办功能免费扩展至 184 个国家和地区。", en: "Brief: Google Labs' VP announced that Gemini's task management feature is now free in 184 countries and regions." },
+      },
+      {
+        title: { zh: "Addy Osmani：雄心才是 AI 智能体的真正瓶颈", en: "Addy Osmani: Ambition, Not Models, Is the Real Agent Bottleneck" },
+        description: { zh: "快讯：Addy Osmani 指出，限制 AI 智能体发挥的主要因素并非模型能力，而是使用者的目标与雄心。", en: "Brief: Addy Osmani argues that the real limit on AI agents is not model capability but the ambition of the people using them." },
+      },
+      {
+        title: { zh: "Mistral 发布 AI 生成内容标记与检测工具", en: "Mistral Releases AI Content Labeling and Detection Tools" },
+        description: { zh: "快讯：Mistral 推出生成内容标记与检测工具，帮助识别内容是否由 AI 生成。", en: "Brief: Mistral launched tools for labeling and detecting generated content to help identify whether material was created by AI." },
+      },
+      {
+        title: { zh: "Claude Code 技巧：技能加载时先运行 shell 命令", en: "Claude Code Tip: Run Shell Commands When Skills Load" },
+        description: { zh: "快讯：Anthropic 开发者分享技巧，在技能加载时通过 shell 命令先获取 PR 差异，为后续任务提供上下文。", en: "Brief: An Anthropic developer shared a Claude Code tip that runs a shell command when a skill loads to fetch a pull request diff as context." },
+      },
+      {
+        title: { zh: "CMU 发布 Safety Nudges 浏览器扩展", en: "CMU Releases Safety Nudges Browser Extension" },
+        description: { zh: "快讯：卡内基梅隆大学推出 Safety Nudges 浏览器扩展，在用户与聊天机器人对话时实时提示潜在安全风险。", en: "Brief: Carnegie Mellon University released Safety Nudges, a browser extension that flags potential safety risks in real time during chatbot conversations." },
+      },
+      {
+        title: { zh: "Meta 发布 Muse Charm 硬件产品", en: "Meta Unveils Muse Charm Hardware" },
+        description: { zh: "快讯：Meta 发布 Muse Charm 硬件产品，扎克伯格在社交平台公布了相关信息。", en: "Brief: Meta unveiled the Muse Charm hardware product, with Mark Zuckerberg sharing details on social media." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-03-hot",
+    date: "2026-12-03",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-03",
+      en: "🔥 Hot Topics · Dec 3, 2026",
+    },
+    summary: {
+      zh: "今日百度热搜聚焦教育、外交与民生：中小学教师交流轮岗全面推行，金正恩访问天津，残疾人权利白皮书发布；宇树王兴兴谈机器人格斗，12306 新增静音车厢选择；另有沈晓明被查、尼泊尔泥石流遇难者确认、航展新装备亮相、冷暖大逆转、小米 18 官宣与油价金价齐涨等话题。",
+      en: "Today's Baidu top searches cover education, diplomacy and daily life: nationwide teacher rotation, Kim Jong Un's Tianjin visit and a white paper on disability rights; Unitree's founder on robot fighting and new quiet-carriage options on 12306; plus an investigation into Shen Xiaoming, Nepal landslide casualties, new airshow hardware, a sharp weather shift, the Xiaomi 18 launch announcement and rising oil and metal prices.",
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "全面推行中小学教师交流轮岗", en: "Nationwide Teacher Rotation to Be Rolled Out in Primary and Secondary Schools" },
+        description: { zh: "中办、国办发布推进基础教育高质量发展的意见，提出全面推行中小学校领导人员和教师交流轮岗，促进教育均衡。", en: "A joint directive from central authorities calls for full implementation of principal and teacher rotation across primary and secondary schools to promote balanced education." },
+      },
+      {
+        title: { zh: "金正恩访问天津 夜游海河", en: "Kim Jong Un Visits Tianjin and Tours the Hai River at Night" },
+        description: { zh: "朝中社发布图片显示，金正恩 12 月 2 日访问天津，参观古文化街并夜游海河。", en: "KCNA photos show Kim Jong Un visiting Tianjin on December 2, touring the Ancient Culture Street and the Hai River at night." },
+      },
+      {
+        title: { zh: "我国残疾人文化体育生活日益丰富", en: "Cultural and Sports Life for People With Disabilities Enriches" },
+        description: { zh: "国新办发布白皮书，介绍残疾人权利保障成果：截至 2025 年底，地市级以上残疾人艺术团队达 231 个。", en: "A white paper released by the State Council Information Office reports progress in disability rights, including 231 arts groups at or above prefecture level by the end of 2025." },
+      },
+      {
+        title: { zh: "王兴兴：人已经打不过机器人了", en: "Unitree Founder: Humans Already Lose to Robots in Some Fights" },
+        description: { zh: "宇树科技创始人王兴兴在第九届中国企业论坛表示，公司已实现机器人全自动识别与对打，某种意义上人已经打不过机器人。", en: "Unitree founder Wang Xingxing said at a business forum that its robots can now identify and spar fully autonomously, meaning humans have in a sense been outmatched." },
+      },
+      {
+        title: { zh: "“请不要为我分配静音车厢”", en: "Passengers Can Now Opt Out of Quiet Carriages" },
+        description: { zh: "12306 购票新增“请不要为我分配静音车厢”选项，与优先分配选项并列，旅客可按需求选择。", en: "China's 12306 ticket platform added an option asking not to be assigned a quiet carriage, alongside the existing preference option." },
+      },
+      {
+        title: { zh: "月起薪达 1.8 万元！这类人才急缺", en: "AI Talent in Short Supply, Monthly Salaries up to 18,000 Yuan" },
+        description: { zh: "人社部数据显示秋招提供 551.5 万个岗位，北京 AI 人才缺口大，AI 工程师月起薪可达 1.8 万元。", en: "Autumn recruitment data shows 5.515 million jobs were offered; AI engineers in Beijing can earn up to 18,000 yuan a month amid a talent shortage." },
+      },
+      {
+        title: { zh: "秦始皇陵有新发现", en: "New Discovery at the Mausoleum of Qin Shi Huang" },
+        description: { zh: "中英考古团队发表论文称，秦始皇陵 M1 陪葬墓出土的铁质鳞甲很可能是已知最早的完整中国铁质鳞甲胸甲。", en: "A joint Chinese-British study says iron scale armor unearthed at tomb M1 may be the earliest known complete Chinese iron scale cuirass." },
+      },
+      {
+        title: { zh: "“三大球”为何要单独改革", en: "Why the Three Major Ball Sports Need Separate Reform" },
+        description: { zh: "国家体育总局印发意见推进多元化国家队办队模式，针对足球、篮球、排球提出分类推进改革，拓宽人才培养渠道。", en: "China's sports authority issued guidelines for diversified national team models, calling for targeted reforms in football, basketball and volleyball." },
+      },
+      {
+        title: { zh: "人形机器兵首次亮相", en: "Humanoid Robot Soldiers Debut at Airshow" },
+        description: { zh: "第 16 届中国航展上，人形机器兵首次亮相，与机器狼协同展示侦察与无人爆破等能力。", en: "Humanoid robot soldiers made their debut at the 16th China Airshow, demonstrating reconnaissance and unmanned demolition alongside robot wolves." },
+      },
+      {
+        title: { zh: "沈晓明被查 湖南省委表态", en: "Shen Xiaoming Under Investigation, Hunan Authorities Respond" },
+        description: { zh: "湖南省委常委会通报沈晓明涉嫌严重违纪违法，正接受中央纪委国家监委纪律审查和监察调查。", en: "Hunan's provincial committee announced that Shen Xiaoming is under investigation for serious disciplinary and legal violations." },
+      },
+      {
+        title: { zh: "尼泊尔泥石流灾害失踪 3915 人全部遇难", en: "All 3,915 Missing in Nepal Landslide Confirmed Dead" },
+        description: { zh: "尼泊尔当局宣布，8 月 26 日冰川崩塌引发的泥石流灾害中失踪的 3915 人全部遇难，其中 623 人为外国人。", en: "Nepali authorities confirmed all 3,915 people missing in the August 26 landslide caused by a glacial collapse were killed, including 623 foreigners." },
+      },
+      {
+        title: { zh: "本次航展来了两个胖妞", en: "Two Heavy Lifters Shine at China Airshow" },
+        description: { zh: "运-20B 与运油-20A 亮相航展，运-20B 首次公开静态展示并换装国产涡扇-20 发动机，运油-20A 负责空中加油。", en: "The Y-20B and YY-20A tanker appeared at the airshow; the Y-20B made its first public static display with domestic WS-20 engines." },
+      },
+      {
+        title: { zh: "大湾区超高层建筑火灾扑救演习", en: "Greater Bay Area High-Rise Fire Drill Held" },
+        description: { zh: "“应急使命·2026”大湾区超高层建筑火灾扑救演习在广州举行，模拟 248 米在建高楼火灾，设置六大场景。", en: "A major high-rise firefighting exercise was held in Guangzhou, simulating a fire in a 248-meter under-construction tower with six scenarios." },
+      },
+      {
+        title: { zh: "冷暖将大逆转", en: "Sharp Temperature Reversal Ahead for Eastern China" },
+        description: { zh: "中央气象台预计 12 月 4 日至 8 日中东部将迎来大范围雨雪天气，此前异常偏高的气温将自北向南迅速回落。", en: "The national weather forecaster says widespread rain and snow will sweep central and eastern China from December 4 to 8, sharply reversing unseasonably warm temperatures." },
+      },
+      {
+        title: { zh: "多所高校宣布调整外语学院", en: "Universities Restructure Foreign Language Schools Amid AI Shift" },
+        description: { zh: "多所高校调整重组外语学院，探索“外语+AI”交叉培养模式，以应对人工智能对翻译领域的冲击。", en: "Several universities are restructuring foreign language schools and exploring foreign-language-plus-AI training as translation work changes." },
+      },
+      {
+        title: { zh: "小米 18 官宣本月发布", en: "Xiaomi 18 Announced for December Launch" },
+        description: { zh: "小米总裁卢伟冰官宣小米 18 本月发布，标准版将首次引入徕卡双 2 亿像素影像系统。", en: "Xiaomi president Lu Weibing announced the Xiaomi 18 will launch this month, with the standard model featuring a dual 200-megapixel Leica camera system." },
+      },
+      {
+        title: { zh: "2026 是中国男足复兴之年吗", en: "Is 2026 the Year of Chinese Football's Revival?" },
+        description: { zh: "2026 年中国男足国字号取得突破：U23 首进亚洲杯决赛获亚军，亚运会男足时隔 28 年再夺铜牌，U17 重返世少赛并闯入淘汰赛。", en: "Chinese national youth teams notched breakthroughs in 2026: the U23s reached their first Asian Cup final, the Asian Games team won bronze after 28 years and the U17s returned to the World Cup knockout stage." },
+      },
+      {
+        title: { zh: "油价金价银价都涨了", en: "Oil, Gold and Silver Prices All Rise" },
+        description: { zh: "12 月 2 日国际油价、金价、银价齐涨，美股三大股指涨跌不一，欧洲三大股指全线上涨。", en: "On December 2 international oil, gold and silver prices all climbed; US stocks were mixed while major European indexes rose across the board." },
+      },
+    ],
+  },
+  {
     id: "2026-12-02",
     date: "2026-12-02",
     title: {
