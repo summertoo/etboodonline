@@ -213,6 +213,9 @@ export const translations: Record<Lang, Record<string, string>> = {
     "game.shearerTitle": "The Shearer",
     "game.shearerDesc":
       "Hold and drag the clippers to shear a fluffy sheep until its wool is gone! Real-time 3D wool, flying fleece, and satisfying shearing sounds — double-click to play.",
+    "game.loveMyHometownTitle": "Love My Hometown",
+    "game.loveMyHometownDesc":
+      "Build and run your own hometown! Farm, chop wood, quarry stone and raise buildings, recruit villagers, finish starter quests and shop orders, and grow happiness and prosperity. Visit a model town next door, with a Chinese/English interface and day-night cycle.",
 
     // DApp descriptions
     "dapp.ruokDesc":
@@ -488,6 +491,9 @@ export const translations: Record<Lang, Record<string, string>> = {
     "game.shearerTitle": "剪毛师",
     "game.shearerDesc":
       "按住拖动推子，给毛茸茸的绵羊剪毛，直到把它剪秃！实时 3D 羊毛、飞舞的毛絮和剪毛音效，双击即玩。",
+    "game.loveMyHometownTitle": "我爱家乡",
+    "game.loveMyHometownDesc":
+      "亲手建设经营自己的家乡！种地、伐木、采石、盖房子，招募村民、完成新手任务与商店订单，让小镇的幸福和繁荣节节攀升。还能去邻镇参观样板，支持中英文切换与昼夜变化。",
     "game.crazyBirdDesc":
       "用弹弓精准发射小鸟！撞倒顽固的猪头，冲破砖块堡垒，征服基于物理引擎的趣味关卡。",
     "game.threeDMatchTitle": "🧊 立体配对",

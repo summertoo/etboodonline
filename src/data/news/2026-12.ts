@@ -2,6 +2,63 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-03-love-my-hometown-game",
+    date: "2026-12-03",
+    title: {
+      zh: "🎮 新网页游戏《我爱家乡 Love My Hometown》上线",
+      en: "🎮 New Browser Game Love My Hometown (我爱家乡) Is Live",
+    },
+    summary: {
+      zh: "小镇建设经营游戏《我爱家乡》已加入网站网页游戏区，并排在最新游戏首位。玩家可以种地、伐木、采石、盖房，招募村民、完成新手任务和商店订单，逐步把家乡经营成繁荣小镇；游戏支持中英文切换和昼夜循环。",
+      en: "Love My Hometown, a cozy town-building and management game, has joined the site's browser games section at the top of the latest releases. Farm, chop wood, quarry stone and build houses, recruit villagers, finish starter quests and shop orders, and grow your hometown into a prosperous town, with a bilingual interface and day-night cycle.",
+    },
+    category: "game-release",
+    items: [
+      {
+        title: {
+          zh: "《我爱家乡》网页游戏正式上线",
+          en: "Love My Hometown Browser Game Goes Live",
+        },
+        description: {
+          zh: "游戏入口已部署在站点 /lovehome/ 路径下，可在项目详情页直接点击开始，也可通过独立试玩链接在浏览器中打开，无需安装。",
+          en: "The game is served from the site's /lovehome/ path. It can be launched from its project page or opened directly through a standalone demo link — no installation required.",
+        },
+      },
+      {
+        title: {
+          zh: "从一间老屋开始经营自己的家乡",
+          en: "Build a Hometown From a Single Old House",
+        },
+        description: {
+          zh: "核心玩法包括种地、伐木、采石、建造与改造地形，招募并分配村民，完成新手任务与商店订单，同时关注粮食、民心、幸福与繁荣；还有昼夜变化、每周小镇周报和可参观的邻镇样板。",
+          en: "Core gameplay covers farming, logging, quarrying, building and terraforming, recruiting and assigning villagers, completing starter quests and store orders, and managing food, morale, happiness and prosperity — plus a day-night cycle, weekly town reports and a visit to a model neighboring town.",
+        },
+      },
+      {
+        title: {
+          zh: "中英文双语界面，网页游戏列表置顶",
+          en: "Bilingual UI and Top Spot in the Web Games List",
+        },
+        description: {
+          zh: "游戏内可一键切换中英文，并配有手机操作辅助；新条目已按发布日期排在网页游戏区与项目列表最前面。",
+          en: "The game offers one-tap Chinese/English switching and mobile control aids. The new entry is sorted to the top of both the homepage web games section and the project listing by publish date.",
+        },
+      },
+    ],
+    sources: [
+      {
+        title: "Love My Hometown — playable demo",
+        url: "https://www.etboodonline.com/lovehome/index.html",
+        publisher: "ZD Tech",
+      },
+      {
+        title: "Project page — web-love-my-hometown",
+        url: "https://www.etboodonline.com/zh/project/web-love-my-hometown",
+        publisher: "ZD Tech",
+      },
+    ],
+  },
+  {
     id: "2026-12-03",
     date: "2026-12-03",
     title: {

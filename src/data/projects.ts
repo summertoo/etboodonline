@@ -40,6 +40,23 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "web-love-my-hometown",
+    title: "Love My Hometown",
+    titleKey: "game.loveMyHometownTitle",
+    localizedTitle: {
+      en: "Love My Hometown",
+      zh: "我爱家乡",
+    },
+    descKey: "game.loveMyHometownDesc",
+    category: "webgame",
+    platform: "web",
+    status: "new",
+    logoUrl: "/avatars/lovehomelogo.png",
+    liveUrl: "/lovehome/index.html",
+    publishedAt: "2026-12-03T15:30:00+08:00",
+    tags: ["featured", "latest", "game"],
+  },
+  {
     id: "web-the-shearer",
     title: "The Shearer",
     titleKey: "game.shearerTitle",
