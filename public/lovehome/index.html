@@ -46,32 +46,6 @@
   body.nightmode .questbar{background:rgba(8,15,38,.92); border-color:#3f5a91; color:#d6e4ff;}
   body.nightmode .tabs button:not(.active){background:#223456; color:#cfe2ff; border-color:#3f5a91;}
   body.nightmode .tabs button.active{background:#dfe7f7; color:#1a2440;}
-  /* ===== 全屏试玩提示 ===== */
-  .fstip{
-    flex:0 0 auto; display:flex; align-items:center; gap:8px; min-height:30px;
-    padding:4px 8px; background:#fff4d8; color:#5a3a12;
-    border:2px solid #c98a2b; box-shadow:inset 0 0 0 1px #ffe6a8;
-    font-size:12px; letter-spacing:.3px;
-  }
-  .fstip.hidden{display:none;}
-  .fstip .fsico{font-size:15px; font-weight:900; line-height:1;}
-  .fstip .fstext{flex:1 1 auto; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-weight:700;}
-  .fstip button{font-family:inherit; cursor:pointer;}
-  .fstip .fsgo{
-    flex:0 0 auto; color:#fff8e6; background:#b87211; border:1px solid #6d4207;
-    padding:4px 9px; font-weight:900; box-shadow:2px 2px 0 #6d4207;
-  }
-  .fstip .fsgo:hover{background:#d08719;}
-  .fstip .fsgo:active{transform:translate(2px,2px); box-shadow:none;}
-  .fstip .fsclose{
-    flex:0 0 auto; width:22px; height:22px; padding:0; background:transparent;
-    border:1px solid #c98a2b; color:#7a4a08; font:900 16px/18px "Microsoft YaHei",sans-serif;
-  }
-  .fstip .fsclose:hover{background:#f2d79b;}
-  body.nightmode .fstip{background:rgba(12,22,48,.94); color:#ffe2ab; border-color:#8f6b2d; box-shadow:inset 0 0 0 1px #334269;}
-  body.nightmode .fstip .fsgo{background:#a97019; border-color:#5c3d08; box-shadow:2px 2px 0 #5c3d08;}
-  body.nightmode .fstip .fsclose{border-color:#8f6b2d; color:#ffe2ab;}
-  @media(max-width:700px){ .fstip{display:none;} }
   .questbar{
     display:none; flex:0 0 40px; align-items:center; gap:7px; margin-top:6px; padding:0 8px;
     background:linear-gradient(180deg, rgba(53,38,20,.96), rgba(22,15,10,.96)); border:2px solid #e9a33e; color:#ffe9b8;
@@ -1079,13 +1053,6 @@
     </div>
   </header>
 
-  <div id="fullscreenTip" class="fstip hidden" role="note">
-    <span class="fsico" aria-hidden="true">⛶</span>
-    <span class="fstext" id="fstipText">强烈建议 PC 版全屏试玩：小窗口模式下会看不全全部 UI。</span>
-    <button id="btnFstipGo" class="fsgo" type="button">全屏试玩</button>
-    <button id="btnFstipClose" class="fsclose" type="button" aria-label="关闭提示">×</button>
-  </div>
-
   <main>
     <section class="left">
       <div class="mapwrap" id="mapWrap">
@@ -1670,17 +1637,6 @@ function applyStaticLang(){
   if(lang){ lang.textContent = LANG === 'en' ? '中文' : 'EN'; lang.title = tr('切换中英文'); }
   const settings = $('btnSettings'); if(settings){ settings.title = tr('设置'); settings.setAttribute('aria-label', tr('设置')); }
   const help = $('btnHelp'); if(help) help.title = tr('玩法说明');
-  const fstipText = $('fstipText');
-  if(fstipText) fstipText.textContent = LANG === 'en'
-    ? 'Fullscreen play is strongly recommended on PC: some UI may be cut off in a small window.'
-    : '强烈建议 PC 版全屏试玩：小窗口模式下会看不全全部 UI。';
-  const fsgo = $('btnFstipGo');
-  if(fsgo){
-    fsgo.textContent = LANG === 'en' ? 'Play fullscreen' : '全屏试玩';
-    fsgo.title = LANG === 'en' ? 'Enter fullscreen' : '进入全屏';
-  }
-  const fsclose = $('btnFstipClose');
-  if(fsclose) fsclose.title = LANG === 'en' ? 'Dismiss tip' : '关闭提示';
   const exp = $('btnExportData');
   if(exp){
     const label = LANG === 'en' ? 'Export game data as JSON' : '导出游戏数据为 JSON';
@@ -13015,26 +12971,6 @@ $('overlay').addEventListener('change', function(e){
 
 $('btnExportData').addEventListener('click', downloadGameDataJSON);
 $('btnHelp').addEventListener('click', showHelp);
-(function initFullscreenTip(){
-  const tip = $('fullscreenTip');
-  if(!tip) return;
-  let dismissed = false;
-  try{ dismissed = localStorage.getItem('lovehome_fstip_dismissed') === '1'; }catch(e){}
-  if(!dismissed && window.innerWidth > 700 && !document.fullscreenElement) tip.classList.remove('hidden');
-  const dismiss = () => {
-    tip.classList.add('hidden');
-    try{ localStorage.setItem('lovehome_fstip_dismissed', '1'); }catch(e){}
-  };
-  $('btnFstipClose').addEventListener('click', dismiss);
-  $('btnFstipGo').addEventListener('click', ()=>{
-    dismiss();
-    const el = document.documentElement;
-    if(el.requestFullscreen){
-      const req = el.requestFullscreen();
-      if(req && typeof req.catch === 'function') req.catch(()=>{});
-    }
-  });
-})();
 $('btnMapZoom').addEventListener('click', function(){
   setMapZoom(!mapZoomed);
   sfx('click');

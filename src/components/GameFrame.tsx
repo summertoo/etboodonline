@@ -23,6 +23,11 @@ export default function GameFrame({
   mode = "game",
 }: GameFrameProps) {
   const [started, setStarted] = useState(false);
+  const showFullscreenTip = projectId === "web-love-my-hometown";
+  const fullscreenTipText =
+    lang === "zh"
+      ? "强烈建议 PC 版全屏试玩：小窗口模式下会看不全全部 UI。"
+      : "Fullscreen play is strongly recommended on PC: some UI may be cut off in a small window.";
   const fullScreenPath = `/${lang}/project/${projectId}/play`;
   const embedUrl = useMemo(() => {
     const separator = sourceUrl.includes("?") ? "&" : "?";
@@ -59,6 +64,14 @@ export default function GameFrame({
         />
         <div className="relative z-10 max-w-md px-6 text-center">
           <h2 className="mb-4 text-2xl font-bold text-white">{title}</h2>
+          {showFullscreenTip && (
+            <p
+              role="note"
+              className="mb-5 rounded border border-amber-300/70 bg-amber-50/95 px-4 py-3 text-sm leading-6 text-amber-900"
+            >
+              {fullscreenTipText}
+            </p>
+          )}
           <div className="flex flex-wrap justify-center gap-3">
             <button
               type="button"
@@ -106,6 +119,14 @@ export default function GameFrame({
 
   return (
     <div>
+      {showFullscreenTip && (
+        <p
+          role="note"
+          className="mb-3 rounded border border-amber-300/70 bg-amber-50 px-3 py-2 text-sm leading-6 text-amber-900"
+        >
+          {fullscreenTipText}
+        </p>
+      )}
       <div className="mb-3 flex justify-end">
         <Link
           href={fullScreenPath}
