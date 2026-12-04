@@ -2,6 +2,180 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-04",
+    date: "2026-12-04",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-04",
+      en: "🤖 AI HOT Daily · Dec 4, 2026",
+    },
+    summary: {
+      zh: "今日 AI 日报共 18 条：MiniMax 开源 2.74 万亿参数多模态模型 M4，Black Forest Labs 发布 FLUX 3.1 Image，Google 推出医疗模型 MedGemma 2，微软发布多语种语音识别模型；Cognition 以 780 亿美元估值融资，AI 涉黄案二审宣判，NSA 敦促迁移后量子密码；Meta、Fireworks AI 与苹果公布研究和基准进展，另有 Molmo 3、Linear 文档功能等快讯。",
+      en: "Today's AI digest has 18 stories: MiniMax open-sourced the 2.74-trillion-parameter multimodal M4, Black Forest Labs released FLUX 3.1 Image, Google launched medical model MedGemma 2 and Microsoft unveiled a multilingual speech model; Cognition raised funds at a 78-billion-dollar valuation, an AI obscenity case received its second verdict and the NSA urged post-quantum migration; Meta, Fireworks AI and Apple shared research and benchmarks, plus briefs on Molmo 3 and Linear Documents.",
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "MiniMax 发布开源多模态 MoE 模型 MiniMax-M4", en: "MiniMax Releases Open-Source Multimodal MoE Model MiniMax-M4" },
+        description: { zh: "MiniMax-M4 总参数 2.74 万亿、每 token 激活 660 亿，支持 100 万 token 上下文窗口，模型权重即将开放。", en: "MiniMax-M4 has 2.74 trillion total parameters with 66 billion activated per token, supports a one-million-token context window, and its weights will be released soon." },
+      },
+      {
+        title: { zh: "Black Forest Labs 发布 FLUX 3.1 Image", en: "Black Forest Labs Releases FLUX 3.1 Image" },
+        description: { zh: "新图像生成与编辑模型生成 1 百万像素图片仅需 3 秒、1600 万像素不到 15 秒，第三方评测排名较上一代上升 14 位。", en: "The new image generation and editing model produces one-megapixel images in three seconds and 16-megapixel images in under fifteen, rising 14 places in third-party rankings." },
+      },
+      {
+        title: { zh: "Google 发布开源医疗模型 MedGemma 2", en: "Google Releases Open-Source Medical Model MedGemma 2" },
+        description: { zh: "MedGemma 2 基于 Gemma 4，将链式推理与结构化函数调用结合，可作为临床智能体的推理与编排骨干。", en: "Built on Gemma 4, MedGemma 2 combines chain-of-thought reasoning with structured function calls and can serve as the reasoning and orchestration backbone for clinical agents." },
+      },
+      {
+        title: { zh: "微软发布语音识别模型 MAI Transcribe 2.5", en: "Microsoft Unveils MAI Transcribe 2.5 Speech Recognition Model" },
+        description: { zh: "新模型支持 65 种语言与最多一万个关键词偏置，每小时音频收费 0.10 美元，转写一小时音频仅需约 6 秒。", en: "The model supports 65 languages and up to 10,000 keyword boosts, costs 0.10 US dollars per hour of audio and transcribes an hour of audio in about six seconds." },
+      },
+      {
+        title: { zh: "面壁智能开源端侧智能体模型 MiniCPM5", en: "OpenBMB Open-Sources On-Device Agent Model MiniCPM5" },
+        description: { zh: "MiniCPM5-15B-A2.5B 面向端侧智能体场景，总参数 150 亿、激活参数仅 25 亿。", en: "MiniCPM5-15B-A2.5B targets on-device agents, with 15 billion total parameters and only 2.5 billion activated." },
+      },
+      {
+        title: { zh: "Cognition 融资 30 亿美元，估值 780 亿美元", en: "Cognition Raises 3 Billion Dollars at a 78 Billion Dollar Valuation" },
+        description: { zh: "Devin 开发商 Cognition 宣布完成逾 30 亿美元融资，由 Founders Fund、General Catalyst 等多家机构联合领投。", en: "Devin maker Cognition announced a funding round of more than three billion dollars, co-led by Founders Fund, General Catalyst and other investors." },
+      },
+      {
+        title: { zh: "国内首起 AI 服务涉黄案二审宣判", en: "Second Trial Verdict in China's First AI Service Obscenity Case" },
+        description: { zh: "上海法院二审维持两名被告四年与一年半刑期，罪名改为制作、传播淫秽物品牟利罪，案涉 AI 伴侣应用通过修改提示词绕过模型限制。", en: "A Shanghai court upheld four-year and eighteen-month sentences while revising the charges; the AI companion app involved altered prompts to bypass model safeguards." },
+      },
+      {
+        title: { zh: "美国国家安全系统被要求加速迁移后量子密码", en: "US National Security Systems Told to Accelerate Post-Quantum Migration" },
+        description: { zh: "报道称 NSA 要求国家安全系统所有者和供应商立即加快迁移至后量子密码，前沿实验室的密码学发现引发最高级别警示。", en: "Reports say the NSA has urged owners and suppliers of national security systems to move quickly to post-quantum cryptography after findings from frontier labs raised the highest-level alert." },
+      },
+      {
+        title: { zh: "Meta 用 AI 拓展 AEGIS-128L 密码分析边界", en: "Meta Uses AI to Expand AEGIS-128L Cryptanalysis Frontiers" },
+        description: { zh: "AI 辅助分析将可观测密钥流区分器从 2 轮推进到 4 轮，所需数据从 2 的 128 次方降至 2 的 16 次方，并以更少数据复现内部状态结果。", en: "AI-assisted analysis pushed observable keystream distinguishers from two to four rounds, cut data needs from two to the power of 128 down to two to the power of 16, and reproduced internal-state results with far less data." },
+      },
+      {
+        title: { zh: "Fireworks AI 扩展专业智能指数", en: "Fireworks AI Expands Its Specialized Intelligence Index" },
+        description: { zh: "该指数新增 45 家伙伴与 68 项基准，现覆盖 87 家伙伴、20 个领域和 134 项评测，聚焦开源模型在真实工作中的表现。", en: "The index added 45 partners and 68 benchmarks and now covers 87 partners, 20 domains and 134 evaluations of open models on real-world work." },
+      },
+      {
+        title: { zh: "苹果发布 FastFrames 自回归视频扩散模型", en: "Apple Releases FastFrames Autoregressive Video Diffusion Models" },
+        description: { zh: "FastFrames 在不牺牲质量的前提下实现交互级延迟，研究发现 VAE 解码与 KV 缓存更新等环节占端到端延迟一半以上。", en: "FastFrames reaches interactive latency without sacrificing quality, after researchers found VAE decoding and KV cache updates account for more than half of end-to-end latency." },
+      },
+      {
+        title: { zh: "Factory 开源后量子密码迁移技能", en: "Factory Open-Sources a Post-Quantum Migration Skill" },
+        description: { zh: "migrate-post-quantum 技能可指导智能体盘点 RSA、椭圆曲线与 Diffie-Hellman 的使用位置，按紧迫度排序并提交修复代码。", en: "The migrate-post-quantum skill guides agents to inventory RSA, elliptic-curve and Diffie-Hellman usage, rank items by urgency and submit fix pull requests." },
+      },
+      {
+        title: { zh: "Grok Bot 工程负责人分享仓库智能体审计提示词", en: "Grok Bot Engineering Lead Shares Agent Repository Audit Prompts" },
+        description: { zh: "快讯：Grok Bot 工程负责人 Lauren Tan 分享用于仓库智能体文本审计的提示词经验。", en: "Brief: Grok Bot engineering lead Lauren Tan shared prompt practices for auditing text in repository agents." },
+      },
+      {
+        title: { zh: "Google Labs 推出游戏创作画布 Pillowfort", en: "Google Labs Launches Game-Making Canvas Pillowfort" },
+        description: { zh: "快讯：Google Labs 推出实验性游戏创作画布 Pillowfort，支持在画布上尝试游戏创作。", en: "Brief: Google Labs introduced Pillowfort, an experimental canvas for creating games." },
+      },
+      {
+        title: { zh: "Ai2 发布开源视觉语言模型 Molmo 3", en: "Ai2 Releases Open-Source Vision-Language Model Molmo 3" },
+        description: { zh: "快讯：Ai2 发布开源视觉语言模型 Molmo 3，新增 3D 理解与空间定位能力。", en: "Brief: Ai2 released Molmo 3, an open-source vision-language model with 3D understanding and spatial grounding." },
+      },
+      {
+        title: { zh: "MiniMax M4 上线 OpenRouter 并支持视频输入", en: "MiniMax M4 Arrives on OpenRouter With Video Input" },
+        description: { zh: "快讯：MiniMax M4 已上线 OpenRouter，并新增视频输入支持。", en: "Brief: MiniMax M4 is now available on OpenRouter with support for video input." },
+      },
+      {
+        title: { zh: "Anthropic 发布美国中期选举期间 Claude 使用回顾", en: "Anthropic Reviews Claude Use During US Midterm Elections" },
+        description: { zh: "快讯：Anthropic 发布 2026 年美国中期选举期间 Claude 使用情况的回顾报告。", en: "Brief: Anthropic published a review of Claude usage during the 2026 United States midterm elections." },
+      },
+      {
+        title: { zh: "Linear 推出 Documents 文档功能", en: "Linear Launches Documents Feature" },
+        description: { zh: "快讯：Linear 上线 Documents 文档功能，扩展产品协作能力。", en: "Brief: Linear rolled out its Documents feature to expand team collaboration." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-04-hot",
+    date: "2026-12-04",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-04",
+      en: "🔥 Hot Topics · Dec 4, 2026",
+    },
+    summary: {
+      zh: "今日百度热搜聚焦外交、科技与民生：金正恩结束访华，DeepSeek 开源昇腾推理代码，AI 引发后量子密码迁移担忧；宝来停产、南方气温骤变、张展硕破世界纪录，华为 Mate X8 开售、黄仁勋出席参议院听证会，以及比特币因量子安全传闻大跌等话题热度居前。",
+      en: "Today's Baidu top searches cover diplomacy, technology and daily life: Kim Jong Un ended his China visit, DeepSeek open-sourced Ascend inference code and AI raised post-quantum migration concerns; the Bora went out of production, southern China faces a sharp temperature drop, Zhang Zhanshuo set a world record, Huawei's Mate X8 went on sale, Jensen Huang testified in the Senate and bitcoin slid on quantum-security rumors.",
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "金正恩结束访华 挥手作别", en: "Kim Jong Un Concludes Visit to China With a Wave" },
+        description: { zh: "金正恩结束访华行程，离开时挥手致意、面带笑容，相关画面引发关注。", en: "Kim Jong Un wrapped up his visit to China, waving goodbye with a smile as footage of his departure drew attention." },
+      },
+      {
+        title: { zh: "DeepSeek 联手华为昇腾", en: "DeepSeek Teams Up With Huawei Ascend" },
+        description: { zh: "DeepSeek 开源昇腾平台生产级推理代码，通过软硬件协同优化提升国产平台的大模型推理能力，回应芯片断供导致国内 AI 停滞的说法。", en: "DeepSeek open-sourced production-grade inference code for the Ascend platform, using hardware-software co-optimization to boost large-model inference and counter claims that chip restrictions would stall Chinese AI." },
+      },
+      {
+        title: { zh: "中央八项规定重塑作风", en: "Eight-Point Rules Reshape Party Conduct" },
+        description: { zh: "中央纪委国家监委推出专题短片，回顾八项规定出台十四年来以作风建设推动全面从严治党的变化。", en: "A special video from anti-graft authorities reviews fourteen years of the eight-point rules and their role in tightening party discipline through conduct reform." },
+      },
+      {
+        title: { zh: "国产宝来停产停售", en: "FAW-Volkswagen Bora Ends Production and Sales" },
+        description: { zh: "国产 25 年、累计销量超 370 万辆的一汽大众宝来停产停售，今年前十个月销量同比下滑近六成。", en: "The FAW-Volkswagen Bora, sold in China for 25 years with over 3.7 million units, has ended production and sales after sales fell nearly 60 percent in the first ten months of this year." },
+      },
+      {
+        title: { zh: "南方多地冷暖大逆转", en: "Sharp Warm-to-Cold Shift Sweeps Southern China" },
+        description: { zh: "湖南、江西等地周末最高温将超 30 摄氏度，下周冷空气南下，长沙两天内最高温骤降超 20 摄氏度。", en: "Weekend highs above 30 degrees Celsius are forecast in Hunan and Jiangxi, followed by a cold front that could drop Changsha's high by more than 20 degrees in two days." },
+      },
+      {
+        title: { zh: "张展硕破短池世锦赛世界纪录", en: "Zhang Zhanshuo Breaks World Record at Short Course Worlds" },
+        description: { zh: "北京短池游泳世锦赛男子 400 米自由泳决赛，中国选手张展硕最后 50 米冲刺夺冠，打破保持 14 年的世界纪录。", en: "China's Zhang Zhanshuo won the men's 400-meter freestyle at the short course world championships in Beijing with a blistering final 50 meters, breaking a 14-year world record." },
+      },
+      {
+        title: { zh: "AI 引爆千年虫 2.0 担忧", en: "AI Sparks Y2K 2.0 Security Concern" },
+        description: { zh: "AI 在密码学领域的潜在能力引发预警，多家科技企业呼吁加快迁移后量子密码标准，相关系统升级或需 10 至 20 年。", en: "AI's potential in cryptography has prompted warnings and calls from major tech firms to accelerate migration to post-quantum standards, a process that may take 10 to 20 years." },
+      },
+      {
+        title: { zh: "沈晓明涉嫌严重违纪违法被查", en: "Shen Xiaoming Under Investigation" },
+        description: { zh: "全国人大社会建设委员会副主任委员沈晓明涉嫌严重违纪违法，正接受中央纪委国家监委审查调查。", en: "Shen Xiaoming, a vice chair of the National People's Congress social development committee, is under investigation for serious disciplinary and legal violations." },
+      },
+      {
+        title: { zh: "人形机器兵首次公开亮相航展", en: "Humanoid Combat Robots to Debut at Airshow" },
+        description: { zh: "国产人形机器兵可匍匐前进、放置爆破筒并与机器狼协同，承担开门、剪线和排爆等任务，支持体感遥控操作。", en: "Domestic humanoid combat robots can crawl, place demolition charges and team up with robot wolves on tasks such as opening doors, cutting wires and defusing bombs, with gesture-based remote control." },
+      },
+      {
+        title: { zh: "金正恩为何去了天津", en: "Why Kim Jong Un Visited Tianjin" },
+        description: { zh: "金正恩 12 月 2 日至 3 日访问天津，参观规划展览馆与天津港，称中国发展为朝方提供学习典范。", en: "Kim Jong Un visited Tianjin on December 2 and 3, touring the planning exhibition hall and the port, and said China's development offers a model for North Korea." },
+      },
+      {
+        title: { zh: "华为 Mate X8 折叠屏手机开售", en: "Huawei Mate X8 Foldable Goes on Sale" },
+        description: { zh: "Mate X8 售价 12999 元起，展开厚度约 4.2 毫米，搭载麒麟 9050 Pro 芯片与四摄系统，典藏版将于 12 月 20 日开售。", en: "The Mate X8 starts at 12,999 yuan, is about 4.2 millimeters thick when unfolded and packs a Kirin 9050 Pro chip and quad cameras, with a collector edition due December 20." },
+      },
+      {
+        title: { zh: "中戏演员自曝日薪降至 600 元", en: "Actor Says Daily Pay Has Fallen to 600 Yuan" },
+        description: { zh: "中央戏剧学院毕业生王大卫称受短剧与 AI 剧冲击，重要角色片酬从几千元降至 600 元一天。", en: "Central Academy of Drama graduate Wang Dawei says short dramas and AI-produced shows have cut his pay for major roles from thousands of yuan to 600 yuan a day." },
+      },
+      {
+        title: { zh: "黄仁勋出席美国参议院听证会", en: "Jensen Huang Testifies Before US Senate" },
+        description: { zh: "英伟达 CEO 就 AI 优势与芯片出口管制接受质询，重申未向可能转售中国的客户出售受限芯片。", en: "The Nvidia CEO faced questions on AI dominance and chip export controls, reiterating that restricted chips were not sold to customers believed to divert them to China." },
+      },
+      {
+        title: { zh: "槟榔行业收购暂停引发调整", en: "Areca Nut Industry Faces Buying Freeze" },
+        description: { zh: "多家企业因政策不确定性暂停收购槟榔原果，海南收购价两天内从每斤 30 多元跌至 20 元以下。", en: "Several firms halted raw areca nut purchases amid policy uncertainty, and prices in Hainan fell from over 30 yuan per jin to under 20 yuan in two days." },
+      },
+      {
+        title: { zh: "多家银行大额存单上新", en: "Banks Roll Out New Large-Deposit Certificates" },
+        description: { zh: "北京银行、宁波银行等陆续开售大额存单，三年期产品成热点，新规明年 3 月施行后认购起点金额将下调一半。", en: "Banks including Bank of Beijing and Bank of Ningbo launched new certificates, with three-year terms most popular; new rules taking effect in March will halve minimum subscription amounts." },
+      },
+      {
+        title: { zh: "航展重磅机型开展适应性训练", en: "Airshow Aircraft Continue Adaptation Training" },
+        description: { zh: "参加第十六届中国国际航空航天博览会的重磅机型继续开展适应性训练，为正式亮相做准备。", en: "Major aircraft taking part in the 16th China International Aviation and Aerospace Exhibition continued adaptation training ahead of their public debut." },
+      },
+      {
+        title: { zh: "Anthropic 论文引发币圈量子安全恐慌", en: "Anthropic Papers Spark Crypto Quantum-Security Fears" },
+        description: { zh: "Anthropic 四篇论文引发加密货币市场量子安全担忧，NSA 敦促加快抗量子迁移，比特币一度跌至约 5.07 万美元。", en: "Four Anthropic papers sparked quantum-security fears in crypto markets, with the NSA urging faster post-quantum migration and bitcoin briefly falling to about 50,700 dollars." },
+      },
+      {
+        title: { zh: "18 万个账户爆仓 比特币大跌", en: "180,000 Accounts Liquidated as Bitcoin Plunges" },
+        description: { zh: "比特币单日大跌超 13%，逾 18 万个账户爆仓，沉睡地址被激活与 AI 破解密码传闻加剧市场恐慌。", en: "Bitcoin dropped more than 13 percent in a day, liquidating over 180,000 accounts, as a dormant wallet awakening and AI code-cracking rumors stoked panic." },
+      },
+    ],
+  },
+  {
     id: "2026-12-03-love-my-hometown-game",
     date: "2026-12-03",
     title: {
