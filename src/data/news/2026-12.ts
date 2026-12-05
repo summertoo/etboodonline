@@ -2,6 +2,200 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-05",
+    date: "2026-12-05",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-05",
+      en: "🤖 AI HOT Daily · Dec 5, 2026",
+    },
+    summary: {
+      zh: "今日 AI 日报共 22 条：千问 Qwen4-35B-A3B 登陆 Hugging Face，MiniMax M4 实测与评测成绩亮眼，Unsloth 推出低内存量化；黄仁勋出席参议院听证、OpenAI 营收低于预期并调整 IPO 考核指标；OpenRouter 发布编码智能体排名与记忆方案实测，腾讯混元开放 Hy4 权重，另有 Chronos-3、Crash Dynamics、Gemini API 更新等快讯。",
+      en: "Today's AI digest has 22 stories: Qwen4-35B-A3B landed on Hugging Face, MiniMax M4 drew strong hands-on and benchmark results, and Unsloth shipped low-memory quants; Jensen Huang testified in the Senate while OpenAI's revenue fell short of forecasts and shifted its IPO metric; OpenRouter published coding-agent rankings and memory tests, Tencent Hunyuan opened Hy4 weights, plus briefs on Chronos-3, Crash Dynamics and Gemini API updates.",
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "千问 Qwen4-35B-A3B 登陆 Hugging Face", en: "Qwen4-35B-A3B Lands on Hugging Face" },
+        description: { zh: "阿里千问发布 Qwen4-35B-A3B，原生多模态 MoE 架构，约 350 亿主参数、每 token 激活约 38 亿，支持文本、图像、视频输入与百万 token 上下文，采用 Apache-2.0 许可。", en: "Alibaba's Qwen team released Qwen4-35B-A3B, a native multimodal MoE model with about 35 billion main parameters and 3.8 billion active per token. It supports text, image and video inputs, a one-million-token context and an Apache-2.0 license." },
+      },
+      {
+        title: { zh: "实测 MiniMax M4：2.74 万亿参数模型在算力约束下的表现", en: "MiniMax M4 Tested: 2.74-Trillion-Parameter Model Under Compute Constraints" },
+        description: { zh: "MiniMax 旗舰模型 M4 总参数 2.74 万亿、激活参数 660 亿、上下文 100 万 token，技术报告披露用华为昇腾 950DT 实现单芯片每秒 1589 token 吞吐，并将开源。", en: "MiniMax's flagship M4 has 2.74 trillion total parameters, 66 billion active parameters and a one-million-token context. Its technical report describes 1,589 tokens per second per chip on Huawei Ascend 950DT hardware, and the model will be open-sourced." },
+      },
+      {
+        title: { zh: "Artificial Analysis 评测 MiniMax M4：得分 47 追平 Kimi K3.1 Pro", en: "Artificial Analysis Rates MiniMax M4 at 47, Tying Kimi K3.1 Pro" },
+        description: { zh: "评测显示 MiniMax M4 在智能指数得 47 分，较 M3 的 19 分提升 28 分，追平 Kimi K3.1 Pro，为两家中国实验室模型中的最高分，成本不到对手一半。", en: "Artificial Analysis scored MiniMax M4 at 47 on its Intelligence Index, up 28 points from M3's 19 and tying Kimi K3.1 Pro for the highest score among the two Chinese labs, at less than half the cost." },
+      },
+      {
+        title: { zh: "Unsloth 发布 Qwen4-35B-A3B 动态 GGUF 量化", en: "Unsloth Releases Dynamic GGUF Quants of Qwen4-35B-A3B" },
+        description: { zh: "Qwen4-35B-A3B 可通过 Unsloth Dynamic GGUF 在 18GB 内存上本地运行，并支持 MLX 量化与桌面端自动卸载，量化档位从 9.3GB 到 38.8GB 不等。", en: "Qwen4-35B-A3B can run locally on 18GB of memory via Unsloth Dynamic GGUF, with MLX quants and automatic offloading on Unsloth Desktop. Quant sizes range from 9.3GB to 38.8GB." },
+      },
+      {
+        title: { zh: "Comfy Agent 登陆 ComfyUI Desktop 本地版", en: "Comfy Agent Comes to Local ComfyUI Desktop" },
+        description: { zh: "Comfy Agent 现已在本地 ComfyUI Desktop 上线，与云端版本使用同一智能体，可基于本地 GPU、模型和自定义节点构建并运行工作流。", en: "Comfy Agent is now available on local ComfyUI Desktop, using the same agent as the cloud version to build and run workflows on local GPUs, models and custom nodes." },
+      },
+      {
+        title: { zh: "黄仁勋参议院听证会遭两党质询", en: "Jensen Huang Faces Bipartisan Questioning in the Senate" },
+        description: { zh: "英伟达 CEO 黄仁勋在参议院银行委员会接受约三小时质询，承认芯片走私存在但否认知情出售，并首次确认与前 Megaspeed CEO 的关系。", en: "Nvidia CEO Jensen Huang faced about three hours of questioning before the Senate Banking Committee, acknowledging chip smuggling while denying knowing sales, and confirming for the first time his relationship with a former Megaspeed CEO." },
+      },
+      {
+        title: { zh: "报道：OpenAI 年化收入 500 亿美元，低于内部预测", en: "Report: OpenAI Annualized Revenue at 50 Billion Dollars, Below Forecast" },
+        description: { zh: "据《华尔街日报》，OpenAI 截至 11 月底的年化收入为 500 亿美元，与两个月前基本持平，比内部季度预测低近 20%，主因 GPT-6.2 反响平淡。", en: "According to the Wall Street Journal, OpenAI's annualized revenue reached 50 billion dollars by late November, flat from two months earlier and nearly 20 percent below its internal quarterly forecast, mainly due to a lukewarm response to GPT-6.2." },
+      },
+      {
+        title: { zh: "OpenAI 总裁备忘录：IPO 前以营收增长为核心指标", en: "OpenAI President's Memo: Revenue Growth Becomes Key Metric Ahead of IPO" },
+        description: { zh: "OpenAI 总裁布罗克曼向员工发送备忘录，称 IPO 前将不再以用户数量为核心指标，转而以时间折现收入作为北极星考核指标。", en: "OpenAI President Greg Brockman told employees in a memo that before an IPO the company will no longer prioritize user counts, instead using time-discounted revenue as its north-star metric." },
+      },
+      {
+        title: { zh: "SemiAnalysis 分析美中芯片与 AI 政策升级", en: "SemiAnalysis on Escalating US-China Chip and AI Policy" },
+        description: { zh: "分析指出中美贸易统计存在巨大缺口，中国自马来西亚、印尼等地进口的服务器均价高达 35 万至 45 万美元，显示 AI 芯片经中间地区流入规模可观。", en: "The analysis points to a large gap in US-China trade statistics, with servers imported into China from Malaysia and Indonesia priced at 350,000 to 450,000 dollars each, suggesting substantial AI chip flows through intermediary regions." },
+      },
+      {
+        title: { zh: "OpenRouter 按真实用量排名编码智能体：Claude Code 居首", en: "OpenRouter Ranks Coding Agents by Real Usage: Claude Code Tops" },
+        description: { zh: "OpenRouter 依据 10 月 4 日至 11 月 2 日的 token 用量排名编码智能体，Claude Code 以 44.69 万亿 token 居专用智能体首位，Hermes Agent 总量最多。", en: "OpenRouter ranked coding agents by token usage from October 4 to November 2. Claude Code led dedicated agents with 44.69 trillion tokens, while Hermes Agent had the highest overall total." },
+      },
+      {
+        title: { zh: "腾讯混元开放 Hy4 数学模型权重并开源 HyProver", en: "Tencent Hunyuan Opens Hy4 Math Model Weights and HyProver" },
+        description: { zh: "腾讯混元开放 Hy4 权重，公开 HYM140 评测中 52 道解出题目的思维链轨迹，并开源多智能体证明系统 HyProver；GPT-6.1 Sol 以 59.3% 通过率领先。", en: "Tencent Hunyuan released Hy4 weights, published chain-of-thought traces for 52 solved problems in the HYM140 benchmark and open-sourced the multi-agent prover HyProver. GPT-6.1 Sol led with a 59.3 percent pass rate." },
+      },
+      {
+        title: { zh: "OpenRouter 实测四种智能体跨会话记忆设计", en: "OpenRouter Tests Four Agent Cross-Session Memory Designs" },
+        description: { zh: "OpenRouter 用 12 个合成会话与三款模型对比全量历史、摘要笔记、检索及笔记加检索四种记忆方案，摘要笔记以不到 1% 的 token 追平全量历史。", en: "OpenRouter compared full history, summary notes, retrieval and notes-plus-retrieval across 12 synthetic sessions and three models, finding summary notes matched full history using less than one percent of the tokens." },
+      },
+      {
+        title: { zh: "Anthropic 首席科学家回应前沿限速提案", en: "Anthropic Chief Scientist Responds to Frontier Pacing Proposal" },
+        description: { zh: "快讯：Anthropic 首席科学家回应 OpenAI 的前沿限速提案，公开预训练损失曲线，并指出常用损失指标存在三个缺陷。", en: "Brief: Anthropic's chief scientist responded to OpenAI's frontier pacing proposal, publishing pretraining loss curves and pointing out three flaws in common loss metrics." },
+      },
+      {
+        title: { zh: "Amazon 发布 Chronos-3 时间序列预测模型", en: "Amazon Releases Chronos-3 for Time-Series Forecasting" },
+        description: { zh: "快讯：Amazon 发布 Chronos-3，支持用自然语言引导时间序列预测。", en: "Brief: Amazon released Chronos-3, which supports steering time-series forecasts with natural language." },
+      },
+      {
+        title: { zh: "Mistral 发布物理基础模型 Crash Dynamics", en: "Mistral Releases Physics Foundation Model Crash Dynamics" },
+        description: { zh: "快讯：Mistral 发布物理基础模型 Crash Dynamics，可在秒级预测整车正面碰撞变形。", en: "Brief: Mistral released Crash Dynamics, a physics foundation model that predicts full-vehicle frontal crash deformation within seconds." },
+      },
+      {
+        title: { zh: "OpenAI 与加州政府合作提供 ChatGPT Enterprise", en: "OpenAI Partners With California Government on ChatGPT Enterprise" },
+        description: { zh: "快讯：OpenAI 与加州政府达成合作，为州和地方政府员工提供 ChatGPT Enterprise。", en: "Brief: OpenAI reached an agreement with the California government to provide ChatGPT Enterprise to state and local government employees." },
+      },
+      {
+        title: { zh: "微软称 Copilot Fusion 登顶编码智能体指数", en: "Microsoft Says Copilot Fusion Tops Coding Agent Index" },
+        description: { zh: "快讯：纳德拉宣布 Copilot Fusion 登顶 Artificial Analysis 编码智能体指数。", en: "Brief: Satya Nadella announced that Copilot Fusion has topped the Artificial Analysis coding agent index." },
+      },
+      {
+        title: { zh: "伯克利发布 FantasticML 智能体研究基准", en: "Berkeley Releases FantasticML Agent Research Benchmark" },
+        description: { zh: "快讯：加州大学伯克利分校团队发布 FantasticML 基准，用专家验证的 48 项任务评测智能体的机器学习研究能力。", en: "Brief: A UC Berkeley team released FantasticML, a benchmark using 48 expert-verified tasks to evaluate agents' machine learning research abilities." },
+      },
+      {
+        title: { zh: "Gemini API 推出会话中途指令与工具更新预览", en: "Gemini API Preview Adds Mid-Conversation Instruction and Tool Updates" },
+        description: { zh: "快讯：Gemini API 推出预览版功能，支持在会话中途更新系统指令与工具。", en: "Brief: Gemini API launched a preview feature that allows updating system instructions and tools mid-conversation." },
+      },
+      {
+        title: { zh: "Claude Code 大幅削减多服务器 MCP 定义开销", en: "Claude Code Cuts Multi-Server MCP Definition Overhead" },
+        description: { zh: "快讯：Claude Code 借助 tool_search_tool_bm25，将多服务器 MCP 定义的开销削减 85% 以上。", en: "Brief: Claude Code used tool_search_tool_bm25 to cut multi-server MCP definition overhead by more than 85 percent." },
+      },
+      {
+        title: { zh: "Qwen4-35B-A3B 支持 SGLang 本地运行", en: "Qwen4-35B-A3B Runs Locally via SGLang at 512 tok/s" },
+        description: { zh: "快讯：Qwen4-35B-A3B 支持通过 SGLang 本地运行，在 RTX 5090 上解码速度达 512.1 token 每秒。", en: "Brief: Qwen4-35B-A3B now runs locally through SGLang, reaching 512.1 tokens per second in decoding on an RTX 5090." },
+      },
+      {
+        title: { zh: "Anthropic 员工讲解 Claude Code prompt hook 用法", en: "Anthropic Engineer Explains Claude Code Prompt Hooks" },
+        description: { zh: "快讯：Anthropic 员工讲解 Claude Code 中 prompt hook 的配置方法与使用场景。", en: "Brief: An Anthropic engineer explained how to configure and use prompt hooks in Claude Code." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-05-hot",
+    date: "2026-12-05",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-05",
+      en: "🔥 Hot Topics · Dec 5, 2026",
+    },
+    summary: {
+      zh: "今日百度热搜聚焦航展军事与民生突发：歼-35A 隐身亮相、海军舰艇抵达珠海，福建隧道火灾致 26 人死亡；华人厨师纽约遇袭身亡、颜宁论文争议、小林制药保健品后遗症与购物小票致癌谣言被辟；AI 交易重创致英伟达暴跌、特斯拉 FSD 推送、蔡天凤案宣判等话题热度居前。",
+      en: "Today's Baidu top searches center on the airshow, military affairs and breaking news: the J-35A's stealth debut and naval ships arriving in Zhuhai, a Fujian tunnel fire that killed 26; a Chinese chef's fatal attack in New York, the Yan Ning paper dispute, lasting harm from Kobayashi supplements and a debunked receipt-cancer myth; the AI trade rout hitting Nvidia, Tesla's FSD rollout and the verdict in the Tin Fung Choi case.",
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "歼-35A 当众隐身消失", en: "J-35A Stealth Fighter Vanishes on Camera" },
+        description: { zh: "在第 16 届中国航展预热飞行展示中，歼-35A 完成机动动作后迅速隐入云层，直观展示全方位隐身性能。", en: "During a pre-show flight display at the 16th China International Aviation and Aerospace Exhibition, the J-35A disappeared into clouds after a maneuver, demonstrating its all-aspect stealth." },
+      },
+      {
+        title: { zh: "福建隧道火灾已致 26 人死亡", en: "Fujian Tunnel Fire Leaves 26 Dead" },
+        description: { zh: "宁德市吉坑隧道 12 月 4 日晚发生火情，一辆货车着火引发浓烟，事故造成 26 人死亡，搜救工作已结束。", en: "A fire broke out late December 4 in the Jikeng tunnel in Ningde, Fujian, after a truck caught fire and filled the tunnel with smoke, killing 26 people. Rescue efforts have ended." },
+      },
+      {
+        title: { zh: "华人厨师纽约地铁遭殴打身亡", en: "Chinese Chef Dies After Subway Beating in New York" },
+        description: { zh: "纽约布鲁克林一名华人厨师遭两名少年殴打踩踏后宣告身亡，检方拟将 17 岁主嫌控罪升级为二级谋杀。", en: "A Chinese chef in Brooklyn, New York, died after being beaten and stomped by two teenagers; prosecutors plan to upgrade the 17-year-old suspect's charge to second-degree murder." },
+      },
+      {
+        title: { zh: "高圆圆分享天津徒步", en: "Actress Gao Yuanyuan Shares Tianjin Hike" },
+        description: { zh: "演员高圆圆更新社交媒体，晒出与友人在天津狐狸峪徒步四小时的照片，并配文表达周末出游的愉悦。", en: "Actress Gao Yuanyuan posted on social media about a four-hour hike with friends at Huliyu in Tianjin, sharing her enjoyment of the weekend trip." },
+      },
+      {
+        title: { zh: "海军三型主战舰艇抵达珠海", en: "Three Types of Naval Main Battle Ships Arrive in Zhuhai" },
+        description: { zh: "参加中国航展的海军舰艇陆续抵达珠海，多型主战舰艇将开展展示与舰艇开放活动。", en: "Naval vessels taking part in the China airshow have arrived in Zhuhai, with several main battle ship types set for displays and public open days." },
+      },
+      {
+        title: { zh: "颜宁回应团队论文遭质疑", en: "Yan Ning Responds to Challenges Against Her Team's Paper" },
+        description: { zh: "颜宁回应其团队发表于《自然》的论文被指数据雷同与修改痕迹的质疑，称部分质疑并不成立。", en: "Yan Ning responded to questions about data similarities and alterations in her team's Nature paper, saying some of the challenges are unfounded." },
+      },
+      {
+        title: { zh: "小林制药红曲保健品健康损害持续", en: "Ongoing Harm From Kobayashi Red Yeast Supplements" },
+        description: { zh: "日本研究显示，服用小林制药红曲保健品致肾损伤者中仅约三成在初诊一年半后肾功能基本恢复。", en: "Japanese research shows only about 30 percent of patients with kidney damage from Kobayashi red yeast rice supplements had recovered kidney function a year and a half after diagnosis." },
+      },
+      {
+        title: { zh: "专家辟谣购物小票致癌说", en: "Experts Debunk Cancer Claims About Receipts" },
+        description: { zh: "专家表示网传购物小票含双酚 A 致癌实为误解，日常接触远达不到有害剂量，热敏纸涂层具有封闭性。", en: "Experts say claims that BPA in store receipts causes cancer are a misunderstanding, as everyday contact is far below harmful doses and thermal paper coatings are sealed." },
+      },
+      {
+        title: { zh: "南京零元面馆闭店引关注", en: "Nanjing Free-Noodle Restaurant Closes" },
+        description: { zh: "记者走访发现南京零元面馆殷巷店已闭店，周边商铺也挂锁停业，店主避谈闭店原因。", en: "Reporters found the Yinxiang branch of Nanjing's free-noodle restaurant closed, with neighboring shops also shuttered and owners avoiding discussion of the reasons." },
+      },
+      {
+        title: { zh: "李小龙女儿回顺德祭父", en: "Bruce Lee's Daughter Visits Ancestral Hometown" },
+        description: { zh: "李香凝回到祖籍地佛山顺德，在父亲铜像前献花，并参观李小龙祖居、宗祠与乐园。", en: "Shannon Lee returned to her family's ancestral home in Shunde, Foshan, laying flowers before her father's statue and visiting the Lee family ancestral hall and theme park." },
+      },
+      {
+        title: { zh: "宠物试穿婴儿服后退货引争议", en: "Pet Trying on Baby Clothes Before Returns Sparks Debate" },
+        description: { zh: "网友发帖教授将婴儿服给宠物试穿后退货的做法引发热议，评论指出此举可能残留细菌、损害他人权益。", en: "Online posts teaching people to try baby clothes on pets before returning them sparked debate, with comments noting bacteria risks and harm to other shoppers' rights." },
+      },
+      {
+        title: { zh: "三孩同天生日 弟弟患白血病", en: "Three Siblings Share a Birthday as Youngest Son Battles Leukemia" },
+        description: { zh: "河南张女士三个孩子同在一天生日，龙凤胎中的男孩如今确诊白血病，家庭处境引发关注。", en: "A Henan mother's three children share the same birthday, but the boy from her twin pair has been diagnosed with leukemia, drawing attention to the family's situation." },
+      },
+      {
+        title: { zh: "已有车主收到特斯拉 FSD 推送", en: "Some Owners Receive Tesla FSD Update" },
+        description: { zh: "部分特斯拉车主已收到 FSD 完全自动驾驶能力推送，相关功能落地进展引发关注。", en: "Some Tesla owners have received the FSD full self-driving update, drawing attention to the rollout of the feature." },
+      },
+      {
+        title: { zh: "AI 交易遭重创 英伟达甲骨文暴跌", en: "AI Trade Hammered as Nvidia and Oracle Plunge" },
+        description: { zh: "受美国 11 月非农数据远不及预期及 AI 股压力加剧影响，美股三大股指下挫，英伟达与甲骨文股价大跌。", en: "US stock indices fell as November nonfarm payrolls came in far below expectations and pressure on AI stocks mounted, with Nvidia and Oracle plunging." },
+      },
+      {
+        title: { zh: "雷神扮演者参加活动时遇袭", en: "Thor Actor Attacked at an Event" },
+        description: { zh: "澳大利亚演员克里斯·海姆斯沃斯 12 月 4 日在一场活动上遭遇一名男子袭击。", en: "Australian actor Chris Hemsworth, known for playing Thor, was attacked by a man at an event on December 4." },
+      },
+      {
+        title: { zh: "特朗普回应美军 F-16 坠毁", en: "Trump Responds to US F-16 Crash" },
+        description: { zh: "美军一架 F-16 战机在霍尔木兹海峡附近坠毁，飞行员被美国无人艇救起，特朗普对此作出回应。", en: "A US F-16 fighter jet crashed near the Strait of Hormuz and its pilot was rescued by a US unmanned vessel, with President Trump responding to the incident." },
+      },
+      {
+        title: { zh: "霍启山与娜然婚礼邀请函公开", en: "Wedding Invitation for Ian Fok and Natasha Revealed" },
+        description: { zh: "港媒发布霍启山与娜然的婚礼媒体邀请函，两人定于 12 月 12 日在香港君悦酒店举行私人婚宴。", en: "Hong Kong media published the media invitation for Ian Fok and Natasha's wedding, set for December 12 at the Grand Hyatt in Hong Kong, China." },
+      },
+      {
+        title: { zh: "蔡天凤案凶器曝光", en: "Weapons in the Tin Fung Choi Murder Case Revealed" },
+        description: { zh: "中国香港高等法院裁定蔡天凤前夫一家三人谋杀罪成、均判终身监禁，警方随后将包括大铁锤在内的证物运离法院。", en: "The High Court of Hong Kong, China convicted three members of the family of Tin Fung Choi's ex-husband of murder and sentenced them to life imprisonment; police later removed evidence including a large hammer." },
+      },
+      {
+        title: { zh: "吴彦祖自曝患冒充者综合征", en: "Daniel Wu Opens Up About Impostor Syndrome" },
+        description: { zh: "演员吴彦祖在采访中自曝曾患冒充者综合征，坦言面对成就时的自我怀疑。", en: "Actor Daniel Wu revealed in an interview that he has experienced impostor syndrome, describing feelings of self-doubt despite his achievements." },
+      },
+    ],
+  },
+  {
     id: "2026-12-04",
     date: "2026-12-04",
     title: {
