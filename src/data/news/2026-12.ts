@@ -2,6 +2,196 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-06",
+    date: "2026-12-06",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-06",
+      en: "🤖 AI HOT Daily · Dec 6, 2026",
+    },
+    summary: {
+      zh: "今日 AI 日报共 21 条：Anthropic 与 OpenAI 就模型测试中发现密码学弱点发表联合声明，Replit 全面启用后量子加密，英伟达披露内控缺陷；OpenAI 与 Google 更新企业工作流、对齐衡量与多款产品；另有智能体记忆、Claude 无人机实验等观点文章。",
+      en: "Today's AI digest has 21 stories: Anthropic and OpenAI issued a joint statement on cryptography weaknesses found in testing, Replit switched to post-quantum encryption and Nvidia disclosed internal control weaknesses; OpenAI and Google updated enterprise workflows, alignment measurement and several products, alongside opinion pieces on agent memory and a Claude drone experiment.",
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "Sierra 用 Codex 两天完成三个月的工作", en: "Sierra Completes Three Months of Work in Two Days with Codex" },
+        description: { zh: "OpenAI 客户案例：Sierra 借助 Codex 快速构建内部 AI 平台，帮助员工查找信息、准备会议和交付代码，显著压缩开发周期。", en: "OpenAI customer story: Sierra used Codex to quickly build an internal AI platform that helps employees find answers, prepare for meetings and ship code, sharply shortening development cycles." },
+      },
+      {
+        title: { zh: "Momentic 推出随产品变化自适应的软件测试", en: "Momentic Builds Software Tests That Adapt as Products Change" },
+        description: { zh: "Momentic 的智能体基于 GPT-6.2 Sol 与 GPT-6 Luna 自动测试工作流、排查故障，让工程师把精力放在功能开发上。", en: "Momentic's agents, powered by GPT-6.2 Sol and GPT-6 Luna, automatically test workflows and diagnose failures so engineers can focus on building features." },
+      },
+      {
+        title: { zh: "Googlebook 十二月更新：多任务与游戏更轻松", en: "Googlebook December Update Eases Multitasking and Gaming" },
+        description: { zh: "谷歌为 Googlebook 带来更流畅的虚拟桌面、侧边栏固定文件夹和游戏控制功能，提升多任务处理与娱乐体验。", en: "Google's December update for Googlebook adds smoother virtual desks, pinned sidebar folders and Game Controls for easier multitasking and play." },
+      },
+      {
+        title: { zh: "Ask Family Link 让家长更轻松管理儿童上网", en: "Ask Family Link Simplifies Parental Controls" },
+        description: { zh: "家长通过提问即可查看孩子的屏幕使用时间、调整管理设置，并获得针对性的家庭指导建议。", en: "Parents can simply ask to see their children's screen time, adjust settings and receive tailored guidance on family digital habits." },
+      },
+      {
+        title: { zh: "Anthropic 与 OpenAI 联合声明：模型测试中发现密码学弱点", en: "Anthropic and OpenAI Joint Statement on Cryptography Weaknesses Found in Testing" },
+        description: { zh: "两家公司在测试未发布模型时分别发现部分互联网密码学存在底层数学弱点，称不影响后量子标准，对公众暂无即时威胁。", en: "The two labs say they independently found weaknesses in some online cryptography rooted in underlying mathematics while testing unreleased models, with no impact on post-quantum standards and no immediate public threat." },
+      },
+      {
+        title: { zh: "英伟达提交延迟申报通知，披露内控缺陷", en: "Nvidia Files Late Filing Notice, Discloses Internal Control Weakness" },
+        description: { zh: "英伟达未能按期提交季报，申请五天宽限期，同时披露正在调查高管关系与出口管制合规，并承认财报内控存在重大缺陷。", en: "Nvidia missed its quarterly filing deadline and requested a five-day grace period, disclosing probes into executive conduct and export-control compliance as well as a material weakness in financial reporting controls." },
+      },
+      {
+        title: { zh: "Replit 为全部发布应用启用后量子加密", en: "Replit Enables Post-Quantum Encryption for All Published Apps" },
+        description: { zh: "Replit CTO 回应量子破解时间可能提前的警示，称平台已为发布应用切换后量子混合密钥交换，后续将升级内部系统与安全扫描器。", en: "Replit's CTO responded to warnings that quantum attacks could arrive sooner by switching all published apps to post-quantum hybrid key exchange, with internal systems and security scanners to follow." },
+      },
+      {
+        title: { zh: "Intuit 与 OpenAI 共建 NightFalcon 保障复杂工作流", en: "Intuit and OpenAI Build NightFalcon for Complex Workflows" },
+        description: { zh: "NightFalcon 结合 Intuit 的业务背景与 OpenAI 的网络安全能力，可自动开展调查并指导补救，提升复杂流程的安全性。", en: "NightFalcon combines Intuit's business context with OpenAI's cyber capabilities to automate investigations and guide remediation across complex workflows." },
+      },
+      {
+        title: { zh: "OpenAI 与 Salesforce 扩大合作，把销售工作流带入 ChatGPT", en: "OpenAI and Salesforce Expand Partnership to Bring Sales Workflows to ChatGPT" },
+        description: { zh: "双方升级插件，把销售、营销和收入运营工作流接入 ChatGPT 与 Dots，让企业用户在对话中完成日常业务操作。", en: "The two companies upgraded their plugin to bring sales, marketing and revenue operations workflows into ChatGPT and Dots for everyday business tasks." },
+      },
+      {
+        title: { zh: "GoDaddy 将 OpenAI Daybreak 用于日常安全工作", en: "GoDaddy Brings OpenAI Daybreak into Everyday Security Work" },
+        description: { zh: "GoDaddy 使用 Daybreak 加速代码审查和漏洞分级，强化红队演练，并把安全测试嵌入产品开发流程。", en: "GoDaddy uses Daybreak to speed up code review and vulnerability triage, strengthen red teaming and embed security testing into product development." },
+      },
+      {
+        title: { zh: "Netomi 为企业解锁智能体网络", en: "Netomi Unlocks the Agentic Web for Enterprises" },
+        description: { zh: "Netomi 的智能体数字体验工作室运用 OpenAI 前沿智能，依据每位客户的探索过程动态塑造品牌数字体验。", en: "Netomi's Agentic Digital Experience Studio uses OpenAI's frontier intelligence to shape a brand's digital experience as each customer explores it." },
+      },
+      {
+        title: { zh: "美国律所 Pillsbury 重新思考法律知识获取", en: "Pillsbury Rethinks Access to Its Collective Legal Knowledge" },
+        description: { zh: "该律所首席 AI 官表示，AI 可以帮助律师调用过往工作成果，但法律判断仍需掌握在律师手中。", en: "The firm's chief AI officer says AI can help lawyers draw on prior work while keeping legal judgment firmly in their hands." },
+      },
+      {
+        title: { zh: "巴西就 YouTube 上的虚假 AI 医生内容向谷歌追责", en: "Brazil Holds Google Accountable for Fake AI Doctors on YouTube" },
+        description: { zh: "有报道称巴西就平台上的假冒 AI 医生内容向谷歌开出账单，引发对平台责任与 AI 生成内容治理的讨论。", en: "Reports say Brazil sent Google a bill over fake AI doctors on YouTube, sparking debate about platform responsibility and governance of AI-generated content." },
+      },
+      {
+        title: { zh: "Google 汇总 2026 年 11 月 AI 更新", en: "Google Recaps Its AI Announcements from November 2026" },
+        description: { zh: "谷歌官方回顾上个月在 AI 产品与研究方面的主要进展，方便读者一次补齐月度动态。", en: "Google's official recap covers last month's main AI product and research updates in one place." },
+      },
+      {
+        title: { zh: "OpenAI 研究：企业使用前沿推理模型的需求正在增长", en: "OpenAI Study: Business Demand for Frontier Reasoning Models Is Growing" },
+        description: { zh: "OpenAI 经济研究指出，企业使用前沿推理模型正在增长，且不同岗位和任务之间的使用方式差异明显。", en: "OpenAI Economic Research finds business use of frontier reasoning models is growing and varies noticeably across roles and capabilities." },
+      },
+      {
+        title: { zh: "OpenAI 解读如何衡量模型对齐", en: "OpenAI Explains How It Measures Alignment" },
+        description: { zh: "OpenAI 介绍静态评测、训练与部署监控、对抗性审计三类方法各自能揭示的问题，以及每种方法的局限。", en: "OpenAI explains what static evals, monitoring during training and deployment, and adversarial auditing can each reveal, along with their limits." },
+      },
+      {
+        title: { zh: "《全注意力 Transformer》论文再度引发讨论", en: "All-Attention Transformer Paper Draws Renewed Discussion" },
+        description: { zh: "一篇 2019 年提出的全注意力 Transformer 论文重新受到关注，社区围绕全注意力架构的取舍展开讨论。", en: "A 2019 paper on the All-Attention Transformer is drawing fresh attention, with the community debating the trade-offs of full-attention architectures." },
+      },
+      {
+        title: { zh: "Gemini 三个节假日趋势与可试提示词", en: "Three Gemini Holiday Trends and Prompts to Try" },
+        description: { zh: "谷歌从节日送礼、旅行计划到厨房改造，分享 Gemini 的使用趋势，并给出可以直接尝试的提示词。", en: "Google shares Gemini trends around holiday gifts, travel plans and kitchen upgrades, along with prompts readers can try." },
+      },
+      {
+        title: { zh: "智能体记忆的「苦涩教训」", en: "The Bitter Lesson for Agent Memory" },
+        description: { zh: "社区热议文章探讨构建智能体记忆时的经验教训，以及简单方案与复杂方案之间的取舍。", en: "A widely discussed article explores lessons learned in building agent memory and the trade-offs between simple and complex approaches." },
+      },
+      {
+        title: { zh: "我给 Claude 一架 100 美元的无人机和几条指令", en: "I Gave Claude a 100-Dollar Drone and Some Instructions" },
+        description: { zh: "作者用一架 100 美元的无人机和自然语言指令，测试 Claude 在真实任务中的执行能力。", en: "An author tested Claude's real-world execution ability using a 100-dollar drone and a few natural-language instructions." },
+      },
+      {
+        title: { zh: "观点：Anthropic 未兑现其公开理想", en: "Opinion: Anthropic Is Not Living Up to Its Ideals" },
+        description: { zh: "一篇评论文章认为 Anthropic 的实际做法与其公开宣称的理想存在差距，引发社区讨论。", en: "An opinion piece argues that Anthropic's practices fall short of its publicly stated ideals, prompting community discussion." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-06-hot",
+    date: "2026-12-06",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-06",
+      en: "🔥 Hot Topics · Dec 6, 2026",
+    },
+    summary: {
+      zh: "今日百度热搜聚焦民生与社会事件：社区“婆婆妈妈公司”走红，吉坑隧道起火事故致 26 人死亡，纽约华裔厨师遇袭身亡引发抗议；马航 MH370 重启搜寻、北京暴雪预警、霍尔木兹海峡油轮爆炸、AI 破解密码引担忧，以及斯诺克与混团世界杯等体育话题热度居前。",
+      en: "Today's Baidu top searches focus on community and social stories: a neighborhood handy company went viral, a tunnel fire killed 26, and a slain Chinese chef in New York sparked protests. The renewed MH370 search, a Beijing snowstorm warning, tanker blasts near the Strait of Hormuz, AI code-breaking worries and sports results also ranked high.",
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "“婆婆妈妈公司”火了", en: "\"Neighborhood Handy Company\" Goes Viral" },
+        description: { zh: "社区老旧缺经费，象山社区办起提供保洁维修等服务的“社区公司”，所得用于公益，解决了公共设施维修难题。", en: "Short on funds, Xiangshan Community started a neighborhood company offering cleaning and repair services, using the income for public projects and fixing facilities." },
+      },
+      {
+        title: { zh: "华裔男子被殴打致死 美国华人愤怒了", en: "Chinese American Man Beaten to Death Sparks Outrage" },
+        description: { zh: "纽约华裔厨师梁杰财遭少年殴打后伤重去世，数千名华人在纽约抗议，要求追责。", en: "A Chinese American chef in New York died after a beating by teenagers, and thousands protested in the city demanding accountability." },
+      },
+      {
+        title: { zh: "持续提升！“数”看中国经济活力", en: "China's Economic Vitality Seen in Fresh Data" },
+        description: { zh: "最新数据显示服务贸易稳步增长、新兴产业提速、物流业务量扩张，展现中国经济韧性与新动能。", en: "Fresh data shows steady growth in services trade, faster emerging industries and expanding logistics, reflecting China's economic resilience and new momentum." },
+      },
+      {
+        title: { zh: "阿勒泰鹅毛大雪竟然是地里长的", en: "Feather-Like Snow in Altay Grows on the Ground" },
+        description: { zh: "新疆阿勒泰雪面上出现羽毛状冰晶，专家解释这是水汽在积雪表面直接凝华形成的“雪面霜”，并非天降鹅毛雪。", en: "Feather-shaped crystals appeared on snow in Altay, Xinjiang; experts say they formed directly from water vapor on the snow surface, not falling from the sky." },
+      },
+      {
+        title: { zh: "1 分钟了解吉坑隧道起火事故始末", en: "Jikeng Tunnel Fire Explained in One Minute" },
+        description: { zh: "沈海高速吉坑隧道货车起火引燃货物，58 辆被困车辆中 57 辆安全撤离，事故造成 26 人死亡、10 人受伤。", en: "A truck fire in the Jikeng tunnel on the Shenzhen-Haikou Expressway trapped 58 vehicles; 57 evacuated safely, but 26 people died and 10 were injured." },
+      },
+      {
+        title: { zh: "一级演员汪洌被查", en: "Top-Grade Actor Wang Lie Under Investigation" },
+        description: { zh: "广东省舞蹈家协会主席汪洌涉嫌严重违纪违法，正接受纪检监察部门审查调查。", en: "Wang Lie, chairman of the Guangdong Dancers Association, is under disciplinary and supervisory investigation for suspected serious violations." },
+      },
+      {
+        title: { zh: "俄功勋飞行员抵珠海：这次不开飞机", en: "Russian Ace Pilot Arrives in Zhuhai, This Time Not Flying" },
+        description: { zh: "俄罗斯功勋飞行员博格丹以嘉宾身份参加中国航展，称期待看到新装备，此行不再驾驶飞机。", en: "Russian merited pilot Sergei Bogdan arrived in Zhuhai as a guest of the China airshow, saying he looks forward to seeing new equipment rather than flying." },
+      },
+      {
+        title: { zh: "混团世界杯将迎中日大战 王楚钦发声", en: "China Faces Japan in Team World Cup Final; Wang Chuqin Speaks" },
+        description: { zh: "中国队 8 比 1 胜德国晋级混团世界杯决赛，将与日本争冠；王楚钦表示期待队友们有精彩发挥。", en: "China beat Germany 8-1 to reach the mixed team World Cup final against Japan, with Wang Chuqin saying he hopes the team delivers a strong performance." },
+      },
+      {
+        title: { zh: "马航 MH370 今日重启搜寻", en: "Search for Malaysia Airlines Flight MH370 Resumes" },
+        description: { zh: "海底勘探公司在印度洋重启 MH370 搜寻，与马方约定找到残片才支付约 7000 万美元。", en: "A seabed exploration firm resumed the search for MH370 in the Indian Ocean under a deal paying about 70 million dollars only if wreckage is found." },
+      },
+      {
+        title: { zh: "北京市发布暴雪蓝色预警", en: "Beijing Issues Blue Snowstorm Warning" },
+        description: { zh: "北京预计傍晚至夜间自西向东降雪，部分地区积雪 3 至 8 厘米，官方提醒注意防范。", en: "Beijing expects snow from west to east in the evening and night, with 3 to 8 centimeters of accumulation in some areas and a public safety advisory." },
+      },
+      {
+        title: { zh: "马斯克为遇袭身亡华人厨师发声", en: "Elon Musk Speaks Out on Slain Chinese Chef" },
+        description: { zh: "马斯克发文认同“华人的命同样珍贵”，网友呼吁追责到底；遇难者家属决定捐献其器官。", en: "Elon Musk endorsed the view that Chinese lives matter equally, as netizens demanded accountability and the victim's family decided to donate his organs." },
+      },
+      {
+        title: { zh: "物业是不是业主请来的“保姆”？", en: "Is Property Management Just a Servant Hired by Owners?" },
+        description: { zh: "最高法发布物业纠纷典型案例，认定物业制止业主私搭凉亭合理；评论指出管理与服务本就是一体两面。", en: "A Supreme Court case upheld a property manager's decision to stop an owner building an unauthorized pavilion, highlighting that management and service go hand in hand." },
+      },
+      {
+        title: { zh: "隧道事故中部分遇难者是分拣鲍鱼苗女工", en: "Some Tunnel Fire Victims Were Abalone Seedling Workers" },
+        description: { zh: "事故中部分遇难者是福建平潭赴外地务工的分拣鲍鱼苗女工，事发时正在回家路上。", en: "Some victims were women from Pingtan, Fujian, employed to sort abalone seedlings elsewhere and heading home when the fire happened." },
+      },
+      {
+        title: { zh: "“南天门计划”新机型可原地垂直起飞", en: "Nantianmen Program Concept Jet Can Take Off Vertically" },
+        description: { zh: "航展上展出的“南天门计划”寒光乙型概念战机模型可原地垂直起飞，内部设施贴近真机。", en: "The Hanguang B concept fighter model from the South Tiantian Program at the airshow can take off vertically without a runway and has a realistic interior." },
+      },
+      {
+        title: { zh: "吴宜泽首登斯诺克世界第一", en: "Wu Yize Becomes Snooker World Number One" },
+        description: { zh: "吴宜泽在英锦赛半决赛 6 比 4 击败张安达，首次登顶斯诺克世界排名，成为首位“00 后”世界第一。", en: "Wu Yize beat Zhang Anda 6-4 in the UK Championship semifinal to reach his first ranking of world number one, the first player born after 2000 to do so." },
+      },
+      {
+        title: { zh: "伊朗：五艘油轮在霍尔木兹海峡爆炸", en: "Iran Reports Five Tanker Explosions near Strait of Hormuz" },
+        description: { zh: "伊朗称五艘关闭定位的油轮在霍尔木兹海峡以东进行违规转运时发生爆炸起火。", en: "Iran says five tankers with tracking systems off exploded and caught fire during illicit ship-to-ship transfers east of the Strait of Hormuz." },
+      },
+      {
+        title: { zh: "AI 能破解密码，存在银行的钱还安全吗？", en: "If AI Can Crack Codes, Is Money in the Bank Safe?" },
+        description: { zh: "AI 发现密码学弱点的报道引发加密货币波动；专家称现行加密标准未受实质威胁，银行体系安全性不受影响。", en: "Reports about AI finding cryptographic weaknesses rattled cryptocurrencies, but experts say current standards remain sound and bank deposits are not at risk." },
+      },
+      {
+        title: { zh: "全国总工会通报集体协商“谈”涨薪", en: "National Union Reports Wage Talks through Collective Bargaining" },
+        description: { zh: "外卖员、快递员等通过集体协商推动涨薪，四大行业 18 家重点平台企业已签订协议，覆盖超 2500 万名劳动者。", en: "Delivery and courier workers are negotiating pay raises collectively; 18 major platforms in four sectors have signed agreements covering over 25 million workers." },
+      },
+      {
+        title: { zh: "陈震测试特斯拉 FSD 白天碰护栏", en: "Tesla FSD Hits a Barrier in Daytime Test" },
+        description: { zh: "车评人陈震测试特斯拉 FSD 时白天碰撞护栏，引发网友对辅助驾驶能力与宣传的争议。", en: "Reviewer Chen Zhen's Tesla FSD test ended with a daytime barrier collision, sparking debate over driver-assistance claims and real-world performance." },
+      },
+    ],
+  },
+  {
     id: "2026-12-05",
     date: "2026-12-05",
     title: {
