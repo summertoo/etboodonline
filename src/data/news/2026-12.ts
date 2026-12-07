@@ -2,6 +2,196 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-07",
+    date: "2026-12-07",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-07",
+      en: "🤖 AI HOT Daily · Dec 7, 2026",
+    },
+    summary: {
+      zh: "今日 AI 日报共 21 条：Clay 数学研究所认可 Anthropic 数学家的黎曼猜想形式化证明但暂不发奖；NSA 拟限制 AI 密码学研究，业界围绕 ECC 安全性与后量子迁移展开讨论。OpenAI 与 Google 更新智能体案例、Android 与视频工具，另有开源数学模型助手、蜜罐网络经验与 Claude Code 技巧等条目。",
+      en: "Today's AI digest has 21 stories: the Clay Institute hailed an Anthropic mathematician's formal Riemann proof but withheld the prize; the NSA weighed curbs on AI cryptography research as the industry debated ECC strength and post-quantum migration. OpenAI and Google updated agent case studies, Android and video tools, alongside pieces on open math models, honeypot networks and Claude Code tips.",
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "Leave a Nest 首席信息官用智能体发现过期幻灯片", en: "Leave a Nest CIO Catches an Outdated Slide with His Agent" },
+        description: { zh: "OpenAI 客户案例：研讨会前一天，智能体帮首席信息官发现过期幻灯片，还协助在 Slack 中处理 IT 请求。", en: "OpenAI customer story: an agent spotted an outdated slide before a seminar and also helps the CIO handle IT requests in Slack." },
+      },
+      {
+        title: { zh: "Smart Biz iT 用智能体为小企业打造网络安全教练", en: "Smart Biz iT Builds a Cyber Coach for Small Businesses" },
+        description: { zh: "创始人用智能体协调任务与跟进事项、及时捕捉问题，让小团队在服务客户的同时开发安全产品 SecuriNav。", en: "A founder uses an agent to coordinate tasks and follow-ups and catch issues, letting a small team serve clients while building the security product SecuriNav." },
+      },
+      {
+        title: { zh: "14 位创作者用 Gemini 4 模型做了什么", en: "What 14 Creators Built with Gemini 4 Models" },
+        description: { zh: "谷歌展示 14 个基于 Gemini 4 Carbon、Hydrogen 与 Neon 的项目，包括发光的 3D 地球和巴黎光学实验室。", en: "Google showcases 14 projects made with Gemini 4 Carbon, Hydrogen and Neon, including a glowing 3D Earth and a Parisian optics lab." },
+      },
+      {
+        title: { zh: "十二月 Android Drop：一触分享、视频制作等新功能", en: "December Android Drop Adds Tap-to-Share and Video Maker" },
+        description: { zh: "谷歌推出十二月 Android Drop，支持轻点分享照片、制作精美视频和使用 3D 表情。", en: "Google's December Android Drop brings tap-to-share photos, polished video creation and 3D emoji." },
+      },
+      {
+        title: { zh: "Android 17 十二月更新带来四项新变化", en: "Four New Updates in the Android 17 December Release" },
+        description: { zh: "Android 17 十二月版本加入自定义色彩、Auracast 语音广播和新的安全工具。", en: "The Android 17 December release adds custom color hues, Auracast voice broadcast and new security tools." },
+      },
+      {
+        title: { zh: "Google 相册新增视频剪辑成片功能", en: "Google Photos Adds a Video Maker for Everyday Clips" },
+        description: { zh: "Google 相册的视频工具可把日常片段变成精彩集锦，提供智能节拍匹配和精选模板。", en: "Google Photos can turn everyday clips into highlight reels with smart beat-matching and curated templates." },
+      },
+      {
+        title: { zh: "YouTube Insights 帮助追踪文化与消费趋势", en: "YouTube Insights Tracks Culture and Shopping Trends" },
+        description: { zh: "新工具可实时查看热门内容、创作者、商品和指标，是 Insights Finder 的升级版。", en: "The tool offers real-time views of trending content, creators, products and metrics, evolving from Insights Finder." },
+      },
+      {
+        title: { zh: "Clay 数学研究所认可黎曼猜想证明的历史意义，但暂不发放奖金", en: "Clay Institute Hails Riemann Proof but Withholds the Prize" },
+        description: { zh: "研究所称 Anthropic 数学家的形式化验证证明具有重大历史意义，但还需数学家真正理解并广泛接受，才能领取百万美元大奖。", en: "The institute calls the formally verified proof by an Anthropic mathematician historically significant, but the million-dollar prize awaits genuine human understanding and broad acceptance." },
+      },
+      {
+        title: { zh: "消息称 NSA 拟大范围限制 AI 密码学研究", en: "Report: NSA Weighs Broad Curbs on AI Cryptography Research" },
+        description: { zh: "据路透社报道，美国国家安全局拟要求从业者持安全许可、限制商用 AI 搜寻加密漏洞，谷歌、OpenAI 与 Anthropic 已暂停相关研究。", en: "Reuters reports the NSA is considering security clearances and limits on commercial AI bug-hunting; Google, OpenAI and Anthropic have paused related work." },
+      },
+      {
+        title: { zh: "Hugging Face 首席执行官分享 CBS 采访视频", en: "Hugging Face CEO Shares CBS Interview Clip" },
+        description: { zh: "Hugging Face 首席执行官 Clément Delangue 转发自己在 CBS 节目接受采访的视频，并笑称时间太短没能聊完。", en: "Hugging Face CEO Clément Delangue shared his CBS interview clip, joking that the segment was too short to finish his points." },
+      },
+      {
+        title: { zh: "François Chollet：256 bit 及以下 ECC 应视为不安全", en: "François Chollet: ECC Below 256 Bits Should Be Unsafe" },
+        description: { zh: "他援引 Anthropic 与 OpenAI 的密码学联合声明，称 ECC 已被削弱，256 bit 及以下强度应视为不安全。", en: "Citing the Anthropic-OpenAI cryptography statement, he says ECC has been weakened and anything below 256 bits should be treated as unsafe." },
+      },
+      {
+        title: { zh: "YouTube 不再为纯 AI 生成曲目支付音乐订阅分成", en: "YouTube Ends Music Subscription Payouts for Fully AI-Generated Tracks" },
+        description: { zh: "YouTube 宣布停止为 100% 由 AI 生成的曲目支付订阅分成，让收益更多流向真人创作者，并推出艺人辅助工具。", en: "YouTube will stop paying subscription royalties for fully AI-generated tracks, directing revenue to human creators and adding artist support tools." },
+      },
+      {
+        title: { zh: "OpenAI：人类必须掌控未来", en: "OpenAI: People Must Remain in Control of the Future" },
+        description: { zh: "OpenAI 提出共同 AI 安全标准的起点，主张随着 AI 能力增强，确保人类始终掌握控制权。", en: "OpenAI proposes a starting point for shared AI safety standards to keep people in control as AI becomes more capable." },
+      },
+      {
+        title: { zh: "谷歌支持美国政府后量子密码迁移指引", en: "Google Backs U.S. Guidance on Post-Quantum Cryptography" },
+        description: { zh: "谷歌表示长期倡导尽早迁移到后量子密码，支持美国政府相关指引，并称越早迁移越安全。", en: "Google says it has championed post-quantum migration since 2015 and supports the U.S. government guidance, urging organizations to move early." },
+      },
+      {
+        title: { zh: "让开源模型成为数学家的可靠研究助手", en: "Making Open Models Reliable Research Assistants for Mathematicians" },
+        description: { zh: "Hacker News 热议腾讯混元 HyMath 研究，探讨如何让开源模型在数学研究中成为可靠助手，而不只是给出看似合理的推导。", en: "A Hacker News discussion of Tencent Hunyuan's HyMath research asks how to make open models reliable math research assistants rather than plausible-sounding guessers." },
+      },
+      {
+        title: { zh: "运行大模型蜜罐网络的经验教训", en: "Lessons from Running an LLM Honeypot Network" },
+        description: { zh: "实践者分享搭建大模型蜜罐网络的经验，观察攻击者如何试探模型并总结防御要点。", en: "A practitioner shares what was learned running an LLM honeypot network, watching how attackers probe models and drawing defense lessons." },
+      },
+      {
+        title: { zh: "Anthropic 员工实测 Claude Code 的 /goal 目标检查", en: "Anthropic Engineer Tests Claude Code's /goal Checks" },
+        description: { zh: "演示显示 /goal 底层是会话级的 Stop 提示钩子，检查器读取目标与对话，并在每次拒绝继续时给出引导下一轮的理由。", en: "A demo shows /goal uses a session-level Stop prompt hook that reads the goal and conversation and explains why the agent should continue." },
+      },
+      {
+        title: { zh: "Advent of Claude 第五天：让 Artifacts 直接调用 Claude", en: "Advent of Claude Day 5: Artifacts Call Claude Directly" },
+        description: { zh: "Anthropic 开发者关系员工演示一个 Artifact 可以直接调用 Claude 本身，用户提出需求即可触发调用。", en: "An Anthropic developer relations engineer demonstrates an Artifact calling Claude directly when a user makes a request." },
+      },
+      {
+        title: { zh: "Claude 会消耗用户自己的 token 为 Anthropic 准备漏洞报告", en: "Claude Uses Your Tokens to Prepare Bug Reports for Anthropic" },
+        description: { zh: "Hacker News 热帖指出，Claude 在生成漏洞报告时会消耗用户自己的 token，引发对成本与默认行为的讨论。", en: "A Hacker News thread notes that Claude spends the user's own tokens preparing bug reports for Anthropic, sparking debate over cost and defaults." },
+      },
+      {
+        title: { zh: "Google 六招识别网络诈骗广告", en: "Six Google Tips for Spotting Scam Ads" },
+        description: { zh: "Google 提供上网安全建议：如何识别虚假广告、核验广告主身份，并避免被不法分子利用。", en: "Google shares tips for spotting fake ads, verifying advertiser identities and staying ahead of online scammers." },
+      },
+      {
+        title: { zh: "Anthropic 员工讲解 Claude 聊天内交互式可视化用法", en: "Anthropic Engineer Explains Interactive Visuals in Claude Chat" },
+        description: { zh: "开发者关系员工演示如何在 Claude 聊天中创建和使用交互式可视化效果。", en: "A developer relations engineer demonstrates how to create and use interactive visualizations inside Claude chat." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-07-hot",
+    date: "2026-12-07",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-07",
+      en: "🔥 Hot Topics · Dec 7, 2026",
+    },
+    summary: {
+      zh: "今日百度热搜聚焦校园安全与民生消费：中小学幼儿园将全设护学岗，反季开花与“漂亮饭”引发讨论；第十六届航展即将开幕、多款国防装备亮相；华人厨师遇袭身亡案获特朗普回应，孟庆丰接受审查调查，另有美股通宵交易与海外安全提醒等热点。",
+      en: "Today's Baidu top searches focus on school safety and everyday life: all schools will set up police safety posts, off-season blooms and 'pretty meals' drew discussion; the China airshow opens with new defense gear on display. Trump responded to the killing of a Chinese chef, a former vice minister came under investigation, and overnight U.S. stock trading and overseas safety alerts also ranked high.",
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "教育部：中小学幼儿园将100%设置护学岗", en: "Education Ministry: All Schools to Set Up Safety Posts" },
+        description: { zh: "教育部宣布中小学幼儿园将全部设置公安机关护学岗，上下学时段做到见警察、见警车、见警灯。", en: "China's education ministry says all primary and secondary schools and kindergartens will have police safety posts during drop-off and pick-up hours." },
+      },
+      {
+        title: { zh: "反季开花引关注 专家提醒养分透支", en: "Off-Season Blooms Draw Attention as Experts Warn of Exhaustion" },
+        description: { zh: "受气温波动影响，上海、福州等地植物被“骗”开花。专家称反季开花会透支养分，影响次年花量与果树坐果。", en: "Temperature swings tricked plants into blooming out of season in Shanghai and Fuzhou. Experts warn it drains nutrients and hurts next year's blooms and fruit yield." },
+      },
+      {
+        title: { zh: "蓝天上的答卷：中国航展三十年", en: "Three Decades of China's Airshow in the Sky" },
+        description: { zh: "第十六届中国国际航空航天博览会即将在珠海开幕，回望三十年航展见证中国航空航天事业发展。", en: "The 16th China International Aviation and Aerospace Exhibition opens in Zhuhai, marking thirty years of the country's aviation progress." },
+      },
+      {
+        title: { zh: "啥是“漂亮饭”", en: "What Is a 'Pretty Meal'?" },
+        description: { zh: "主打视觉与打卡体验的“漂亮饭”成为餐饮新业态，满足年轻人社交与情绪消费，专家提醒味道与复购才是长久之道。", en: "Visually striking, photo-friendly meals are a new dining trend driven by social and emotional spending, though experts say taste and repeat visits still matter most." },
+      },
+      {
+        title: { zh: "特朗普回应华人厨师被殴身亡", en: "Trump Responds to Death of Beaten Chinese Chef" },
+        description: { zh: "特朗普称若纽约市求助将立即行动打击犯罪。此前华裔厨师在地铁遭殴打身亡，引发华人社区抗议。", en: "Trump said he would act if New York asked for help fighting crime, after a Chinese chef died following a subway beating and the community protested." },
+      },
+      {
+        title: { zh: "唐国强时隔32年再演诸葛亮", en: "Tang Guoqiang Returns as Zhuge Liang After 32 Years" },
+        description: { zh: "唐国强在《典籍里的中国》中时隔 32 年再度扮演诸葛亮，神韵十足获网友盛赞。", en: "Tang Guoqiang replayed Zhuge Liang in a cultural program 32 years after his iconic role, drawing praise from viewers." },
+      },
+      {
+        title: { zh: "无印良品店员五分钟喊十次欢迎光临", en: "Muji Staff Greet Customers Ten Times in Five Minutes" },
+        description: { zh: "有门店因顾客满意度考核要求反复问候，店员担心扣分被罚只能机械执行，引发服务流程争议。", en: "A store's satisfaction checks require repeated greetings, and staff fear penalties for missing them, sparking debate over rigid service rules." },
+      },
+      {
+        title: { zh: "公安部原副部长孟庆丰接受审查调查", en: "Former Vice Minister of Public Security Under Investigation" },
+        description: { zh: "公安部原党委委员、副部长孟庆丰涉嫌严重违纪违法接受审查调查，他曾领导“猎狐行动”并参与调查 2015 年股市异常波动。", en: "Meng Qingfeng, a former vice minister of public security, is under investigation. He once led the anti-corruption 'Fox Hunt' operation and probed the 2015 stock market turmoil." },
+      },
+      {
+        title: { zh: "感冒自行服用阿莫西林住进 ICU", en: "Man in ICU After Taking Amoxicillin for a Cold" },
+        description: { zh: "患者因感冒自行服用阿莫西林发生严重过敏休克。专家提醒它是抗菌药而非消炎药，多数感冒由病毒引起无需使用。", en: "A patient suffered severe allergic shock after self-medicating with amoxicillin for a cold. Experts say it is an antibiotic, not an anti-inflammatory, and most colds are viral." },
+      },
+      {
+        title: { zh: "中国科协辟谣新病害致香蕉灭绝", en: "Chinese Science Body Dismisses Banana Extinction Rumor" },
+        description: { zh: "中国科协澄清新病害只威胁常见的卡文迪许蕉，全球千余种香蕉并不会因此灭绝。", en: "China's science association says a new disease threatens only the common Cavendish banana, not the thousand-plus banana varieties worldwide." },
+      },
+      {
+        title: { zh: "内塔尼亚胡对手宣布成功组阁", en: "Netanyahu's Rival Announces New Coalition" },
+        description: { zh: "以色列正直党领导人宣布已成功组建政府，将提交议会批准，内塔尼亚胡或将卸任总理。", en: "An Israeli party leader says a new government has been formed and will seek parliamentary approval, potentially ending Netanyahu's premiership." },
+      },
+      {
+        title: { zh: "实拍地面“炸弹卡车”亮相航展", en: "Ground 'Bomb Truck' Makes an Appearance at the Airshow" },
+        description: { zh: "航展现场展示的“炸弹卡车”自带指挥方舱，可搭载多型巡飞弹，单车即可完成机动、侦察与打击任务。", en: "A ground 'bomb truck' at the airshow carries a command cabin and multiple loitering munitions, combining mobility, reconnaissance and strike in one vehicle." },
+      },
+      {
+        title: { zh: "今日大雪", en: "Today Marks the 'Heavy Snow' Solar Term" },
+        description: { zh: "二十四节气中的“大雪”到来，民间寓意瑞雪兆丰年，人们借此祝愿岁岁平安。", en: "The traditional 'Heavy Snow' solar term arrived, symbolizing a hopeful harvest and prompting seasonal greetings." },
+      },
+      {
+        title: { zh: "北京积雪厚到盖住实拍相机", en: "Beijing Snow Buries a Time-Lapse Camera" },
+        description: { zh: "12 月 6 日北京迎来降雪，工作人员架设的实拍相机被积雪完全覆盖。", en: "Snowfall on December 6 in Beijing was so heavy that a camera set up for time-lapse shooting was completely covered." },
+      },
+      {
+        title: { zh: "显示“退款成功”为何钱没回账户", en: "'Refund Successful' but Money Never Arrived" },
+        description: { zh: "多名消费者反映共享寄存柜、充电宝押金显示退款成功却未原路返回。专家称涉嫌虚假宣传，呼吁完善押金存管机制。", en: "Consumers say deposits from lockers and power banks showed as refunded but never returned. Experts call for clearer refund and fund custody rules." },
+      },
+      {
+        title: { zh: "梅德韦杰夫再次当选统俄党主席", en: "Medvedev Re-Elected Leader of United Russia" },
+        description: { zh: "俄罗斯统一俄罗斯党代表大会在莫斯科举行，梅德韦杰夫全票再次当选党主席，任期五年。", en: "At the United Russia congress in Moscow, Dmitry Medvedev was unanimously re-elected party leader for another five-year term." },
+      },
+      {
+        title: { zh: "重大调整：美股将开启通宵交易", en: "Major Change: U.S. Stocks to Trade Overnight" },
+        description: { zh: "纳斯达克开启每周五天、每日近 23 小时交易，新增时段与 A 股重合三个半小时，全球投资者参与时间更长。", en: "Nasdaq launched nearly 23-hour trading five days a week, overlapping with China's A-share session for three and a half hours." },
+      },
+      {
+        title: { zh: "中国驻沙特大使馆发布安全提醒", en: "Chinese Embassy in Saudi Arabia Issues Safety Alert" },
+        description: { zh: "使馆提醒在沙中国公民远离敏感地区，切勿拍摄传播袭击相关照片视频，并尽量不乘飞机旅行。", en: "The embassy urged Chinese citizens to stay away from sensitive areas, avoid sharing attack-related images or videos and limit air travel." },
+      },
+      {
+        title: { zh: "吃播博主被曝假吃 人设崩塌", en: "Food Vlogger Accused of Faking Meals" },
+        description: { zh: "标榜“真吃”的吃播博主被拍到将嚼过的食物吐回盘中，引发争议，其社交账号关闭评论且未公开回应。", en: "A vlogger known for 'real eating' was filmed spitting chewed food back onto a plate, prompting backlash; the account disabled comments without a public response." },
+      },
+    ],
+  },
+  {
     id: "2026-12-06",
     date: "2026-12-06",
     title: {
