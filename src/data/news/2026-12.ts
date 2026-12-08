@@ -2,6 +2,176 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-08",
+    date: "2026-12-08",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-08",
+      en: "🤖 AI HOT Daily · Dec 8, 2026",
+    },
+    summary: {
+      zh: "今日 AI 日报共 15 条：英国 AISI 总结 AI 影响人类能力的五项研究发现；蚂蚁开源 5600 亿参数多模态模型 Ling-3.2-flash，GitHub Copilot Fusion 正式发布并登顶编码智能体榜单。行业方面关注 AI 与密码学危机、英伟达对华非公开协议、OpenAI 诉讼与 Suno 的人类创作变现原则；研究与实践涉及 Claude Code 社会科学试验、编码成本对比与企业智能体落地方法，快讯包括 Ai2 开源 Vernier 降尺度模型、Claude Code advisor 功能和 Muse 进入欧盟。",
+      en: "Today's AI digest has 15 stories: the UK AISI summarized five ways AI influences people; Ant open-sourced the 560-billion-parameter Ling-3.2-flash model, and GitHub Copilot Fusion went live atop coding-agent rankings. Industry items cover the AI-cryptography crisis, Nvidia's undisclosed China deal, OpenAI litigation and Suno's human-artistry payout rules. Research and practice pieces include a Claude Code social-science trial, coding cost comparisons and enterprise agent methods, with briefs on Ai2's Vernier downscaling model, Claude Code advisor and Muse's EU launch.",
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型", en: "Ant Ling Open-Sources the Ling-3.2-flash Multimodal MoE Model" },
+        description: { zh: "蚂蚁百灵开源原生多模态 MoE 模型 Ling-3.2-flash，总参数 5600 亿、每 token 激活 250 亿，支持 100 万 token 上下文，智能指数较上一代提升 3 分。", en: "Ant Ling open-sourced Ling-3.2-flash, a native multimodal MoE model with 560 billion total parameters, 25 billion active per token and a 1-million-token context, scoring three points higher on the intelligence index." },
+      },
+      {
+        title: { zh: "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一", en: "GitHub Copilot Fusion Goes GA, Tops Coding-Agent Rankings at One-Third the Cost" },
+        description: { zh: "Copilot Fusion 面向所有订阅计划开放，提供三档努力等级，在编码智能体榜单登顶，成本约为 Claude Code 的三分之一。", en: "Copilot Fusion is now available across all Copilot plans with three effort levels. It tops coding-agent rankings at roughly one-third the cost of Claude Code." },
+      },
+      {
+        title: { zh: "Goodfire 为 Kimi K3.1 Pro 发布基于激活探针的前沿级安全监控系统", en: "Goodfire Releases Activation-Probe Safety Monitors for Kimi K3.1 Pro" },
+        description: { zh: "Goodfire 发布基于模型内部激活探针的安全监控器，覆盖滥用、越权操作、奖励黑客与提示注入四类行为，性能对标闭源前沿模型防护。", en: "Goodfire released safety monitors based on activation probes that cover misuse, unauthorized actions, reward hacking and prompt injection, with performance on par with closed frontier-model safeguards." },
+      },
+      {
+        title: { zh: "AI 与密码学危机始末梳理：OpenAI 与 Anthropic 发布联合声明，比特币跌破 42000 美元", en: "A Timeline of the AI-Cryptography Crisis, With a Joint Statement and Bitcoin Below $42,000" },
+        description: { zh: "文章梳理近期 AI 与密码学危机的完整时间线；OpenAI 与 Anthropic 发布联合声明后，比特币跌破 42000 美元。", en: "A full timeline of the recent AI-cryptography crisis: after OpenAI and Anthropic issued a joint statement, bitcoin fell below $42,000." },
+      },
+      {
+        title: { zh: "英伟达与中国监管机构的非公开协议被指帮助中国 AI 实验室追赶", en: "Report: Nvidia's Undisclosed Deal With Chinese Regulators Helped Local AI Labs Catch Up" },
+        description: { zh: "黄仁勋在国会质询时承认与中国政府存在一份非公开协议，该协议因可能涉及出口管制违规而受到新审视。", en: "Nvidia CEO Jensen Huang acknowledged an undisclosed agreement with Chinese authorities during congressional questioning; the deal faces fresh scrutiny over possible export-control violations." },
+      },
+      {
+        title: { zh: "OpenAI 申请驳回校园枪击案相关诉讼，法官拒绝封存 ChatGPT 对话记录", en: "OpenAI Moves to Dismiss School-Shooting Lawsuits After Judge Rejects Sealing ChatGPT Records" },
+        description: { zh: "OpenAI 向联邦法院申请驳回相关诉讼，辩称没有法律义务向执法部门报告枪手与 ChatGPT 的互动；法官此前拒绝封存对话记录。", en: "OpenAI asked a federal court to dismiss the lawsuits, arguing it had no legal duty to report a shooter's ChatGPT interactions to police; a judge had earlier rejected a bid to seal the conversations." },
+      },
+      {
+        title: { zh: "Suno 发布 AI 音乐与人类创作变现原则，将推出 Liner Notes 和真人创作徽章", en: "Suno Sets Monetization Principles for AI Music and Human Artistry" },
+        description: { zh: "Suno 认同流媒体平台排除纯 AI 曲目变现的计划，将推出展示人类创作投入的 Liner Notes，并为达到标准的歌曲提供真人创作徽章。", en: "Suno backs streaming platforms' plans to exclude fully AI-generated tracks from payouts, and will add Liner Notes showing human creative input plus a human-authored badge for qualifying songs." },
+      },
+      {
+        title: { zh: "英国 AISI 总结 AI 系统影响人类能力的研究发现", en: "UK AISI Summarizes Findings on How AI Systems Influence People" },
+        description: { zh: "英国 AI 安全研究所总结两年间数十项实证研究、超 8 万名参与者，梳理 AI 在关系建立、信息推断、心智理论、主动说服和身份隐藏五方面的能力。", en: "The UK AI Security Institute reviewed dozens of studies with over 80,000 participants, mapping AI capabilities in relationship building, information inference, theory of mind, active persuasion and identity concealment." },
+      },
+      {
+        title: { zh: "Anthropic 随机对照试验：Claude Code 能否加速社会科学研究", en: "Anthropic RCT Tests Whether Claude Code Speeds Up Social Science Research" },
+        description: { zh: "Anthropic 向 400 名未用过编码智能体的定量社会科学家随机提供两个月 Claude Code，并进行了为期六个月的随访。", en: "Anthropic randomly gave two months of Claude Code to 400 quantitative social scientists new to coding agents, with six months of follow-up." },
+      },
+      {
+        title: { zh: "OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量", en: "OpenRouter Compares Coding Cost and Quality of DeepSeek V4.1 Flash and Claude 5.5" },
+        description: { zh: "基于真实会话与编码任务对比显示，DeepSeek V4.1 Flash 的中位成本明显更低，五个模型均通过全部十项隐藏测试。", en: "Real-world sessions and a coding task show DeepSeek V4.1 Flash has a much lower median cost, while all five models passed every hidden test." },
+      },
+      {
+        title: { zh: "Anthropic 详解企业智能体从想法到生产的五阶段 13 步方法", en: "Anthropic Details a Five-Stage, 13-Step Path for Enterprise Agents" },
+        description: { zh: "Anthropic 前向部署团队分享企业智能体落地方法论，覆盖用例优先级、发现与设计、构建与评估、上线和持续维护。", en: "Anthropic's forward deployed engineers shared a methodology for enterprise agents covering use-case prioritization, discovery and design, building and evaluation, launch and ongoing maintenance." },
+      },
+      {
+        title: { zh: "Grok Bot 工程负责人批驳“软件工厂”一词，给出用智能体改进代码库的七类技术", en: "Grok Bot Engineering Lead Critiques the Term 'Software Factory' and Lists Seven Agent Techniques" },
+        description: { zh: "负责人认为该词已成空洞行话，呼吁更具体地讨论能真正改善智能体效果的代码库技术与工程实践。", en: "The engineering lead calls the term empty jargon and urges more concrete discussion of techniques that genuinely improve agent performance on codebases." },
+      },
+      {
+        title: { zh: "Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率", en: "Ai2 Open-Sources Vernier for 100-Meter Weather Downscaling" },
+        description: { zh: "Ai2 开源 Vernier 模型，可将美国国家海洋和大气管理局的天气预报降尺度到 100 米分辨率。", en: "Ai2 open-sourced the Vernier model, which can downscale National Oceanic and Atmospheric Administration forecasts to 100-meter resolution." },
+      },
+      {
+        title: { zh: "Claude Code 推出 advisor 功能，可在关键节点引入另一个模型提供建议", en: "Claude Code Adds an Advisor Feature for Second-Opinion Models" },
+        description: { zh: "Claude Code 新增 advisor 功能，允许在任务的关键节点调用另一个模型给出额外建议。", en: "Claude Code's new advisor feature lets another model provide a second opinion at key points in a task." },
+      },
+      {
+        title: { zh: "Meta 个人智能体 Muse 上线欧盟 27 国", en: "Meta's Personal Agent Muse Launches Across All 27 EU Countries" },
+        description: { zh: "Meta 个人智能体 Muse 宣布上线欧盟 27 国市场，面向更广泛用户提供助手服务。", en: "Meta's personal agent Muse has launched in all 27 European Union countries, bringing the assistant to a wider user base." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-08-hot",
+    date: "2026-12-08",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-08",
+      en: "🔥 Hot Topics · Dec 8, 2026",
+    },
+    summary: {
+      zh: "今日百度热搜聚焦社会救援与公共安全：隧道教科书式救援和试飞员牺牲前录音引发关注；经济与科技方面，政治局会议部署 2027 年经济工作、A 股新股大涨、Win10 升级弹窗、特斯拉市值大跌、英伟达微软 OpenAI 结盟及阿里 HappyWan 视频模型发布；另有航展、寒潮、智驾收费与银行分红等民生热点。",
+      en: "Today's Baidu top searches center on rescue and public safety: a textbook tunnel rescue and a test pilot's final recording drew wide attention. Economic and tech stories include a policy meeting on 2027 economic work, a sharp A-share IPO pop, Windows 10 upgrade prompts, Tesla's market-value plunge, a Nvidia-Microsoft-OpenAI alliance and Alibaba's HappyWan video model. The airshow, cold wave, paid driver assistance and bank dividends also ranked high.",
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "桂D7B755隧道教科书式救援", en: "Textbook Rescue by Driver Gui D7B755 in a Tunnel" },
+        description: { zh: "轿车在隧道撞上路肩起火、司机被困，途经车主停车报警并在确保安全后上前灭火、摆放警示标识，避免二次事故。", en: "When a car hit a road shoulder and caught fire in a tunnel, a passing driver stopped to call police, put out the flames when safe and set warning signs to prevent a second crash." },
+      },
+      {
+        title: { zh: "试飞员牺牲前说再做一遍一二三", en: "Test Pilot's Last Words: 'Do It Once More, One Two Three'" },
+        description: { zh: "试飞员牺牲前的录音公布，两人在平静中留下最后的指令，随后声音戛然而止，令网友动容。", en: "A recording released from before a test pilot's death captures a calm final instruction before the audio abruptly stops, drawing widespread grief online." },
+      },
+      {
+        title: { zh: "推动经济持续向新向优向好发展", en: "China Pledges to Keep the Economy Moving Toward New and Better Growth" },
+        description: { zh: "12 月 7 日召开的会议分析研究 2027 年经济工作，强调积极有为的宏观政策，把扩大内需和就业优先摆在突出位置，部署现代化产业体系建设与风险防范。", en: "A December 7 meeting reviewing 2027 economic work stressed proactive macro policy, giving priority to domestic demand and employment, and called for modern industrial systems and risk prevention." },
+      },
+      {
+        title: { zh: "梁杰财案两名嫌疑人被控谋杀罪", en: "Two Suspects Charged With Murder in the Liang Jiecai Case" },
+        description: { zh: "中国公民梁杰财在美遇袭身亡案有新进展，两名嫌疑人被控谋杀罪，案件引发广泛关注。", en: "Two suspects have been charged with murder in the killing of Chinese citizen Liang Jiecai in the United States, drawing wide attention." },
+      },
+      {
+        title: { zh: "Win10 用户太难了", en: "Windows 10 Users Face Yet Another Upgrade Prompt" },
+        description: { zh: "部分用户反映安装微软 11 月累积更新后出现全屏弹窗推荐升级 Win11，拒绝后仍有第二层提示引导购买新电脑或注册扩展安全更新。", en: "Some Windows 10 users report full-screen prompts to upgrade to Windows 11 after November's cumulative update, followed by a second pitch for a new PC or extended security updates." },
+      },
+      {
+        title: { zh: "于东来发布人生自述：35 岁后非常传奇", en: "Pang Donglai Founder Yu Donglai Shares His Life Story" },
+        description: { zh: "胖东来创始人于东来发布自述，以 35 岁为界回望人生，称早年平凡、此后历经沉淀与成长，经历足够传奇。", en: "Pang Donglai founder Yu Donglai published an autobiographical essay, describing an ordinary early life followed by transformative years he calls truly remarkable." },
+      },
+      {
+        title: { zh: "直击中国航展", en: "On the Scene at the China Airshow" },
+        description: { zh: "第十六届中国航展在珠海开幕，多款航空与国防装备集中亮相，现场报道带来第一手观察。", en: "The 16th China Airshow opened in Zhuhai with a showcase of aviation and defense equipment, with on-site coverage offering a first-hand look." },
+      },
+      {
+        title: { zh: "张震岳方回应低俗言论", en: "Chang Chen-yue's Team Responds to Vulgar-Remark Claims" },
+        description: { zh: "经纪人发声明称网传低俗内容系营销号恶意拼接第三方骚扰短信，并非艺人本人言论，公司已委托律师取证准备报案。", en: "A statement says alleged vulgar messages were maliciously stitched together by marketing accounts from third-party harassment texts, not written by the singer; lawyers have been asked to collect evidence." },
+      },
+      {
+        title: { zh: "中气爱：持续寒冷来了", en: "Weather Analyst: a Long Cold Spell Is on the Way" },
+        description: { zh: "寒潮席卷北方，多地极寒暴雪；暖湿气流强劲使南方先高温暴雨后转持续阴雨湿冷，部分地区有雪或冻雨，需持续防寒。", en: "A cold wave brought severe cold and snow to northern China, while the south shifts from unusual heat and rain to prolonged damp chill, with snow or freezing rain in some areas." },
+      },
+      {
+        title: { zh: "A 股再现“大肉签”，中 1 签最多赚 20 万", en: "A Lucrative IPO Debut on China's A-Share Market" },
+        description: { zh: "创业板新股猎奇智能上市首日开盘大涨，盘中涨幅一度超过 400%，按最高价计算中一签浮盈约 20 万元。", en: "New ChiNext listing Lieqi Intelligent surged over 400% intraday on its debut, with a single lot worth about 200,000 yuan at the peak." },
+      },
+      {
+        title: { zh: "“安徽蒙城有女孩跳河轻生”系谣言", en: "Claim of a Girl Jumping Into a River in Mengcheng Is a Rumor" },
+        description: { zh: "网民编造女孩跳河轻生视频博取流量，经警方核查为谣言，造谣者已被依法处罚，提醒公众不传谣不信谣。", en: "Police confirmed a viral video of a girl jumping into a river was fabricated for attention; the creator was punished, and the public is urged not to spread rumors." },
+      },
+      {
+        title: { zh: "绍伊古抵京", en: "Russian Security Chief Shoigu Arrives in Beijing" },
+        description: { zh: "俄罗斯联邦安全会议秘书绍伊古 12 月 7 日晚抵达北京，将会见王毅，就双边及国际地区安全议题进行磋商。", en: "Russian Security Council Secretary Sergei Shoigu arrived in Beijing on the evening of December 7 for talks with Wang Yi on bilateral and regional security issues." },
+      },
+      {
+        title: { zh: "爸爸用针筒为女儿手搓抓娃娃机", en: "Father Builds a Toy Claw Machine With Syringes for His Daughter" },
+        description: { zh: "河北一名军人爸爸用纸箱和注射器花两天时间做出无需通电的手动抓娃娃机，靠简易液压控制机械臂，被网友称赞。", en: "A father in Hebei spent two days building a hand-powered claw machine from cardboard and syringes, using simple hydraulics instead of electricity, drawing praise online." },
+      },
+      {
+        title: { zh: "英伟达、微软、OpenAI 宣布结盟", en: "Nvidia, Microsoft and OpenAI Announce an Alliance" },
+        description: { zh: "三家公司联合 Notion 筹建新联盟，推动不同 AI 智能体之间的数据互通，并联名致信邀请更多企业加入。", en: "The three companies, together with Notion, are forming an alliance to enable data sharing between AI agents and have invited other firms to join." },
+      },
+      {
+        title: { zh: "3.8 万余份孕妇血样被非法走私出境", en: "Over 38,000 Pregnant Women's Blood Samples Smuggled Abroad" },
+        description: { zh: "国家安全部披露特大走私案，查证逾 3.8 万份孕妇血样被走私出境，案件已移送审查起诉，或危害国家生物安全。", en: "State security authorities disclosed a major smuggling case involving more than 38,000 blood samples from pregnant women; the case has been referred for prosecution over biosecurity concerns." },
+      },
+      {
+        title: { zh: "特斯拉市值一夜蒸发 1.1 万亿元", en: "Tesla Loses About 1.1 Trillion Yuan in Market Value Overnight" },
+        description: { zh: "受 AI 热门股走弱影响，美股三大股指集体下跌，特斯拉跌超 10%，市值一夜蒸发约 1681 亿美元。", en: "As AI-linked stocks weakened, major U.S. indexes fell and Tesla dropped more than 10%, losing about $168.1 billion in market value in one session." },
+      },
+      {
+        title: { zh: "阿里巴巴发布视频生成大模型 HappyWan", en: "Alibaba Releases Video-Generation Model HappyWan" },
+        description: { zh: "阿里巴巴新一代视频生成模型 HappyWan 发布，可单次直出 45 秒视频，支持 70 组全模态参考、数十种语言方言与时间戳精准编辑。", en: "Alibaba's new HappyWan model can generate 45-second videos in one pass, support 70 sets of multimodal references and dozens of languages and dialects, and allow precise timestamp editing." },
+      },
+      {
+        title: { zh: "多家车企智驾要收费了", en: "Automakers Start Charging for Driver-Assistance Features" },
+        description: { zh: "多家车企推出 L2 级智驾订阅或买断收费，小鹏计划 2027 年二季度开放付费订阅；专家认为付费模式被广泛接受仍需时间。", en: "Several automakers are charging subscription or one-off fees for Level 2 driver assistance, with XPeng planning paid subscriptions in Q2 2027; experts say broad acceptance will take time." },
+      },
+      {
+        title: { zh: "近 3000 亿元“红包”落地近半", en: "Nearly Half of Almost 300 Billion Yuan in Bank Dividends Paid Out" },
+        description: { zh: "截至 12 月 7 日，27 家上市银行合计拟派现近 2987 亿元，接近半数已落地，多数剩余分红将于 12 月集中派发。", en: "As of December 7, 27 listed banks had proposed nearly 298.7 billion yuan in dividends, almost half already paid, with most of the rest due in December." },
+      },
+      {
+        title: { zh: "MCN 批量打造单身离异带娃人设骗打赏", en: "MCN Firm Coached Streamers to Fake Single-Parent Personas for Tips" },
+        description: { zh: "湖南衡阳警方查处某 MCN 机构，其统一培训近 300 名主播打造“单身离异带娃”虚假人设卖惨骗打赏，涉案人员被采取刑事强制措施。", en: "Police in Hengyang, Hunan shut down an MCN that trained nearly 300 streamers to fake a single-parent persona and solicit tips through sob stories; suspects face criminal measures." },
+      },
+    ],
+  },
+  {
     id: "2026-12-07",
     date: "2026-12-07",
     title: {
