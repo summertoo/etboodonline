@@ -2,6 +2,204 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-09",
+    date: "2026-12-09",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-09",
+      en: "🤖 AI HOT Daily · Dec 9, 2026",
+    },
+    summary: {
+      zh: "今日 AI 日报共 22 条：Google DeepMind 发布主打精确编辑与分层控制的 Nano Banana 3，Meta 推出成本减半的 Muse Ember 1.1；行业方面关注 AI 与密码学危机、纽约时报起诉 SpaceX 的 Grok 侵权及 Anthropic 禁用 Claude 研究主流加密漏洞；论文与研究涉及用 Claude 发现矮行星候选体、攻克 abc 猜想、World Labs 的 Atlas 3D 模型与 AISI 网络靶场评测；观点与快讯涵盖 AI 安全立法、代码审查扩容、OpenAI 用 Codex 追踪漏洞、Claude Tag 上线 Slack、QuickBooks 插件与斯坦福基准测试法律风险。",
+      en: "Today's AI digest has 22 stories: Google DeepMind released Nano Banana 3 for precise layered image editing, and Meta launched Muse Ember 1.1 at about half the cost per task. Industry items cover the AI-cryptography crisis, the New York Times' suit over Grok and Anthropic's ban on Claude crypto-vulnerability research. Research highlights include a dwarf planet candidate found with Claude, progress on the abc conjecture, World Labs' Atlas 3D model and AISI cyber-range results. Opinion and briefs touch on AI safety legislation, scaling code review, Codex tracking a Windows flaw, Claude Tag in Slack, a QuickBooks plugin and benchmark legal risks.",
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "Google DeepMind 发布 Nano Banana 3，主打精确编辑与分层控制", en: "Google DeepMind Releases Nano Banana 3 for Precise Image Editing" },
+        description: { zh: "Google DeepMind 发布 Nano Banana 3 图像模型，可通过点击或提示词单独编辑物体，把图片拆成背景、物体、文字等图层，并支持透明背景、精确取色与可编辑 SVG 文本。", en: "Google DeepMind released Nano Banana 3, an image model that edits individual objects by click or prompt, splits images into layers and supports transparent backgrounds, precise color picking and editable SVG text." },
+      },
+      {
+        title: { zh: "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半", en: "Meta Releases Muse Ember 1.1 at About Half the Cost per Task" },
+        description: { zh: "Meta 发布 Muse Ember 1.1，在智能体、编码和多模态任务上较上一代更强，每任务成本约为一半，智能指数得分 40.8、每任务成本 0.077 美元。", en: "Meta released Muse Ember 1.1, stronger than its predecessor on agent, coding and multimodal tasks at about half the cost per task, scoring 40.8 on the intelligence index at $0.077 per task." },
+      },
+      {
+        title: { zh: "AI 与密码学危机始末：OpenAI 与 Anthropic 联合声明确认发现底层数学弱点", en: "A Timeline of the AI-Cryptography Crisis and a Joint Statement" },
+        description: { zh: "文章梳理近期 AI 与密码学危机的完整时间线，OpenAI 与 Anthropic 发布联合声明确认发现底层数学弱点。", en: "A long-form timeline of the recent AI-cryptography crisis, with a joint statement from OpenAI and Anthropic confirming an underlying mathematical weakness." },
+      },
+      {
+        title: { zh: "纽约时报起诉 SpaceX，称 Grok 侵权使用其新闻内容", en: "New York Times Sues SpaceX, Says Grok Misused Its News Content" },
+        description: { zh: "纽约时报在旧金山联邦法院起诉马斯克的 SpaceX，指其未经授权使用报道训练并运行 Grok，聊天机器人会逐字摘录或近似改写时报内容并分流订阅。", en: "The New York Times sued Elon Musk's SpaceX in San Francisco, alleging its articles were used without permission to train and run Grok, which reproduces or closely paraphrases Times content and substitutes for subscriptions." },
+      },
+      {
+        title: { zh: "Anthropic 禁止用 Claude 研究主流加密算法漏洞", en: "Anthropic Bans Use of Claude to Research Vulnerabilities in Widely Used Encryption" },
+        description: { zh: "Anthropic 宣布禁止用 Claude 研究广泛使用的加密标准漏洞，新护栏在 Mythos 5.2、Opus 5.5 和 Fable 5.2 上生效，对所有用户执行。", en: "Anthropic announced a ban on using Claude to research vulnerabilities in widely used encryption standards, with new guardrails on Mythos 5.2, Opus 5.5 and Fable 5.2 applied to all users." },
+      },
+      {
+        title: { zh: "研究者用 Claude 在公开望远镜档案中发现新的矮行星候选体", en: "Researchers Used Claude to Find a New Dwarf Planet Candidate in Public Telescope Data" },
+        description: { zh: "研究者向 Claude Fable 5.2 提出寻找第九行星的提示词，不到五小时，Claude 自行编写软件并在 TESS 公开档案中发现一个明亮的新矮行星候选体，估计直径 700 至 900 公里。", en: "Prompted to search for Planet 9, Claude Fable 5.2 wrote its own shift-and-stack software and found a bright dwarf planet candidate in public TESS archives in under five hours, estimated at 700 to 900 kilometers across." },
+      },
+      {
+        title: { zh: "Anthropic 数学家称借助 Claude 攻克 41 年未解的 abc 猜想", en: "Anthropic Mathematician Says Claude Helped Crack the 41-Year-Old abc Conjecture" },
+        description: { zh: "数学家称与同事大量借助 Claude 得到 abc 猜想等多项数论结果，包括有效 Roth、有效 Mordell 与 Vojta 等；abc 猜想 1985 年提出，长期位于数论中心。", en: "A mathematician says he and a colleague used Claude extensively to obtain results on the abc conjecture and other number-theory problems, including effective Roth, effective Mordell and Vojta; the conjecture was posed in 1985 and is central to number theory." },
+      },
+      {
+        title: { zh: "World Labs 发布 Atlas 技术报告：统一 3D 重建与生成", en: "World Labs Releases Atlas Paper Unifying 3D Reconstruction and Generation" },
+        description: { zh: "World Labs 发布 Atlas 技术报告，这个 140 亿参数的自回归扩散模型通过视角合成统一 3D 重建与生成，逐帧生成并以先前帧为条件，原生上下文为 128 帧、1280×720。", en: "World Labs published its Atlas technical report. The 14-billion-parameter autoregressive diffusion model unifies 3D reconstruction and generation via view synthesis, generating frame by frame with a native context of 128 frames at 1280x720." },
+      },
+      {
+        title: { zh: "AISI 评测：Kimi K3.1 Pro 攻防能力接近 Claude Mythos 5", en: "AISI Evaluation Finds Kimi K3.1 Pro Comparable to Claude Mythos 5 on Cyber Ranges" },
+        description: { zh: "英国 AI 安全研究所在三个新增网络靶场评测开源权重模型 Kimi K3.1 Pro，发现其表现与 2026 年 6 月发布的闭源模型 Claude Mythos 5 相当。", en: "The UK AI Security Institute evaluated the open-weight Kimi K3.1 Pro on three new cyber ranges and found its performance comparable to the closed model Claude Mythos 5 released in June 2026." },
+      },
+      {
+        title: { zh: "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿", en: "Mustafa Suleyman Urges Governments to Define AI's Safe Frontier in Law" },
+        description: { zh: "Microsoft AI 的 Mustafa Suleyman 发文称，2027 年政府需在法律中界定 AI 发展的安全前沿，仅靠行业自律不够。", en: "Microsoft AI's Mustafa Suleyman argued that governments must define the safe frontier of AI development in law by 2027 because industry self-regulation alone is not enough." },
+      },
+      {
+        title: { zh: "Anthropic 分享 PR 每 45 天翻倍后如何让代码审查跟上", en: "Anthropic on Scaling Code Review After PRs Doubled Every 45 Days" },
+        description: { zh: "Anthropic 工程师介绍其周合并量 23 周增长超过 12 倍、从 3099 升至 38876，Claude Code 和 Claude 应用 PR 约每 45 天翻倍后，代码审查体系如何跟上。", en: "An Anthropic engineer explains how code review kept up after weekly merged PRs grew more than 12-fold in 23 weeks, from 3,099 to 38,876, with Claude Code and Claude app PRs doubling roughly every 45 days." },
+      },
+      {
+        title: { zh: "Anthropic 解析 Claude 智能体框架反模式并发布审计命令", en: "Anthropic Identifies Agent Harness Anti-Patterns and Releases Audit Commands" },
+        description: { zh: "Anthropic 总结拖累新版 Claude 的框架反模式，包括验证仪式、冗余评审、固定流程与强制子智能体分工等，并发布 harness-audit 与 prompt-audit 命令量化其代价。", en: "Anthropic catalogued harness anti-patterns that hold back newer Claude models, including verification rituals, redundant reviews, rigid workflows and forced subagent handoffs, and released harness-audit and prompt-audit commands to measure their cost." },
+      },
+      {
+        title: { zh: "Ed Zitron 撰文分析 NVIDIA 延迟申报 10-Q 与出口管制合规问题", en: "Ed Zitron Analyzes Nvidia's Delayed 10-Q Filing and Export-Control Compliance" },
+        description: { zh: "Ed Zitron 发文分析英伟达延迟提交 10-Q 财报与出口管制合规之间的关系，质疑相关信息披露的透明度。", en: "Ed Zitron examined the link between Nvidia's delayed 10-Q filing and export-control compliance, questioning the transparency of its disclosures." },
+      },
+      {
+        title: { zh: "OpenAI 用 Codex 协助发现并追踪 Windows .NET Framework 漏洞，微软已修复", en: "OpenAI Used Codex to Find and Track a Windows .NET Framework Vulnerability" },
+        description: { zh: "OpenAI 表示 Codex 协助发现并追踪了 Windows .NET Framework 中的漏洞，微软已修复相关问题。", en: "OpenAI said Codex helped discover and track a vulnerability in Windows .NET Framework, and Microsoft has fixed the issue." },
+      },
+      {
+        title: { zh: "Anthropic 宣布 Claude Tag 在 Slack 正式可用", en: "Anthropic Announces Claude Tag Is Generally Available in Slack" },
+        description: { zh: "Anthropic 宣布 Claude Tag 已在 Slack 正式上线，用户可在工作沟通中直接使用该功能。", en: "Anthropic announced that Claude Tag is now generally available in Slack for use in workplace conversations." },
+      },
+      {
+        title: { zh: "Nano Banana 3 开始在 Google Pics 推出", en: "Nano Banana 3 Starts Rolling Out in Google Pics" },
+        description: { zh: "Google 宣布 Nano Banana 3 开始在 Google Pics 中推出，用户可在图片产品中使用新的精确编辑能力。", en: "Google said Nano Banana 3 is starting to roll out in Google Pics, bringing precise editing features to the image product." },
+      },
+      {
+        title: { zh: "Intuit QuickBooks 插件上线 Claude，面向美国小企业主与会计师开放", en: "Intuit QuickBooks Plugin Launches on Claude for US Small Businesses" },
+        description: { zh: "Intuit QuickBooks 插件已上线 Claude，面向美国小企业主与会计师开放，可在对话中处理财务数据。", en: "The Intuit QuickBooks plugin is now available on Claude for US small-business owners and accountants, allowing financial data to be handled in conversation." },
+      },
+      {
+        title: { zh: "Dario Amodei 回应加州 AI 安全法案并给出初步看法", en: "Dario Amodei Offers Initial Response to California's AI Safety Bill" },
+        description: { zh: "Anthropic CEO Dario Amodei 对加州 AI 安全法案作出初步回应，阐述企业对该监管思路的看法。", en: "Anthropic CEO Dario Amodei gave an initial response to California's AI safety bill, outlining the company's view of the regulatory approach." },
+      },
+      {
+        title: { zh: "HappyWan 宣布加入 Runware 创意产品体系", en: "HappyWan Joins Runware's Creative Product Family" },
+        description: { zh: "HappyWan 宣布加入 Runware 创意产品体系，其视频生成能力将整合进后者的平台。", en: "HappyWan announced it is joining Runware's creative product family, integrating its video generation capabilities into the platform." },
+      },
+      {
+        title: { zh: "Trail of Bits 基于 500 多个已合并修复发布开源漏洞补丁指南", en: "Trail of Bits Publishes an Open-Source Patching Playbook Built From 500+ Merged Fixes" },
+        description: { zh: "Trail of Bits 基于 500 多个已合并的修复案例发布开源漏洞补丁指南，为安全团队提供可复用的修复流程。", en: "Trail of Bits published an open-source patching playbook based on more than 500 merged fixes, giving security teams a reusable remediation workflow." },
+      },
+      {
+        title: { zh: "卡兹克分享 100 倍优化 Prompt 及 Gemini 探索加 Claude 验证的工作流", en: "Kazike Shares a 100x Prompt Boost and a Gemini-Explore, Claude-Verify Workflow" },
+        description: { zh: "卡兹克分享将提示词效果提升百倍的方法，以及用 Gemini 负责探索、Claude 负责验证的协作工作流。", en: "Kazike shared a method for boosting prompt effectiveness a hundredfold and a workflow in which Gemini explores and Claude verifies the results." },
+      },
+      {
+        title: { zh: "斯坦福研究发现基准测试限制条款增长约 70%，研究者可能因评测被起诉", en: "Stanford Finds Benchmark Restrictions Grew About 70%, Raising Legal Risks for Researchers" },
+        description: { zh: "斯坦福 HAI 研究发现基准测试的限制条款增加约 70%，研究者进行模型评测时可能面临法律风险。", en: "Stanford HAI found that restrictions attached to AI benchmarks grew by about 70%, leaving researchers potentially exposed to legal action over evaluations." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-09-hot",
+    date: "2026-12-09",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-09",
+      en: "🔥 Hot Topics · Dec 9, 2026",
+    },
+    summary: {
+      zh: "今日百度热搜聚焦社会与国际议题：梁杰财遇袭身亡案持续发酵，阿富汗与巴基斯坦相互空袭、美专机夜降莫斯科、国防部回应日方篡改历史表述及安理会保护医务人员决议受到关注；民生方面，广东回暖催醒蛇类、奶茶导致儿童肾衰竭、肺结节癌变预警、珠海暴雨停课与山东供暖延误引发讨论；经济与科技方面，房市三大误区、大众裁员约 7500 人及航展现役舰艇亮相进入热榜。",
+      en: "Today's Baidu top searches center on social and international issues: the killing of Liang Jiecai remains in the spotlight, alongside Afghanistan-Pakistan airstrikes, a brief US aircraft stop in Moscow, China's response to Japan's revised history wording and a UN resolution protecting medical workers. Public-interest topics include snakes stirring in Guangdong's warm spell, a child's kidney failure linked to milk tea, cancer warning signs in lung nodules, rain-related school closures in Zhuhai and delayed heating in Shandong. Economic and tech stories cover housing-market misconceptions, Volkswagen's 7,500 job cuts and naval vessels at the airshow.",
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "人民日报就梁杰财遇袭身亡发文", en: "People's Daily Comments on the Death of Liang Jiecai" },
+        description: { zh: "人民日报就中国公民梁杰财在美国遇袭身亡一事发文，事件持续引发社会关注。", en: "People's Daily published a commentary on the death of Chinese citizen Liang Jiecai after an attack in the United States, a case that continues to draw public attention." },
+      },
+      {
+        title: { zh: "天气回暖把蛇都给整失眠了", en: "Warm Weather Wakes Snakes Earlier Than Usual" },
+        description: { zh: "广东气温回暖突破 30℃，蛇类活动提前，深圳近一个月接到 18 起蛇咬伤报警，超过往年高发期；医生提醒遇蛇勿逗弄，被咬后尽快就医。", en: "Temperatures above 30 degrees Celsius in Guangdong have brought snakes out early, with Shenzhen recording 18 snakebite reports in a month, above the usual peak season. Doctors advise keeping distance from snakes and seeking prompt treatment after a bite." },
+      },
+      {
+        title: { zh: "向“新”转型 为世界提供发展新范式", en: "China's New Development Model Draws Global Attention" },
+        description: { zh: "中央政治局会议强调适应引领新一轮科技革命和产业变革，中国因地制宜发展新质生产力，走出创新活力、产业韧性与绿色底色兼备的转型之路。", en: "A Politburo meeting stressed adapting to and leading a new round of technological and industrial change. China is developing new productive forces locally, pursuing a transition that combines innovation, industrial resilience and green development." },
+      },
+      {
+        title: { zh: "梁杰财案嫌犯出庭时玩手机", en: "Suspect in Liang Jiecai Case Seen Using Phone in Court" },
+        description: { zh: "12 月 7 日，中国公民梁杰财在美遇袭身亡案嫌犯在布鲁克林家庭法院出庭，15 岁女嫌犯出庭时玩手机并向家人微笑挥手。", en: "On December 7, the suspect in the killing of Chinese citizen Liang Jiecai appeared at a Brooklyn family court, where the 15-year-old girl was seen using her phone and smiling and waving at relatives." },
+      },
+      {
+        title: { zh: "阿富汗和巴基斯坦相互空袭", en: "Afghanistan and Pakistan Exchange Airstrikes" },
+        description: { zh: "12 月 8 日晚，阿富汗军方对巴基斯坦俾路支省发动报复性空袭，造成 24 名巴方人员伤亡；此前巴军方空袭阿富汗尼姆鲁兹省，打死 30 余名恐怖分子。", en: "On the evening of December 8, Afghan forces launched retaliatory airstrikes on Pakistan's Balochistan province, killing or wounding 24 Pakistanis, after Pakistani strikes a day earlier killed more than 30 militants in Nimruz." },
+      },
+      {
+        title: { zh: "每天都喝奶茶 9 岁男孩肾衰竭晚期", en: "Daily Milk Tea Linked to Nine-Year-Old's Advanced Kidney Failure" },
+        description: { zh: "医生接诊一名 9 岁肾衰竭晚期男孩，孩子因长辈溺爱每日饮用一至两杯奶茶；医生提醒长期过量饮用含糖饮料会加重肾脏负担。", en: "Doctors treated a nine-year-old boy with advanced kidney failure who drank one or two cups of milk tea daily. They warn that long-term excessive intake of sugary drinks burdens the kidneys." },
+      },
+      {
+        title: { zh: "人民日报：厘清房市三大错误认识", en: "People's Daily Clarifies Three Misconceptions About the Housing Market" },
+        description: { zh: "中央政治局会议提出稳住房地产市场后，人民日报发文驳斥外媒唱衰论调，厘清三大误区：主动调控是化解风险，新经济已经补位，存量楼市仍具新发展空间。", en: "After a Politburo meeting called for stabilizing the property market, People's Daily rebutted pessimistic foreign coverage and clarified three points: active regulation defuses risk, new industries have filled the gap, and existing housing still holds growth potential." },
+      },
+      {
+        title: { zh: "肺结节出现这个变化可能是癌症预警", en: "These Changes in Lung Nodules May Signal Cancer" },
+        description: { zh: "专家指出临床检出的肺结节 90% 以上为良性，但若直径每年增长 2 毫米以上，或出现密度增加、形态不规则等变化，恶性风险明显上升，需定期复查。", en: "Experts say more than 90 percent of detected lung nodules are benign, but growth of over two millimeters a year, increased density or irregular shape raises cancer risk and calls for regular follow-up." },
+      },
+      {
+        title: { zh: "直击航展：海军多款现役舰艇亮相", en: "Active-Duty Naval Vessels on Display at Airshow" },
+        description: { zh: "航展现场，海军多款现役舰艇公开亮相，集中展示国防装备建设成果。", en: "Several active-duty naval vessels appeared at the airshow, showcasing the results of defense equipment development." },
+      },
+      {
+        title: { zh: "中国女子在日本遭生人殴打 监控曝光", en: "Chinese Woman Assaulted by Stranger in Japan, Video Surfaces" },
+        description: { zh: "中国驻日使馆通报，12 月 3 日一名 61 岁中国女性在日本横滨商业街因拍照删图纠纷遭男子殴打，颅脑严重受伤；嫌疑人当场被控制，使馆敦促日方依法严惩。", en: "The Chinese embassy in Japan said a 61-year-old Chinese woman was assaulted by a man in a Yokohama shopping street on December 3 after a dispute over deleting a photo, suffering serious head injuries. The suspect was detained and the embassy urged Japan to punish him severely." },
+      },
+      {
+        title: { zh: "睡不好的原因找到了", en: "Study Links Vitamin D Deficiency to Poor Sleep" },
+        description: { zh: "研究显示缺乏维生素 D 会干扰褪黑素合成、诱发炎症，让中老年人每晚平均少睡 23 分钟；医生建议优先晒太阳，补剂需先检测并遵医嘱。", en: "Research shows vitamin D deficiency can disrupt melatonin production and trigger inflammation, costing older adults an average of 23 minutes of sleep per night. Doctors recommend sunlight first and testing before supplements." },
+      },
+      {
+        title: { zh: "珠海多地暴雨红色预警 今日停课", en: "Red Rain Alerts Suspend Classes Across Zhuhai" },
+        description: { zh: "截至 12 月 9 日 6 时 25 分，珠海横琴、香洲、金湾及斗门部分镇街暴雨红色预警生效，相关区域托育机构、学校与培训机构全天停课。", en: "As of 6:25 a.m. on December 9, red rain alerts were in effect across parts of Zhuhai, with childcare centers, schools and training institutions in affected areas closed for the day." },
+      },
+      {
+        title: { zh: "广告镜头对准女性裙底 一品牌道歉", en: "Pet Food Brand Apologizes for Ad Shot of Woman's Skirt" },
+        description: { zh: "宠物食品品牌顽皮就推广视频疑现女性裙底画面致歉，称视频由平台后台 AI 自动生成，因审核不严造成不适，已下架并终止投放。", en: "Pet food brand Wanpy apologized after a promotional video appeared to show upskirt footage, saying the AI-generated clip passed weak review. The video was removed and the campaign halted." },
+      },
+      {
+        title: { zh: "国防部：容不得日方狡辩抵赖", en: "Defense Ministry Rejects Japan's Distortion of History" },
+        description: { zh: "国防部回应日本长崎核爆资料馆将“南京大屠杀”展陈文案改为“南京事件”，表示公理昭彰，容不得日方狡辩抵赖，歪曲历史只会让国际社会更坚定遏阻日本再军事化。", en: "China's Defense Ministry responded to a Nagasaki museum changing its wording for the Nanjing Massacre, saying justice cannot be evaded and that distorting history will only strengthen international resolve to curb Japan's remilitarization." },
+      },
+      {
+        title: { zh: "山东一县延误供暖 20 多天 影响 10 万人", en: "Heating Delayed Over 20 Days in Shandong County, Affecting 100,000" },
+        description: { zh: "央视报道山东阳谷县供暖延误 20 多天、10 多万人受冻：老热源按期关停，新热源早已上报工期风险，但县发改局仍研判可按期投产，导致交接空档。", en: "State media reported that heating in Yanggu County, Shandong was delayed more than 20 days for over 100,000 residents. An old plant closed on schedule while the new one had flagged construction risks, leaving a gap in supply." },
+      },
+      {
+        title: { zh: "医生聚餐身亡 家属查监控才知有饭局", en: "Family Learned of Doctor's Dinner Party Through Surveillance Footage" },
+        description: { zh: "内蒙古化德县卫健委回应称，45 岁医生聚餐后身亡一事正在调查；家属查监控发现饭局，质疑同桌同事抢救时隐瞒饮酒史导致诊疗偏差。", en: "The health authority in Inner Mongolia's Hude County said it is investigating the death of a 45-year-old doctor after a dinner. Relatives found footage of the gathering and question whether colleagues concealed drinking history during treatment." },
+      },
+      {
+        title: { zh: "美专机夜降莫斯科 停留一小时即返", en: "US Government Plane Makes Brief Overnight Stop in Moscow" },
+        description: { zh: "12 月 6 日晚，一架美国政府飞机夜降莫斯科，停留一个多小时后离开；美俄均未公布外交安排，机上人员身份与目的成谜。", en: "A US government aircraft landed in Moscow on the evening of December 6 and left after about an hour. Neither side disclosed diplomatic details, leaving the passengers and purpose unclear." },
+      },
+      {
+        title: { zh: "加热就起火！这些东西千万别进微波炉", en: "Fire Hazard: Items You Should Never Put in a Microwave" },
+        description: { zh: "宁波一女子用微波炉加热裹锡纸的肉夹馍时起火冒烟；消防提醒锡纸、金属、蛋类与密封容器不宜进微波炉，起火先断电、勿用水扑救。", en: "A Ningbo resident's microwave caught fire when heating a sandwich wrapped in foil. Firefighters warn against foil, metal, eggs and sealed containers, and advise cutting power rather than using water if a fire starts." },
+      },
+      {
+        title: { zh: "中方代表表态：这一红线不容触碰", en: "China Says Red Line on Protecting Medical Workers Must Not Be Crossed" },
+        description: { zh: "联合国安理会以 13 票赞成、2 票弃权通过武装冲突中保护医务人员和设施的决议；中方代表强调医务人员和设施不能成为军事行动目标，这一人道法红线不容触碰。", en: "The UN Security Council passed a resolution protecting medical personnel and facilities in armed conflicts with 13 votes in favor and two abstentions. China's representative said they must never be military targets." },
+      },
+      {
+        title: { zh: "大众汽车短期内拟裁减约 7500 个岗位", en: "Volkswagen Plans to Cut About 7,500 Jobs Soon" },
+        description: { zh: "大众汽车集团宣布加速落实“2030 未来计划”，通过离职遣散与部分退休计划削减德国境内成本，短期拟裁减约 7500 个岗位，两项计划合计面向约 1.5 万名员工。", en: "Volkswagen said it will accelerate its 2030 future plan, using severance and partial retirement schemes to cut German costs. It aims to remove about 7,500 posts soon, with both programs covering roughly 15,000 employees." },
+      },
+    ],
+  },
+  {
     id: "2026-12-08",
     date: "2026-12-08",
     title: {
