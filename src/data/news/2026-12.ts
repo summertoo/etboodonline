@@ -2,6 +2,204 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-10",
+    date: "2026-12-10",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-10",
+      en: "🤖 AI HOT Daily · Dec 10, 2026",
+    },
+    summary: {
+      zh: "今日 AI 日报共 22 条：Google 宣布 Gemini agent for business 全球推出，Midjourney V9 与 FLUX 3.1 Video 带来图像视频新能力；行业方面关注英伟达芯片走私案、Vercel 生产 AI 报告；研究与观点涵盖 OpenAI 单次查询水电消耗、AI 加密恐慌解读、Claude Skills 省 token 实测与 Mazda 用 Astra 优化汽车设计；快讯包括 Nano Banana 3 实测、Vidu S3 开源、昆仑万维 SkyAudio、多智能体治理、睡眠呼吸识别用药、MiniCPM5 获 CMO 金牌、量子计算机现场部署、Perplexity 团队协作与欧盟操纵风险报告。",
+      en: "Today's AI digest has 22 stories: Google launched Gemini agent for business worldwide, while Midjourney V9 and FLUX 3.1 Video added new image and video capabilities. Industry items cover a US Nvidia chip-smuggling case and Vercel's production AI report. Research and opinion pieces look at OpenAI's per-query energy and water use, the AI encryption scare, token savings from Claude Skills and Mazda's use of Astra for car design. Briefs include a Nano Banana 3 hands-on, Vidu S3's open-source release, Kunlun Wanwei's SkyAudio, multi-agent governance, antidepressant detection from sleep breathing, MiniCPM5's CMO gold, an on-site quantum computer deal, Perplexity team collaboration and an EU report on harmful manipulation.",
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "Midjourney 发布 V9 图像模型，新增 4K 放大与实时预览", en: "Midjourney Releases V9 Image Model With 4K Upscaling and Live Preview" },
+        description: { zh: "Midjourney 发布 V9 图像模型，提升生成细节，新增输入时实时预览、4K 放大、新编辑模型、更好的文字排版，以及面向复杂提示词的 thinking mode。", en: "Midjourney released its V9 image model with finer details, live preview while typing, 4K upscaling, a new editing model, better typography and a thinking mode for longer prompts." },
+      },
+      {
+        title: { zh: "Black Forest Labs 发布 FLUX 3.1 Video 参考图生视频模型", en: "Black Forest Labs Launches FLUX 3.1 Video for Reference-Based Video Generation" },
+        description: { zh: "FLUX 3.1 Video 可在一次请求中组合图片、视频片段和音频生成带声音的视频，并保持角色与产品在镜头之间的一致性。", en: "FLUX 3.1 Video combines images, video clips and audio in one request to produce videos with sound while keeping characters and products consistent across shots." },
+      },
+      {
+        title: { zh: "Google 宣布 Gemini agent for business 今日起全球推出", en: "Google Launches Gemini Agent for Business Worldwide" },
+        description: { zh: "Google 全球推出 Gemini agent for business，可回答问题、处理知识工作、生成图像和编写运行代码，支持多入口调用、接入 Workspace 应用，并配备管理控制台与安全沙箱。", en: "Google launched Gemini agent for business worldwide. The general-purpose agent answers questions, handles knowledge work, creates media and runs code across multiple entry points, with Workspace integration and governance tools." },
+      },
+      {
+        title: { zh: "Cloudflare 开源新版 security-audit-skill：10 个漏洞盲测找到 7 个", en: "Cloudflare Open-Sources New Security Audit Skill" },
+        description: { zh: "Cloudflare 开源新版 security-audit-skill，用代码流程替代提示词编排。盲测 10 个已修复漏洞找到 7 个，全量审计每次约 15 至 100 美元，两次运行结果一致率约 90%。", en: "Cloudflare open-sourced a new security-audit-skill that replaces prompt orchestration with code. In a blind test it found 7 of 10 known fixed flaws, costing $15 to $100 per audit with about 90% consistency." },
+      },
+      {
+        title: { zh: "Google AI Ultra 订阅者可在第三方编码 Agent 中使用 Gemini 4", en: "Google AI Ultra Subscribers Can Use Gemini 4 in Third-Party Coding Agents" },
+        description: { zh: "Google 试点允许 Google AI Ultra 订阅者在 Amp、OpenCode、OpenClaw 等第三方编码 Agent 中使用 Gemini 4 模型，试点持续到 2027 年 1 月 9 日。", en: "A Google pilot gives AI Ultra subscribers a separate monthly allowance to use Gemini 4 in third-party coding agents such as Amp, OpenCode and OpenClaw through January 9, 2027." },
+      },
+      {
+        title: { zh: "Claude 推出 Explore 页面，可基于同事共享的 Artifacts 再创作", en: "Claude Launches Explore Page for Reusing Shared Artifacts" },
+        description: { zh: "Anthropic 推出 Claude Explore 测试版，同事用 Claude 制作的 artifact 可被他人使用或生成私有副本再修改，无需编写代码。", en: "Anthropic launched Claude Explore in beta, letting users find colleagues' artifacts and reuse them or make private copies without writing code." },
+      },
+      {
+        title: { zh: "美国首次起诉英伟达芯片走私案，解封短信显示疑似中间人", en: "US Files First Nvidia Chip Smuggling Case, Unsealed Texts Reveal Alleged Middleman" },
+        description: { zh: "美国司法部首次起诉三名男子，指控其通过空壳公司和假服务器将约 25 亿美元、含英伟达 B200 与 H200 GPU 的服务器走私至中国；解封短信显示一名女子疑似充当中间人，但未被列为被告。", en: "US prosecutors charged three men with smuggling about $2.5 billion worth of servers containing Nvidia B200 and H200 GPUs to China via shell companies. Unsealed texts point to an alleged middleman who was not charged." },
+      },
+      {
+        title: { zh: "Vercel 发布 AI Gateway 2026 年度生产 AI 报告", en: "Vercel Releases 2026 Production AI Report" },
+        description: { zh: "Vercel 发布 AI Gateway Production Index 2026 年度报告，基于 2025 年 12 月至 2026 年 11 月付费团队流量数据，复盘生产环境中的 AI 使用格局。", en: "Vercel published its AI Gateway Production Index 2026, reviewing production AI usage patterns based on paid-team traffic from December 2025 through November 2026." },
+      },
+      {
+        title: { zh: "OpenAI 发布 ChatGPT 与 Codex 单次查询水电消耗研究报告", en: "OpenAI Reports Water and Electricity Use per ChatGPT and Codex Query" },
+        description: { zh: "OpenAI 基于 2026 年 7 月真实请求估算，典型查询用电 0.33 瓦时、数据中心用水中位数 0.002 毫升；3 至 7 月平均每查询用电下降 27%，数据中心用水下降 49%。", en: "OpenAI estimated a typical ChatGPT or Codex query uses 0.33 watt-hours and a median 0.002 milliliters of data-center water. From March to July, electricity per query fell 27% and water use fell 49%." },
+      },
+      {
+        title: { zh: "AI 加密恐慌解读：公钥密码学为何可能被 AI 攻破", en: "Explaining the AI Encryption Scare and Public-Key Cryptography Risks" },
+        description: { zh: "文章梳理近期 AI 与加密风波：Anthropic 公布针对 ML-KEM 的理论攻击，NSA 建议加速向后量子密码过渡，Cloudflare CEO 称事情重大但不能透露细节。", en: "An explainer reviews the recent AI-crypto scare: Anthropic described a theoretical attack on ML-KEM, the NSA urged a faster post-quantum transition, and Cloudflare's CEO said the issue is serious but confidential." },
+      },
+      {
+        title: { zh: "OpenRouter 实测 Claude Skills：按需加载节省 91% 至 94% 输入 token", en: "OpenRouter Finds Claude Skills Cut Input Tokens by 91-94 Percent" },
+        description: { zh: "OpenRouter 用 20 个技能库在三个模型上测试 180 次运行，结果显示 Claude Skills 按需加载比把全部技能放进系统提示词减少 91% 至 94% 的输入 token。", en: "OpenRouter tested 20 skill libraries across three models in 180 runs and found on-demand Claude Skills loading reduced input tokens by 91% to 94% versus putting all skills in the system prompt." },
+      },
+      {
+        title: { zh: "OpenAI 复盘与 Mazda 用 Astra 优化汽车空气动力学与碰撞结构", en: "OpenAI and Mazda Used Astra to Improve Car Aerodynamics and Crash Structures" },
+        description: { zh: "OpenAI 介绍与 Mazda 合作中如何用 Astra 智能体做汽车工程设计：吸能盒经过数十次迭代吸能提升近一倍且更轻，前脸上部面板优化使局部压力损失降低 12.8%。", en: "OpenAI described using Astra agents with Mazda to improve crash-box energy absorption nearly twofold while cutting weight, and to reduce local pressure loss by 12.8% on an upper front panel." },
+      },
+      {
+        title: { zh: "实测 Nano Banana 3：长板极长的偏科生图模型", en: "Hands-On With Nano Banana 3: A Strong but Uneven Image Model" },
+        description: { zh: "实测文章认为 Nano Banana 3 在部分能力上表现非常突出，是一款优势鲜明但发展不够均衡的生图模型。", en: "A hands-on review says Nano Banana 3 excels in a few areas but remains uneven overall, standing out for specific image-generation strengths." },
+      },
+      {
+        title: { zh: "生数科技开源实时视频模型 Vidu S3，支持 1080p 实时输出", en: "Shengshu Open-Sources Realtime Video Model Vidu S3" },
+        description: { zh: "生数科技开源实时视频模型 Vidu S3，支持 1080p 分辨率的实时视频生成与输出。", en: "Shengshu open-sourced Vidu S3, a realtime video model that supports 1080p generation and output." },
+      },
+      {
+        title: { zh: "ChatGPT 介绍通过邮箱地址在邮件中直接调用协助", en: "ChatGPT Introduces Email-Based Assistance" },
+        description: { zh: "ChatGPT 介绍在邮件中通过特定邮箱地址直接调用 AI 协助的方式，用户可在邮件往来中获得帮助。", en: "ChatGPT introduced a way to call AI assistance directly in email by using a dedicated email address during correspondence." },
+      },
+      {
+        title: { zh: "昆仑万维发布全音频一体化模型 SkyAudio 并开源评测基准", en: "Kunlun Wanwei Releases SkyAudio and Open-Sources an Editing Benchmark" },
+        description: { zh: "昆仑万维发布全音频一体化模型 SkyAudio，并同步开源用于评测音频编辑能力的 SkyAudio-EditBench。", en: "Kunlun Wanwei released SkyAudio, an integrated all-audio model, and open-sourced SkyAudio-EditBench for evaluating audio-editing capabilities." },
+      },
+      {
+        title: { zh: "Anthropic 研究多智能体系统的治理：五类集体失败与制度性修复", en: "Anthropic Studies Multi-Agent Governance and Institutional Fixes" },
+        description: { zh: "Anthropic 研究多智能体系统的治理问题，归纳五类集体失败，并实验制度性修复方案。", en: "Anthropic studied governance in multi-agent systems, identifying five types of collective failure and experimenting with institutional fixes." },
+      },
+      {
+        title: { zh: "MIT CSAIL 开发可从睡眠呼吸检测抗抑郁药使用的 AI 模型", en: "MIT CSAIL Builds AI Model That Detects Antidepressant Use From Sleep Breathing" },
+        description: { zh: "MIT CSAIL 开发出可通过睡眠呼吸信号判断是否服用抗抑郁药的 AI 模型，为用药监测提供新思路。", en: "MIT CSAIL developed an AI model that can tell whether someone is taking antidepressants from sleep-breathing signals, offering a new approach to medication monitoring." },
+      },
+      {
+        title: { zh: "面壁智能 MiniCPM5 以 123 分获 CMO 2026 金牌", en: "ModelBest MiniCPM5 Scores 123 to Win Gold at CMO 2026" },
+        description: { zh: "面壁智能 MiniCPM5-15B-A2.5B 以 123 分获得 CMO 2026 金牌，并分享端侧高阶推理的实践经验。", en: "ModelBest's MiniCPM5-15B-A2.5B scored 123 points to earn gold at CMO 2026, with the team sharing its on-device advanced reasoning practices." },
+      },
+      {
+        title: { zh: "Google Quantum AI 与 MIT 达成商用量子计算机现场部署协议", en: "Google Quantum AI and MIT Agree to Deploy a Commercial Quantum Computer On Site" },
+        description: { zh: "Google Quantum AI 与 MIT 达成首个在校园现场部署商用量子计算机的协议，推动量子计算的研究与应用。", en: "Google Quantum AI and MIT reached the first agreement to deploy a commercial quantum computer on campus, advancing quantum computing research and applications." },
+      },
+      {
+        title: { zh: "Perplexity 支持在一个 Project 中添加多个 Teammates 协作", en: "Perplexity Adds Multiple Teammates per Project" },
+        description: { zh: "Perplexity 更新协作能力，支持在同一个 Project 中添加多名 Teammates 共同推进任务。", en: "Perplexity updated its collaboration features to let users add multiple teammates within a single project." },
+      },
+      {
+        title: { zh: "Transluce 参与欧盟 AI 办公室联盟发布有害操纵风险报告", en: "Transluce Joins EU AI Office Coalition Report on Harmful Manipulation" },
+        description: { zh: "Transluce 参与欧盟 AI 办公室联盟，发布关于 AI 模型有害操纵风险的评估报告。", en: "Transluce took part in an EU AI Office coalition that published a report assessing risks of harmful manipulation by AI models." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-10-hot",
+    date: "2026-12-10",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-10",
+      en: "🔥 Hot Topics · Dec 10, 2026",
+    },
+    summary: {
+      zh: "今日百度热搜覆盖经济、民生、科技与社会话题：美联储加息、国产商品出口爆单、顺丰致歉与贴息政策引发关注；生活方面关注漠河极寒、北京降雪、健康饮食与微波炉安全；科技与消费方面黄仁勋年薪降至 1 美元、华为星芒降价、航展新机型与俞敏洪卖课；社会热点还包括上海富豪遇害案、茶楼谣言辟谣、猫只饲养纠纷与微信群八卦被告。",
+      en: "Today's Baidu top searches cover economics, daily life, technology and society: the Fed's rate hike, surging exports of Chinese goods, SF Express's apology and interest-subsidy policies drew attention. Lifestyle topics include Mohe's extreme cold, fresh snow in Beijing, healthy diets and microwave safety. Tech and consumer stories include Jensen Huang's $1 salary, Huawei's price cut, new aircraft at the airshow and Yu Minhong selling courses. Social stories range from a murder case in Shanghai and a rumor debunked to a dispute over dozens of cats and a lawsuit over gossip in a group chat.",
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "美联储宣布加息25个基点", en: "US Federal Reserve Announces 25-Basis-Point Rate Hike" },
+        description: { zh: "美联储宣布加息 25 个基点，货币政策调整引发全球市场关注。", en: "The US Federal Reserve announced a 25-basis-point rate hike, drawing global attention to its policy shift." },
+      },
+      {
+        title: { zh: "“青春小店”如何激发城市活力", en: "How Youthful Small Shops Revitalize Cities" },
+        description: { zh: "报道探讨“青春小店”如何通过新业态与年轻创业者在城市社区中激发活力。", en: "A report explores how youth-oriented small shops bring new energy to urban communities through fresh formats and young entrepreneurs." },
+      },
+      {
+        title: { zh: "漠河-40℃ 原来这就是冻冒烟了", en: "Mohe at Minus 40 Degrees: What Frozen Vapor Looks Like" },
+        description: { zh: "漠河气温降至零下 40 摄氏度，极寒天气下呼出的水汽凝结成雾，形成“冻冒烟”景象。", en: "With temperatures at minus 40 degrees Celsius in Mohe, exhaled vapor freezes into mist, creating the striking 'frozen smoke' effect." },
+      },
+      {
+        title: { zh: "黄仁勋基本年薪降至1美元", en: "Jensen Huang's Base Salary Falls to $1" },
+        description: { zh: "英伟达 CEO 黄仁勋的基本年薪降至 1 美元，薪酬结构变化引发讨论。", en: "Nvidia CEO Jensen Huang's base salary dropped to $1, sparking discussion about executive pay structures." },
+      },
+      {
+        title: { zh: "顺丰道歉：涉事人员全部停职", en: "SF Express Apologizes and Suspends All Involved Staff" },
+        description: { zh: "顺丰就相关事件致歉，并表示涉事人员已全部停职，事件后续处理受到关注。", en: "SF Express apologized for an incident and said all involved staff have been suspended while follow-up handling continues." },
+      },
+      {
+        title: { zh: "TVB新版《金枝欲孽》演员阵容公布", en: "TVB Announces Cast of New 'War and Beauty'" },
+        description: { zh: "TVB 公布新版《金枝欲孽》演员阵容，经典剧集翻拍引发观众热议。", en: "TVB unveiled the cast of a new version of 'War and Beauty,' stirring discussion about the classic drama's remake." },
+      },
+      {
+        title: { zh: "出口飙涨超1300% 国产爆款全球下单", en: "Exports Surge Over 1,300% as Chinese Hits Win Global Orders" },
+        description: { zh: "报道称相关产品出口同比飙涨超过 1300%，国产品牌爆款在海外市场获得大量订单。", en: "Exports of the featured products surged more than 1,300 percent year on year, with popular Chinese brands winning large overseas orders." },
+      },
+      {
+        title: { zh: "“茶楼伤人案致9死通报”系伪造", en: "Notice Claiming Nine Deaths in Tea House Attack Is Fake" },
+        description: { zh: "网传简阳茶楼伤人事件伪造警情通报、夸大伤亡人数。官方通报公布真实情况，嫌疑人已被刑拘。", en: "An online notice claiming nine deaths in a tea-house attack in Jianyang was fabricated. Authorities released the facts and detained the suspect." },
+      },
+      {
+        title: { zh: "上海74岁富豪在家门口遇害", en: "74-Year-Old Wealthy Man Killed Outside Shanghai Home" },
+        description: { zh: "上海一名 74 岁富豪在家门口遇害，案件细节与调查进展受到关注。", en: "A 74-year-old wealthy man was killed outside his home in Shanghai, with case details and the investigation drawing attention." },
+      },
+      {
+        title: { zh: "主食只吃米饭馒头就亏大了", en: "Rice and Steamed Buns Alone Make a Poor Staple Diet" },
+        description: { zh: "健康科普指出，主食长期只吃米饭和馒头会导致营养单一，建议搭配粗粮和杂豆。", en: "Health advice warns that relying only on rice and steamed buns as staple foods limits nutrition and recommends adding whole grains and legumes." },
+      },
+      {
+        title: { zh: "全球爆单！又一中国“神器”暖出圈", en: "Another Chinese Winter Gadget Wins Global Orders" },
+        description: { zh: "一款中国产的取暖“神器”在海外市场爆单，温暖实用的设计受到全球消费者欢迎。", en: "A Chinese heating gadget has won a wave of global orders, with its practical warmth-winning design popular among consumers." },
+      },
+      {
+        title: { zh: "一觉醒来北京路面添新雪", en: "Beijing Wakes Up to Fresh Snow" },
+        description: { zh: "北京迎来降雪，道路覆盖面新雪，市民出行与城市景观成为热议话题。", en: "Beijing woke up to fresh snow covering roads, drawing attention to commuting conditions and winter city scenery." },
+      },
+      {
+        title: { zh: "谢娜10年没联系张卫健", en: "Xie Na Hasn't Contacted Dicky Cheung for 10 Years" },
+        description: { zh: "谢娜在节目中提到已十年没联系张卫健，旧日交情引发网友回忆与讨论。", en: "Xie Na mentioned on a show that she had not contacted Dicky Cheung for ten years, prompting nostalgic discussion online." },
+      },
+      {
+        title: { zh: "甲亢哥吃西湖醋鱼后空翻", en: "IShowSpeed Does a Backflip After Eating West Lake Vinegar Fish" },
+        description: { zh: "甲亢哥在杭州品尝西湖醋鱼后做出空翻动作，视频在社交平台引发关注。", en: "IShowSpeed did a backflip after tasting West Lake vinegar fish in Hangzhou, and the video drew attention on social platforms." },
+      },
+      {
+        title: { zh: "贴息政策倒计时 银行坐不住了", en: "Interest-Subsidy Policy Deadline Pushes Banks to Act" },
+        description: { zh: "贴息政策进入倒计时，银行加快推出相关营销与信贷方案，市场反应受到关注。", en: "As an interest-subsidy policy approaches its deadline, banks are accelerating related promotions and lending plans." },
+      },
+      {
+        title: { zh: "上市不到1月降价千元 华为星芒回应", en: "Huawei Responds to Price Cut of 1,000 Yuan Within a Month of Launch" },
+        description: { zh: "华为星芒上市不到一个月降价千元，品牌方就价格调整作出回应。", en: "Huawei responded after its Xingmang product dropped 1,000 yuan in price less than a month after launch." },
+      },
+      {
+        title: { zh: "人民日报：一键转人工咋就这么难", en: "People's Daily Asks Why Reaching a Human Agent Is So Hard" },
+        description: { zh: "人民日报评论指出，不少服务的“一键转人工”入口难找，呼吁平台改善客服体验。", en: "People's Daily commented that many services make the 'one-click to human agent' option hard to find and called for better customer service." },
+      },
+      {
+        title: { zh: "航展来了“空中老头乐”", en: "A 'Flying Mobility Scooter' Debuts at the Airshow" },
+        description: { zh: "航展上出现造型小巧的“空中老头乐”，新颖的低速飞行器吸引观众目光。", en: "A compact low-speed aircraft dubbed the 'flying mobility scooter' drew attention at the airshow." },
+      },
+      {
+        title: { zh: "俞敏洪开始“卖课”了", en: "Yu Minhong Starts Selling Online Courses" },
+        description: { zh: "俞敏洪开始通过新东方渠道“卖课”，转型动向引发教育与商业领域关注。", en: "Yu Minhong began selling online courses through New Oriental channels, drawing attention to his latest business shift." },
+      },
+      {
+        title: { zh: "在3人微信群“八卦”同事被告上法庭", en: "Gossiping About a Colleague in a Three-Person Chat Group Leads to Lawsuit" },
+        description: { zh: "有人在只有三人的微信群中议论同事，被对方以侵犯名誉权为由告上法庭。", en: "A person was sued for defamation after gossiping about a colleague in a three-person group chat." },
+      },
+    ],
+  },
+  {
     id: "2026-12-09",
     date: "2026-12-09",
     title: {
