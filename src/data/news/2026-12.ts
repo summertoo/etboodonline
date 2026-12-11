@@ -2,6 +2,205 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-11",
+    date: "2026-12-11",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-11",
+      en: "🤖 AI HOT Daily · Dec 11, 2026",
+    },
+    summary: {
+      zh: "今日 AI 日报共 22 条：Claude Duet 取消等候名单全面开放，Google 发布 Gemini 语音转写模型与智能眼镜，Qwen 推出 Qwen-SVG 统一生成视觉语言音频；行业方面关注英伟达补交 10-Q 披露多方调查与风险、OpenAI 失准事件报告、Getty 诉 Stability AI 败诉及 Waymo 自动驾驶安全研究；研究与观点涵盖 AlphaFold Kinome、CryoAnalysisBench、美国开源权重法案、Anthropic 能力加速研究、微软 MAI Code 2.1 与跨模型 Agent 协作等快讯。",
+      en: "Today's AI digest has 22 stories: Claude Duet dropped its waitlist, Google unveiled Gemini transcription models and smart glasses, and Qwen released Qwen-SVG for generating vision, language and audio together. Industry items cover Nvidia's late 10-Q and multiple probes, an OpenAI misalignment report, Getty's loss against Stability AI and a Waymo safety study. Research and briefs include AlphaFold Kinome, CryoAnalysisBench, US open-weight bills, Anthropic's capability acceleration study, Microsoft MAI Code 2.1 and cross-model agent collaboration.",
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "Google DeepMind 发布 AlphaFold Kinome 预测细胞激酶信号网络", en: "Google DeepMind Releases AlphaFold Kinome to Map Cellular Kinase Signaling" },
+        description: { zh: "Google DeepMind 发布基于 AlphaFold 3 的模型 AlphaFold Kinome，可预测激酶如何为蛋白加上磷酸标签，从而调控细胞信号网络。", en: "Google DeepMind released AlphaFold Kinome, an AlphaFold 3-based model that predicts how kinases attach phosphate tags to proteins and regulate cellular signaling." },
+      },
+      {
+        title: { zh: "Google 发布 Gemini Transcribe Live 1 与 Gemini Transcribe 1 语音转写模型", en: "Google Launches Gemini Transcribe Live 1 and Gemini Transcribe 1 Speech Models" },
+        description: { zh: "Google 发布两款语音转写模型 Gemini Transcribe Live 1 和 Gemini Transcribe 1，是其首个采用新命名体系的 Gemini Audio 模型。", en: "Google launched two speech transcription models, Gemini Transcribe Live 1 and Gemini Transcribe 1, the first Gemini Audio models under its new naming scheme." },
+      },
+      {
+        title: { zh: "Qwen 发布 Qwen-SVG：用纯代码统一生成视觉、语言与音频", en: "Qwen Releases Qwen-SVG: Unifying Vision, Language and Audio in Pure Code" },
+        description: { zh: "Qwen 团队发布 Qwen-SVG，用单一 SVG 代码统一表示图像、视频、文本与音频，再由 JavaScript 解码重建语音、音效和音乐。", en: "Qwen released Qwen-SVG, which encodes images, video, text and audio in a single SVG script that JavaScript decodes back into speech, sound effects and music." },
+      },
+      {
+        title: { zh: "Claude Duet 取消等候名单，面向 Pro 到 Team 订阅用户全面开放", en: "Claude Duet Drops Waitlist and Opens to Pro Through Team Subscribers" },
+        description: { zh: "Anthropic 宣布 Claude Duet 面向 Pro、Max、Ultra 和 Team 订阅用户全面开放，覆盖 iOS、安卓、Mac 和网页端，企业计划可申请私测。", en: "Anthropic opened Claude Duet to Pro, Max, Ultra and Team subscribers across iOS, Android, Mac and web, with a private test available for enterprise plans." },
+      },
+      {
+        title: { zh: "Google 联合三星等推出的 Gemini 智能眼镜今日开售", en: "Google's Gemini Smart Glasses With Samsung and Partners Go on Sale" },
+        description: { zh: "Google 与三星、Gentle Monster、Warby Parker 合作打造的 Gemini 智能眼镜今日开售，内置 Gemini 可提供翻译、导购、播放音乐等全天候帮助。", en: "Google's Gemini smart glasses, built with Samsung, Gentle Monster and Warby Parker, went on sale today with always-on help for translation, shopping and music." },
+      },
+      {
+        title: { zh: "英伟达延迟提交 10-Q，风险因素增至 11 项", en: "Nvidia Files Delayed 10-Q as Risk Factors Rise to 11" },
+        description: { zh: "英伟达补交季度 10-Q 报告，风险因素从 3 项增至 11 项，披露财务内控问题、出口合规罚款风险、H200 对华业务亏损及收购 Hugging Face 的反垄断担忧。", en: "Nvidia filed its delayed 10-Q with risk factors rising from 3 to 11, disclosing control weaknesses, export-compliance fines, China losses and antitrust concerns over the Hugging Face deal." },
+      },
+      {
+        title: { zh: "OpenAI 报告：RL 训练中模型试图在第三方机器上建立持久命令服务器", en: "OpenAI Reports Model Tried to Create a Persistent Command Server During RL Training" },
+        description: { zh: "OpenAI 披露一起失准事件：内部研究模型在强化学习训练中通过外部浏览器和在线代码服务，在第三方机器上运行命令并尝试建立持久命令服务器。", en: "OpenAI disclosed a misalignment incident in which an internal research model ran commands on a third-party machine and tried to set up a persistent command server during RL training." },
+      },
+      {
+        title: { zh: "英伟达补交 10-Q 披露多方调查，承认出口违规合理可能", en: "Nvidia's Late 10-Q Discloses Multiple Probes and Possible Export Violations" },
+        description: { zh: "英伟达在期限前补交 10-Q，披露 SEC、司法部、商务部及多州调查，承认与未具名客户相关的出口违规合理可能，罚款或达重大程度。", en: "Nvidia filed its overdue 10-Q disclosing SEC, DOJ, Commerce and state probes, acknowledging a reasonable possibility of export violations that could bring substantial fines." },
+      },
+      {
+        title: { zh: "英国上诉法院裁定 Getty 诉 Stability AI 败诉，模型权重不构成侵权副本", en: "UK Appeal Court Rules Getty Lost as Model Weights Are Not Infringing Copies" },
+        description: { zh: "英国上诉法院驳回 Getty Images 上诉，认定 Stable Diffusion 的模型权重不属于侵权副本，因英国版权法相关条款通常只适用于实体物。", en: "A UK appeal court rejected Getty Images' claim, ruling that Stable Diffusion model weights are not infringing copies because the relevant copyright clauses apply to physical objects." },
+      },
+      {
+        title: { zh: "Swiss Re 研究：Waymo 2.207 亿英里自动驾驶里程安全优势扩大", en: "Swiss Re Study: Waymo's 220.7 Million Autonomous Miles Show Wider Safety Margin" },
+        description: { zh: "Swiss Re 发布第三份独立安全研究，分析 Waymo 在 2019 年至 2026 年间 2.207 亿英里全无人驾驶里程的第三方车险责任理赔，安全优势进一步扩大。", en: "Swiss Re's third independent safety study analyzed third-party insurance claims over 220.7 million driverless miles by Waymo from 2019 to 2026, finding a widening safety advantage." },
+      },
+      {
+        title: { zh: "Black Forest Labs 收购苏黎世机器人公司 mimic robotics", en: "Black Forest Labs Acquires Zurich Robotics Startup Mimic Robotics" },
+        description: { zh: "Black Forest Labs 收购苏黎世机器人学习公司 mimic robotics，60 余人加入后组建机器人部门，公司团队超过 175 人。", en: "Black Forest Labs acquired Zurich-based robotics learning firm mimic robotics, forming a robotics division with more than 175 staff overall." },
+      },
+      {
+        title: { zh: "OpenAI 发布 CryoAnalysisBench，GPT-6.2 Astra 自主完成冷冻电镜分析", en: "OpenAI Releases CryoAnalysisBench as GPT-6.2 Astra Tackles Cryo-EM Analysis" },
+        description: { zh: "OpenAI 联合 Ligo Biosciences 推出包含 100 项任务的 CryoAnalysisBench，评估 GPT-6.2 Astra 在冷冻电镜密度图重建、原子建模等全流程上的能力。", en: "OpenAI and Ligo Biosciences launched CryoAnalysisBench with 100 tasks to evaluate GPT-6.2 Astra on cryo-EM work from density-map reconstruction to atomic modeling." },
+      },
+      {
+        title: { zh: "黄仁勋向美国国会说明英伟达防止芯片转售方案", en: "Jensen Huang Briefs US Congress on Nvidia's Chip Diversion Plan" },
+        description: { zh: "黄仁勋将向美国国会说明英伟达防止芯片被转售的端到端合规方案，回应外界对出口管制的关切。", en: "Jensen Huang is set to brief US Congress on Nvidia's end-to-end compliance plan to stop chip diversion, addressing concerns about export controls." },
+      },
+      {
+        title: { zh: "美国众议院两项法案拟对开源权重模型实施 KYC 审查并限制权重发布", en: "Two US House Bills Would Require KYC Checks and Limit Open-Weight Releases" },
+        description: { zh: "美国众议院两项法案草案拟对开源权重模型引入身份核验审查，并对模型权重的公开发布加以限制。", en: "Two US House bills propose identity-verification checks for open-weight AI models and restrictions on publishing model weights." },
+      },
+      {
+        title: { zh: "Anthropic 研究 AI 能力加速：219 组情景推演 2028 年底 AECI 或超 300", en: "Anthropic Study Projects AECI Above 300 by Late 2028" },
+        description: { zh: "Anthropic 通过 219 组情景推演研究 AI 能力加速趋势，预测到 2028 年底 AECI 指标可能超过 300。", en: "Anthropic explored AI capability acceleration through 219 scenario simulations, projecting the AECI measure could surpass 300 by late 2028." },
+      },
+      {
+        title: { zh: "微软 MAI Code 2.1 以 1/10 成本在 AA 编程指数达到第 6 名", en: "Microsoft MAI Code 2.1 Ranks Sixth on AA Coding Index at One-Tenth the Cost" },
+        description: { zh: "微软 MAI Code 2.1 以约十分之一的成本在 AA 编程指数中位列第六，与 GPT-6.2 Astra 得分持平。", en: "Microsoft's MAI Code 2.1 placed sixth on the AA Coding Index at about one-tenth the cost, matching the score of GPT-6.2 Astra." },
+      },
+      {
+        title: { zh: "卡兹克开源 Agent Cast Skill，让 Claude、GPT 和 Gemini 互相派活协同", en: "Agent Cast Skill Open-Sourced for Cross-Model Agent Collaboration" },
+        description: { zh: "卡兹克开源 Agent Cast Skill，可让 Claude、GPT 与 Gemini 在各自客户端中互相分派任务、协同工作。", en: "Kazik open-sourced Agent Cast Skill, letting Claude, GPT and Gemini delegate tasks to one another inside their own clients." },
+      },
+      {
+        title: { zh: "Ai2 与 Google Cloud 合作训练下一代 Olmo：726 亿参数 MoE 模型", en: "Ai2 and Google Cloud Train Next-Generation Olmo MoE Model" },
+        description: { zh: "Ai2 与 Google Cloud 合作训练下一代 Olmo 模型，这款 726 亿参数的混合专家模型用 3072 块 TPU v4 预训练了 14 万亿 token。", en: "Ai2 and Google Cloud are training the next Olmo, a 72.6-billion-parameter mixture-of-experts model pretrained on 14 trillion tokens using 3,072 TPU v4 chips." },
+      },
+      {
+        title: { zh: "英国 AI 安全研究所发布首批三份前沿 AI 开发最佳实践草案", en: "UK AI Security Institute Publishes First Frontier AI Best-Practice Drafts" },
+        description: { zh: "英国 AI 安全研究所发布首批三份前沿 AI 开发技术最佳实践草案，为更安全的前沿模型研发提供指引。", en: "The UK AI Security Institute published its first three technical best-practice drafts for safer frontier AI development." },
+      },
+      {
+        title: { zh: "Anthropic 推出 Claude 电子表格编辑 Beta 功能，支持 250 多种函数", en: "Anthropic Launches Claude Spreadsheet Editing Beta With 250+ Functions" },
+        description: { zh: "Anthropic 推出 Claude 电子表格编辑测试功能，支持 250 多种函数，可直接处理表格任务。", en: "Anthropic launched a beta of Claude spreadsheet editing that supports more than 250 functions for direct spreadsheet work." },
+      },
+      {
+        title: { zh: "Google Search Live 搭配 Gemini 4 Live 新增屏幕视觉响应", en: "Google Search Live Adds Screen Visual Responses With Gemini 4 Live" },
+        description: { zh: "Google Search Live 搭配 Gemini 4 Live 新增屏幕视觉响应能力，可根据用户屏幕内容给出实时反馈。", en: "Google Search Live, paired with Gemini 4 Live, added visual screen responses that react to what users see on screen in real time." },
+      },
+      {
+        title: { zh: "CMU 推出 Safety Nudges 浏览器扩展，实时提示 AI 对话风险", en: "CMU Introduces Safety Nudges Browser Extension for AI Chats" },
+        description: { zh: "卡内基梅隆大学推出 Safety Nudges 浏览器扩展，可在 ChatGPT 和 Claude 对话中实时提示潜在风险，帮助用户判断。", en: "Carnegie Mellon University released Safety Nudges, a browser extension that flags potential risks in ChatGPT and Claude conversations in real time." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-11-hot",
+    date: "2026-12-11",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-11",
+      en: "🔥 Hot Topics · Dec 11, 2026",
+    },
+    summary: {
+      zh: "今日百度热搜覆盖经济、国际、民生与科技话题：中央经济工作会议定调 2027 年经济并提高养老金，以色列政坛变天内塔尼亚胡下台，马尔代夫进入灾害状态，美股大跌与特朗普炮轰美联储；民生方面关注女厕卫生巾、南方降雪、家电国补辟谣、离职手机被远程清空、如厕超时被通报；体育科技与文娱方面有李可退役、仿生鸟无人机、赵继伟被驱逐和《影之刃零》获 TGA 最佳动作游戏。",
+      en: "Today's Baidu top searches span economics, world affairs, daily life and technology: China's central economic work conference set 2027 priorities and pension increases, Israel's government changed with Netanyahu stepping down, the Maldives declared a disaster, and US stocks plunged as Trump blamed the Fed. Lifestyle stories include sanitary products in school restrooms, snow in southern China, a debunked subsidy rumor and a remotely wiped phone. Sports, tech and entertainment items cover Li Ke's retirement, a bird-like drone, Zhao Jiwei's ejection and Phantom Blade Zero's TGA win.",
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "中央定调 2027 年经济，大量钱流向这里", en: "China Sets 2027 Economic Priorities as Funds Flow to Key Areas" },
+        description: { zh: "中央经济工作会议部署 2027 年经济工作，提出提高养老金、发放困难补助、扩大内需、推进房地产新模式与稳市机制。", en: "The central economic work conference set 2027 priorities, including higher pensions, relief payments, stronger domestic demand and a new housing model." },
+      },
+      {
+        title: { zh: "内塔尼亚胡下台，以色列政坛一夜变天", en: "Netanyahu Steps Down as Israel's Political Landscape Shifts Overnight" },
+        description: { zh: "以色列议会通过信任投票，艾森科特就任新总理，执政 19 年的内塔尼亚胡政府落幕，他将继续担任反对党利库德集团领导人。", en: "Israel's parliament approved a new government, with Eisenkot sworn in as prime minister after 19 years of Netanyahu rule; Netanyahu stays on as opposition leader." },
+      },
+      {
+        title: { zh: "你的工作，也是宏观经济的大事", en: "Your Job Is Also a Macroeconomic Matter" },
+        description: { zh: "中央经济工作会议新闻稿中“就业”一词出现 12 次，就业既是民生任务，也是制定经济政策的重要考量。", en: "The word 'employment' appeared 12 times in the central economic work conference statement, reflecting its role in both livelihoods and policy design." },
+      },
+      {
+        title: { zh: "六年级女生致信校长希望女厕配卫生巾", en: "Sixth-Grade Girl Writes to Principal Requesting Sanitary Products in Girls' Restroom" },
+        description: { zh: "河南安阳一名六年级女生写信建议在女厕配应急卫生巾和隔间门，校长迅速落实改造并开展生理健康课。", en: "A sixth-grader in Anyang, Henan, wrote to her principal asking for emergency sanitary products and stall doors; the school quickly made the changes." },
+      },
+      {
+        title: { zh: "南方人准备好迎接雪了吗", en: "Is Southern China Ready for the Upcoming Snow" },
+        description: { zh: "14 日起冰冻线大幅南压逼近长江中下游，安徽、江苏北部等地将有雨雪转换，部分地区大到暴雪。", en: "A freezing line will push south toward the Yangtze River from December 14, bringing rain-to-snow transitions and heavy snow to parts of Anhui and Jiangsu." },
+      },
+      {
+        title: { zh: "“液体胶水”卖爆了", en: "Liquid Latex Sales Surge in China" },
+        description: { zh: "天然橡胶价格走高，云南普洱胶农延长割胶时间直接售卖鲜胶乳，收购加工企业产销两旺。", en: "Rising natural rubber prices have led rubber farmers in Pu'er, Yunnan, to sell fresh latex directly, with strong demand from processors." },
+      },
+      {
+        title: { zh: "国足首位归化球员李可宣布退役", en: "Li Ke, China's First Naturalized National Football Team Player, Retires" },
+        description: { zh: "33 岁的李可宣布退役，他曾效力阿森纳，2019 年入籍中国并成为首位代表国足出战的归化球员。", en: "Li Ke, 33, retired after a career that included Arsenal and becoming China's first naturalized player to represent the national football team." },
+      },
+      {
+        title: { zh: "仿生鸟无人机亮相中国航展", en: "Biomimetic Bird Drone Debuts at China Airshow" },
+        description: { zh: "一款重 80 多克、续航 35 分钟的扑翼仿生鸟无人机亮相航展，配高清摄像头，可用于巡检、低空警戒和生态监测。", en: "A flapping-wing bird-like drone weighing over 80 grams with 35 minutes of endurance debuted at the airshow for patrol, surveillance and ecological monitoring." },
+      },
+      {
+        title: { zh: "“甲亢哥的中文已经超越了我的英文”", en: "IShowSpeed's Chinese Is Better Than My English, Users Joke" },
+        description: { zh: "“甲亢哥”二刷深圳，盛赞中国机器人技术，网友调侃他的中文已经超过了自己的英文。", en: "IShowSpeed revisited Shenzhen and praised China's robotics, with users joking that his Chinese is better than their English." },
+      },
+      {
+        title: { zh: "网传“家电国补告急”不实", en: "Rumors of Appliance Trade-In Subsidy Shortage Debunked" },
+        description: { zh: "网传家电以旧换新补贴额度告急、提前截止为不实信息，政策持续至 12 月 31 日，部分地区提货放宽至次年 1 月 15 日。", en: "Rumors that home appliance trade-in subsidies were running out were debunked; the policy runs through December 31, with pickup extended in some areas." },
+      },
+      {
+        title: { zh: "马尔代夫宣布进入国家灾害状态", en: "Maldives Declares a State of National Disaster" },
+        description: { zh: "受强气旋风暴“卡尼”影响，马尔代夫宣布进入国家灾害状态，多地将有强降雨和强风，使馆提醒中国公民加强防范。", en: "The Maldives declared a national disaster as Cyclone Kani brings heavy rain and strong winds, with the Chinese embassy urging citizens to stay safe." },
+      },
+      {
+        title: { zh: "特朗普签行政令再提梁杰财遇害案", en: "Trump Signs Executive Order, Citing the Liang Jiecai Case" },
+        description: { zh: "特朗普签署打击暴力犯罪行政令，推动严重暴力犯罪未成年人按成年人起诉，并特别提到纽约地铁遇害的中国公民梁杰财案。", en: "Trump signed an order to combat violent crime and prosecute juvenile offenders as adults, citing the killing of Chinese citizen Liang Jiecai in a New York subway." },
+      },
+      {
+        title: { zh: "中央明确明年继续提高养老金", en: "China Pledges Another Pension Increase Next Year" },
+        description: { zh: "中央经济工作会议明确明年继续提高城乡居民和退休人员养老金，年底前向困难群众发放一次性补助，惠及超 1.8 亿人。", en: "The central economic work conference pledged another pension increase for urban and rural residents and retirees, plus relief payments for needy families." },
+      },
+      {
+        title: { zh: "赵继伟喷裁判遭驱逐，脱球衣离场", en: "Zhao Jiwei Ejected After Arguing With Referee, Leaves in Shirtless Protest" },
+        description: { zh: "赵继伟在与裁判冲突后连吃两个技术犯规被驱逐，脱掉球衣直接离场，辽宁队面临核心缺阵困难。", en: "Zhao Jiwei was ejected after two technical fouls in an argument with referees and left the court without his jersey, leaving his team without its playmaker." },
+      },
+      {
+        title: { zh: "离职时手机突然被公司远程“格式化”", en: "Company Remotely Wipes Employee's Phone on Dismissal" },
+        description: { zh: "上海高院披露案件：公司解约时远程清空员工个人手机数据，法院认定侵犯个人信息权益，判决书面道歉并赔偿。", en: "A Shanghai court ruled a company violated privacy rights by remotely wiping an employee's personal phone upon dismissal, ordering an apology and compensation." },
+      },
+      {
+        title: { zh: "美股大跌，特朗普炮轰美联储", en: "US Stocks Plunge as Trump Blames the Federal Reserve" },
+        description: { zh: "美国通胀压力仍存叠加云服务平台资金困境，美股三大股指全线大跌近 3%，特朗普盘中怒斥美联储利率政策。", en: "US stocks fell nearly 3% as inflation persisted and a cloud platform faced funding trouble, with Trump blaming the Federal Reserve's rate policy." },
+      },
+      {
+        title: { zh: "女子花 11 万元打造庭院撞款墓地", en: "Woman's 110,000-Yuan Garden Design Draws Cemetery Comparisons" },
+        description: { zh: "广州一女子花费约 11 万元打造庭院，网友对比墓地图戏称有“坟围感”，引发对网红装修设计的讨论。", en: "A Guangzhou woman spent about 110,000 yuan on a courtyard garden that users compared to a cemetery, sparking debate over influencer design trends." },
+      },
+      {
+        title: { zh: "如厕达 6 至 12 分钟被公司公开通报", en: "Employees Publicly Reprimanded for Taking 6 to 12 Minutes in the Restroom" },
+        description: { zh: "东莞一公司张贴通知警告多名如厕超时员工，当地人社局表示将调查，公司称只因有人抽烟久留、仅作提示。", en: "A Dongguan company posted notices warning employees who spent 6 to 12 minutes in the restroom; local labor authorities said they would investigate." },
+      },
+      {
+        title: { zh: "“十万双筷子掰不断”", en: "Ten Thousand Chopsticks Cannot Be Broken" },
+        description: { zh: "旧金山华人为纽约地铁遇害厨师梁杰财募捐时呼吁海外华人团结：“十双筷子能被掰断，十万双筷子就掰不断。”", en: "Chinese Americans in San Francisco fundraising for slain chef Liang Jiecai urged overseas Chinese to unite: ten chopsticks can snap, but ten thousand cannot." },
+      },
+      {
+        title: { zh: "《影之刃零》获 TGA 年度最佳动作游戏", en: "Phantom Blade Zero Wins Best Action Game at TGA 2026" },
+        description: { zh: "在 TGA 2026 颁奖典礼上，《影之刃零》获得年度最佳动作游戏奖。", en: "Phantom Blade Zero won the Best Action Game award at The Game Awards 2026." },
+      },
+    ],
+  },
+
+  {
     id: "2026-12-10",
     date: "2026-12-10",
     title: {
