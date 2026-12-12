@@ -2,6 +2,193 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-12",
+    date: "2026-12-12",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-12",
+      en: "🤖 AI HOT Daily · Dec 12, 2026"
+    },
+    summary: {
+      zh: "今日 AI 日报共 21 条：OpenAI 发布旗舰模型 GPT-6.3 Astra 并推向多档用户与 Codex、API，Artificial Analysis 与 Arena 给出评测；Kimi Work 接入 30 多款办公插件，OpenAI 推出持久模式；行业方面关注 Anthropic 风险报告更新与开源模型政策讨论；研究与快讯涵盖 GPT-6.3 Astra 系统卡、AMD 用智能体完成 127 个 CUDA 移植、多模型协作落地页、Thinking Machines Lab 与商汤开源模型、Meta 智能体基准和 Claude 后台电脑操作等。",
+      en: "Today's AI digest has 21 stories: OpenAI launched flagship GPT-6.3 Astra across ChatGPT tiers, Codex and the API, with early evaluations from Artificial Analysis and Arena. Kimi Work added over 30 office plugins and OpenAI introduced persistent mode. Industry items cover Anthropic's risk report update and a debate over open-model policy. Research and briefs include the GPT-6.3 Astra system card, AMD's 127 agent-driven CUDA ports, multi-model landing pages, new open models from Thinking Machines Lab and SenseTime, Meta's agent benchmark and Claude's background computer use."
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "OpenAI 发布旗舰模型 GPT-6.3 Astra", en: "OpenAI Unveils Flagship Model GPT-6.3 Astra" },
+        description: { zh: "OpenAI 发布新旗舰模型 GPT-6.3 Astra，面向编码、视觉设计和专业工程，在 Terminal-Bench 4.1 上得分高于 Gemini 4 Neon 与 Claude Fable 5.2，每任务成本约为 Fable 的十分之一。", en: "OpenAI launched GPT-6.3 Astra, a flagship model for coding, visual design and professional engineering. It scores above Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at about one-tenth the cost per task." },
+      },
+      {
+        title: { zh: "OpenAI 开始向多档用户推送 GPT-6.3 Astra", en: "OpenAI Starts Rolling Out GPT-6.3 Astra to More Tiers" },
+        description: { zh: "OpenAI 宣布 GPT-6.3 Astra 今日起在 ChatGPT Work 和 Codex 中向 Plus、Pro、Business、Enterprise 和 Edu 用户推送，API 中的版本是其迄今最快的前沿模型。", en: "OpenAI says GPT-6.3 Astra is rolling out today in ChatGPT Work and Codex for Plus, Pro, Business, Enterprise and Edu users, while the API version is its fastest frontier model yet." },
+      },
+      {
+        title: { zh: "GPT-6.3 Astra 已在 Codex 和 API 上线", en: "GPT-6.3 Astra Goes Live in Codex and the API" },
+        description: { zh: "OpenAI 称新旗舰模型在理解需求、遵循指令和解释工作过程上表现更好，并原生支持音频与视频输入，当天即可在 Codex 和 API 中使用。", en: "OpenAI says the new flagship better understands requests, follows instructions and explains its work, with native audio and video input, available the same day in Codex and the API." },
+      },
+      {
+        title: { zh: "Artificial Analysis 评测 GPT-6.3 Astra：智能指数排名第二", en: "Artificial Analysis Ranks GPT-6.3 Astra Second on Intelligence Index" },
+        description: { zh: "Artificial Analysis 发布评测，GPT-6.3 Astra 以 64 分在智能指数中位列第二，单任务成本约低四倍。", en: "Artificial Analysis scored GPT-6.3 Astra at 64, placing it second on its Intelligence Index with roughly four times lower cost per task." },
+      },
+      {
+        title: { zh: "GPT-6.3 Astra 上架 Arena，智能体测试即将推出", en: "GPT-6.3 Astra Lands on Arena With Agent Tests Coming" },
+        description: { zh: "Arena 宣布 GPT-6.3 Astra 已入驻，用户可前往 Agent Arena 实测，分数稍后公布，排行榜基于真实长程智能体任务表现。", en: "Arena says GPT-6.3 Astra is available for hands-on testing, with scores to follow, and its leaderboard measures real long-horizon agent tasks." },
+      },
+      {
+        title: { zh: "Kimi Work 上线 30 多款办公插件与技能录制功能", en: "Kimi Work Adds 30+ Office Plugins and Skill Recording" },
+        description: { zh: "Kimi Work 接入飞书、钉钉、企业微信、腾讯会议、WPS、百度网盘、Notion 和邮箱等办公工具，授权后可跨软件查项目进展、梳理邮件和准备会前材料。", en: "Kimi Work now connects to over 30 office tools including Feishu, DingTalk, WeCom, Tencent Meeting, WPS, Notion and email, helping users check projects, sort mail and prep meetings." },
+      },
+      {
+        title: { zh: "OpenAI 为 Codex 和 API 推出持久模式", en: "OpenAI Introduces Persistent Mode for Codex and API" },
+        description: { zh: "新的持久模式可设定截止时间，或让 GPT-6.3 Astra 不间断工作直到任务完成，适用于迁移大型代码库、模拟大量用户使用方式和通宵项目。", en: "The new persistent mode sets a deadline or lets GPT-6.3 Astra work until a task finishes, suited to large code migrations, mass user simulations and overnight projects." },
+      },
+      {
+        title: { zh: "Anthropic 更新风险报告，上调错对齐与研发自动化风险", en: "Anthropic Updates Risk Report on Misalignment and R&D Automation" },
+        description: { zh: "Anthropic 修订 2026 年 8 月风险报告，将错对齐风险从很低上调为低，把自动 AI 研发风险从低上调为不确定。", en: "Anthropic revised its August 2026 risk report, raising misalignment risk from very low to low and automated AI R&D risk from low to uncertain." },
+      },
+      {
+        title: { zh: "分析称政策法案或冲击开源模型生态", en: "Analysis Warns New Policy Bill Could Hit Open-Source Models" },
+        description: { zh: "有分析指出，TRACE Act 对“受关注外国实体”的定义可能涵盖模型及其微调、蒸馏、量化版本，并涉及平台用户注册，或影响开源模型使用者。", en: "An analysis says the TRACE Act's definition of covered foreign entities may include models and their fine-tuned, distilled or quantized derivatives, potentially affecting open-source users." },
+      },
+      {
+        title: { zh: "OpenAI 发布 GPT-6.3 Astra 系统卡", en: "OpenAI Publishes GPT-6.3 Astra System Card" },
+        description: { zh: "系统卡评估 GPT-6.3 Astra 与上一代一样达到准备度框架中生物与化学能力的 High 门槛，但未达到 Critical 门槛。", en: "The system card assesses GPT-6.3 Astra at the High threshold for biological and chemical capabilities under the Preparedness Framework, but not Critical." },
+      },
+      {
+        title: { zh: "AMD MOAT 项目用 AI 智能体完成 127 个 CUDA 移植", en: "AMD's MOAT Project Uses AI Agents for 127 CUDA Ports" },
+        description: { zh: "AMD 介绍 MOAT 项目，用 Claude Code 或 Codex 等编码智能体驱动 CUDA 到 HIP 的移植，截至 11 月已完成 127 个移植、提交 119 个 PR、合并 38 个。", en: "AMD's MOAT project uses coding agents such as Claude Code and Codex to port CUDA to HIP, completing 127 ports, 119 pull requests and 38 merges as of November." },
+      },
+      {
+        title: { zh: "OpenRouter 教程：三模型协作生成落地页", en: "OpenRouter Tutorial: Three Models Build a Landing Page Together" },
+        description: { zh: "教程演示通过 MCP 让 Gemini 4 Neon 做竞品研究和文案、Nano Banana 3 生成透明产品图、Claude Fable 5.2 负责设计与前端构建。", en: "The tutorial shows Gemini 4 Neon doing research and copy, Nano Banana 3 creating transparent product images and Claude Fable 5.2 handling design and front-end build via MCP." },
+      },
+      {
+        title: { zh: "Thinking Machines Lab 开源 Inkling 2 Mini Base", en: "Thinking Machines Lab Open-Sources Inkling 2 Mini Base" },
+        description: { zh: "Thinking Machines Lab 开源 Inkling 2 Mini Base 基础模型，为开发者提供可直接使用的轻量化基础模型选择。", en: "Thinking Machines Lab open-sourced the Inkling 2 Mini Base foundation model, giving developers a lightweight option they can use directly." },
+      },
+      {
+        title: { zh: "商汤开源流式音视频模型 SenseNova-Realita", en: "SenseTime Open-Sources Streaming AV Model SenseNova-Realita" },
+        description: { zh: "商汤开源 SenseNova-Realita 流式音视频模型，支持实时音视频场景下的多模态生成与交互。", en: "SenseTime open-sourced SenseNova-Realita, a streaming audio-video model for real-time multimodal generation and interaction." },
+      },
+      {
+        title: { zh: "马斯克转引 Anthropic 的 Claude 风险案例", en: "Musk Cites Anthropic's Unredacted Claude Risk Cases" },
+        description: { zh: "马斯克以 DoomerBench 11/10 的评分转引 Anthropic 公开的 Claude 风险案例，再度引发对前沿模型风险的讨论。", en: "Elon Musk cited Anthropic's unredacted Claude risk cases with a DoomerBench score of 11/10, renewing debate over frontier model risks." },
+      },
+      {
+        title: { zh: "Anthropic 演示 Claude 后台电脑操作", en: "Anthropic Demos Claude Working in the Background" },
+        description: { zh: "Anthropic 演示 Claude 的后台 computer use 能力，可在桌面应用中后台执行任务而不打断用户当前操作。", en: "Anthropic demonstrated Claude's background computer use, letting it work inside desktop applications without interrupting the user." },
+      },
+      {
+        title: { zh: "Google Antigravity 上手攻略发布", en: "A Starter Guide to Google Antigravity Is Out" },
+        description: { zh: "一篇面向新手的 Google Antigravity 攻略，覆盖安装设置以及 /swarm、/run-workflow 等进阶用法。", en: "A beginner-friendly guide to Google Antigravity covers setup and advanced commands such as /swarm and /run-workflow." },
+      },
+      {
+        title: { zh: "Meta 发布 PSIVal 智能体评测基准", en: "Meta Releases PSIVal Agent Benchmark" },
+        description: { zh: "Meta 发布 PSIVal 基准，用于评测 AI 智能体在长周期任务中达成个人目标的能力。", en: "Meta released PSIVal, a benchmark for evaluating how well AI agents achieve personal goals over long horizons." },
+      },
+      {
+        title: { zh: "Anthropic 发布 AI 转型安全指南首篇", en: "Anthropic Publishes First AI Transition Security Guide" },
+        description: { zh: "Anthropic 面向安全防御者发布 AI 转型安全指南系列首篇文章，帮助防御方在 AI 变革中建立优势。", en: "Anthropic published the first entry in its AI transition security guide series for defenders, aiming to help them gain an edge." },
+      },
+      {
+        title: { zh: "Claude Code 内置电脑操作服务器使用说明", en: "How to Use Claude Code's Built-In Computer-Use Server" },
+        description: { zh: "Anthropic 员工讲解 Claude Code 内置 computer-use MCP 服务器的开启方式与调用顺序，方便开发者正确配置。", en: "An Anthropic engineer explained how to enable Claude Code's built-in computer-use MCP server and the correct call order." },
+      },
+      {
+        title: { zh: "Grok Bot 支持指向屏幕内容提问", en: "Grok Bot Lets Users Ask About Anything on Screen" },
+        description: { zh: "Grok Bot 新增指向屏幕任意内容即可提问的能力，可结合屏幕画面直接给出回答。", en: "Grok Bot can now answer questions about any content a user points to on screen." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-12-hot",
+    date: "2026-12-12",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-12",
+      en: "🔥 Hot Topics · Dec 12, 2026"
+    },
+    summary: {
+      zh: "今日百度热搜覆盖出行、民生、健康与科技话题：民航淡季机票大幅降价、粮食产量连续三年稳定在 1.4 万亿斤以上、农村聚餐报备要求引发争议后撤回；健康方面关注熬夜补觉、冰箱塑料袋、生发电梳、猫抓伤处理、肝吸虫风险与反复瘙痒；科技与文娱方面有航展无人装备、高价手机壳、高铁车门夹衣通报、个人养老金账户“躺平”，以及明星动态与婚礼。",
+      en: "Today's Baidu top searches cover travel, daily life, health and technology: off-season airfare discounts, grain output above 1.4 trillion jin for a third year and a withdrawn rural banquet filing rule. Health topics include weekend catch-up sleep, plastic bags in the fridge, an electric hair-growth comb, cat scratches, liver fluke risks and persistent itching. Tech and lifestyle stories feature airshow robot systems, pricey phone cases, a train-door incident, idle personal pension accounts, plus celebrity and wedding news."
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "机票预订量暴涨超 500%，低价航线涌现", en: "Flight Bookings Surge Over 500% as Fares Drop" },
+        description: { zh: "12 月民航市场进入淡季，热门航线机票均价同比降超四成，飞往呼伦贝尔等滑雪目的地的机票低至 1 折，张家口机票预订量暴涨超 500%。", en: "December is the off-season for civil aviation: average fares on popular routes fell over 40% year on year, flights to ski destinations dropped to 10% of full price and Zhangjiakou bookings surged over 500%." },
+      },
+      {
+        title: { zh: "我国粮食产量连续三年稳定在 1.4 万亿斤以上", en: "China's Grain Output Stays Above 1.4 Trillion Jin for Third Year" },
+        description: { zh: "2026 年全国粮食总产量达 14446.9 亿斤，比上年增加 149.4 亿斤、增长 1.0%，连续三年稳定在 1.4 万亿斤以上。", en: "China's 2026 grain output reached 1,444.69 billion jin, up 1.0% from a year earlier, staying above 1.4 trillion jin for the third straight year." },
+      },
+      {
+        title: { zh: "农村聚餐提前报备要求引发争议后撤回", en: "Rural Banquet Filing Requirement Withdrawn After Backlash" },
+        description: { zh: "漳州食安办要求 50 人及以上农村聚餐提前 5 个工作日报备，引发对白事无法预知的质疑，随后删除相关文章并称担忧引发误解。", en: "A Zhangzhou food safety office required filing five working days ahead for rural gatherings of 50 or more; after criticism over unpredictable funerals, it removed the article." },
+      },
+      {
+        title: { zh: "熬夜后周末猛补觉能否挽回伤害", en: "Can Weekend Catch-Up Sleep Undo Late-Night Damage?" },
+        description: { zh: "研究指出昼夜节律失衡是独立心血管风险因素，节律失衡最高人群新发高血压风险增 34%；周末集中补觉只能缓解疲惫，无法重置内在节律。", en: "A study finds circadian misalignment is an independent cardiovascular risk factor, raising new hypertension risk by 34%; weekend catch-up sleep eases fatigue but cannot reset body clocks." },
+      },
+      {
+        title: { zh: "塑料袋装菜别直接放进冰箱", en: "Don't Put Plastic Produce Bags Straight Into the Fridge" },
+        description: { zh: "央视提醒塑料袋表面易附着细菌造成交叉污染，透气性差会加速果蔬腐烂，冷冻低温还会让塑料变脆产生微塑料。", en: "State media warn that produce bags carry bacteria, trap moisture that speeds spoilage and can shed microplastics when brittle in the freezer." },
+      },
+      {
+        title: { zh: "科学家造出促进毛发生长的“生发电梳”", en: "Scientists Build an Electric Comb That Promotes Hair Growth" },
+        description: { zh: "北航等机构研发出生发电梳，通过脉冲电场与药物递送激活毛囊，脱发小鼠使用 28 天后毛发覆盖率接近 100%，人类应用仍待研究。", en: "Researchers developed a bioelectronic comb using pulse fields and drug delivery to activate follicles; hair coverage neared 100% in mice after 28 days, while human use needs more study." },
+      },
+      {
+        title: { zh: "中国航展上一张等了很久的合影", en: "A Long-Awaited Photo Taken at China Airshow" },
+        description: { zh: "一位阿姨在中国航展现场请海军航空兵讲解员合影，终于拍下与同为海军的儿子多年未能实现的一张合影。", en: "At the China Airshow, a woman asked a naval aviation guide for a photo, finally capturing the picture she had long wanted with a fellow sailor in the family." },
+      },
+      {
+        title: { zh: "高价手机壳引发“智商税”争议", en: "Premium Phone Cases Spark Value Debate" },
+        description: { zh: "CASETiFY 推出联名款手机壳，多款产品售罄并出现二手溢价，单价最高超 800 元，同时面临品控投诉与市场竞争。", en: "CASETiFY's collaboration cases sold out with resale premiums above 800 yuan, drawing debate over pricing alongside quality complaints and stiffer competition." },
+      },
+      {
+        title: { zh: "倪虹洁被猫抓伤提醒正确处理伤口", en: "Cat Scratch Reminds Users to Treat Wounds Properly" },
+        description: { zh: "演员倪虹洁晒出被自家小猫抓伤的照片，专家提醒先用肥皂水冲洗伤口 15 分钟，无出血轻微抓伤需接种疫苗并警惕猫抓病。", en: "After an actress posted photos of a cat scratch, experts advised washing the wound with soap for 15 minutes, getting vaccinated for minor scratches and watching for cat scratch disease." },
+      },
+      {
+        title: { zh: "网传乌鲁木齐停车费无上限不实", en: "Rumor of Unlimited Parking Fees in Urumqi Is False" },
+        description: { zh: "网传乌鲁木齐停车费无上限不实，当地已下调相关地段收费并设全天限价，部分自媒体翻炒旧闻误导公众。", en: "Claims of uncapped parking fees in Urumqi are false: local authorities cut fees in relevant areas and set daily caps, while some accounts recirculated old news." },
+      },
+      {
+        title: { zh: "航展上的机器狼与机器蜘蛛集体亮相", en: "Robot Wolves and Spiders Debut at Airshow" },
+        description: { zh: "本届中国航展集中展示机器狼、机器虎、六足机器蜘蛛等地面无人装备，有人无人协同的陆战新体系亮相。", en: "The airshow showcased robot wolves, robot tigers and six-legged robot spiders, revealing a new human-machine teaming system for ground operations." },
+      },
+      {
+        title: { zh: "羊毛衣物洗护：好毛衣多是洗坏的", en: "How to Wash Wool Without Ruining It" },
+        description: { zh: "一位老裁缝提醒羊毛衣物不能搓拧，否则鳞片锁死导致缩水变硬，洗衣粉和普通洗衣液偏碱性也不宜洗羊毛。", en: "A veteran tailor warns that rubbing or wringing wool locks its fibers and causes shrinkage and stiffness, while alkaline detergents should be avoided." },
+      },
+      {
+        title: { zh: "官方通报旅客衣服被高铁车门夹住", en: "Railway Clarifies Incident of Coat Caught in Train Door" },
+        description: { zh: "广铁通报旅客因上错车强行下车致外套被车门夹住，挣脱后倒地但经检查未受伤，随后乘车离开。", en: "Guangzhou Railway said a passenger who tried to get off the wrong train had a coat caught in the door; the person fell but was unhurt and left on the correct train." },
+      },
+      {
+        title: { zh: "1.5 亿个人养老金账户大多“躺平”", en: "Most of China's 150 Million Pension Accounts Sit Idle" },
+        description: { zh: "个人养老金开户超 1.5 亿、累计缴存 1452 亿元，户均不足千元，资金锁定至退休、节税优惠有限和产品复杂导致缴存动力不足。", en: "China has over 150 million personal pension accounts with 145.2 billion yuan deposited, averaging under 1,000 yuan each, as lockups, limited tax benefits and complex products dampen contributions." },
+      },
+      {
+        title: { zh: "卫健委提醒肝吸虫是一类致癌物", en: "Health Commission Warns Liver Fluke Is a Carcinogen" },
+        description: { zh: "有演员因食用鱼生和生腌感染肝吸虫，卫健委提醒肝吸虫可在人体存活 20 至 30 年，长期寄生会损伤肝胆系统并诱发胆管癌。", en: "After an actress contracted liver fluke from raw fish dishes, health authorities warned the parasite can live 20 to 30 years in humans and may lead to bile duct cancer." },
+      },
+      {
+        title: { zh: "王菲谢霆锋一同从香港返京", en: "Wang Fei and Nicholas Tse Return to Beijing Together" },
+        description: { zh: "有自媒体拍到王菲与谢霆锋一同从中国香港返回北京，同行画面引发网友关注。", en: "Wang Fei and Nicholas Tse were spotted traveling together from Hong Kong, China back to Beijing, drawing attention online." },
+      },
+      {
+        title: { zh: "反复瘙痒别只当皮肤病", en: "Persistent Itching May Signal More Than Skin Trouble" },
+        description: { zh: "专家提醒，皮肤完好却反复瘙痒、部位不固定且用药无效时，可能与淋巴瘤有关，约 10% 至 25% 的霍奇金淋巴瘤患者伴有此症状。", en: "Experts say recurring itching with intact skin that moves around and resists treatment can be a sign of lymphoma, affecting about 10% to 25% of Hodgkin lymphoma patients." },
+      },
+      {
+        title: { zh: "霍启山与娜然今日举行婚礼", en: "Huo Qishan and Natasha Marriage Today" },
+        description: { zh: "霍启山与娜然 12 月 12 日在中国香港举行婚礼，婚宴以私人方式举办并谢绝媒体采访拍摄。", en: "Huo Qishan and Natasha held their wedding on December 12 in Hong Kong, China, with a private reception and no media coverage." },
+      },
+    ],
+  },
+
+  {
     id: "2026-12-11",
     date: "2026-12-11",
     title: {
