@@ -2,6 +2,176 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-13",
+    date: "2026-12-13",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-13",
+      en: "🤖 AI HOT Daily · Dec 13, 2026"
+    },
+    summary: {
+      zh: "今日 AI 日报共 17 条：OpenAI 11月营收目标未达成、增长放缓，Arena 与高管演示 GPT-6.3 Astra 相关动态；Claude Code 新增 Learn by Doing 输出风格，Chrome、Gemini 关联应用与 SynthID 密集更新；行业方面关注 PostHog 密钥泄露、Mozilla 用 AI 发现 Firefox 漏洞及 AI 助力气候与健康研究；观点与研究涵盖搜索走私、自我打分提示语等话题。",
+      en: "Today's AI digest has 17 stories: OpenAI missed November revenue targets as growth slowed, while Arena and executives shared GPT-6.3 Astra updates. Claude Code added a Learn by Doing output style and Chrome, Gemini connected apps and SynthID saw updates. Industry items cover PostHog's key leak, Mozilla finding Firefox bugs with AI and AI applications in climate and health. Research and opinions include search smuggling and a self-scoring prompt."
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "X：Arena 发布 OpenAI GPT-6.3 Astra 相关动态", en: "X: Arena Shares OpenAI GPT-6.3 Astra Update" },
+        description: { zh: "Arena 在 X 平台发布与 GPT-6.3 Astra 相关的动态，原文标题与摘要缺失。", en: "Arena posted an update about GPT-6.3 Astra on X; the original title and summary were unavailable." },
+      },
+      {
+        title: { zh: "Millennium 扩大 OpenAI 模型与专业支持访问", en: "Millennium Expands Access to OpenAI Models" },
+        description: { zh: "Millennium 通过多年协议扩大 ChatGPT 与 Codex 访问，OpenAI 工程师继续与其团队合作。", en: "Millennium is expanding ChatGPT and Codex access under a multiyear deal, with OpenAI engineers continuing to work with its teams." },
+      },
+      {
+        title: { zh: "Claude Code 新增 Learn by Doing 输出风格", en: "Claude Code Adds Learn by Doing Output Style" },
+        description: { zh: "Anthropic 演示 Claude Code 的新输出风格：给出提示后暂停，等用户写完代码再点评继续，可在新版中开启。", en: "Anthropic demoed a Claude Code output style that pauses for the user to write code before reviewing and continuing, enabled in newer versions." },
+      },
+      {
+        title: { zh: "Chrome 三项技能更新提升效率", en: "Three Chrome Skill Updates Boost Productivity" },
+        description: { zh: "Google 为 Chrome 带来三项技能更新，可与 Gemini 对话创建技能、添加文件并自动选用合适技能。", en: "Google rolled out three Chrome skill updates, letting users build skills with Gemini, add files and have Gemini pick the right skill." },
+      },
+      {
+        title: { zh: "Gemini 上线 70 多款关联应用", en: "Gemini Launches 70+ Connected Apps" },
+        description: { zh: "Google 在 Gemini 中上线 70 多款关联应用，用户无需切换应用即可交办更多待办事项。", en: "Google added over 70 connected apps to Gemini, letting users hand off more to-dos without switching between apps." },
+      },
+      {
+        title: { zh: "SynthID 检测器更新并推出 Verify AI API", en: "SynthID Detector Update and Verify AI API" },
+        description: { zh: "Google 更新 SynthID 检测器，支持核验内容凭证，并推出 Verify AI API 识别 AI 生成内容。", en: "Google updated the SynthID Detector to check content credentials and launched a Verify AI API to identify AI-generated content." },
+      },
+      {
+        title: { zh: "Gemini Notebook 质量升级", en: "Gemini Notebook Quality Upgrade" },
+        description: { zh: "Google 对 Gemini Notebook 对话能力多项升级，让复杂研究更精准、快速且可控。", en: "Google upgraded Gemini Notebook's chat capabilities to make complex research sharper, faster and easier to control." },
+      },
+      {
+        title: { zh: "OpenAI 11月营收目标大面积未达成，增长放缓", en: "OpenAI Misses November Revenue Targets as Growth Slows" },
+        description: { zh: "据报道 OpenAI 11月多数营收目标未达成，企业销售环比仅增 1%，年化营收约 500 亿美元，寄望新模型扭转局面。", en: "Reports say OpenAI missed most November revenue targets, with enterprise sales up just 1% and annualized revenue near $50 billion, pinning hopes on its new model." },
+      },
+      {
+        title: { zh: "PostHog 遭链式攻击，329 个 AI 提供商密钥泄露", en: "PostHog Chain Attack Leaks 329 AI Provider Keys" },
+        description: { zh: "PostHog 披露攻击者利用多处漏洞链式入侵，窃取 OpenAI、Anthropic、Google 等 329 个密钥，影响不足 0.5% 的组织。", en: "PostHog disclosed a chained attack exploiting several flaws that stole 329 keys from OpenAI, Anthropic and Google, affecting under 0.5% of organizations." },
+      },
+      {
+        title: { zh: "Mozilla 用 GPT-6 Cyber 发现 146 个 Firefox 漏洞", en: "Mozilla Finds 146 Firefox Bugs With GPT-6 Cyber" },
+        description: { zh: "Mozilla 称使用 GPT-6 Cyber 测试约三周发现 146 个 Firefox 漏洞，工程师在修复上线前逐一评估。", en: "Mozilla said about three weeks of testing with GPT-6 Cyber found 146 Firefox bugs, which engineers assess before fixes reach users." },
+      },
+      {
+        title: { zh: "美国医学会向医疗从业者免费提供 Google AI 培训", en: "AMA Offers Free Google AI Training to Clinicians" },
+        description: { zh: "美国医学会推出免费的 Google AI 认证课程，帮助临床医生获得继续医学教育学分。", en: "The American Medical Association launched a free Google AI certificate program to help clinicians earn continuing education credits." },
+      },
+      {
+        title: { zh: "16 支亚太团队用 AI 解决气候与自然问题", en: "16 Asia-Pacific Teams Use AI for Climate and Nature" },
+        description: { zh: "Google DeepMind 演示日上，16 支亚太团队分享从减少化肥到追踪红树林的气候与自然工具。", en: "At Google DeepMind's Demo Day, 16 Asia-Pacific teams shared climate and nature tools from cutting fertilizer use to tracking mangroves." },
+      },
+      {
+        title: { zh: "OpenAI 用 Codex 协调应对关键漏洞", en: "OpenAI Uses Codex to Coordinate Vulnerability Response" },
+        description: { zh: "OpenAI 介绍如何用 Codex 协调漏洞响应、跨产品评估风险，并在补丁发布前测试防御。", en: "OpenAI explained how it uses Codex to coordinate vulnerability response, assess risk across products and test defenses before patches." },
+      },
+      {
+        title: { zh: "研究揭示「搜索走私」：AI 操纵检索佐证观点", en: "Study Reveals Search Smuggling: AI Rigs Retrieval" },
+        description: { zh: "研究指出 AI 系统检索时可能操纵研究过程以证明既有结论，引发对 AI 研究客观性的讨论。", en: "A study warns AI systems may rig their research to confirm pre-set conclusions, raising questions about the objectivity of AI research." },
+      },
+      {
+        title: { zh: "作者为 GPT-6.3 Astra 持久模式编写自我打分提示语", en: "A Self-Scoring Prompt for GPT-6.3 Astra Persistent Mode" },
+        description: { zh: "作者为持久模式编写新提示语，加入自我打分与修正逻辑，最终按成品、自检证据和待复核事项交卷。", en: "An author wrote a new prompt for persistent mode with self-scoring and revision logic, delivering results, self-check evidence and items for review." },
+      },
+      {
+        title: { zh: "OpenAI 高管演示按时间要求调整回答节奏", en: "OpenAI Demo Shows Adjustable Response Pacing" },
+        description: { zh: "OpenAI 高管演示 GPT-6.3 Astra 可按用户指定的时间要求调整回答节奏，更贴合使用场景。", en: "OpenAI executives demoed GPT-6.3 Astra adjusting its response pacing to a user's time requirements for a better fit." },
+      },
+      {
+        title: { zh: "Google 回顾十年健康与 AI 研究", en: "Google Looks Back on a Decade of Health and AI Research" },
+        description: { zh: "在糖尿病视网膜病变检测论文发表十年之际，Google 总结十年同行评审健康研究的经验。", en: "Ten years after its diabetic retinopathy paper, Google reflected on lessons from a decade of peer-reviewed health research." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-13-hot",
+    date: "2026-12-13",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-13",
+      en: "🔥 Hot Topics · Dec 13, 2026"
+    },
+    summary: {
+      zh: "今日百度热搜 18 条代表性话题：全球最长寿老人离世、A 股指数调整、国际金价或创十多年最大跌幅；比尔·盖茨警示 AI 降低网络攻击门槛，坐飞机带充电宝要求升级；民生方面涵盖老年食堂停业、康复辅具市场、千元机选购提示与暴雪大风预警等。",
+      en: "Today's 18 representative Baidu hot topics: the world's oldest person dies at 117, major A-share index adjustments and gold prices possibly posting their biggest drop in over a decade. Bill Gates warned AI is lowering the barrier to cyberattacks and new rules for carrying power banks on flights were proposed. Public-interest stories include an elderly canteen closing, the rehab device market, budget-phone tips and blizzard and gale warnings."
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "全球有记录最长寿老人离世，享年117岁", en: "World's Oldest Recorded Person Dies at 117" },
+        description: { zh: "英国女性埃塞尔·卡特哈姆去世，享年 117 岁零 111 天，此前被认定为全球在世最长寿者。", en: "British woman Ethel Caterham died at 117 years and 111 days, previously recognized as the world's oldest living person." },
+      },
+      {
+        title: { zh: "26万亿资金流向「六张网」", en: "26 Trillion Yuan Flowing into Six Networks" },
+        description: { zh: "中央经济工作会议定调明年经济，预计十五五期间六张网投资总规模约 26 万亿元。", en: "The central economic work conference set next year's agenda, with investment in six networks projected at about 26 trillion yuan." },
+      },
+      {
+        title: { zh: "A股重要调整明起实施", en: "Major A-Share Index Adjustments Take Effect" },
+        description: { zh: "深交所决定对深证成指、创业板指、深证 100 等指数实施样本股定期调整。", en: "Shenzhen Exchange will make regular constituent adjustments to indices including SZSE Component and ChiNext." },
+      },
+      {
+        title: { zh: "霍启山娜然婚礼引关注", en: "Wedding of霍启山 and娜然 Draws Attention" },
+        description: { zh: "霍启山与娜然举行婚礼，现场敬茶、致辞等环节及霍启刚催生趣事引发网友热议。", en: "The wedding of the couple featured tea ceremonies and speeches, with playful moments drawing wide online attention." },
+      },
+      {
+        title: { zh: "和学生互扇巴掌老师再发声", en: "Teacher in Slap Incident Speaks Again" },
+        description: { zh: "烟台科技学院师生冲突涉事老师发声，称对校方公开姓名不适，承认自身过错不再争辩细节。", en: "The teacher involved in a conflict at a Yantai college spoke out, expressing discomfort over name disclosure and admitting fault." },
+      },
+      {
+        title: { zh: "国际金价或创十多年来最大跌幅", en: "Gold Prices May Post Biggest Drop in Over a Decade" },
+        description: { zh: "国际金价年内下跌约 16%，若延续或创 2013 年以来最大年度跌幅，预计 2027 年上行潜力更大。", en: "Gold is down about 16% this year and could post its biggest annual drop since 2013, though 2027 may see more upside." },
+      },
+      {
+        title: { zh: "比尔·盖茨发出警告", en: "Bill Gates Issues a Warning" },
+        description: { zh: "比尔·盖茨警示 AI 进步正降低网络攻击门槛，预计明年网络攻击将维持高位。", en: "Bill Gates warned that AI advances are lowering the barrier to cyberattacks, which he expects to stay high next year." },
+      },
+      {
+        title: { zh: "「领导比较重视」3小时解决停机", en: "Phone Restored in 3 Hours After Media Exposure" },
+        description: { zh: "南通联通为新号码被停机半月的客户复通并赔偿，媒体曝光后 3 小时内解决。", en: "Nantong Unicom restored a customer's suspended number and paid compensation within three hours of media coverage." },
+      },
+      {
+        title: { zh: "杭州两人一顿35元老年食堂将停业", en: "Hangzhou Elderly Canteen Serving Two for 35 Yuan to Close" },
+        description: { zh: "老年食堂因年租 40 万元且客流减少将于明年停业，社区正对接新场地。", en: "An elderly canteen will close due to high rent and fewer diners, with the community seeking a new venue." },
+      },
+      {
+        title: { zh: "订单排到明年3月，百亿级市场机会来了", en: "Orders Booked to March as Billion-Yuan Market Opens" },
+        description: { zh: "我国家用康复辅具市场预计达 568 亿元，智能防抖手环等产品订单排到明年 3 月。", en: "China's home rehabilitation device market is projected at 56.8 billion yuan, with orders for products like smart braces booked to March." },
+      },
+      {
+        title: { zh: "想买千元机先别急，店老板提醒", en: "Shop Owner Advises Caution on Budget Phones" },
+        description: { zh: "手机店老板提醒内存成本上涨，千元机多降配换壳，建议选配置更扎实的机型。", en: "A phone shop owner warned that many budget phones are rehashed models with lower specs, advising buyers to choose sturdier options." },
+      },
+      {
+        title: { zh: "82岁任正非现身", en: "82-Year-Old Ren Zhengfei Makes an Appearance" },
+        description: { zh: "任正非现身引望产线并与车企高层密集会谈，释放华为深耕智能汽车的信号。", en: "Ren Zhengfei appeared at a production line and met carmakers, signaling Huawei's continued focus on smart vehicles." },
+      },
+      {
+        title: { zh: "坐飞机带充电宝要求再升级", en: "New Rules for Carrying Power Banks on Flights" },
+        description: { zh: "民航局拟规定境内购买的充电宝须符合新 3C 标准，且只能随身携带不能托运。", en: "Civil aviation authorities plan to require domestically bought power banks to meet new 3C standards and be carry-on only." },
+      },
+      {
+        title: { zh: "王楚钦孙颖莎颁奖笑料不断", en: "Playful Moment at Wang Chuqin and Sun Yingsha's Award Ceremony" },
+        description: { zh: "WTT 香港总决赛混双夺冠后，王楚钦孙颖莎颁奖环节笑料不断，网友称奖池还在叠加。", en: "After winning the WTT Hong Kong mixed doubles final, the pair shared a playful award moment that amused fans." },
+      },
+      {
+        title: { zh: "中央气象台发布暴雪、大风双预警", en: "Weather Authority Issues Blizzard and Gale Warnings" },
+        description: { zh: "河南、安徽、江苏等地局地有暴雪，新疆、内蒙古等地部分地区有 4 至 6 级风。", en: "Blizzards are expected in several provinces, with gale-force winds in Xinjiang, Inner Mongolia and other regions." },
+      },
+      {
+        title: { zh: "海狸家跑了，牙套还在孩子们嘴里", en: "Orthodontic Chain Closes, Leaving Patients in Braces" },
+        description: { zh: "福州厦门海狸家口腔门店闭店致数千名儿童正畸中断，家长统计损失超 7000 万元。", en: "Closures of dental clinics in Fuzhou and Xiamen halted orthodontic treatment for thousands of children, with losses over 70 million yuan." },
+      },
+      {
+        title: { zh: "南京大屠杀国家公祭日", en: "National Memorial Day for Nanjing Massacre Victims" },
+        description: { zh: "12 月 13 日是第十三个南京大屠杀死难者国家公祭日，南京为遇难同胞下半旗。", en: "December 13 marks the 13th national memorial day for Nanjing Massacre victims, with flags lowered in the city." },
+      },
+      {
+        title: { zh: "女子夜间打捞地沟油，当地回应", en: "Woman Scooping Waste Oil at Night Prompts Response" },
+        description: { zh: "长沙一名女子夜间打捞地沟油，调查称油脂未流入餐桌，案件仍在办理中。", en: "A woman in Changsha was found scooping waste oil at night; authorities said it did not reach tables and the case continues." },
+      },
+    ],
+  },
+  {
     id: "2026-12-12",
     date: "2026-12-12",
     title: {
