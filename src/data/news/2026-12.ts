@@ -2,6 +2,152 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-14",
+    date: "2026-12-14",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-14",
+      en: "🤖 AI HOT Daily · Dec 14, 2026"
+    },
+    summary: {
+      zh: "今日 AI 日报共 13 条：Claude API 的 Agent Skills 可直接生成 .pptx，Google 扩展 UCP 结账、Playground 与 AI Ultra 订阅；数学教授评 OpenAI 扩展黎曼猜想证明被视为超人类 AI 的迷幻梦境；行业动态涵盖 OpenAI 投资旧金山、与 Moonshot 合作防范暴力伤害、年轻观众对 AI 内容兴趣下降及网络诈骗新趋势；研究与观点包括 17 岁少女破解数学谜题、AI 每 15 天写出相当于整个公共互联网的文本量及开放权重模型的校验方案。",
+      en: "Today's AI digest has 13 stories: Claude API's Agent Skills can generate .pptx files directly, while Google expanded UCP checkout, Playground and AI Ultra subscriptions. A math professor described OpenAI's extended Riemann proof as a psychedelic dream by a superhuman AI. Industry items cover OpenAI investing in San Francisco, partnering with Moonshot to prevent violence-related harm, young viewers losing interest in AI content and new online scam trends. Research and opinions include a 17-year-old solving a math mystery, AI writing the equivalent of the public internet every 15 days and an integrity scheme for open-weight models."
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "Claude API 的 Agent Skills 可直接生成 .pptx", en: "Claude API Agent Skills Can Generate .pptx Files" },
+        description: { zh: "Anthropic 在 Advent of Claude 第 13 天演示：向 Messages 请求加入 Skills 并索要幻灯片，即可返回真实的 .pptx 文件。", en: "On Advent of Claude Day 13, Anthropic demoed adding Skills to a Messages request to get a real .pptx slide file back." },
+      },
+      {
+        title: { zh: "通用商务协议 UCP 结账扩展至 YouTube、Shopify 等平台", en: "UCP Checkout Expands to YouTube, Shopify and More" },
+        description: { zh: "Google 宣布通用商务协议 UCP 将无缝直接结账功能扩展至 YouTube 广告、Shopify、BigCommerce 等更多平台。", en: "Google said the Universal Commerce Protocol brings frictionless direct checkout to YouTube Ads, Shopify, BigCommerce and more." },
+      },
+      {
+        title: { zh: "Google Playground 扩展至 30 多个国家和 40 多种语言", en: "Google Playground Expands to 30+ Countries and 40+ Languages" },
+        description: { zh: "Google Playground 新增覆盖 30 多个国家和 40 多种语言，用户无需编写代码即可构建并分享网页游戏。", en: "Google Playground now covers over 30 countries and 40 languages, letting users build and share browser games without coding." },
+      },
+      {
+        title: { zh: "Google AI Ultra 订阅可在多款第三方编程智能体中使用", en: "Google AI Ultra Works in More Third-Party Coding Agents" },
+        description: { zh: "AI Ultra 用户可将 Gemini 4 用于 Amp、Vercel 的 fx、Hermes Agent、OpenClaw、OpenCode、Pi 等多款编程智能体。", en: "AI Ultra subscribers can use Gemini 4 in coding agents including Amp, Vercel's fx, Hermes Agent, OpenClaw, OpenCode and Pi." },
+      },
+      {
+        title: { zh: "数学教授评 OpenAI 扩展黎曼猜想证明：像超人类 AI 的迷幻梦境", en: "Math Professor Calls OpenAI's Extended Riemann Proof a Psychedelic Dream" },
+        description: { zh: "OpenAI 发布 12 篇数学论文，其中约 150 页的扩展黎曼猜想证明被评价为依赖 AI 生成论文的全新理论。", en: "OpenAI released 12 math papers, including a roughly 150-page extended Riemann hypothesis proof described as a new theory built on AI-generated work." },
+      },
+      {
+        title: { zh: "OpenAI 宣布投资旧金山", en: "OpenAI Announces Investment in San Francisco" },
+        description: { zh: "OpenAI 宣布投资旧金山，参与当地住房与社区建设，进一步加深与所在城市的联系。", en: "OpenAI announced an investment in San Francisco, supporting local housing and community projects to strengthen its ties to the city." },
+      },
+      {
+        title: { zh: "OpenAI 与 Moonshot 合作防范暴力相关伤害", en: "OpenAI and Moonshot Partner to Prevent Violence-Related Harm" },
+        description: { zh: "双方强化 ChatGPT 安全防护，通过对话内警示与临时暂停账户等机制，帮助及早干预暴力相关风险。", en: "The two firms are strengthening ChatGPT safeguards with in-chat warnings and temporary account pauses for earlier intervention." },
+      },
+      {
+        title: { zh: "报告称年轻观众正迅速失去对 AI 生成内容的兴趣", en: "Report: Young Viewers Rapidly Losing Interest in AI-Made Content" },
+        description: { zh: "一份报告指出年轻观众对 AI 制作内容的兴趣正快速下降，为内容平台与创作者敲响警钟。", en: "A report says young viewers are quickly losing interest in AI-generated content, a warning for platforms and creators." },
+      },
+      {
+        title: { zh: "Google 发布最新网络欺诈与诈骗态势通告", en: "Google Publishes Latest Fraud and Scams Advisory" },
+        description: { zh: "Google 责任、信任与安全团队梳理最新网络诈骗趋势，提醒用户留意不断变化的欺诈手法。", en: "Google's Responsibility, Trust & Safety teams summarized the latest online scam trends and urged users to watch for shifting tactics." },
+      },
+      {
+        title: { zh: "17 岁 Hannah Cairo 解开一道重大数学谜题", en: "17-Year-Old Hannah Cairo Solves a Major Math Mystery" },
+        description: { zh: "17 岁的 Hannah Cairo 攻克一道长期未解的重大数学谜题，再次引发数学与 AI 推理社区关注。", en: "Hannah Cairo, 17, solved a long-standing math mystery, drawing fresh attention from math and AI reasoning communities." },
+      },
+      {
+        title: { zh: "OpenAI 发布 GPT-6.3 Astra，Terminal-Bench 4.1 得 67.3%", en: "OpenAI Releases GPT-6.3 Astra, Scores 67.3% on Terminal-Bench 4.1" },
+        description: { zh: "OpenAI 发布 GPT-6.3 Astra，在 Terminal-Bench 4.1 基准测试中取得 67.3% 的成绩，定价保持不变。", en: "OpenAI released GPT-6.3 Astra, scoring 67.3% on Terminal-Bench 4.1 with pricing unchanged." },
+      },
+      {
+        title: { zh: "研究称 AI 每 15 天写出相当于整个公共互联网的文本量", en: "Study: AI Writes the Equivalent of the Public Internet Every 15 Days" },
+        description: { zh: "一项研究比较大语言模型输出与人类文本，指出 AI 约每 15 天生成的文本量就相当于整个公共互联网规模。", en: "A study comparing LLM output with human text found AI generates the equivalent of the entire public internet about every 15 days." },
+      },
+      {
+        title: { zh: "为开放权重模型提出确定性 BitTorrent Infohash 方案", en: "Deterministic BitTorrent Infohashes Proposed for Open-Weight Models" },
+        description: { zh: "开发者提出用确定性 BitTorrent Infohash 标识开放权重模型，便于大模型文件分发与完整性校验。", en: "A developer proposed deterministic BitTorrent infohashes for open-weight models to ease distribution and integrity checks." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-14-hot",
+    date: "2026-12-14",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-14",
+      en: "🔥 Hot Topics · Dec 14, 2026"
+    },
+    summary: {
+      zh: "今日百度热搜 16 条代表性话题：甘肃会宁发生 5.8 级地震，G20 峰会相关科普受关注；极端天气下要果断封路，苏州与包头连夜核查违规处方药销售；民生涵盖班级群驱逐学生、24 岁小伙立遗嘱留母亲、车内财物失窃与新能源谣言澄清；科技财经关注法拉第未来退出造车、AI 助巴基斯坦留学生当航展讲解员及 12 月油价有望大幅下调。",
+      en: "Today's 16 representative Baidu hot topics: a 5.8-magnitude earthquake hit Huining, Gansu, and G20 explainers drew attention. Roads may be closed decisively in extreme weather, while Suzhou and Baotou launched overnight probes into illegal prescription drug sales. Public-interest stories include a class chat drive against a student, a 24-year-old leaving savings to his mother, a car break-in and new-energy myth debunking. Tech and business items cover Faraday Future exiting carmaking, an AI-aided Pakistani student at an airshow and expected steep fuel price cuts in December."
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "G20 为什么叫「20」却有 21 个成员", en: "Why G20 Is Called 20 but Has 21 Members" },
+        description: { zh: "G20 于 1999 年因亚洲金融危机成立，2008 年升格为领导人峰会，2023 年非盟加入后成员达 21 个，名称沿用至今。", en: "Founded in 1999 after the Asian financial crisis and upgraded to a leaders' summit in 2008, G20 has 21 members since the AU joined in 2023 but kept its name." },
+      },
+      {
+        title: { zh: "官方研判：极端情况要果断封路", en: "Authorities: Close Roads Decisively in Extreme Conditions" },
+        description: { zh: "应急管理部等部门会商指出本轮低温雨雪冰冻天气具有一定极端性，强调强化道路管控，极端情况果断封路。", en: "Emergency authorities said the cold, snowy and icy weather is somewhat extreme and urged stronger road controls, including decisive closures when needed." },
+      },
+      {
+        title: { zh: "班级群接龙驱逐 9 岁学生引争议", en: "Class Chat Drive to Expel a 9-Year-Old Sparks Debate" },
+        description: { zh: "西安一小学学生手指被踩骨折后纠纷未解，转入新班后家长群接龙要求其离开，母亲已起诉学校。", en: "After a toe injury dispute at a Xi'an primary school, parents in the new class chat signed a petition against the 9-year-old; his mother has sued the school." },
+      },
+      {
+        title: { zh: "24 岁小伙存款 400 万立遗嘱留给母亲", en: "24-Year-Old Leaves 4 Million Yuan Savings to Mother in Will" },
+        description: { zh: "因父母早年离异、父亲多年缺位，他担心意外后财产按法定继承被分走，遂到中华遗嘱库立遗嘱。", en: "With his father long absent, the young man worried his savings would go to his father under inheritance law and willed them to his mother." },
+      },
+      {
+        title: { zh: "车锁完好，后备厢的茅台现金一夜消失", en: "Car Locked but Moutai and Cash Vanish from Trunk" },
+        description: { zh: "杭州法院判刑的盗窃案中，团伙专偷车内名酒名表现金，通宵骑行超 200 公里作案并伪造不在场证明。", en: "A Hangzhou court sentenced a gang that stole liquor, watches and cash from car trunks, riding over 200 km overnight and faking alibis." },
+      },
+      {
+        title: { zh: "央视曝光后苏州连夜核查处方药违规流失", en: "Suzhou Launches Overnight Probe After Prescription Drug Report" },
+        description: { zh: "针对央视曝光的少数商户让成瘾性处方药违规流失问题，苏州吴江区市场监管与公安部门连夜现场核查处置。", en: "After a CCTV report on the illegal sale of addictive prescription drugs, Suzhou's market regulator and police launched an overnight investigation." },
+      },
+      {
+        title: { zh: "光伏板辐射大、快充伤电池？权威辟谣", en: "Do Solar Panels Radiate and Fast Charging Ruin Batteries? Myths Debunked" },
+        description: { zh: "温州新闻网澄清 8 条新能源高频谣言，指出屋顶装光伏更易遭雷劈、新能源车快充折寿等传言与事实不符。", en: "A fact-check debunked eight common new-energy myths, including claims that rooftop solar attracts lightning and fast charging shortens battery life." },
+      },
+      {
+        title: { zh: "甘肃会宁发生 5.8 级地震", en: "5.8-Magnitude Earthquake Hits Huining, Gansu" },
+        description: { zh: "12 月 14 日凌晨甘肃白银市会宁县发生 5.8 级地震，震源深度 10 公里，抢险救援工作正在紧张进行。", en: "A 5.8-magnitude earthquake struck Huining County, Gansu, in the early hours of December 14, with rescue work underway." },
+      },
+      {
+        title: { zh: "法拉第未来计划退出造车业务", en: "Faraday Future Plans to Exit Car Manufacturing" },
+        description: { zh: "法拉第未来计划整体出售整车业务及相关资产，聚焦机器人产业链 AI 技术，已签约投行发出出售邀请。", en: "Faraday Future plans to sell its entire vehicle business and assets, focusing on AI technology in the robotics supply chain." },
+      },
+      {
+        title: { zh: "王嘉尔因病取消演唱会并住院治疗", en: "Jackson Wang Hospitalized, Cancels Concert" },
+        description: { zh: "王嘉尔发文回应因病取消成都演唱会，透露已住院接受治疗且恢复很多，并向歌迷道歉。", en: "Jackson Wang said he was hospitalized after falling ill, canceling his Chengdu concert, and apologized to fans as he recovers." },
+      },
+      {
+        title: { zh: "巴基斯坦留学生珠海航展成讲解员", en: "Pakistani Student Becomes Guide at Zhuhai Airshow" },
+        description: { zh: "一名巴基斯坦留学生用流利中文交流，并用 AI 认出歼-35A 隐身战斗机，与中国军迷互赠礼物合影。", en: "A Pakistani student used fluent Chinese and AI to identify the J-35A stealth fighter, exchanging gifts and photos with Chinese aviation fans." },
+      },
+      {
+        title: { zh: "甘比回应霍启山婚礼为李嘉欣让路", en: "Gamby Responds After Wedding Seating Moment" },
+        description: { zh: "霍启山婚礼上甘比被工作人员示意让路，她回应称自己迟到本就该等候，不关工作人员的事。", en: "At a wedding, Gamby was asked to step aside and said she arrived late so waiting was expected, defending the staff." },
+      },
+      {
+        title: { zh: "艺考男生被擦肚子：怕用阴影画腹肌", en: "Exam Candidate Wiped Down: Some Draw Abs with Makeup" },
+        description: { zh: "浙江艺考服装表演专业统考因考评分离执行严格擦妆，一男生称擦肚子是担心有人用阴影画腹肌。", en: "At a Zhejiang fashion performance exam, strict makeup checks included wiping the torso because some candidates draw abs with shading." },
+      },
+      {
+        title: { zh: "男孩偷骑同学电动车身亡，家属索赔", en: "Family Sues After Boy Dies Riding Classmate's E-Bike" },
+        description: { zh: "湖南衡阳一未成年人多次凭密码偷骑同学电动车，酒后还车途中车祸身亡，法院判车主及监护人担责 1.3%。", en: "A minor in Hunan repeatedly borrowed a classmate's e-bike via known password and died in a crash; the court assigned 1.3% liability to the owner." },
+      },
+      {
+        title: { zh: "结婚 43 年男子照顾患病妻子 40 年", en: "Man Cares for Sick Wife for 40 Years Across 43-Year Marriage" },
+        description: { zh: "河南郑州朱长贵照顾生活无法自理的妻子 40 年，花费百万余元治病，始终不离不弃。", en: "Zhu Changgui of Zhengzhou has cared for his bedridden wife for 40 years, spending over a million yuan on her treatment." },
+      },
+      {
+        title: { zh: "12 月 24 日油价有望大幅下调", en: "Fuel Prices Expected to Drop Sharply on December 24" },
+        description: { zh: "受国际油价大跌带动，机构预判汽、柴油每吨分别下调 170 元和 165 元，本轮油价有望迎来下调。", en: "Driven by falling global crude prices, analysts expect gasoline and diesel to drop 170 and 165 yuan per ton in the year's final adjustment." },
+      },
+    ],
+  },
+  {
     id: "2026-12-13",
     date: "2026-12-13",
     title: {
