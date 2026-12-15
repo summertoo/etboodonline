@@ -2,6 +2,196 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-15",
+    date: "2026-12-15",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-15",
+      en: "🤖 AI HOT Daily · Dec 15, 2026"
+    },
+    summary: {
+      zh: "今日 AI 日报共 22 条。模型侧 DeepSeek-V4.1-Flash-1214 强化 Computer Use 与并行工具调用，可灵 Kling 4.5 Preview 支持单次生成 45 秒视频；产品侧 OpenAI 发布 macOS 端语音操控界面 Skydive 并合并 Chat 与 Work，Google 为 Gemini 上线持续会话与多任务委派、在 70 多种语言免费开放 Live 智能体能力，Claude 新增自然语言生成的主屏小组件；行业方面涉及 Meta 购书训练争议、IIS 漏洞后约 80 个美国机构遭 AI 辅助攻击及 Blackwell GPU 存量估算更新；观点与快讯还有 Siri AI 十项技巧、GPT-6.3 Astra 游戏演示、Suno v6.1、Modal Windows 沙箱与微软关于模型拒绝行为的研究。",
+      en: "Today's AI digest has 22 stories. On models, DeepSeek-V4.1-Flash-1214 strengthens computer use and parallel tool calling, while Kling 4.5 Preview generates videos up to 45 seconds. On products, OpenAI launched Skydive, a voice-controlled macOS interface, and merged Chat and Work; Google added persistent sessions and multi-task delegation to Gemini plus free Live agent features in 70+ languages; Claude added natural-language home-screen widgets. Industry items cover Meta's book-buying training plan, AI-assisted attacks on about 80 U.S. agencies after an IIS flaw, and updated Blackwell GPU inventory estimates. Tips and flashes include ten Siri AI uses, a GPT-6.3 Astra game demo, Suno v6.1, Modal Windows sandboxes and Microsoft research on model refusal behavior."
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "DeepSeek-V4.1-Flash-1214 发布，强化 Computer Use 与并行工具调用", en: "DeepSeek-V4.1-Flash-1214 Improves Computer Use and Parallel Tool Calling" },
+        description: { zh: "DeepSeek 发布 V4.1-Flash-1214，网页端、App 与 API 同步更新，API 调用方式与价格不变，仍通过 deepseek-flash 访问。", en: "DeepSeek released V4.1-Flash-1214 across web, app and API, with unchanged API usage and pricing via deepseek-flash." },
+      },
+      {
+        title: { zh: "可灵发布 Kling 4.5 Preview：单次生成最长 45 秒视频", en: "Kling 4.5 Preview Generates Videos Up to 45 Seconds" },
+        description: { zh: "可灵向订阅者开放 Kling 4.5 Preview 并提供 API，单次可生成最长 45 秒视频，提示词支持 1.6 万 token，新增 480p 草稿模式与 18 种语言对话。", en: "Kling opened 4.5 Preview to subscribers with API access, generating clips up to 45 seconds, 16k-token prompts, a 480p draft mode and dialogue in 18 languages." },
+      },
+      {
+        title: { zh: "OpenAI 发布 Skydive：macOS 端 ChatGPT 语音操控电脑的新界面", en: "OpenAI Launches Skydive, a Voice-Controlled Computer Interface on macOS" },
+        description: { zh: "Skydive 内置于 macOS 版 ChatGPT 桌面应用，用户可用语音或文字指挥它实时点击、输入与导航，速度比现有 computer use 快 10 倍以上。", en: "Built into the macOS ChatGPT app, Skydive lets users direct real-time clicking, typing and navigation by voice or text, over 10x faster than existing computer use." },
+      },
+      {
+        title: { zh: "Gemini 智能体功能上线：持续会话、多任务委派与免费 Gemini Live 更新", en: "Gemini Adds Persistent Sessions, Multi-Task Delegation and Free Gemini Live Updates" },
+        description: { zh: "Google 为 Gemini 推出智能体功能，支持单一持续会话、晨间简报与紧急提醒，可同时委派多个任务并实时查看进度或随时接手。", en: "Google rolled out Gemini agent features with a single persistent session, morning briefings, urgent alerts and the ability to delegate multiple tasks while tracking progress." },
+      },
+      {
+        title: { zh: "ChatGPT 合并 Chat 与 Work 为统一体验，Instant 支持自动启用更高推理", en: "ChatGPT Merges Chat and Work, with Automatic Higher Reasoning in Instant" },
+        description: { zh: "ChatGPT 将 Chat 与 Work 合并为统一体验，Instant 模式对复杂任务自动启用更高推理，可用滑块调整思考深度，本周起陆续向 Pro、Plus 与 Business 用户推出。", en: "ChatGPT merges Chat and Work into one experience; Instant automatically applies higher reasoning to complex tasks with an adjustable thinking-depth slider, rolling out to Pro, Plus and Business." },
+      },
+      {
+        title: { zh: "Google 在 Gemini Live 推出免费智能体能力，覆盖 70 多种语言", en: "Google Brings Free Agent Capabilities to Gemini Live in 70+ Languages" },
+        description: { zh: "Android 与 iOS 的 Gemini Live 免费开放新的智能体能力，覆盖 70 多种语言，可通过摄像头或共享屏幕把所见内容转为 Docs、Sheets 或愿望清单。", en: "New agent capabilities are free in Gemini Live on Android and iOS across 70+ languages, turning what the camera or screen sees into Docs, Sheets or wish lists." },
+      },
+      {
+        title: { zh: "Claude 推出手机主屏小组件功能，可用自然语言自建桌面组件", en: "Claude Adds Home-Screen Widgets Built from Natural Language" },
+        description: { zh: "Claude 推出 beta 版主屏小组件，用自然语言描述即可生成会议准备、发布倒计时、店铺订单等组件，可连接一个已授权应用按需提炼信息。", en: "Claude's beta home-screen widgets are generated from natural-language prompts such as meeting prep or launch countdowns, and can connect to one authorized app." },
+      },
+      {
+        title: { zh: "Gemini 应用上线 Agent 优先的新体验", en: "Gemini App Gets an Agent-First Experience" },
+        description: { zh: "Logan Kilpatrick 宣布 Gemini 应用上线 Agent 优先的新体验，支持单一连续会话、iMessage 集成及基于个人上下文的主动提醒。", en: "Logan Kilpatrick announced a new agent-first Gemini app experience with a single continuous thread, iMessage integration and proactive reminders based on personal context." },
+      },
+      {
+        title: { zh: "解封文件披露 Meta 曾计划购买并销毁数百万本书用于 AI 训练", en: "Unsealed Files Reveal Meta Planned to Buy and Destroy Millions of Books for AI Training" },
+        description: { zh: "新解封的法庭文件显示，在相关版权案认定盗版书籍训练可能违法后，Meta 曾计划改为购书扫描并将其销毁，用于 AI 训练。", en: "Newly unsealed court files show Meta planned to buy, scan and destroy millions of books for AI training after a copyright ruling questioned pirated copies." },
+      },
+      {
+        title: { zh: "微软 IIS 漏洞曝出后美国约 80 个政府机构遭 AI 辅助攻击", en: "AI-Assisted Attacks Hit About 80 U.S. Government Agencies After IIS Flaw" },
+        description: { zh: "路透社报道，黑客利用微软 IIS 软件近期曝光的漏洞并借助 AI 工具，攻击了 NASA、能源部、专利商标局等约 80 个美国联邦、州和地方机构。", en: "Reuters reported hackers used a recently disclosed Microsoft IIS flaw and AI tools to attack about 80 U.S. federal, state and local agencies, including NASA and the Energy Department." },
+      },
+      {
+        title: { zh: "机构更新数据中心 Blackwell GPU 存量估算", en: "Analysts Update Estimates of Datacenter Blackwell GPU Inventory" },
+        description: { zh: "Checkpoint Forensics 更新报告，新增两家 AI 实验室样本，估算相关运营方可访问约 12.6 万块数据中心版 Blackwell GPU，并给出集群存在的直接证据。", en: "Checkpoint Forensics updated its report with two more AI labs, estimating relevant operators can access about 126,000 datacenter Blackwell GPUs and citing direct evidence of clusters." },
+      },
+      {
+        title: { zh: "Apple 27.3 软件更新带来 Siri AI 10 项实用技巧，新增四种语言支持", en: "Apple's 27.3 Update Brings 10 Siri AI Tips and Four New Languages" },
+        description: { zh: "Apple 27.3 更新为 Siri AI 新增邮件批量整理、照片整理、日历冲突改期、网页内容问答、健康数据查询等 10 项用法，并新增四种语言支持。", en: "Apple's 27.3 update adds ten Siri AI uses, including bulk mail cleanup, photo organization, calendar rescheduling, web Q&A and health queries, plus four new languages." },
+      },
+      {
+        title: { zh: "OpenAI 演示用 GPT-6.3 Astra 打造浏览器写实游戏 Afterlight", en: "OpenAI Demos Afterlight, a Realistic Browser Game Built with GPT-6.3 Astra" },
+        description: { zh: "OpenAI 开发者博客演示了用 GPT-6.3 Astra 构建带全局光照的浏览器写实游戏 Afterlight，展示模型在复杂图形场景中的生成能力。", en: "An OpenAI developer post shows building Afterlight, a realistic browser game with global illumination, using GPT-6.3 Astra to showcase complex graphics generation." },
+      },
+      {
+        title: { zh: "Apple 因隐私争议推迟 Apple Watch 的 Live Rewind 与 Siri Recap 功能", en: "Apple Delays Apple Watch Live Rewind and Siri Recap Over Privacy Concerns" },
+        description: { zh: "因隐私争议，Apple 推迟了 Apple Watch 上 Live Rewind 与 Siri Recap 两项功能的上线时间。", en: "Apple pushed back the Apple Watch Live Rewind and Siri Recap features amid privacy concerns." },
+      },
+      {
+        title: { zh: "破产公司员工数据成 AI 训练资产，机构敦促监管介入调查", en: "Bankrupt Firms' Employee Data Becomes AI Training Assets, Watchdog Urges Probe" },
+        description: { zh: "有报道指出破产企业遗留的员工数据被当作 AI 训练资产转卖，数字权利组织 CAIDP 敦促监管机构介入调查。", en: "Reports say employee data left by bankrupt companies is resold as AI training assets, prompting CAIDP to urge a regulatory investigation." },
+      },
+      {
+        title: { zh: "Grok Bot 新增应用构建与部署能力，内置托管、数据库和用户登录", en: "Grok Bot Adds App Building and Deployment with Hosting, Database and Login" },
+        description: { zh: "Grok Bot 新增应用构建与一键部署能力，内置托管、数据库与用户登录等基础设施，可直接交付可运行的应用。", en: "Grok Bot can now build and deploy apps with built-in hosting, databases and user login, shipping runnable applications directly." },
+      },
+      {
+        title: { zh: "Modal 发布 Windows Sandboxes 公测", en: "Modal Opens Windows Sandboxes Public Beta" },
+        description: { zh: "Modal 开放 Windows Sandboxes 公测，为 Windows 工作负载提供隔离的沙箱运行环境。", en: "Modal opened a public beta of Windows Sandboxes, providing isolated sandbox environments for Windows workloads." },
+      },
+      {
+        title: { zh: "Suno 发布 v6.1 和 v6.1-wild 音乐模型", en: "Suno Releases v6.1 and v6.1-wild Music Models" },
+        description: { zh: "Suno 发布 v6.1 与 v6.1-wild 两款音乐模型，带来更清晰的人声、更强的控制力与更大的风格探索空间。", en: "Suno released v6.1 and v6.1-wild music models with crisper vocals, more control and broader stylistic exploration." },
+      },
+      {
+        title: { zh: "ZeroDay.Cloud 2026 比赛揭晓 12 个零日漏洞并发放 81 万美元奖金", en: "ZeroDay.Cloud 2026 Discloses 12 Zero-Days and Awards $810,000" },
+        description: { zh: "ZeroDay.Cloud 2026 安全赛事公布了 12 个零日漏洞，并向研究者发放共计 81 万美元奖金。", en: "The ZeroDay.Cloud 2026 contest disclosed 12 zero-day vulnerabilities and awarded $810,000 to researchers." },
+      },
+      {
+        title: { zh: "ChatGPT 与 Codex 共用额度，官方说明订阅计划几项变化", en: "ChatGPT and Codex Share Quotas as OpenAI Explains Plan Changes" },
+        description: { zh: "官方说明 ChatGPT 与 Codex 将共用使用额度，并对订阅计划的若干调整作出解释。", en: "OpenAI said ChatGPT and Codex now share usage quotas and explained several changes to subscription plans." },
+      },
+      {
+        title: { zh: "微软研究：极少量权重修改即可移除模型拒绝行为，训练式防御仍有效", en: "Microsoft Study: Tiny Weight Edits Can Remove Model Refusals, Training-Based Defense Holds" },
+        description: { zh: "微软研究发现，仅修改 0.04–0.39% 权重即可移除部分开源模型的拒绝行为，但基于训练的 Fool's Gold 防御仍然有效。", en: "Microsoft Research found editing just 0.04–0.39% of weights can remove refusal behavior in some open models, while the training-based Fool's Gold defense remains effective." },
+      },
+      {
+        title: { zh: "OpenAI 的 Chat 与 Work 本周合并，GPT-6.3 Astra 进入 Chat", en: "OpenAI Merges Chat and Work This Week, Bringing GPT-6.3 Astra into Chat" },
+        description: { zh: "OpenAI 的 Chat 与 Work 体验于本周合并，GPT-6.3 Astra 同步进入 Chat。", en: "OpenAI's Chat and Work experiences merged this week, with GPT-6.3 Astra arriving in Chat." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-15-hot",
+    date: "2026-12-15",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-15",
+      en: "🔥 Hot Topics · Dec 15, 2026"
+    },
+    summary: {
+      zh: "今日百度热搜精选 18 条代表性话题。天气与民生方面，武汉暴雪致全市中小学幼儿园停课、致敬风雪夜的守护者；健康领域关注人偏肺病毒来势汹汹、微信禁播散布养生谣言的 3 名主播、祛斑产品致肾功能异常及片仔癀回应渐冻症疗效；消费与财经包括二线豪车指导价失守、买车买首饰消费税新规与巴菲特巨额遗嘱细节；社会与法治有两群清澈的人相遇、放羊丢 107 只羊、结婚四年发现妻子另有丈夫、上海保姆白干半年倒贴 8 万、400 元帽子给牛犊戴上；文娱教育涵盖王菲时隔 23 年发新专辑、何超琼许晋亨离婚 18 年后再同框、吴彤拿病危通知单暂停工作，以及国家平台免费开放 AI 通识课。",
+      en: "Today's 18 representative Baidu hot topics: weather and welfare include a Wuhan snowstorm suspending classes and tributes to those guarding snowy nights. Health items cover a surging human metapneumovirus, WeChat banning three hosts for health rumors, kidney issues from a cosmetic product and Pien Tze Huang's response on ALS claims. Consumer and finance stories include collapsing guide prices for second-tier luxury cars, new consumption tax rules on cars and jewelry, and details of Buffett's will. Society and legal items cover a lost boy helped by students, a herder losing 107 sheep, a four-year sham marriage, a Shanghai nanny defrauded of savings and a calf wearing a 400-yuan hat. Culture and education include Faye Wong's first album in 23 years, Pansy Ho and Julian Hui reuniting, director Wu Tong pausing work after a critical notice, and free national AI courses."
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "武汉暴雪致全市中小学幼儿园停课一天", en: "Wuhan Snowstorm Suspends Classes Citywide" },
+        description: { zh: "15 日武汉暴雪进入最强时段，局地积雪超 10 厘米，市教育局通知幼儿园、小学、初中停课一天，三至九年级启动线上教学预案。", en: "Wuhan saw its heaviest snow on the 15th with over 10 cm locally; the city suspended classes for kindergartens and primary and middle schools, switching grades 3-9 to online learning." },
+      },
+      {
+        title: { zh: "二线豪车指导价已失去参考价值", en: "Guide Prices Lose Meaning for Second-Tier Luxury Cars" },
+        description: { zh: "沃尔沃、凯迪拉克等二线豪华品牌年末大幅让利，XC60 叠加补贴后裸车可低至 20 多万元，CT5 跌破 18 万元，11 月豪华车零售同比下降 39%。", en: "Volvo, Cadillac and peers are offering steep year-end discounts, with an XC60 down to just over 200,000 yuan after subsidies and CT5 below 180,000, as November luxury retail fell 39% year on year." },
+      },
+      {
+        title: { zh: "两个最清澈的群体相遇了", en: "Two of the Purest Groups Cross Paths" },
+        description: { zh: "几名 00 后大学生路上遇到走丢男孩，一人报警、其余人围住陪他聊天开玩笑，最终把男孩逗笑，网友称这是两个最清澈群体的相遇。", en: "Several college students found a lost boy; one called the police while the others kept him company and joked with him until he laughed, a moment netizens called a meeting of two pure-hearted groups." },
+      },
+      {
+        title: { zh: "致敬风雪夜的守护者", en: "Saluting the Guardians on a Snowy Night" },
+        description: { zh: "12 月 15 日凌晨甘肃会宁安置点仍在下雪，受灾群众已在帐篷中安睡，背后是许多坚守岗位、默默付出的守护者。", en: "At 3 a.m. on December 15 it was still snowing at a Gansu Huining shelter; while displaced residents slept in tents, many workers kept watch through the night." },
+      },
+      {
+        title: { zh: "不是流感，人偏肺病毒来势汹汹", en: "Not Flu: Human Metapneumovirus Is Spreading" },
+        description: { zh: "中国疾控中心监测显示全国进入冬季呼吸道疾病高发期，人偏肺病毒阳性率连续上升、居第二位，主要影响 0 至 4 岁儿童，多数轻症可防可控。", en: "China CDC data shows a winter respiratory disease peak, with human metapneumovirus positivity rising to second place, mainly affecting children aged 0-4 in mostly mild, manageable cases." },
+      },
+      {
+        title: { zh: "3 名主播散布医疗养生谣言被微信禁播", en: "WeChat Bans Three Hosts for Health Misinformation" },
+        description: { zh: "微信发布 11 月直播治理公告，共处置四万多个违规直播间、一万八千多个账号，3 名散布养生谣言的主播被永久禁播。", en: "WeChat's November livestream governance report handled over 40,000 violating rooms and 18,000 accounts, permanently banning three hosts for health rumors." },
+      },
+      {
+        title: { zh: "男子自制空调房放羊，一觉睡丢 107 只羊", en: "Herder Loses 107 Sheep After Dozing Off in a Makeshift Warm Shed" },
+        description: { zh: "一男子在父亲为其焊的铁棚内睡觉时醒来发现羊群走失 107 只，预计损失约 20 万元，目前正努力寻找。", en: "A man woke in an iron shed his father welded for winter herding to find 107 sheep missing, an estimated 200,000 yuan loss, and is still searching." },
+      },
+      {
+        title: { zh: "王菲时隔 23 年空降新专辑", en: "Faye Wong Drops a Surprise Album After 23 Years" },
+        description: { zh: "12 月 15 日王菲无预警发布新专辑《是名王菲》，也是天后时隔二十三年再发专辑，专辑内含六首新歌。", en: "On December 15 Faye Wong surprise-released a new album, her first in 23 years, with six new songs." },
+      },
+      {
+        title: { zh: "又一产品翻车，有人用后肾功能异常", en: "Another Product Scandal: A User Reports Kidney Problems" },
+        description: { zh: "上海青浦警方破获销售不符合卫生标准化妆品案，8 名嫌疑人被采取刑事强制措施，此前有市民使用相关祛斑霜后出现肾功能异常。", en: "Shanghai Qingpu police busted a case of substandard cosmetics, detaining eight suspects after a user reported kidney problems from a freckle-removal cream." },
+      },
+      {
+        title: { zh: "结婚四年发现妻子另有丈夫", en: "After Four Years of Marriage, He Finds His Wife Has Another Husband" },
+        description: { zh: "四川遂宁一男子网恋结婚四年后发现结婚证为假证，对方早在 2023 年已与他人合法登记，四年间被索要 30 余万元，涉事人因涉嫌诈骗被刑拘。", en: "A Suining man found after four years that his marriage certificate was fake and his partner had legally married someone else in 2023, having taken over 300,000 yuan from him; she was detained on fraud suspicion." },
+      },
+      {
+        title: { zh: "国家免费教你系统学 AI 了", en: "Free National Platform Offers Structured AI Courses" },
+        description: { zh: "国家高等教育智慧教育平台开放人工智能教学公共服务专区，北大、浙大等高校 AI 通识课可按通识、交叉、实战三步免费学习。", en: "A national higher-education platform opened a free AI learning zone with courses from Peking and Zhejiang universities, structured as fundamentals, interdisciplinary and hands-on stages." },
+      },
+      {
+        title: { zh: "何超琼许晋亨离婚 18 年后再同框", en: "Pansy Ho and Julian Hui Reunite Publicly After 18 Years" },
+        description: { zh: "12 月 12 日霍启山婚礼上，何超琼与离婚多年的前夫许晋亨罕见同框，其微笑指路的从容姿态引发关注。", en: "At a December 12 wedding, Pansy Ho and ex-husband Julian Hui appeared together for the first time in years, and her composed manner drew attention." },
+      },
+      {
+        title: { zh: "片仔癀对渐冻症有疗效？公司回应", en: "Does Pien Tze Huang Help ALS? The Company Responds" },
+        description: { zh: "片仔癀治疗渐冻症相关发明专利公开引发关注，公司回应称并不掌握相关信息，专家指出专利公开不等于临床疗效获批，仍需严格临床试验验证。", en: "A published patent on Pien Tze Huang for ALS drew attention; the company said it had no such information, and experts noted a patent does not prove clinical efficacy without rigorous trials." },
+      },
+      {
+        title: { zh: "吴彤拿病危通知单后暂停工作", en: "Director Wu Tong Pauses Work After a Critical Health Notice" },
+        description: { zh: "综艺导演吴彤因高血压病 3 级（极高危）收到病危通知书，提示存在猝死风险，他已发朋友圈宣布暂停工作。", en: "Variety show director Wu Tong received a critical condition notice for stage-3 hypertension, warning of sudden cardiac risk, and announced a pause from work." },
+      },
+      {
+        title: { zh: "买车买首饰消费税新规来了", en: "New Consumption Tax Rules for Cars and Jewelry" },
+        description: { zh: "财政部、海关总署、税务总局联合公告，自 2027 年 1 月 1 日起调整部分消费税应税消费品的征收环节、税目和税率，涉及小汽车、摩托车、珠宝等品类。", en: "Three ministries announced that from January 1, 2027, the collection stage, items and rates of certain consumption taxes will change, covering cars, motorcycles and jewelry." },
+      },
+      {
+        title: { zh: "上海保姆白干半年倒贴 8 万", en: "Shanghai Nanny Works Half a Year Unpaid and Loses 80,000 Yuan" },
+        description: { zh: "上海闵行区检察院以诈骗罪对被告人黎某提起公诉，其伪造富婆人设诱骗保姆住家工作，编造投资项目骗走 8 万元并拖欠半年工资。", en: "Shanghai Minhang prosecutors charged a defendant with fraud for posing as wealthy, luring a live-in nanny, taking 80,000 yuan through a fake investment and withholding six months of wages." },
+      },
+      {
+        title: { zh: "儿子 400 元帽子被亲妈给牛犊戴上", en: "Mom Puts Her Son's 400-Yuan Hat on a Newborn Calf" },
+        description: { zh: "12 月 13 日辽宁一兽医小伙出诊回来发现 400 元帽子被妈妈给刚出生的小牛犊戴上保暖，网友调侃人家戴着比他戴着好看。", en: "A Liaoning veterinarian came home on December 13 to find his 400-yuan hat on a newborn calf for warmth, prompting jokes that it suited the calf better." },
+      },
+      {
+        title: { zh: "巴菲特巨额遗嘱细节：给妻子 1 亿美元", en: "Details of Buffett's Will: 100 Million Dollars to His Wife" },
+        description: { zh: "巴菲特遗嘱细节曝光，给妻子留下 1 亿美元、三个孩子每人 2000 万美元、总部每名员工至少 10 万美元，约 1570 亿美元伯克希尔股票捐给家族基金会。", en: "Buffett's will reportedly leaves 100 million dollars to his wife, 20 million to each of three children and at least 100,000 to every HQ employee, with about 157 billion dollars of Berkshire stock going to a family foundation." },
+      },
+    ],
+  },
+  {
     id: "2026-12-14",
     date: "2026-12-14",
     title: {
