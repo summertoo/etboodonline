@@ -2,6 +2,196 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-16",
+    date: "2026-12-16",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-16",
+      en: "🤖 AI HOT Daily · Dec 16, 2026"
+    },
+    summary: {
+      zh: "今日 AI 日报共 22 条。模型侧 Google DeepMind 发布 Lyria 4 音乐模型与 Gemini Decision 2 决策模型，NVIDIA 推出 8B 决策模型 Nemotron 3.5 Decision；产品侧 WorkBuddy 支持体验 GPT-6.3 Astra，OpenAI 发布实时语音操控模式 Skydive，Sakana AI 开源编码 Agent Sakana Code 与 Fugu Max v2；行业方面涉及 Anthropic 等披露对俄欺骗性招募行动、Nvidia 暂停部分对华 AI 芯片出口、千问随 Apple 智能在华上线及 AI 智能体代刷课程拿文凭；论文研究有 Anthropic 智能体团队规模化报告与 OpenAI 动态怪机编程；快讯还涵盖 Oracle AI 基建资金、ChatGPT dotmail、PixVerse V7、Anthropic 经济指数及 METR 评测等。",
+      en: "Today's AI digest has 22 stories. On models, Google DeepMind released the Lyria 4 music model and Gemini Decision 2 decision model, while NVIDIA introduced the 8B Nemotron 3.5 Decision. On products, WorkBuddy added GPT-6.3 Astra access, OpenAI launched real-time voice control mode Skydive, and Sakana AI open-sourced the Sakana Code agent and Fugu Max v2. Industry items cover a Claude-based deceptive recruitment operation disclosed by Anthropic and partners, Nvidia pausing some AI chip exports to China, Qwen launching with Apple Intelligence in China, and an AI agent earning a college diploma. Research includes Anthropic's agent-team scaling study and OpenAI's dynamic weird machine programming. Flashes cover Oracle's AI funding, ChatGPT dotmail, PixVerse V7, Anthropic's Economic Index and METR evaluations."
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "Google DeepMind 发布 Lyria 4 音乐模型，主打协作式共同制作", en: "Google DeepMind Launches Lyria 4 Music Model for Collaborative Co-Creation" },
+        description: { zh: "Google DeepMind 发布 Lyria 4 音乐模型，生成前先制定带时间戳的结构规划，支持上传录音作参考、修改段落或乐器、整曲转风格与多语言歌词翻译，48kHz 渲染最长五分钟。", en: "Google DeepMind released Lyria 4, a music model that plans timestamped song structures before generation, accepts audio references, supports editing sections or instruments, style transfer and multilingual lyrics, rendering up to five minutes at 48kHz." },
+      },
+      {
+        title: { zh: "Google DeepMind 发布 Gemini Decision 2 决策模型", en: "Google DeepMind Releases Gemini Decision 2 Model" },
+        description: { zh: "Google DeepMind 发布决策模型 Gemini Decision 2，在 Artificial Analysis 决策指数以 79 分并列第一，较上代提升 13 分，端到端 API 延迟降至 120-170 毫秒。", en: "Google DeepMind released Gemini Decision 2, tying for first with 79 points on the Artificial Analysis Decision Index, up 13 points, with end-to-end API latency reduced to 120-170 ms." },
+      },
+      {
+        title: { zh: "NVIDIA 发布 Nemotron 3.5 Decision：面向 AI 智能体的 8B 决策模型", en: "NVIDIA Releases Nemotron 3.5 Decision: An 8B Decision Model for AI Agents" },
+        description: { zh: "NVIDIA 发布开放可定制的 8B 决策模型 Nemotron 3.5 Decision，输入状态、问题和选项后直接输出各选项概率，中位延迟约 18 毫秒，支持 fast 与 accurate 两种模式。", en: "NVIDIA released Nemotron 3.5 Decision, an open customizable 8B model that outputs option probabilities from states, questions and choices, with about 18 ms median latency and fast and accurate modes." },
+      },
+      {
+        title: { zh: "WorkBuddy 现已支持体验 GPT-6.3 Astra", en: "WorkBuddy Now Supports GPT-6.3 Astra" },
+        description: { zh: "WorkBuddy 宣布用户可在产品内体验 GPT-6.3 Astra，建议从卡在「快完成」状态的项目开始试用；官方称该模型在编码、视觉设计和专业工作上表现前沿，Plus、Pro、Business 用户用量比上代多 3 倍。", en: "WorkBuddy announced users can try GPT-6.3 Astra inside its product, suggesting stalled projects; the model is described as frontier in coding, visual design and professional work, with 3x usage for Plus, Pro and Business." },
+      },
+      {
+        title: { zh: "OpenAI 发布 Skydive 实时语音电脑操作模式，响应比旧方案快 17-26 倍", en: "OpenAI Launches Skydive Real-Time Voice Computer Control, 17-26x Faster" },
+        description: { zh: "OpenAI 发布 Skydive，一种可在用户说话或打字时实时操作 Mac 的 ChatGPT/Codex 模式，定位为新输入范式，响应速度比旧方案快 17 至 26 倍。", en: "OpenAI launched Skydive, a ChatGPT/Codex mode that controls a Mac in real time as users speak or type, positioned as a new input paradigm and 17-26x faster than previous approaches." },
+      },
+      {
+        title: { zh: "Sakana AI 发布 Sakana Code 开源编码 Agent 与 Fugu Max v2 编排模型", en: "Sakana AI Releases Sakana Code Agent and Fugu Max v2 Orchestration Model" },
+        description: { zh: "Sakana AI 发布开源编码 Agent Sakana Code（核心引擎与 CLI 以 Apache 2.0 上架 GitHub）和新一代编排模型 Fugu Max v2，默认搭配使用，API 每百万输入/输出/缓存 token 收费 1.0/4.5/0.1 美元。", en: "Sakana AI released open-source coding agent Sakana Code (Apache 2.0 on GitHub) and the Fugu Max v2 orchestration model, designed to work together, priced at $1.0/$4.5/$0.1 per million input/output/cached tokens." },
+      },
+      {
+        title: { zh: "Anthropic 等披露破坏利用 Claude 的对俄欺骗性招募行动", en: "Anthropic and Partners Disrupt a Claude-Based Deceptive Recruitment Operation" },
+        description: { zh: "Anthropic 报告披露，2026 年 9 月发现至少 12 个账号利用 Claude 支持招募外国公民加入俄罗斯武装部队的行动，幕后为莫斯科一家软件公司，团队至少 52 人。", en: "Anthropic reported that in September 2026 it found at least 12 accounts using Claude to support a deceptive operation recruiting foreign nationals into Russian armed forces, run by a Moscow software company with at least 52 people." },
+      },
+      {
+        title: { zh: "Nvidia 据报道暂停向中国出口部分 AI 芯片", en: "Nvidia Reportedly Pauses Some AI Chip Exports to China" },
+        description: { zh: "据路透社援引匿名消息，Nvidia 暂停向中国出口部分 AI 芯片，停售 L20、RTX Pro 5000、RTX Pro 6000D 等四款芯片，并取消 12 月少量 RTX Pro 5500 出货计划。", en: "Citing anonymous sources, Reuters reported Nvidia paused exports of some AI chips to China, halting four models including L20, RTX Pro 5000 and RTX Pro 6000D, and canceling small December shipments of RTX Pro 5500." },
+      },
+      {
+        title: { zh: "千问随 Apple 智能在中国正式上线，用户可经 Siri 调用", en: "Qwen Launches with Apple Intelligence in China, Accessible via Siri" },
+        description: { zh: "12 月 15 日 Apple 智能在中国正式上线，用户可通过 Siri 调用阿里千问提问并获取答案，也可用视觉智能询问照片或眼前物品；系统发送前会征得同意，写作工具支持起草文字和生成图片。", en: "Apple Intelligence officially launched in China on December 15, letting users ask Alibaba's Qwen via Siri and use visual intelligence on photos or objects, with consent before data is sent and writing tools for drafting and image generation." },
+      },
+      {
+        title: { zh: "开发者让 AI 智能体替他完成 22 门课和视频口试并拿到大学文凭", en: "Developer Lets AI Agents Take 22 Courses and Exams to Earn a College Diploma" },
+        description: { zh: "软件开发者 Riley Walz 让 AI 智能体替他完成美国犹他州一所在线大学的 22 门课程和 22 次视频口试，2026 年 9 月拿到副学士学位，作弊未被发现。", en: "Software developer Riley Walz had AI agents complete 22 courses and 22 video exams at an accredited online university in Utah, earning an associate degree in September 2026 without detection." },
+      },
+      {
+        title: { zh: "Anthropic 发布智能体团队规模化研究报告", en: "Anthropic Publishes Research on Scaling Agent Teams" },
+        description: { zh: "Anthropic 发布规模化智能体团队研究长文，称截至 2026 年 10 月内部平台约有 4.3 万个智能体同时运行，远超约 5300 名员工，约四分之三以 10 个以上团队协作。", en: "Anthropic published research on scaling agent teams, saying about 43,000 agents ran simultaneously on its internal platform by October 2026, far exceeding some 5,300 employees, with about three quarters working in teams of over ten." },
+      },
+      {
+        title: { zh: "OpenAI 提出动态怪机编程，GPT-6 Cyber 在 NGINX 测试中每次实现代码执行", en: "OpenAI Proposes Dynamic Weird Machine Programming; GPT-6 Cyber Succeeds in NGINX Tests" },
+        description: { zh: "OpenAI 提出「动态怪机编程」技术，让模型在漏洞利用运行时读取目标实时堆内存状态并动态定制 payload。在 NGINX HTTP/2 漏洞高负载测试中，硬编码脚本每次都停止，GPT-6 Cyber 智能体每次都实现代码执行。", en: "OpenAI described dynamic weird machine programming, letting models read live heap state during exploitation to customize payloads. In high-load NGINX HTTP/2 tests, hardcoded scripts stalled every time while GPT-6 Cyber agents achieved code execution each time." },
+      },
+      {
+        title: { zh: "Oracle 称 AI 基建资金已落实至 2030 财年，单季负自由现金流达 244 亿美元", en: "Oracle Says AI Build-Out Is Funded Through FY2030 Despite Negative Free Cash Flow" },
+        description: { zh: "Oracle 表示其 AI 基础设施建设资金已落实至 2030 财年，但单季负自由现金流达到 244 亿美元，回应外界对其 AI 投入的质疑。", en: "Oracle said its AI infrastructure build-out is fully funded through fiscal 2030, despite negative free cash flow of $24.4 billion in a single quarter." },
+      },
+      {
+        title: { zh: "ChatGPT dotmail 向 Plus 用户开放，dot 可收发邮件代你处理任务", en: "ChatGPT dotmail Opens to Plus Users, Letting dot Handle Email Tasks" },
+        description: { zh: "ChatGPT 的 dotmail 功能向 Plus 用户开放，dot 可代为收发邮件并处理其中的任务。", en: "ChatGPT's dotmail feature is now available to Plus users, allowing dot to send and receive emails and handle tasks within them." },
+      },
+      {
+        title: { zh: "PixVerse V7 正式上线", en: "PixVerse V7 Officially Launches" },
+        description: { zh: "PixVerse 正式发布 V7 版本视频生成模型。", en: "PixVerse officially launched version 7 of its video generation model." },
+      },
+      {
+        title: { zh: "Anthropic 经济指数：AI 高暴露行业生产率增长加速但失业与薪资未见变化", en: "Anthropic Economic Index: Productivity Grows Faster in AI-Exposed Industries, No Job or Wage Shifts Yet" },
+        description: { zh: "Anthropic 经济指数报告显示，AI 高暴露行业的生产率增长正在加快，但失业率与薪资水平尚未出现明显变化。", en: "Anthropic's Economic Index report finds productivity growth accelerating in highly AI-exposed industries, while unemployment and wages show no clear changes yet." },
+      },
+      {
+        title: { zh: "Anthropic 发布前沿 AI 公司嵌入式独立评估的七项政策原则", en: "Anthropic Releases Seven Policy Principles for Embedded Independent Evaluations" },
+        description: { zh: "Anthropic 提出七项政策原则，用于在前沿 AI 公司内部嵌入独立评估机制。", en: "Anthropic proposed seven policy principles for embedding independent evaluation mechanisms inside frontier AI companies." },
+      },
+      {
+        title: { zh: "METR 评测 13 个模型的隐蔽行动能力与 27 个监测模型的表现", en: "METR Evaluates Covert Action Capabilities of 13 Models and 27 Monitors" },
+        description: { zh: "METR 对 13 个模型的隐蔽行动能力以及 27 个监测模型的表现进行了评测。", en: "METR evaluated the covert action capabilities of 13 models and the performance of 27 monitoring models." },
+      },
+      {
+        title: { zh: "Claude Science 并入 Claude 网页和桌面端", en: "Claude Science Integrated into Claude Web and Desktop Apps" },
+        description: { zh: "Claude Science 功能并入 Claude 网页版与桌面端，使用和分享更加便捷。", en: "Claude Science has been integrated into the Claude web and desktop apps, making it easier to use and share." },
+      },
+      {
+        title: { zh: "OpenAI 企业 AI 报告：前沿企业人均用量达普通企业 8.1 倍", en: "OpenAI Enterprise AI Report: Frontier Firms Use 8.1x More AI per Employee" },
+        description: { zh: "OpenAI 企业 AI 报告指出，前沿企业的人均 AI 用量达到普通企业的 8.1 倍。", en: "OpenAI's enterprise AI report finds frontier companies use 8.1 times as much AI per employee as typical companies." },
+      },
+      {
+        title: { zh: "斯坦福 HAI 专家提出 AI 网络安全政策需面对的五个问题", en: "Stanford HAI Experts List Five AI Cybersecurity Policy Questions" },
+        description: { zh: "斯坦福 HAI 专家列出政策制定者在 AI 与网络安全领域必须面对的五个关键问题。", en: "Stanford HAI experts outlined five key questions policymakers must grapple with in AI and cybersecurity." },
+      },
+      {
+        title: { zh: "Anthropic 经济指数 12 月数据发布：Claude 使用向更广任务扩散", en: "Anthropic Economic Index December Data: Claude Use Spreads to Broader Tasks" },
+        description: { zh: "Anthropic 发布 2026 年 12 月经济指数数据，显示 Claude 的使用正扩散到更广泛的任务类型。", en: "Anthropic released its December 2026 Economic Index data, showing Claude use spreading to a broader range of tasks." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-16-hot",
+    date: "2026-12-16",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-16",
+      en: "🔥 Hot Topics · Dec 16, 2026"
+    },
+    summary: {
+      zh: "今日百度热搜精选 18 条代表性话题。财经民生方面，消费税新政 2027 年起调整、红果免广告费定价引吐槽、电视开机广告禁令落地半个月仍有广告；科技文娱涵盖 AI 还原碎纸文件、豆包换新头像、霍启刚谈微短剧与 AI 机遇；社会法治关注会宁地震灾区物资、上千万学生信息被倒卖、网红糖果实为新型毒品、教育专家虚假宣传被立案；生活趣闻包括武汉 65 年来同期最大雪、-30℃ 露天市场商户、羊驼跨省看病、靳东谈音乐剧主业等。",
+      en: "Today's 18 representative Baidu hot topics: finance and livelihood include new consumption tax rules from 2027, complaints over Hongguo's ad-free pricing, and TV startup ads persisting half a month into a ban. Tech and culture cover AI reconstructing shredded documents, Doubao's new avatar, and Kenneth Fok on AI opportunities in micro-dramas. Society and law include relief supplies reaching the Huining quake zone, millions of student records sold illegally, candy laced with cannabis, and an education firm investigated for false claims. Human-interest stories include Wuhan's heaviest snow in 65 years, vendors at a minus-30-degree market, an alpaca traveling across provinces for treatment, and Jin Dong on his musical-theatre career."
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "消费税新政落地带来哪些变化", en: "New Consumption Tax Rules Take Effect" },
+        description: { zh: "财政部等三部门公告，自 2027 年 1 月 1 日起调整部分消费税应税消费品的征收环节、税目和税率，涉及买车、买首饰与烟花等日常消费。", en: "Three ministries announced that from January 1, 2027, the collection stage, items and rates of certain consumption taxes will change, affecting cars, jewelry and fireworks." },
+      },
+      {
+        title: { zh: "霍启刚办讲座谈「红果短剧」", en: "Kenneth Fok Discusses Hongguo Short Dramas at a Lecture" },
+        description: { zh: "香港立法会议员霍启刚在立法会举办讲座，探讨微短剧产业的香港机遇，认为 AI 降低制作成本与周期，呼吁通过清晰标准和版权保护推动行业健康发展。", en: "Hong Kong legislator Kenneth Fok held a lecture on micro-drama opportunities in Hong Kong, saying AI lowers production costs and calling for clear standards and copyright protection." },
+      },
+      {
+        title: { zh: "武汉这场雪 65 年来同期最大", en: "Wuhan Snowstorm Is the Largest in 65 Years" },
+        description: { zh: "武汉迎来 65 年来同期最大降雪，刷新历史记录，给城市交通与生活带来影响。", en: "Wuhan experienced its heaviest snowfall for the same period in 65 years, setting a record and affecting transport and daily life." },
+      },
+      {
+        title: { zh: "-30℃ 露天市场 商户一站就是一天", en: "Vendors Brave -30C at an Open-Air Market" },
+        description: { zh: "大兴安岭零下 30℃ 的露天市场里，商户靠三层棉袄、充电棉裤和发热鞋垫御寒，一站就是一整天照常出摊。", en: "At a minus-30-degree open-air market in the Greater Khingan range, vendors wear layered coats and heated insoles to sell goods all day long." },
+      },
+      {
+        title: { zh: "靳东：拍影视剧为了解决生计问题", en: "Jin Dong: Acting in Films Is to Make a Living" },
+        description: { zh: "靳东表示自己主业一直在音乐剧舞台，业余拍影视剧只为解决生计，透露未来还会再站上舞台演音乐剧。", en: "Actor Jin Dong said his main career is musical theatre and that film and TV work is simply to make a living, adding he plans to return to the stage." },
+      },
+      {
+        title: { zh: "各方物资持续运抵会宁地震灾区", en: "Relief Supplies Keep Arriving in Huining Quake Zone" },
+        description: { zh: "甘肃会宁发生 5.8 级地震后，中央救灾物资与社会捐赠源源不断运抵灾区，把温暖送到受灾群众手中。", en: "After a magnitude-5.8 quake in Huining, Gansu, central relief supplies and public donations kept arriving to support affected residents." },
+      },
+      {
+        title: { zh: "AI 让碎纸机变得不堪一击", en: "AI Renders Shredders Easily Defeated" },
+        description: { zh: "GPT-6.3 Astra 只需一张碎纸屑俯拍扫描图，就能在 20 分钟内完美还原被交叉切割碎纸机粉碎的四份文件。", en: "GPT-6.3 Astra reconstructed four documents shredded by a cross-cut shredder in just 20 minutes from a single overhead scan of the scraps." },
+      },
+      {
+        title: { zh: "「未央宫是后来堆的假遗址」系谣言", en: "Claim That Weiyang Palace Is a Fake Site Is a Rumor" },
+        description: { zh: "全国「辟谣侠」走进西安实地求证，澄清永宁门是人造布景、未央宫土堆为造假等网络文化谣言，还原历史真相。", en: "Fact-checkers visited Xi'an to debunk online rumors that Yongning Gate is a film set and the Weiyang Palace mound is fabricated." },
+      },
+      {
+        title: { zh: "豆包 iOS 换新头像被调侃「已整容」", en: "Doubao's New Avatar Sparks Plastic Surgery Jokes" },
+        description: { zh: "字节跳动发布豆包 iOS 16.2.0 更新并更换新版头像，面部轮廓更柔和、3D 立体感增强，网友戏称「豆包已整容」。", en: "ByteDance released Doubao iOS 16.2.0 with a new logo featuring softer contours and stronger 3D effects, prompting jokes that the app had plastic surgery." },
+      },
+      {
+        title: { zh: "网红糖果竟是大麻新型毒品", en: "Trendy Candy Turns Out to Be a New Cannabis Drug" },
+        description: { zh: "深圳西九龙站海关查获一包印有 THC 字样的「糖果」，属大麻致幻成分，案件已移交缉私部门处理。", en: "Customs at Shenzhen West Kowloon Station seized candy packaging labeled with THC, a hallucinogenic cannabis compound, and handed the case to anti-smuggling authorities." },
+      },
+      {
+        title: { zh: "花 2 万请教育专家帮忙 儿子跳河身亡", en: "Family Paid 20,000 Yuan for Education Help as Son Drowned" },
+        description: { zh: "湖南李女士借款近 2 万元请「九州金榜教育」帮助「躺平」的儿子，结果儿子跳河身亡；该机构因涉嫌虚假宣传被立案调查，年投诉量近 200 起。", en: "A Hunan family borrowed nearly 20,000 yuan from an education firm to help their withdrawn son, who later drowned; the firm is under investigation for false advertising." },
+      },
+      {
+        title: { zh: "浙江「贵妇羊驼」坐房车赴河北看病", en: "Alpaca Travels by RV from Zhejiang to Hebei for Treatment" },
+        description: { zh: "浙江一只羊驼因前脚掌小囊肿，主人带两名助理陪它坐房车跨省到石家庄求医，手术已完成并将出院。", en: "An alpaca with a foot cyst traveled by RV from Zhejiang to Shijiazhuang with two assistants for cross-province surgery, which was completed successfully." },
+      },
+      {
+        title: { zh: "水均益后悔把孩子送去加拿大读书", en: "Shui Junyi Regrets Sending Child to Study in Canada" },
+        description: { zh: "水均益受访称后悔把孩子送去加拿大读书，如今因没有加拿大签证难以见面，常年承受分离之苦。", en: "Veteran journalist Shui Junyi said he regrets sending his child to study in Canada, as visa issues now make reunions difficult." },
+      },
+      {
+        title: { zh: "海底捞张勇任新职 年薪 1000 万元", en: "Haidilao's Zhang Yong Takes New Role with 10 Million Yuan Salary" },
+        description: { zh: "颐海国际公告，张勇由非执行董事调任执行董事，按服务合约有权每年收取 1000 万元人民币固定基本薪金。", en: "Yihai International announced Zhang Yong's move from non-executive to executive director, with a fixed annual salary of 10 million yuan under his service contract." },
+      },
+      {
+        title: { zh: "红果免广告费变回原价引吐槽", en: "Hongguo's Ad-Free Fee Reverts to Full Price, Drawing Complaints" },
+        description: { zh: "红果短剧试推「1.9 元免广告 1 天」被吐槽一个月近 60 元比长视频会员还贵，官方回应称内容一直免费不会收费。", en: "Hongguo Short Drama's trial of a 1.9-yuan ad-free day drew complaints about cost, and the company said its content remains free." },
+      },
+      {
+        title: { zh: "新规落地半月 为什么电视机还有广告", en: "Why TV Sets Still Show Ads Half a Month into New Rules" },
+        description: { zh: "电视「开机广告」禁令实施半个多月后仍有用户反映广告未消失，原因是新规仅约束有线电视和 IPTV 运营商，电视厂商系统与 OTT 盒子暂不受限。", en: "Half a month after a ban on TV startup ads, users still see them because the rules only cover cable and IPTV operators, not TV manufacturers' systems or OTT boxes." },
+      },
+      {
+        title: { zh: "毛阿敏替井柏然「官宣」结婚", en: "Mao Amin Teases Jing Boran About Marriage" },
+        description: { zh: "毛阿敏与井柏然牵手合唱《同一首歌》，毛阿敏调侃牵手会不会被他妻子找上门，井柏然大方回应「不会」。", en: "Mao Amin and Jing Boran sang a duet hand in hand, with Mao joking about his wife and Jing replying confidently no." },
+      },
+      {
+        title: { zh: "上千万条学生信息被疯狂倒卖", en: "Millions of Student Records Sold Illegally" },
+        description: { zh: "记者曝光上千万条中小学生信息被倒卖，含姓名、身份证号、家长电话等，单条售价 0.5 元至十余元；39 名嫌疑人被刑事立案，14 人被公诉，1 人获刑。", en: "An investigation exposed the illegal sale of millions of primary and secondary student records, priced from 0.5 to over ten yuan each; 39 suspects were placed under criminal investigation." },
+      },
+    ],
+  },
+  {
     id: "2026-12-15",
     date: "2026-12-15",
     title: {
