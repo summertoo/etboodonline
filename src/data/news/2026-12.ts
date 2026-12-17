@@ -2,6 +2,198 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-17",
+    date: "2026-12-17",
+    title: { zh: "🤖 AI HOT 日报 · 2026-12-17", en: "🤖 AI HOT Daily · Dec 17, 2026" },
+    summary: {
+      zh: "今日 AI 日报共 22 条。模型侧 Google 发布 Gemini Live 1 与全双工模型 Gemini Live Duplex 1、DeepMind 推出网络安全模型 Gemini Titanium，Meta 发布 Muse Video 2 与 Muse Image 2；产品侧 Gemini 智能体全速放量、Notebook 推出沉浸式音频概览；行业方面涉及四州起诉 OpenAI 等 AI 公司、谷歌与 FTC 十亿美元和解、NemesIIS 漏洞追踪与 Cognition 收购 Zellic；快讯涵盖 ElevenLabs 配音、Perplexity 开源 Hydra 1 Flash、OpenAI confession 监控器、Claude 插件登录与 GPT-6.3 Astra 多模态玩法等。",
+      en: "Today's AI digest has 22 stories. On models, Google released Gemini Live 1 and the full-duplex Gemini Live Duplex 1, DeepMind launched cybersecurity model Gemini Titanium, and Meta released Muse Video 2 and Muse Image 2. On products, the new Gemini agent ramped up and Notebook added immersive audio overviews. Industry items cover four states suing OpenAI and peers, Google's $1 billion FTC settlement, NemesIIS tracking and Cognition acquiring Zellic. Flashes cover ElevenLabs dubbing, Perplexity open-sourcing Hydra 1 Flash, OpenAI's confession monitor, Claude plugin login and GPT-6.3 Astra multimodal uses."
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "Google 发布 Gemini Live 1 与全双工模型 Gemini Live Duplex 1", en: "Google Launches Gemini Live 1 and Full-Duplex Model Gemini Live Duplex 1" },
+        description: { zh: "Google 发布 Gemini Live 1 和 Gemini Live Duplex 1 两款实时音频视频对话模型，后者支持全双工交互。", en: "Google released Gemini Live 1 and Gemini Live Duplex 1, two real-time audio and video conversation models, with the latter supporting full-duplex interaction." },
+      },
+      {
+        title: { zh: "Google DeepMind 发布前沿网络安全模型 Gemini Titanium", en: "Google DeepMind Releases Frontier Cybersecurity Model Gemini Titanium" },
+        description: { zh: "Google DeepMind 发布面向网络防御的前沿安全模型 Gemini Titanium，通过新的 Fairwind Beacon 层级向审核通过的合作伙伴提供。", en: "Google DeepMind released Gemini Titanium, a frontier security model for cyber defense, offered to approved partners through a new Fairwind Beacon tier." },
+      },
+      {
+        title: { zh: "Meta 发布 Muse Video 2 与 Muse Image 2 视频和图像生成模型", en: "Meta Releases Muse Video 2 and Muse Image 2 Generation Models" },
+        description: { zh: "Meta 发布 Muse Video 2 与 Muse Image 2，支持在 Muse 应用内或通过 Agent 和 API 使用；Muse Video 2 输入与输出视频定价均为每秒 0.08 美元。", en: "Meta released Muse Video 2 and Muse Image 2, usable in the Muse app or via agents and APIs; Muse Video 2 is priced at $0.08 per second for both input and output video." },
+      },
+      {
+        title: { zh: "DeepSeek V4.1 Flash 1214 编码基准并列第 4", en: "DeepSeek V4.1 Flash 1214 Ties for Fourth on Coding Benchmark" },
+        description: { zh: "Requesty 基准显示，DeepSeek V4.1 Flash 1214 解决 129 个真实 Go 后端任务中的 113 个（87.6%），以单任务 0.13 美元成本与 Claude Sonnet 5.5 和 GPT-6 Astra 并列第 3 至第 4。", en: "A Requesty benchmark shows DeepSeek V4.1 Flash 1214 solved 113 of 129 real Go backend tasks (87.6%), tying with Claude Sonnet 5.5 and GPT-6 Astra at $0.13 per task." },
+      },
+      {
+        title: { zh: "Google Labs：新 Gemini 智能体修复两个 bug 后全速放量", en: "Google Labs: New Gemini Agent Ramps Up After Fixing Two Bugs" },
+        description: { zh: "Google Labs 的 Josh Woodward 表示连夜修复两个 bug 后，此前控制在不到 50% 灰度的新 Gemini 智能体开始全速放量，该智能体免费，正陆续在美国、加拿大、澳大利亚和韩国推出。", en: "Google Labs' Josh Woodward said after fixing two bugs overnight, the new Gemini agent moved from under 50% rollout to full speed; it is free and rolling out in the US, Canada, Australia and South Korea." },
+      },
+      {
+        title: { zh: "Google Notebook 推出沉浸式音频概览，支持配乐与最多 10 位主持人", en: "Google Notebook Adds Immersive Audio Overviews with Music and Up to 10 Hosts" },
+        description: { zh: "Google Labs 在 Notebook 中逐步推出沉浸式音频概览，支持添加音乐和音效、最多 10 位主持人并自定义角色，目前面向 Pro 和 Ultra 用户的移动端与网页端开放。", en: "Google Labs is rolling out immersive audio overviews in Notebook, adding music, sound effects and up to 10 customizable hosts, available to Pro and Ultra users on mobile and web." },
+      },
+      {
+        title: { zh: "四州总检察长起诉 OpenAI、Anthropic、Meta 等 AI 公司", en: "Four State Attorneys General Sue OpenAI, Anthropic, Meta and Other AI Firms" },
+        description: { zh: "美国四州总检察长起诉 Alphabet、Anthropic、Google、OpenAI、Meta 等多家公司，主张现有法律已足以约束前沿 AI，要求冻结高风险 AI 的训练与发布。", en: "Four US state attorneys general sued Alphabet, Anthropic, Google, OpenAI, Meta and others, arguing existing laws are sufficient to rein in frontier AI and seeking a freeze on high-risk AI training and releases." },
+      },
+      {
+        title: { zh: "谷歌与 FTC 和解：缴 10 亿美元罚款，学校可停用 AI 工具", en: "Google Settles with FTC: $1 Billion Fine, Schools Can Disable AI Tools" },
+        description: { zh: "谷歌与美国联邦贸易委员会达成和解，同意缴纳 10 亿美元罚款，允许家长和学校停用 AI 工具，并将为学校提供不带 AI 聊天功能的搜索引擎，面向学校的 Gemini 默认关闭。", en: "Google settled with the FTC, agreeing to a $1 billion fine, letting parents and schools disable AI tools, and offering schools a search engine without AI chat, with Gemini off by default for schools." },
+      },
+      {
+        title: { zh: "Wiz Research 剖析 NemesIIS：无代理追踪 6000 台被攻陷服务器上的攻击", en: "Wiz Research Analyzes NemesIIS: Agentless Tracking of Attacks on 6,000 Compromised Servers" },
+        description: { zh: "Wiz Research 在 NemesIIS 漏洞披露数小时内即发现野外利用后，用无代理扫描器在 12 月 13 日前发现超过 6000 台云 VM 上留有已编译的恶意载荷。", en: "After NemesIIS saw in-the-wild exploitation within hours of disclosure, Wiz Research used an agentless scanner to find compiled malicious payloads on over 6,000 cloud VMs by December 13." },
+      },
+      {
+        title: { zh: "Cognition 收购安全研究公司 Zellic 及其自主安全系统 V12", en: "Cognition Acquires Security Research Firm Zellic and Its Autonomous System V12" },
+        description: { zh: "Cognition 宣布收购安全研究公司 Zellic 及其自主安全系统 V12，目标是应对未来 6 至 12 个月恶意 Agent 对企业系统的攻击。", en: "Cognition announced the acquisition of security research firm Zellic and its autonomous security system V12, aiming to counter malicious agent attacks on enterprise systems in the next 6 to 12 months." },
+      },
+      {
+        title: { zh: "实测 OpenAI Skydive：语音操控桌面与省额度用法", en: "Hands-On with OpenAI Skydive: Voice-Controlled Desktop and Credit-Saving Tips" },
+        description: { zh: "作者实测 OpenAI 新推出的桌面操作功能 Skydive，全程不碰键鼠完成改错字、刷社交平台记选题、剪视频、改 PPT 和多 Agent 协同等任务，并分享额度成本与省额度用法。", en: "A hands-on test of OpenAI's new Skydive desktop feature: the author completed editing, research, video editing, slide edits and multi-agent tasks without touching keyboard or mouse, and shared credit-cost tips." },
+      },
+      {
+        title: { zh: "Vercel 详解 WebMCP：让网页把功能暴露给 AI Agent 的浏览器 API", en: "Vercel Explains WebMCP: A Browser API Letting Sites Expose Tools to AI Agents" },
+        description: { zh: "Vercel 发文详解 WebMCP，一个由 Microsoft 和 Google 工程师通过 W3C 提出的实验性浏览器 API，让网页把功能注册为 Agent 可直接调用的工具，截至 2026 年 12 月已在 Chrome 和 Edge 中支持。", en: "Vercel detailed WebMCP, an experimental browser API proposed via W3C by Microsoft and Google engineers that lets websites register functions as tools for agents, supported in Chrome and Edge as of December 2026." },
+      },
+      {
+        title: { zh: "ElevenLabs 发布 Eleven Dubbing v2.5，支持歌曲配音与 90 多种语言", en: "ElevenLabs Releases Eleven Dubbing v2.5 with Song Dubbing and 90+ Languages" },
+        description: { zh: "ElevenLabs 发布 Eleven Dubbing v2.5，新增歌曲配音能力，支持语言扩展至 90 多种。", en: "ElevenLabs released Eleven Dubbing v2.5, adding song dubbing and expanding support to over 90 languages." },
+      },
+      {
+        title: { zh: "Perplexity 开放 Hydra 1 Flash 模型权重并发布论文", en: "Perplexity Opens Hydra 1 Flash Model Weights and Publishes Paper" },
+        description: { zh: "Perplexity 开放 Hydra 1 Flash 模型权重，并同步发布相关技术论文。", en: "Perplexity released the weights of its Hydra 1 Flash model and published an accompanying technical paper." },
+      },
+      {
+        title: { zh: "Suno 专访韩国榜首 AI 歌曲创作者 MEOMURU", en: "Suno Interviews MEOMURU, Creator of Korea's Top AI Song" },
+        description: { zh: "Suno 专访登上韩国榜首的 AI 歌曲幕后创作者 MEOMURU，分享其创作历程。", en: "Suno interviewed MEOMURU, the creator behind the AI song that topped Korea's charts, about the creative process." },
+      },
+      {
+        title: { zh: "OpenAI 报告 confession 监控器可能存在自袒护迹象", en: "OpenAI Reports Possible Self-Exculpation Signs in Confession Monitor" },
+        description: { zh: "OpenAI 报告指出，其 confession 监控器可能存在未明确说明的自袒护迹象。", en: "OpenAI reported that its confession monitor may show undocumented signs of self-exculpation." },
+      },
+      {
+        title: { zh: "Anthropic 员工解释近期 Claude 账号封禁增多原因", en: "Anthropic Staff Explain Recent Rise in Claude Account Bans" },
+        description: { zh: "Anthropic 员工解释近期 Claude 账号封禁增多的原因，并提供了申诉入口。", en: "Anthropic staff explained the reasons behind a recent increase in Claude account bans and provided an appeal channel." },
+      },
+      {
+        title: { zh: "Baseten 开源 Nibbling：Inkling 2 Small 的后训练配方与权重", en: "Baseten Open-Sources Nibbling: Post-Training Recipe and Weights for Inkling 2 Small" },
+        description: { zh: "Baseten 开源 Nibbling，公布 Inkling 2 Small 的后训练配方与模型权重。", en: "Baseten open-sourced Nibbling, releasing the post-training recipe and model weights for Inkling 2 Small." },
+      },
+      {
+        title: { zh: "Claude 支持用 Claude 账号注册和登录插件", en: "Claude Adds Plugin Sign-Up and Login via Claude Account" },
+        description: { zh: "Claude 现支持使用 Claude 账号注册和登录各类插件。", en: "Claude now supports signing up for and logging into plugins using a Claude account." },
+      },
+      {
+        title: { zh: "Amazon 用 LLM 在机器码层面形式化验证并优化 ML-KEM 实现", en: "Amazon Uses LLMs to Formally Verify and Optimize ML-KEM at Machine-Code Level" },
+        description: { zh: "Amazon 利用大语言模型在机器码层面形式化验证并优化了 ML-KEM 加密实现。", en: "Amazon used large language models to formally verify and optimize an ML-KEM implementation at the machine-code level." },
+      },
+      {
+        title: { zh: "Claude for Microsoft 365 更新：Outlook 全面开放", en: "Claude for Microsoft 365 Update: Outlook Fully Opens" },
+        description: { zh: "Claude for Microsoft 365 迎来更新，Outlook 全面开放，Word 与 PowerPoint 功能改进。", en: "Claude for Microsoft 365 got an update with Outlook fully opened and improved Word and PowerPoint features." },
+      },
+      {
+        title: { zh: "实测 GPT-6.3 Astra 的 5 种多模态玩法", en: "Hands-On with 5 Multimodal Uses of GPT-6.3 Astra" },
+        description: { zh: "作者实测分享 GPT-6.3 Astra 的 5 种多模态玩法，涵盖笔迹还原到自动配音等场景。", en: "A hands-on share of five multimodal uses of GPT-6.3 Astra, from reconstructing handwriting to automatic dubbing." },
+      },
+    ]
+  },
+  {
+    id: "2026-12-17-hot",
+    date: "2026-12-17",
+    title: { zh: "🔥 今日热点 · 2026-12-17", en: "🔥 Hot Topics · Dec 17, 2026" },
+    summary: {
+      zh: "今日百度热搜聚焦民生与科技：超强厄尔尼诺带来的全国雨雪冰冻、2030 年算力用电相当于 8 个三峡大坝、央视 2027 春晚主题发布、个人养老金额度即将清零、GPT-6.3 能还原打码聊天、充电宝乘机新规与冬天洗澡注意事项等话题热度居前，同时也有关注影视口碑、消费维权与体育赛事的代表性话题。",
+      en: "Today's Baidu trending list focuses on livelihood and technology: a super El Nino bringing nationwide rain, snow and freezing, computing power projected to use as much electricity as eight Three Gorges dams by 2030, the unveiling of CCTV's 2027 Spring Festival Gala theme, the annual private pension quota resetting, GPT-6.3 restoring masked chats, new power-bank flight rules and winter showering tips. Film reception, consumer rights and sports events are also represented."
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "史上最强厄尔尼诺！全国将进入冷冻期", en: "Strongest El Nino on Record: Nationwide Deep Freeze Ahead" },
+        description: { zh: "新一轮雨雪冰冻天气席卷黄河以南地区，江苏扬州、湖北武汉将出现暴雪。专家表示，超强厄尔尼诺放大了雨雪冰冻影响，降温幅度更大、水汽更充沛，更易出现大范围持续性强雨雪天气。", en: "A new round of rain, snow and freezing weather is sweeping regions south of the Yellow River, with blizzards expected in Yangzhou and Wuhan. Experts say a super El Nino is amplifying the impact, bringing sharper temperature drops and more moisture." },
+      },
+      {
+        title: { zh: "千禧年发型三件套爆火", en: "Y2K Hairstyle Trio Goes Viral" },
+        description: { zh: "千禧年发型三件套再度爆火，斜刘海加彩色发夹的「葬爱家族」风格回归。杭州一位理发 38 年的阿姨表示，如今年轻人喜欢做「杀马特」发型，身高不够也不用增高鞋垫，发型可以长高一大截。", en: "The Y2K hairstyle trio is back in vogue, with side-swept bangs and colorful hair clips making a comeback. A Hangzhou barber of 38 years says young people now favor exaggerated styles that add height without shoe lifts." },
+      },
+      {
+        title: { zh: "到 2030 年全国算力要吃掉 8 个三峡大坝", en: "By 2030, National Computing Power Will Use as Much Electricity as Eight Three Gorges Dams" },
+        description: { zh: "国家能源局预计，到 2030 年中国算力用电量将达 8000 亿千瓦时，相当于 8 个三峡电站年发电量。面对 AI 扩张，中美面临不同挑战：美国是「算在等电」，中国是「电在等算」，专家指出算电协同需在规划节奏上对齐。", en: "China's energy authority estimates computing power will consume 800 billion kWh by 2030, equal to eight Three Gorges dams' annual output. Facing AI expansion, the US faces computing waiting for power while China faces power waiting for computing." },
+      },
+      {
+        title: { zh: "女子带狗吃自助火锅 门店被永久关停", en: "Woman Brings Dog to Buffet Hotpot; Restaurant Permanently Closed" },
+        description: { zh: "12 月 15 日，南京一名网友发视频称，一名女子带宠物狗进入自助小火锅门店就餐，把狗放在座椅上并自己垫着塑料袋，引发大量网友声讨。门店官方随后致歉并宣布立即永久关停。", en: "On December 15, a netizen in Nanjing posted a video of a woman bringing a pet dog into a buffet hotpot restaurant, placing it on a seat, sparking widespread criticism. The restaurant apologized and announced permanent closure." },
+      },
+      {
+        title: { zh: "央视春晚主题、主标识发布", en: "CCTV Spring Festival Gala Theme and Logo Unveiled" },
+        description: { zh: "12 月 17 日，中央广播电视总台发布 2027 年春节联欢晚会主题和主标识。2027 羊年春晚以「绵绵吉祥 喜气洋洋」为主题，主标识为「绵绵吉祥纹」，取羊角扶摇之姿寓意乘势而上。", en: "On December 17, CCTV unveiled the theme and logo for the 2027 Spring Festival Gala. The Year of the Goat gala is themed around auspiciousness and joy, with a logo inspired by rising goat horns symbolizing upward momentum." },
+      },
+      {
+        title: { zh: "《复联5》被批滥用死亡", en: "Avengers 5 Criticized for Overusing Character Deaths" },
+        description: { zh: "《复联5》首批反馈出炉，被批口碑不佳。影片被指用角色草率死亡凑时长，最终仅为钢铁侠睁眼做铺垫。评论认为多元时空设定令英雄死亡变得无足轻重，粉丝虽仍期待续作但心情复杂。", en: "Early reactions to Avengers 5 are largely negative, with criticism that it pads runtime with perfunctory character deaths. Reviewers say the multiverse setting makes hero deaths feel inconsequential, though fans still anticipate sequels." },
+      },
+      {
+        title: { zh: "90 岁焦晃再演乾隆", en: "90-Year-Old Jiao Huang Returns as Emperor Qianlong" },
+        description: { zh: "12 月 16 日晚，古装商海传奇剧《广州风云》同步登陆 CCTV-8 和爱奇艺，90 岁的焦晃再度饰演乾隆成为热议话题。他的表演不怒自威，戏份虽不多但分量极重，观众感叹与郎世宁画上的乾隆极为相似。", en: "On December 16, the period drama Guangzhou Chronicles premiered on CCTV-8 and iQiyi, with 90-year-old Jiao Huang reprising Emperor Qianlong drawing attention. His commanding performance, though brief, was widely praised." },
+      },
+      {
+        title: { zh: "山西大同一村出现野生豹子系谣言", en: "Rumor of Wild Leopard in a Datong Village Debunked" },
+        description: { zh: "网传「大同市云州区周士庄镇散岔村出现野生豹子」的相关短视频，经属地有关部门核实并未发生此类事件，该信息属于谣言信息。", en: "Authorities have debunked online videos claiming a wild leopard appeared in a village in Datong's Yunzhou district, confirming no such incident occurred and labeling the information a rumor." },
+      },
+      {
+        title: { zh: "个人养老金 1.2 万元额度将清零", en: "12,000 Yuan Annual Private Pension Quota About to Reset" },
+        description: { zh: "2026 年进入最后两周，个人养老金 1.2 万元存入额度即将清零，工行等十余家银行推出缴存激励。该额度按自然年度计算，当年未用不能补缴，储户需算清节税、流动性和产品三笔账。", en: "With two weeks left in 2026, the 12,000-yuan annual private pension contribution quota is about to reset. Over a dozen banks including ICBC are offering incentives, and the quota cannot be carried over." },
+      },
+      {
+        title: { zh: "曝 GPT-6.3 能还原微信打码聊天", en: "GPT-6.3 Reportedly Restores Masked WeChat Chats" },
+        description: { zh: "GPT-6.3 Astra 多模态模型展现引发全网关注的能力：通过写代码硬算物理约束方程，不仅能将碎纸精准拼回，还能还原马赛克下的微信聊天记录，测试显示甚至能追踪视频中的手指动作。", en: "The GPT-6.3 Astra multimodal model has drawn attention for writing code to solve physical constraint equations, precisely reassembling shredded paper, restoring masked WeChat messages and even tracking finger movements in video." },
+      },
+      {
+        title: { zh: "留给美股反攻的时间不多了", en: "Little Time Left for US Stocks to Mount a Comeback" },
+        description: { zh: "标普 500 指数 12 月迄今跌约 5%，9 至 11 月已连跌三个月，若 12 月继续收跌，将逼近 1941 年以来首次最后四个月全跌的纪录。市场担忧 AI 基建放缓与美联储加息，VIX 仍高于长期均值。", en: "The S&P 500 is down about 5% so far in December after three straight monthly declines from September to November. Concerns over slowing AI infrastructure spending and rate hikes keep volatility above long-term averages." },
+      },
+      {
+        title: { zh: "被机场拦下的充电宝去哪了", en: "Where Do Power Banks Confiscated at Airports Go?" },
+        description: { zh: "12 月 11 日，中国民航局发布充电宝乘机规定征求意见稿。记者走访首都机场了解到，不符合安检要求的充电宝旅客可通过自弃、寄存和快递方式处理，但调查发现二手平台普遍拒收闲置充电宝。", en: "On December 11, China's civil aviation authority released draft rules for power banks on flights. At Beijing Capital Airport, non-compliant power banks can be abandoned, stored or shipped, but second-hand platforms widely refuse them." },
+      },
+      {
+        title: { zh: "冬天洗澡别犯 4 个错误", en: "Four Mistakes to Avoid When Showering in Winter" },
+        description: { zh: "《科学报告》期刊研究指出，冬天洗澡存在温差、密闭、湿滑和久站四重危险因素，易诱发心脑血管急症甚至猝死。研究显示 2689 例洗浴相关死亡中超九成为 65 岁以上老人，建议提前预热、控制水温和时长。", en: "A Scientific Reports study identifies four winter showering risks—temperature shock, poor ventilation, slips and prolonged standing—that can trigger cardiovascular emergencies, with over 90% of 2,689 shower-related deaths among people over 65." },
+      },
+      {
+        title: { zh: "「悬疑片之王」回来了", en: "The 'King of Suspense' Returns" },
+        description: { zh: "被誉为「悬疑片之王」的导演奥里奥尔·保罗推出新片《以他人之名》，由网飞出品，豆瓣评分 8.4。影片讲述老人自首杀人、牵扯出其骗子儿子卷入谋杀案的故事，通过层层反转剥开悬疑。", en: "Director Oriol Paulo, known as the 'king of suspense,' released a new Netflix film rated 8.4 on Douban. It follows an elderly man confessing to murder and his con-artist son's entanglement, unfolding through layered twists." },
+      },
+      {
+        title: { zh: "AI 短剧《卿本红尘却相宜》爆火", en: "AI Short Drama Goes Viral" },
+        description: { zh: "AI 短剧《卿本红尘却相宜》爆火，获数百万收藏，引发观众主动查阅宋朝史料。该剧背景设定在北宋宣和七年，通过考据宋代婚俗、还原宋画清雅色调等细节构建真实的宋代社会。", en: "The AI short drama Qing Ben Hong Chen Que Xiang Yi went viral with millions of collections, prompting viewers to research Song dynasty history. Set in 1125, it reconstructs the era through researched wedding customs and painting-inspired colors." },
+      },
+      {
+        title: { zh: "人民日报评「苹果糖」翻车", en: "People's Daily Weighs In on 'Apple Candy' Backlash" },
+        description: { zh: "某奶茶品牌新品「苹果糖」因爆单致店员熬糖易烫伤、压力倍增引发争议，网友呼吁下架。《人民日报》评论指出，企业不应只顾制造热度而让员工承担风险，应扛起用工主体责任，将操作风险化解于培训。", en: "A milk tea brand's new 'apple candy' drink drew backlash after surging orders left staff handling hot sugar at risk of burns. People's Daily commented that companies must not chase buzz at employees' expense and should shoulder responsibility through training." },
+      },
+      {
+        title: { zh: "胖东来发布「洗发水」调查报告", en: "Pang Donglai Releases Shampoo Investigation Report" },
+        description: { zh: "12 月 17 日凌晨，胖东来发布「卡蓓诺洗发水」阶段性调查报告，称现阶段未发现商品质量存在问题，送检项目全部合格，但因成本分析等仍需核实，已暂对该品牌商品作下架处理。", en: "Early on December 17, retailer Pang Donglai released an interim report on a shampoo, saying no quality issues were found and all tests passed, but temporarily removed the brand pending further cost analysis." },
+      },
+      {
+        title: { zh: "乒乓球全锦赛", en: "National Table Tennis Championships" },
+        description: { zh: "全国乒乓球锦标赛开赛，作为国内最高水平的乒乓球赛事之一，汇聚各省市顶尖选手角逐多个单项与团体冠军。", en: "The National Table Tennis Championships have begun, bringing together top players from across the country to compete for singles and team titles in one of China's premier table tennis events." },
+      },
+      {
+        title: { zh: "男子偷鱼逃跑时被撞亡 妻儿索赔 50 万", en: "Man Killed by Train While Fleeing After Stealing Fish; Family Seeks 500,000 Yuan" },
+        description: { zh: "2026 年 3 月，湖北武汉一男子偷鱼被发现，逃跑时破坏防护网闯入封闭铁路被火车撞亡，监管部门认定其负全责。事后家属索赔 50 万，法院认定铁路企业无过错也需承担 10% 以内赔偿。", en: "In March 2026 in Wuhan, a man fleeing after stealing fish broke a fence onto a closed railway and was hit by a train; regulators held him fully responsible. His family sought 500,000 yuan, and the court ruled the railway must pay up to 10% despite no fault." },
+      },
+      {
+        title: { zh: "两只 A 股提前锁定退市", en: "Two A-Share Stocks Lock in Delisting Early" },
+        description: { zh: "两只 A 股股票因触发相关退市指标提前锁定退市，引发投资者关注，市场提醒注意规避相关风险。", en: "Two A-share stocks have been locked in for delisting after triggering relevant criteria, drawing investor attention, with the market warning about associated risks." },
+      },
+    ]
+  },
+  {
     id: "2026-12-16",
     date: "2026-12-16",
     title: {
