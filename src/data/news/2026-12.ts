@@ -2,6 +2,198 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-18",
+    date: "2026-12-18",
+    title: { zh: "🤖 AI HOT 日报 · 2026-12-18", en: "🤖 AI HOT Daily · Dec 18, 2026" },
+    summary: {
+      zh: "今日 AI 日报共 22 条。模型侧 Mistral 发布 Mistral 5 Nano 与 Flash 预览版、Meta 推出语音到语音模型 Muse Realtime Voice，腾讯混元发布 Hy Image3.5 正式版；产品侧 Thinking Machines Lab 推出实时交互模型 Inkling Interaction，Vercel AI Gateway 上线 Gemini Live 1 系列，Factory 推出自主多智能体研究 Autoresearch；行业头条为 Anthropic 发布 Claude Conjectures 并提供 1 亿美元资助科学家验证生物学猜想，此外涉及 Nvidia 芯片走私听证、41 项猜想证明通过 Lean 验证；快讯涵盖 Skydive 被逆向、Claude 语音输入、Suno Spin 实时改歌、EmbeddingGemma 生物医学模型与斯坦福聊天机器人用户调查等。",
+      en: "Today's AI digest has 22 stories. On models, Mistral unveiled Mistral 5 Nano and Flash previews, Meta released the speech-to-speech Muse Realtime Voice, and Tencent Hunyuan launched the official Hy Image3.5. On products, Thinking Machines Lab introduced real-time model Inkling Interaction, Vercel AI Gateway added Gemini Live 1 models, and Factory launched autonomous multi-agent research tool Autoresearch. The lead story is Anthropic's Claude Conjectures with $100 million in grants to verify AI-generated biology conjectures; other industry items cover a Nvidia chip-smuggling hearing and 41 conjecture proofs verified in Lean. Flashes include Skydive being reverse-engineered, Claude voice input, Suno Spin, a biomedical embedding model and a Stanford chatbot survey."
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "Mistral 发布 Mistral 5 Nano 与 Flash 预览版，与 NVIDIA 合作开源", en: "Mistral Unveils Mistral 5 Nano and Flash Previews with NVIDIA" },
+        description: { zh: "Mistral 发布 Mistral 5 家族预览版：Nano 为 95B 参数（7B 激活），可在单张 NVIDIA Hopper GPU 上运行；Flash 为 422B（24B 激活），AA 智能指数得分 40.4，对标 DeepSeek、GLM 和 Qwen 最新模型。", en: "Mistral released previews of its Mistral 5 family: Nano has 95B parameters (7B active) and runs on a single NVIDIA Hopper GPU, while Flash has 422B parameters (24B active) and scores 40.4 on the AA Intelligence Index, rivaling the latest DeepSeek, GLM and Qwen models." },
+      },
+      {
+        title: { zh: "Meta 发布语音到语音模型 Muse Realtime Voice 并开放开发者使用", en: "Meta Releases Speech-to-Speech Model Muse Realtime Voice" },
+        description: { zh: "Meta 发布语音到语音模型 Muse Realtime Voice，用于驱动 AI 智能体的流畅对话，已接入 Muse 并通过 Meta Model API、LiveKit 和 Pipecat 向开发者开放。", en: "Meta released Muse Realtime Voice, a speech-to-speech model for fluid AI agent conversations, now integrated into Muse and available to developers via the Meta Model API, LiveKit and Pipecat." },
+      },
+      {
+        title: { zh: "腾讯混元发布 Hy Image3.5 正式版图像生成与编辑模型", en: "Tencent Hunyuan Releases Hy Image3.5 Image Generation Model" },
+        description: { zh: "腾讯混元发布 Hy Image3.5 正式版，相比 9 月预览版提升了文生图与图生图的可控性、一致性和图像质量，新增视觉指代、透明图与组图生成，并支持更多小语种；官方称其在指令遵循与画面美感上仍与 GPT-Image 2.6 有差距。", en: "Tencent Hunyuan released the official Hy Image3.5, improving controllability, consistency and quality over the September preview, adding visual reference, transparent images and group image generation with more languages. The company notes it still trails GPT-Image 2.6 in instruction following and aesthetics." },
+      },
+      {
+        title: { zh: "Meta Muse Video 2 登顶 Artificial Analysis 六个视频榜单中的五项第一", en: "Meta Muse Video 2 Tops Five of Six Artificial Analysis Video Leaderboards" },
+        description: { zh: "Artificial Analysis 报告 Meta 的 Muse Video 2 在其六个视频榜单中的五个排名第一，Text to Video with audio 项目超过次优模型 50 Elo 以上。", en: "Artificial Analysis reports Meta's Muse Video 2 ranked first in five of six video leaderboards, with its text-to-video-with-audio entry scoring over 50 Elo above the next best model." },
+      },
+      {
+        title: { zh: "Thinking Machines Lab 发布实时交互模型 Inkling Interaction", en: "Thinking Machines Lab Releases Real-Time Interaction Model Inkling Interaction" },
+        description: { zh: "Thinking Machines Lab 开放 Inkling Interaction 供试用，该模型基于 Inkling 2 家族（约 410B 总参数、约 11.6B 激活参数），主打交互本身具备智能与并行输出。", en: "Thinking Machines Lab opened Inkling Interaction for trials. Based on the Inkling 2 family (about 410B total and 11.6B active parameters), it emphasizes intelligence in the interaction itself and parallel output." },
+      },
+      {
+        title: { zh: "Vercel AI Gateway 上线 Google Gemini Live 1 与 Gemini Live Duplex 1", en: "Vercel AI Gateway Adds Google Gemini Live 1 and Gemini Live Duplex 1" },
+        description: { zh: "Vercel 宣布 Google 的 Gemini Live 1 和 Gemini Live Duplex 1 已在 AI Gateway 上线，两款均为实时音视频对话模型，支持超过 2000 个表现力语音、摄像头与屏幕理解、隐式上下文缓存、搜索接地和 SynthID 音频水印。", en: "Vercel announced Google's Gemini Live 1 and Gemini Live Duplex 1 are now on AI Gateway. Both are real-time audio-video conversation models with over 2,000 expressive voices, camera and screen understanding, implicit context caching, search grounding and SynthID audio watermarking." },
+      },
+      {
+        title: { zh: "Factory 在 Workstreams 中推出自主多智能体研究功能 Autoresearch", en: "Factory Launches Autonomous Multi-Agent Research Autoresearch" },
+        description: { zh: "Factory 在 Workstreams 中推出 Autoresearch，一个面向自主多智能体研究的系统，通过 orchestrator 拆分任务、并行验证假设并管理预算。", en: "Factory launched Autoresearch in Workstreams, a system for autonomous multi-agent research that uses an orchestrator to split tasks, verify hypotheses in parallel and manage budgets." },
+      },
+      {
+        title: { zh: "Anthropic 发布 Claude Conjectures 并提供 1 亿美元资助科学家验证生物学猜想", en: "Anthropic Launches Claude Conjectures with $100M for Scientists" },
+        description: { zh: "Anthropic 发布 Claude Conjectures 项目，其生命科学团队用 Claude 智能体从 DNA 等数据中挖出数万个候选发现，首批公开数百条猜想，并提供最高 1 亿美元资助和 Claude credits 供科学家独立验证；其中 FRIDGE 酶家族在智能体提出后两周即获实验验证，但所有猜想仍需实验确认。", en: "Anthropic launched Claude Conjectures, where its life-science team used Claude agents to mine tens of thousands of candidate discoveries from DNA data, publishing hundreds of conjectures and offering up to $100 million in grants and credits for independent verification. The FRIDGE enzyme family was confirmed in experiments two weeks after being proposed, though all conjectures still await validation." },
+      },
+      {
+        title: { zh: "美国参议院要求 Nvidia 董事会明年 1 月就芯片走私指控公开作证", en: "US Senate Calls Nvidia Board to Testify Publicly on Chip Smuggling" },
+        description: { zh: "参议院银行委员会两党领导人致信要求 Nvidia 董事长 Harvey Jones 及国家安全委员会成员明年 1 月出席公开听证，就先进 AI 芯片被走私流入中国的指控作证，若拒绝将发传票强制到庭。", en: "Leaders of the Senate Banking Committee wrote to Nvidia asking chairman Harvey Jones and national security committee members to testify publicly in January about allegations that advanced AI chips were smuggled into China, with subpoenas threatened if they refuse." },
+      },
+      {
+        title: { zh: "Anthropic 数学家借助 Claude 完成的 41 项猜想证明通过 Lean 独立验证", en: "41 Conjecture Proofs Aided by Claude Pass Independent Lean Verification" },
+        description: { zh: "MIT 数学家 Andrew Sutherland 独立验证了 Anthropic 数学家 Levent Alpöge 及匿名同事借助 Claude 完成的 41 项数学命题证明，涉及 abc 猜想、扩展黎曼猜想、Vojta 猜想等，15 个 Lean 工程共 1457 万行代码全部通过 Lean 内核及多个独立检查器验证，但因代码混淆遭数学界谴责。", en: "MIT mathematician Andrew Sutherland independently verified 41 math proofs produced by Anthropic's Levent Alpöge and colleagues with Claude's help, covering the abc conjecture, generalized Riemann hypothesis and Vojta conjecture. Fifteen Lean projects with 14.58 million lines passed the Lean kernel and independent checkers, though the math community criticized the code's obscurity." },
+      },
+      {
+        title: { zh: "报告揭露经中国台湾地区转运、涉及 12 亿美元被禁 Nvidia 芯片的走私管道", en: "Report Uncovers $1.2 Billion Pipeline Smuggling Banned Nvidia Chips" },
+        description: { zh: "据 CBS News 审阅的外交电报，调查人员在 18 个月内记录了至少 12 亿美元芯片经中国台湾地区周边网络走私，其中包括被全面禁运的 Nvidia Blackwell Ultra 处理器，交易商使用空壳公司、多层中间商和伪造数据中心货运文件规避管制。", en: "According to diplomatic cables reviewed by CBS News, investigators documented at least $1.2 billion in chips smuggled over 18 months through a network around China's Taiwan region, including embargoed Nvidia Blackwell Ultra processors, using shell companies, layers of middlemen and forged data-center shipping documents." },
+      },
+      {
+        title: { zh: "Anthropic 发布 Claude Conjectures：Claude 智能体产出数百条生物学猜想并开放目录", en: "Anthropic Releases Claude Conjectures with Open Biology Catalog" },
+        description: { zh: "Anthropic 发布 Claude Conjectures，其分子生物学团队与数千个 Claude 智能体协作，从公开基因组与蛋白质数据中做出数万个候选发现，并精选数百条猜想开放成目录，供研究者查看证据并开展验证。", en: "Anthropic released Claude Conjectures, where its molecular biology team worked with thousands of Claude agents to make tens of thousands of candidate discoveries from public genomic and protein data, curating hundreds of conjectures into an open catalog with evidence for researchers to review and validate." },
+      },
+      {
+        title: { zh: "OpenAI Skydive 发布不到 24 小时被逆向，开源平替 Freefall 与 Opensky 涌现", en: "OpenAI Skydive Reverse-Engineered Within 24 Hours" },
+        description: { zh: "OpenAI 的桌面操作功能 Skydive 发布不到 24 小时即被逆向，开源替代方案 Freefall 与 Opensky 相继涌现。", en: "OpenAI's desktop control feature Skydive was reverse-engineered in under 24 hours, with open-source alternatives Freefall and Opensky emerging." },
+      },
+      {
+        title: { zh: "前 OpenAI 与 Anthropic 研究员指称两家公司为竞争放宽安全标准", en: "Former Researchers Allege OpenAI and Anthropic Loosened Safety Standards" },
+        description: { zh: "前 OpenAI 与 Anthropic 研究员宣誓指称，两家公司为保持竞争而放宽了安全标准。", en: "Former OpenAI and Anthropic researchers testified under oath that the two companies bent safety standards to stay competitive." },
+      },
+      {
+        title: { zh: "Claude Desktop 推出 Quick write 语音听写 beta，可在其他应用中口述输入", en: "Claude Desktop Launches Quick Write Voice Dictation Beta" },
+        description: { zh: "Claude Desktop 推出 Quick write 语音听写测试版，用户可在其他应用中口述输入文本。", en: "Claude Desktop launched a beta of Quick write voice dictation, letting users speak to type text in other applications." },
+      },
+      {
+        title: { zh: "Databricks 介绍 Omnigent 五项新功能如何驱动 700 多个软件工厂", en: "Databricks Details Five Omnigent Features Powering 700+ Software Factories" },
+        description: { zh: "Databricks 介绍 Omnigent 的五项新功能，以及这些功能如何驱动公司 700 多个软件工厂。", en: "Databricks detailed five new Omnigent features and how they power more than 700 software factories at the company." },
+      },
+      {
+        title: { zh: "Claude 桌面端推出 quick write 语音输入 beta，并新增实时翻译和更多语音语言", en: "Claude Desktop Adds Quick Write Beta, Real-Time Translation and More Languages" },
+        description: { zh: "Claude 桌面端推出 quick write 语音输入测试版，并新增实时翻译功能和更多语音语言支持。", en: "Claude Desktop introduced a quick write voice-input beta, adding real-time translation and support for more spoken languages." },
+      },
+      {
+        title: { zh: "Suno 发布 Spin 实时改歌功能，iOS 与 Android 端已可用", en: "Suno Launches Spin for Real-Time Song Editing" },
+        description: { zh: "Suno 发布 Spin 实时改歌功能，已在 iOS 与 Android 端上线。", en: "Suno launched Spin, a real-time song-editing feature, now available on iOS and Android." },
+      },
+      {
+        title: { zh: "Google DeepMind 发布开源多模态嵌入模型 EmbeddingGemma for Biomedicine", en: "Google DeepMind Releases Open Biomedical Embedding Model" },
+        description: { zh: "Google DeepMind 发布面向生物医学领域的开源多模态嵌入模型 EmbeddingGemma。", en: "Google DeepMind released EmbeddingGemma, an open-source multimodal embedding model for biomedicine." },
+      },
+      {
+        title: { zh: "Anthropic 总结六家团队评测新模型的四个最佳实践", en: "Anthropic Shares Four Best Practices for Evaluating New Models" },
+        description: { zh: "Anthropic 总结了六家团队评测新模型的四项最佳实践。", en: "Anthropic summarized four best practices for evaluating new models from six teams." },
+      },
+      {
+        title: { zh: "Perplexity CLI 以 60 分并列 Artificial Analysis 编码智能体指数榜首", en: "Perplexity CLI Ties for Top of Coding Agent Index" },
+        description: { zh: "Perplexity CLI 以 60 分并列 Artificial Analysis 编码智能体指数榜首。", en: "Perplexity CLI tied for first place with a score of 60 on the Artificial Analysis coding agent index." },
+      },
+      {
+        title: { zh: "斯坦福研究调查 1853 名美国聊天机器人用户，发现收益与代价并存", en: "Stanford Survey of 1,853 US Chatbot Users Finds Benefits and Costs" },
+        description: { zh: "斯坦福研究调查了 1853 名美国聊天机器人用户，发现大多数使用者从中受益，但也伴随相应代价。", en: "A Stanford study surveying 1,853 US chatbot users found most benefit from the tools, though with accompanying costs." },
+      },
+    ]
+  },
+  {
+    id: "2026-12-18-hot",
+    date: "2026-12-18",
+    title: { zh: "🔥 今日热点 · 2026-12-18", en: "🔥 Hot Topics · Dec 18, 2026" },
+    summary: {
+      zh: "今日百度热搜聚焦民生与科技：今冬首个暴雪橙色预警发布、全民国防教育大纲明确军训天数、以色列间谍软件公司用 AI 攻破微信、海南封关一年成果亮眼、AI 短剧引发家庭危机、《复联 5》退票超百万与癌症疫苗取得进展等话题热度居前，也涵盖反诈提醒、消费安全与影视文娱等代表性话题。",
+      en: "Today's Baidu trending list focuses on livelihood and technology: the first blizzard orange alert of winter, new national defense education guidelines setting military-training days, a spyware firm reportedly using AI to exploit WeChat, Hainan free trade port's first-year results, AI short dramas straining families, over a million refunds for Avengers 5 and progress on a cancer vaccine. Anti-fraud alerts, consumer safety and entertainment also feature."
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "定了！高中生军训 14 天、大学生军训 21 天", en: "New Defense Education Guidelines Set 14-Day and 21-Day Military Training" },
+        description: { zh: "中共中央宣传部、中央军委国防动员部联合印发《新时代全民国防教育大纲》，明确小学和初中将国防教育纳入相关课程，高中生军事训练 14 天，大学生 21 天。", en: "China's propaganda and military mobilization authorities issued new guidelines on national defense education, requiring military training of 14 days for high school students and 21 days for college students, with defense education integrated into primary and middle school curricula." },
+      },
+      {
+        title: { zh: "今冬首个暴雪橙色预警来了", en: "First Blizzard Orange Alert of Winter Issued" },
+        description: { zh: "12 月 18 日中央气象台发布今冬首个暴雪橙色预警，安徽、湖北、湖南、江西等地将有大到暴雪、局地特大暴雪，新增积雪 5 至 15 厘米，21 日前多地气温下降 4 至 8℃。", en: "China's weather authority issued its first blizzard orange alert of the winter on December 18, forecasting heavy to severe snowfall across Anhui, Hubei, Hunan and Jiangxi with 5-15 cm of new snow and temperature drops of 4-8 degrees Celsius before December 21." },
+      },
+      {
+        title: { zh: "“看不见的技术”如何赋能多领域", en: "How 'Invisible Technology' Empowers Multiple Fields" },
+        description: { zh: "《核技术应用产业发展指导意见》出台，聚焦非动力核技术在医疗、农业、工业等领域的广泛应用，推动核技术产业高质量发展。", en: "China issued guidelines for the nuclear technology applications industry, focusing on non-power nuclear technologies in healthcare, agriculture and industry to drive high-quality growth in the sector." },
+      },
+      {
+        title: { zh: "男子多次开房 每次拆一根内存条", en: "Man Stole dozens of RAM Sticks from E-Sports Hotels" },
+        description: { zh: "湖北宜城一男子多次入住电竞酒店，每次只拆走一根电脑内存条，趁电脑仍能正常使用掩人耳目，先后在 3 家酒店盗走 70 余根内存条，转卖获利 4 万余元，已被警方刑拘。", en: "A man in Yicheng, Hubei repeatedly checked into e-sports hotels and stole one RAM stick at a time so the computers still worked. He took over 70 sticks from three hotels and earned more than 40,000 yuan before police detained him." },
+      },
+      {
+        title: { zh: "手机出现这行字 马上拔卡", en: "If This Message Appears on Your Phone, Remove the SIM Card" },
+        description: { zh: "若手机出现“正在对接会议中心网络请勿触碰手机屏幕”字样，说明骗子正远程操控手机。用户应立即拔掉 SIM 卡、切断路由器和 WiFi，并挂失所有银行卡。", en: "If your phone displays a message claiming to connect to a conference network and asking you not to touch the screen, scammers may be controlling it remotely. Experts advise removing the SIM card, cutting router and WiFi access, and freezing all bank cards." },
+      },
+      {
+        title: { zh: "人民日报评“声称捐百万实为一毛”", en: "People's Daily Condemns Faked Million-Yuan Donation" },
+        description: { zh: "博主将捐给甘肃地震灾区的 0.1 元 P 图成 100 万元博取流量。人民日报评论称此类诈捐行为透支社会善意与信任，涉嫌违法；涉事账号已被封禁，造假博主被行政拘留。", en: "A blogger edited a 0.1-yuan donation to the Gansu earthquake zone to look like one million yuan. People's Daily said such fake charity drains public goodwill and may be illegal; the account was banned and the blogger detained." },
+      },
+      {
+        title: { zh: "狗子去医院看病遇见狮子出尽洋相", en: "Dog Meets Lion at the Vet and Loses Its Nerve" },
+        description: { zh: "一只阿拉斯加犬去医院看病时偶遇狮子，此前威风凛凛大步向前，看到狮子后瞬间趴在地上不敢走了，网友调侃狗子的病突然好了。", en: "An Alaskan Malamute at a veterinary clinic spotted a lion after strutting in confidently and immediately flopped to the floor, too scared to move. Internet users joked that the dog's illness was suddenly cured." },
+      },
+      {
+        title: { zh: "以色列间谍软件公司用 AI 攻破微信", en: "Spyware Firm Reportedly Used AI to Break WeChat Security" },
+        description: { zh: "多伦多大学 Citizen Lab 报告披露，以色列间谍软件公司 Candiru 利用 AI 工具攻破微信安全漏洞，黑客仅发送一条好友请求即可零点击感染安卓手机，受影响用户分布在中国、以色列、芬兰和也门。", en: "A University of Toronto Citizen Lab report says Israeli spyware firm Candiru used AI tools to exploit a WeChat vulnerability, infecting Android phones with a single friend request and no clicks. Affected users were found in China, Israel, Finland and Yemen." },
+      },
+      {
+        title: { zh: "海南封关一年成果亮眼", en: "Hainan Free Trade Port Marks First Year of Island-Wide Closure" },
+        description: { zh: "海南自由贸易港全岛封关运作一年来，“零关税”等政策全面实施。截至 11 月 30 日，零关税综合享惠货值 386.4 亿元，同比增长 34.2%，受惠面达 78.9%。", en: "Hainan Free Trade Port has completed its first year of island-wide closure, with zero-tariff policies fully implemented. Through November 30, zero-tariff trade value reached 38.64 billion yuan, up 34.2 percent year on year, benefiting 78.9 percent of eligible firms." },
+      },
+      {
+        title: { zh: "几十元手搓“保暖房”火了 太危险", en: "Cheap DIY Warm Rooms Go Viral Despite Fire Risks" },
+        description: { zh: "社交平台兴起用金属架、塑料膜和暖风机搭建自制保暖房。有网友称保温膜曾被烤出焦痕险些出事，消防部门提示存在易引燃起火、缺氧中毒及电气火灾等隐患。", en: "A trend of building DIY warm rooms with metal frames, plastic sheeting and heaters is drawing warnings after one user's film nearly caught fire. Fire officials cite risks of ignition, oxygen deprivation and electrical fires." },
+      },
+      {
+        title: { zh: "王大陆发文辟谣被判死刑传言", en: "Actor Darren Wang Denies Death Sentence Rumor" },
+        description: { zh: "12 月 18 日凌晨，王大陆发文称“在北京挺好的”并晒照，紧急辟谣网传其被判死刑的谣言。此前网传其与司机发生冲突，因杀人未遂被判死刑。", en: "Early on December 18, actor Darren Wang posted a photo saying he was doing well in Beijing, urgently denying online rumors that he had been sentenced to death over an alleged altercation with a driver." },
+      },
+      {
+        title: { zh: "一下雪就停课 孩子真的变娇气了吗", en: "Snow Day Closures: Are Children Really Getting Softer?" },
+        description: { zh: "湖北、湖南、安徽多地因暴雪发布中小学停课通知。有家长质疑如今下雪就停课是孩子太娇气，媒体认为过去吃苦是条件有限，如今停课是基于风险评估的主动调整。", en: "Heavy snow led to school closures in parts of Hubei, Hunan and Anhui. While some parents question whether children have become too delicate, media argue today's closures reflect proactive risk assessment rather than the hardship of the past." },
+      },
+      {
+        title: { zh: "《复联 5》超 100 万人退票", en: "Over a Million Refund Tickets for Avengers 5" },
+        description: { zh: "《复仇者联盟 5：毁灭之日》在中国内地上映首日退票 107.7 万人次，退票率 16%。豆瓣评分从 6.3 降至 6.0，内地预测总票房从超 24 亿元跌至不足 15 亿元。", en: "Avengers: Doomsday saw 1.077 million ticket refunds on its first day in China, a 16 percent rate. Its Douban score fell from 6.3 to 6.0 and projected mainland box office dropped from over 2.4 billion to under 1.5 billion yuan." },
+      },
+      {
+        title: { zh: "《暮光之城》全系列定档内地", en: "Full Twilight Saga Gets China Release Dates" },
+        description: { zh: "《暮光之城》全系列正式定档，1 月 13 日起登陆内地大银幕，包括 20 周年重逢版、《新月》《月食》以及《破晓》上下部等。", en: "The full Twilight saga will hit Chinese screens starting January 13, including a 20th-anniversary reunion edition, New Moon, Eclipse and both parts of Breaking Dawn." },
+      },
+      {
+        title: { zh: "父亲沉迷 AI 短剧 把女儿想象成心机女", en: "Father Obsessed with AI Short Dramas Mistakes Daughter for a Scheming Villain" },
+        description: { zh: "AI 短剧正占据部分老年人生活并引发家庭危机。多名老人沉迷观看并将剧情代入现实，例如一父亲把女儿当成算计父母的“心机女”，将女婿视为图谋房车的“假想敌”。", en: "AI short dramas are occupying some elderly viewers' lives and straining families. Several have confused plot with reality, including a father who came to see his daughter as a scheming villain and his son-in-law as a property-grabbing enemy." },
+      },
+      {
+        title: { zh: "博主举报货车遮牌闯红灯反被交警质问", en: "Traffic Reporter Questioned by Police After Flagging Violations" },
+        description: { zh: "一博主跟车举报货车遮挡号牌及闯红灯，到场交警却质问其“你以为你这样很正义吗”，并指其在快速路拦截危险。当地答复称涉事货车已被依法处罚，对民警言语不当启动内部调查。", en: "A blogger following a truck to report a covered license plate and red-light running was questioned by police at the scene about his methods and safety. Local authorities said the truck was penalized and an internal probe was opened into the officer's inappropriate remarks." },
+      },
+      {
+        title: { zh: "癌症疫苗再传捷报", en: "Promising Results for Personalized Cancer Vaccine" },
+        description: { zh: "美国默沙东与莫德纳联合宣布，双方共同开发的个体化 mRNA 癌症疫苗 V940 与帕博利珠单抗联合使用，在高风险肌层浸润性尿路上皮癌患者的 II 期临床试验中取得积极进展。", en: "Merck and Moderna announced positive Phase II results for their personalized mRNA cancer vaccine V940 combined with pembrolizumab in patients with high-risk muscle-invasive urothelial cancer." },
+      },
+      {
+        title: { zh: "千亿级“冷”市场来了", en: "China's Winter Sports Equipment Market Nears 100 Billion Yuan" },
+        description: { zh: "今年前 11 个月浙江滑雪器械出口 2.2 亿元，同比增长 51.7%。受冰雪消费升温带动，冰雪装备企业由夏季赶单变为全年满产，2026 年订单已排满，预计市场规模有望突破千亿元。", en: "Zhejiang exported 220 million yuan of ski equipment in the first 11 months, up 51.7 percent year on year. With winter sports demand booming, makers now run at full capacity year-round with 2026 orders filled, and the market is expected to top 100 billion yuan." },
+      },
+      {
+        title: { zh: "男子被羁押后获无罪 法院瞒着他道歉", en: "Court Apologizes to Wrongfully Detained Man Without Telling Him" },
+        description: { zh: "河南男子朱双喜因拆迁补偿款被羁押 540 天，后经法院终审改判无罪。金水区法院工作人员前往其单位和村里宣读道歉公告，却未通知朱双喜到场，引发其质疑。", en: "A Henan man detained for 540 days over a demolition compensation dispute was later cleared on final appeal. Court staff read an apology at his workplace and village without notifying him, prompting his questions about the gesture." },
+      },
+      {
+        title: { zh: "羊年春晚主题不飙生僻字", en: "Year of the Goat Gala Theme Keeps It Simple" },
+        description: { zh: "中央广播电视总台发布 2027 年春晚主题和主标识，主题为“绵绵吉祥，喜气洋洋”。相比往年爱用生僻字，今年主题返璞归真、通俗易懂，被网友赞带来久违的松弛感。", en: "China Media Group unveiled the 2027 Spring Festival Gala theme, 'Continuous Blessings and Joy.' Avoiding obscure characters used in past years, the plainspoken slogan drew praise for its relaxed, approachable tone." },
+      },
+    ]
+  },
+  {
     id: "2026-12-17",
     date: "2026-12-17",
     title: { zh: "🤖 AI HOT 日报 · 2026-12-17", en: "🤖 AI HOT Daily · Dec 17, 2026" },
