@@ -256,6 +256,18 @@
     color:#3a2a10; background:#e9a33e; border:1px solid #241a0d;
     box-shadow:1px 1px 0 rgba(0,0,0,.5); cursor:pointer;
   }
+  #radarZoomBtns{
+    position:absolute; right:2px; bottom:2px; display:flex; flex-direction:column; gap:2px;
+  }
+  #radarZoomBtns button{
+    width:18px; height:16px; padding:0; font-size:13px; font-weight:800; line-height:1;
+    color:#3a2a10; background:#e9a33e; border:1px solid #241a0d;
+    box-shadow:1px 1px 0 rgba(0,0,0,.5); cursor:pointer;
+  }
+  #radarZoomBtns button:hover{filter:brightness(1.12);}
+  #radarZoomBtns button:active{transform:translate(1px,1px);}
+  #radarZoomBtns button[disabled]{opacity:.45; cursor:default; filter:none;}
+  #radarWrap.collapsed #radarZoomBtns{display:none;}
   #radarWrap.collapsed{padding:0; border-color:#e9a33e; background:rgba(12,18,10,.45);}
   #radarWrap.collapsed canvas,
   #radarWrap.collapsed #radarZoom{display:none;}
@@ -1442,7 +1454,7 @@
       <span class="chip" id="flowChip" title="时间暂停时不产生任何收益">⏸ 已暂停</span>
       <span class="chip" id="seasonChip">春</span>
       <span class="chip" id="weatherChip">晴</span>
-      <button class="chip guachip" id="guaChip" type="button" title="查看本阶段卦象">☯ 未起卦</button>
+      <button class="chip guachip" id="guaChip" type="button" title="查看今天这一卦">☯ 未起卦</button>
     </div>
     <div class="res">
       <div class="resitem" data-res="coins"><span class="resico"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="28" rx="11" ry="3" fill="#2b1a05" opacity=".5"/><path d="M5 22v3c0 3 22 3 22 0v-3" fill="#a4610d" stroke="#3a2307" stroke-width="2"/><ellipse cx="16" cy="22" rx="11" ry="4.5" fill="#eaa51c" stroke="#3a2307" stroke-width="2"/><path d="M5 17v3c0 3 22 3 22 0v-3" fill="#b87410" stroke="#3a2307" stroke-width="2"/><ellipse cx="16" cy="17" rx="11" ry="4.5" fill="#ffd25f" stroke="#3a2307" stroke-width="2"/><path d="M6 11.5c5-3 15-3 20 0" fill="none" stroke="#fff1a8" stroke-width="2"/><ellipse cx="16" cy="11.5" rx="11" ry="4.5" fill="#ffe27a" stroke="#3a2307" stroke-width="2"/><path d="M16 8l1.7 2.7 3 .4-2.2 2.1.5 3-3-1.5-3 1.5.5-3L11.3 11l3-.4z" fill="#c47b0c"/><path d="M8 10.2c3-1 5-1 7-.6" stroke="#fff8c9" stroke-width="1.4" fill="none"/><path d="M24 10.5l.8-1.5M25.5 12l1.5-.5" stroke="#fff8c9" stroke-width="1" fill="none"/></svg></span><b id="rCoins">0</b><span>金</span></div>
@@ -1474,6 +1486,10 @@
           <canvas id="radar" width="120" height="168"></canvas>
           <span id="radarAlert">⚠</span>
           <span id="radarZoom">1×</span>
+          <div id="radarZoomBtns">
+            <button id="radarZoomIn" type="button" title="放大，看细节">＋</button>
+            <button id="radarZoomOut" type="button" title="缩小，看全局">－</button>
+          </div>
         </div>
         <div id="alertTicker" role="alert" aria-live="assertive"><span class="alertico">!</span><span class="alertlabel">警报</span><div class="track"></div></div>
         <div id="moveBanner"></div>
@@ -2467,6 +2483,7 @@ const BUILD = {
   billboard: {name:'大电视广告牌', w:2,h:1, cost:{coins:300, wood:70, stone:40}, jobs:0, out:'广告位金 +6/天 · 商户 +4%', pros:6, unlock:{pop:8}, desc:'立在路口的大屏，循环播放镇上的铺子。每座让全镇小店多赚 4%，最多 12%。'},
   tvStation: {name:'电视台', w:3,h:3, cost:{coins:1600, wood:420, stone:320}, jobs:4, out:'广告收入 金 +45/天 · 商户 +6%', pros:26, unlock:{pop:26, pros:180}, desc:'演播厅加发射塔，镇上有了自己的节目。四人在岗时广告收入满额，并给全镇小店加 6% 营业额。'},
   techTower: {name:'科技大厦', w:3,h:3, cost:{coins:1200, wood:300, stone:260}, jobs:3, out:'全镇产出 +5%/座 · 最高 +20%', pros:24, unlock:{pop:20, pros:120}, desc:'玻璃幕墙的写字楼，楼下一排共享单车。楼里有工程师和设计师上班，在岗的人越多，全镇作坊机器转得越快。'},
+  agriBureau: {name:'农业管理局', w:2,h:2, cost:{coins:760, wood:200, stone:160}, jobs:2, out:'统管农田排班 · 繁荣 +18', pros:18, unlock:{pop:14, pros:90}, desc:'绿顶小楼，院里晒着谷种。建好之后就能统管全镇农田：派多少人轮班、夜里留几个人值守、每轮下地几个人，自动排或自己调都行。'},
   temple:      {name:'寺庙', w:4,h:3, cost:{coins:520, wood:170, stone:230}, jobs:1, out:'幸福 +10 · 香火钱 +6/天', pros:14, unlock:{pop:18}, desc:'青瓦飞檐的大殿，门口一对石狮子，香炉常年不灭。有庙祝值守时每天能收上香火钱，全镇也更有心气。'},
   travelAgency:{name:'旅行社', w:2,h:2, cost:{coins:400, wood:120, stone:80}, jobs:2, out:'游客 +40% · 金 +8/天', pros:9, unlock:{pop:15}, desc:'橱窗里贴满各地风景画，柜台前排着报名的队伍。有人的旅行社能让来镇上逛的游客多出四成，游客也乐意多花点。'},
   petShop:   {name:'宠物店', w:1,h:2, cost:{coins:80, wood:30, stone:10},  jobs:1, out:'金 +8/天 · 幸福 +3', pros:3, desc:'猫粮、狗窝和小鸟笼，样样都有。'},
@@ -2507,6 +2524,40 @@ const BUILD = {
   gate:       {name:'小区大门', w:2,h:1, cost:{coins:60, wood:18, stone:12}, jobs:0, out:'幸福 +2 · 小区门面', pros:2, desc:'小区门口的门头，两格宽，建造时可以选横着放还是竖着放。三种风格可换：钢筋、木质、拱桥。'},
   gateSide:   {name:'小区侧门', w:1,h:1, cost:{coins:30, wood:8, stone:10}, jobs:0, out:'幸福 +1 · 小区侧门', pros:1, desc:'小区侧面开的一扇小门，可以朝上、下、左、右四个方向，建好之后也能转。'}
 };
+
+/* 每座建筑里干活的人有个正经称呼：伐木场是伐木工，采石场是采石工… */
+const JOB_TITLES = {
+  lumber:['伐木工','Logger'], quarry:['采石工','Quarrier'], coalMine:['煤矿工','Coal miner'],
+  bakery:['面包师','Baker'], market:['摊主','Stall keeper'], restaurant:['厨师','Cook'],
+  warehouse:['仓管','Storekeeper'], school:['老师','Teacher'], clinic:['医生','Doctor'],
+  townhall:['干事','Clerk'], weapon:['铁匠','Smith'], golf:['球童','Caddie'],
+  amusement:['管理员','Attendant'], ranch:['饲养员','Rancher'], racecourse:['骑师','Jockey'],
+  flowerShop:['花艺师','Florist'], herbShop:['药师','Herbalist'],
+  herbTrade:['业务员','Sales rep'], vegTrade:['业务员','Sales rep'], fruitTrade:['业务员','Sales rep'],
+  grainTrade:['业务员','Sales rep'], fishTrade:['业务员','Sales rep'], meatTrade:['业务员','Sales rep'],
+  taxOffice:['税官','Tax officer'], agriBureau:['农管员','Farm officer'], police:['民警','Officer'], cityHall:['公务员','Official'],
+  powerCo:['电工','Electrician'], gasCo:['燃气工','Gas worker'], arcade:['店员','Attendant'],
+  tvStation:['编导','TV editor'], techTower:['工程师','Engineer'], temple:['僧人','Monk'],
+  travelAgency:['导游','Guide'], petShop:['店员','Clerk'], petHospital:['兽医','Vet'],
+  petShelter:['饲养员','Keeper'], fishingPort:['渔民','Fisher'],
+  sportsGear:['店员','Clerk'], sportsWear:['店员','Clerk'], ticketBooth:['售票员','Ticket seller'],
+  logistics:['调度员','Dispatcher'], haoyaMarket:['店员','Clerk'], hotel:['服务员','Hotel staff'],
+  inn:['服务员','Hotel staff'], bank:['柜员','Teller'], securities:['分析师','Analyst'],
+  ktv:['服务员','Attendant'], bbq:['烧烤师','Griller'], deli:['店员','Clerk'],
+  friedChicken:['店员','Clerk'], snacks:['店员','Clerk'], grilledFish:['厨师','Cook'],
+  fruitStore:['店员','Clerk'], footMassage:['技师','Masseur'], hairSalon:['理发师','Hairdresser'],
+  hotpot:['服务员','Waiter'], koreanBbq:['服务员','Waiter'], wonton:['厨师','Cook'],
+  skewers:['服务员','Waiter'], ramen:['拉面师傅','Noodle chef'], dumpling:['面点师','Dumpling chef'],
+  drinks:['店员','Clerk']
+};
+/* 建筑的工人称呼：传建筑对象或类型都行 */
+function jobTitle(b, forceEn){
+  const type = (b && typeof b === 'object') ? b.type : b;
+  const jt = JOB_TITLES[type];
+  const en = forceEn === undefined ? (LANG === 'en') : !!forceEn;
+  if(!jt) return en ? 'Worker' : '工人';
+  return en ? jt[1] : jt[0];
+}
 
 /* 高层住宅：每型一套等级表（层数 = 等级），人口上限随层数增加 */
 const RES_TOWERS = {
@@ -2610,6 +2661,7 @@ const BUILD_EN_DESC = {
   fishTrade:'Blue fish crates by the door and a humming freezer. Buyers work the harbour, sales staff chase markets elsewhere.',
   meatTrade:'Cold-store mist, meat hooks and a chopping block. Buyers work the ranches, sellers find markets further out.',
   techTower:'A glass office block with a row of shared bikes outside. Engineers and designers work here; the more on shift, the faster every workshop turns.',
+  agriBureau:'A green-roofed office with seed sacks drying in the yard. Once built it runs every farm in town: how many villagers take shifts, how many stand watch at night, and how many go out each round — automatic or hand-tuned.',
   inn:'A two-storey guesthouse with a red lantern by the door. Front desk, rooms and hot water — visitors and travelling traders stop here for the night.'
 };
 
@@ -2634,7 +2686,7 @@ const BUILD_CAT_OF = {
   fruitStore:'fun', footMassage:'fun', hairSalon:'fun', hotpot:'fun', koreanBbq:'fun',
   wonton:'fun', skewers:'fun', ramen:'fun', dumpling:'fun', drinks:'fun',
   tower:'defense', weapon:'defense', police:'defense',
-  park:'life', school:'life', clinic:'life', townhall:'life', lamp:'life', trafficLight:'life', signpost:'life', flower:'life', vocational:'life', petHospital:'life', petShelter:'life', gate:'life', gateSide:'life', townPlanning:'life', financeTower:'life', taxOffice:'life', cityHall:'life', techTower:'life'
+  park:'life', school:'life', clinic:'life', townhall:'life', lamp:'life', trafficLight:'life', signpost:'life', flower:'life', vocational:'life', petHospital:'life', petShelter:'life', gate:'life', gateSide:'life', townPlanning:'life', financeTower:'life', taxOffice:'life', cityHall:'life', techTower:'life', agriBureau:'life'
 };
 const SHELTER_CAPACITY = 8;
 const SHELTER_SPECIES = [
@@ -3396,7 +3448,7 @@ const WEATHERS = {
   春:['晴','雨'], 夏:['晴','雨'], 秋:['晴','风'], 冬:['晴','雪']
 };
 
-/* ===================== 八卦：每 4 小时一卦，推演下一阶段 ===================== */
+/* ===================== 八卦：每天一卦，推演当天 ===================== */
 const BAGUA_DISASTERS = {
   drought:   {name:'干旱', en:'Drought'},
   flood:     {name:'内涝', en:'Flood'},
@@ -3615,7 +3667,7 @@ const STEP_ANIM_SECONDS = 10;   // 手动推进后的「演出窗口」：只放
 const STEP_HOURS = 4;
 const DAY_START_HOUR = 8;
 const NIGHT_START_HOUR = 20;
-const GAME_VERSION = 'v0.7.57';
+const GAME_VERSION = 'v0.7.68';
 
 /* 单格地形规则：老存档扩容时复用同一套规则，保证新区域和重新开局一模一样 */
 function makeTile(x, y, withDeco){
@@ -3744,6 +3796,7 @@ function newGame(){
     studyLog:[],
     ai:{name:'小禾', baseUrl:'', apiKey:'', model:'gpt-4o-mini', log:[]},
     townExpand:0,
+    farmAdmin:{auto:true, crew:0, night:0, perShift:0},
     fiscal:{debt:0, history:[], pendExp:0},
     logiOrders:[], parcels:0,
     failed:false, miseryWeeks:0, introDone:false,
@@ -4681,9 +4734,40 @@ function farmBuildings(){
 function farmCrew(){
   return state.villagers.filter(v => v.farmCrew);
 }
+function agriBureauBuilding(){
+  return (state.buildings || []).find(b => b.type === 'agriBureau') || null;
+}
+/* 农业管理局的排班默认值：按农田数量推一套，自动模式就用它 */
+function farmAdminDefaults(){
+  const n = farmBuildings().length;
+  const crew = n ? Math.max(1, Math.ceil(n / 3)) : 0;
+  return { auto:true, crew, night: n ? Math.min(crew, Math.max(0, Math.ceil(n / 12))) : 0, perShift: crew };
+}
+function farmAdmin(){
+  if(!state.farmAdmin || typeof state.farmAdmin !== 'object') state.farmAdmin = farmAdminDefaults();
+  const a = state.farmAdmin;
+  if(typeof a.auto !== 'boolean') a.auto = true;
+  const d = farmAdminDefaults();
+  if(a.auto){ a.crew = d.crew; a.night = d.night; a.perShift = d.perShift; }
+  const n = farmBuildings().length;
+  const maxCrew = Math.max(0, Math.min(n * 2, (state.villagers || []).length));
+  a.crew = clamp(Math.round(Number(a.crew) || 0), 0, maxCrew);
+  a.night = clamp(Math.round(Number(a.night) || 0), 0, a.crew);
+  a.perShift = clamp(Math.round(Number(a.perShift) || 0), a.crew > 0 ? 1 : 0, Math.max(1, a.crew));
+  return a;
+}
+/* 夜里守田的人：按排班取前 N 个照料村民，猪来了他们也会先躲 */
+function syncFarmNight(){
+  const n = agriBureauBuilding() ? farmAdmin().night : 0;
+  const crew = farmCrew().slice().sort((a, b) => a.id - b.id);
+  crew.forEach((v, i) => { v.farmNight = i < n; });
+  for(const v of state.villagers){ if(!v.farmCrew && v.farmNight) v.farmNight = false; }
+}
 function farmCrewTarget(){
   const n = farmBuildings().length;
-  return n ? Math.max(1, Math.ceil(n / 3)) : 0;
+  if(!n) return 0;
+  if(!agriBureauBuilding()) return Math.max(1, Math.ceil(n / 3));
+  return farmAdmin().crew;
 }
 function farmHarvestBonus(){
   return farmCrew().some(v => hasSkill(v, 'agronomist')) ? 4 : 0;
@@ -4691,16 +4775,19 @@ function farmHarvestBonus(){
 function chooseFarmJob(v){
   const farms = farmBuildings();
   if(!farms.length){ v.farmTarget = null; return; }
+  /* 就近换田：在离自己最近的三块田里随便挑一块，干完再换下一块，别横穿整个镇子 */
+  const key = b => Math.hypot((b.x + b.w/2)*T - v.x, (b.y + b.h/2)*T - v.y);
   const pool = farms.filter(b => b.id !== v.farmLast);
-  const list = pool.length ? pool : farms;
-  const b = list[Math.floor(Math.random() * list.length)];
+  const list0 = (pool.length ? pool : farms).slice().sort((a, b) => key(a) - key(b));
+  const near = list0.slice(0, Math.min(3, list0.length));
+  const b = near[Math.floor(Math.random() * near.length)];
   v.farmTarget = b.id;
   v.farmLast = b.id;
   v.farmWork = 0;
   v.farmRest = 0;
   v.farmSpot = null;
   v.farmSpotT = 0;
-  v.farmShift = rnd(5.5, 9.5);
+  v.farmShift = rnd(10, 16);
   v.path = null;
   v.pathTarget = null;
 }
@@ -4738,12 +4825,17 @@ function farmWalkSpot(b, v){
     const q = state.map[t.y] && state.map[t.y][t.x];
     if(!q) return false;
     if(q.t === 'water' || q.t === 'bridge' || q.t === 'edge') return false;
-    if(q.b && !npcBuildWalkable(q.b)) return false;   // 田里/被别的楼占住的格子进不去，别再派他们去顶墙
+    /* 田格都能踩（找路时带着 farmId）；别的楼别去顶墙 */
+    if(q.b && q.b !== b.id && !npcBuildWalkable(q.b)){
+      const nb = findBuilding(q.b);
+      if(!nb || nb.type !== 'farm') return false;
+    }
     return true;
   };
   const ring = farmRingTiles(b).filter(okTile);
   const rows = farmRowTiles(b).filter(okTile);
-  const all = ring.concat(rows);
+  /* 站在田里干活才像在种地：多数时候选自家田格，偶尔站田埂换个角度 */
+  const all = (rows.length && (Math.random() < 0.75 || !ring.length)) ? rows.concat(ring) : ring.concat(rows);
   if(!all.length) return null;
   const cur = v && v.farmSpot ? v.farmSpot : null;
   const pool = all.filter(t => !cur || t.x !== cur.x || t.y !== cur.y);
@@ -4774,14 +4866,18 @@ function syncFarmCrew(){
     }
   }
   if(farmCrew().length < target){
-    const pool = state.villagers.filter(v => !v.assigned && !v.training && !v.farmCrew)
+    /* 老存档里被派在农田上的“工人”其实没人照料：一并算作可用人手 */
+    const farmIds = {};
+    for(const b of state.buildings) if(b.type === 'farm') farmIds[b.id] = 1;
+    const pool = state.villagers.filter(v => !v.training && !v.farmCrew && (!v.assigned || farmIds[v.assigned]))
       .sort((a, b) => ((hasSkill(b, 'agronomist') ? 1 : 0) - (hasSkill(a, 'agronomist') ? 1 : 0)) || (a.id - b.id));
     for(const v of pool){
       if(farmCrew().length >= target) break;
+      if(v.assigned){ v.assigned = null; v.courier = false; v.logi = null; }
       v.farmCrew = true;
       v.farmWork = 0;
       v.farmRest = 0;
-      v.farmShift = rnd(5.5, 9.5);
+      v.farmShift = rnd(10, 16);
       v.farmTarget = null;
       v.farmLast = null;
       v.path = null;
@@ -4789,6 +4885,7 @@ function syncFarmCrew(){
     }
   }
   for(const v of farmCrew()) if(!v.farmTarget) chooseFarmJob(v);
+  syncFarmNight();
 }
 
 /* ===================== 招募与新手任务 ===================== */
@@ -5475,6 +5572,19 @@ function assignVillagerHomes(){
       for(const v of vs) v.homeRoom = 0;
     }
   }
+}
+/* 就近找一栋还睡得下的住宅（不越过床位上限） */
+function homeWithRoom(v){
+  const occ = {};
+  for(const b of state.buildings) if(isResidential(b)) occ[b.id] = houseResidents(b).length;
+  let best = null, bd = Infinity;
+  for(const b of state.buildings){
+    if(!isResidential(b)) continue;
+    if((occ[b.id] || 0) >= Math.max(1, houseCap(b))) continue;
+    const d = Math.hypot(b.x*T + b.w*T/2 - v.x, (b.y+b.h)*T - v.y);
+    if(d < bd){ bd = d; best = b; }
+  }
+  return best;
 }
 function villagerHome(v){
   let best = null, bd = Infinity;
@@ -6299,6 +6409,18 @@ function foeEdgeTarget(f){
   return {x: side ? CW-18 : 12, y: y ? CH-18 : 12};
 }
 
+/* 离得最近的镇口：跑不出去时改从这里出镇 */
+function foeEscapeNear(f){
+  let best = null, bd = Infinity;
+  for(let yy=0; yy<MH; yy++) for(let xx=0; xx<MW; xx++){
+    const t = state.map[yy] && state.map[yy][xx];
+    if(!t || t.t !== 'road' || t.b) continue;
+    if(!(xx <= 2 || xx >= MW-3 || yy <= 2 || yy >= MH-3)) continue;
+    const d = Math.hypot(xx*T + 18 - f.x, yy*T + 26 - f.y);
+    if(d < bd){ bd = d; best = {x:xx*T + 18, y:yy*T + 26}; }
+  }
+  return best || {x: f.x, y: f.y};
+}
 /* 联防队员受伤：掉血、可能被打倒；第一次受伤就提醒玩家加强武力 */
 function militiaAdvice(){
   const en = LANG === 'en';
@@ -6644,15 +6766,19 @@ function foeRaid(f, b){
     state.happiness = Math.max(-200, state.happiness - 3);
     if(ni) ni.lostFood = (ni.lostFood || 0) + loss;
     f.raided = true;
-    f.state = 'fight';
-    f.speed = 0;
+    f.state = 'rage';
+    f.speed = 40;
+    f.rageT = 8 + Math.random() * 6;
+    f.atkT = .4;
+    f.runTo = null;
+    f.pickT = 0;
     f.alert = 2.6;
-    if(b && b.type === 'farm') log(en ? 'A boar broke into the farm and is standing its ground — militia moving in!'
-                                      : '野猪闯进农田，拱坏了一片庄稼，还赖着不走，联防队围了上去！','bad');
-    else log(en ? 'A boar is rampaging in town and refuses to leave — militia moving in!'
-                : '野猪在镇上乱拱，还发起狂来不肯走，联防队围了上去！','bad');
-    alertTicker(en ? '⚠ BOAR · ' + loss + ' food destroyed · militia engaging!' : '⚠ 野猪破坏 · 损失 '+loss+' 粮 · 联防队迎击！');
-    floatText(f.x, f.y - 22, (en ? 'BOAR · FIGHT' : '野猪 · 对打'), '#ffb08a');
+    if(b && b.type === 'farm') log(en ? 'A boar rooted through the farm and bolted, crashing around town!'
+                                      : '野猪拱坏一片庄稼就撒腿跑，在镇上乱窜起来了！','bad');
+    else log(en ? 'A boar ran amok in town, then spooked and started bolting about!'
+                : '野猪在镇上乱拱一气，受了惊，到处乱窜！','bad');
+    alertTicker(en ? '⚠ BOAR · ' + loss + ' food destroyed · running wild!' : '⚠ 野猪破坏 · 损失 '+loss+' 粮 · 正在乱窜！');
+    floatText(f.x, f.y - 22, (en ? 'BOAR · RUN' : '野猪 · 乱窜'), '#ffb08a');
   }
   state.flash = .5;
   sfx('error');
@@ -6717,6 +6843,19 @@ function combatSpotNear(px, py, opts){
   return null;
 }
 /* 来犯的家伙沿空地和大路走，绕开建筑 */
+/* 野猪乱窜找落脚点：朝某个方向附近挑一格能站人的空地 */
+function boarRunSpot(px, py, f){
+  for(let i = 0; i < 20; i++){
+    const a = Math.random() * Math.PI * 2, r = 36 + Math.random() * 190;
+    const tx = Math.round((px + Math.cos(a) * r) / T);
+    const ty = Math.round((py + Math.sin(a) * r) / T);
+    if(tx < 1 || ty < 1 || tx >= MW - 1 || ty >= MH - 1) continue;
+    if(!foeTileWalkable(tx, ty)) continue;
+    return {x: tx * T + T / 2, y: ty * T + T / 2};
+  }
+  const c = townCenter();
+  return {x: c.x, y: c.y};
+}
 function foeWalk(f, tx, ty, dt, targetB){
   const opts = {combat:true};
   const blockedAt = (px, py) => {
@@ -6800,6 +6939,64 @@ function updateNight(dt){
     f.t += dt;
     f.hitT = Math.max(0, (f.hitT || 0) - dt);
     f.lungeT = Math.max(0, (f.lungeT || 0) - dt);
+    if(f.state === 'rage'){
+      /* 野猪乱窜：大多数时候绕着联防队员跑，被逼急了才回头顶一记 */
+      f.rageT = (f.rageT || 0) - dt;
+      f.atkT = (f.atkT || 0) - dt;
+      f.pickT = (f.pickT || 0) - dt;
+      /* 撞进墙角出不来：挪到旁边空地重新起跑 */
+      f.chkT = (f.chkT || 0) + dt;
+      if(f.chkT > 1.2){
+        const moved = Math.hypot(f.x - (f.lastX == null ? f.x : f.lastX), f.y - (f.lastY == null ? f.y : f.lastY));
+        if(moved < 8){
+          const sp = combatSpotNear(f.x, f.y, {combat:true});
+          if(sp){ f.x = sp.x; f.y = sp.y; }
+          f.fpath = null; f.fpathTo = null; f.pathT = 0;
+          f.runTo = null;
+        }
+        f.chkT = 0; f.lastX = f.x; f.lastY = f.y;
+      }
+      let near = null, nd = 46;
+      for(const g of state.guards){
+        if(g.down) continue;
+        const d = Math.hypot(g.x - f.x, g.y - f.y);
+        if(d < nd){ nd = d; near = g; }
+      }
+      /* 打累了或者伤重了：掉头往镇口跑 */
+      if(f.rageT <= 0 || f.hp < f.maxhp * 0.35){
+        f.state = 'flee';
+        f.speed = 34;
+        f.fleeT = 0;
+        const esc = foeEdgeTarget(f);
+        f.escapeX = esc.x; f.escapeY = esc.y;
+        log(LANG === 'en' ? 'The boar has had enough — it bolts for the town edge!' : '野猪拱够了，掉头往镇口冲去！', 'tip');
+        continue;
+      }
+      if(near){
+        /* 近了才反击：一记顶，然后立刻蹿开，不缠斗 */
+        if(f.atkT <= 0 && (nd < 22 || Math.random() < dt * .7)){
+          f.lungeT = .34;
+          f.atkT = 2.4;
+          near.hitT = .5;
+          hurtGuard(near, Math.round(6 * (1 + ((f.lv || 1) - 1) * .28)), f);
+          floatText(near.x, near.y - 22, (LANG === 'en' ? 'BOAR!' : '顶！'), '#ffb08a');
+          state.fx.push({x:near.x, y:near.y-4, vx:rnd(8,18), vy:rnd(-12,-5), life:.4, color:'#e9b47a'});
+        }
+        /* 顶完就朝反方向逃开，人越多跑得越急 */
+        const spot = boarRunSpot(f.x + (f.x - near.x) * 2, f.y + (f.y - near.y) * 2, f);
+        f.speed = 44;
+        foeWalk(f, spot.x, spot.y, dt, null);
+        continue;
+      }
+      /* 没人追：在镇子里到处乱窜，一会儿换一个方向 */
+      if(!f.runTo || f.pickT <= 0 || Math.hypot(f.runTo.x - f.x, f.runTo.y - f.y) < 16){
+        f.runTo = boarRunSpot(c.x, c.y, f);
+        f.pickT = 1.4 + Math.random() * 1.4;
+      }
+      f.speed = 40;
+      foeWalk(f, f.runTo.x, f.runTo.y, dt, null);
+      continue;
+    }
     if(f.state === 'fight'){
       // 野猪赖在农田/镇里发狂，和围上来的联防队员正面顶撞
       f.atkT = (f.atkT || 0) - dt;
@@ -6824,18 +7021,33 @@ function updateNight(dt){
     if(f.state === 'flee'){
       // 盗匪得手后沿路往镇外跑，联防队员在后面追；跑久了体力下降
       f.fleeT = (f.fleeT || 0) + dt;
-      f.speed = Math.max(17, 28 - f.fleeT * 2);
+      f.speed = f.type === 'boar' ? Math.max(24, 42 - f.fleeT * 2) : Math.max(17, 28 - f.fleeT * 2);
       const ex = f.escapeX, ey = f.escapeY;
       const dx = ex - f.x, dy = ey - f.y, dist = Math.hypot(dx, dy);
       if(dist < 10){
         state.foes = state.foes.filter(x => x !== f);
         if(state.nightInfo) state.nightInfo.escaped = (state.nightInfo.escaped || 0) + 1;
-        log(LANG === 'en' ? 'The bandit slipped out of town with the loot.' : '盗匪带着赃物溜出了镇口，没追上。','bad');
-        alertTicker(LANG === 'en' ? '⚠ BANDIT ESCAPED · loot lost' : '⚠ 盗匪逃出镇口 · 赃物没追回');
+        if(f.type === 'boar'){
+          log(LANG === 'en' ? 'The boar crashed out of town and back into the woods.' : '野猪一路蹿出镇口，跑回林子里去了。','tip');
+          alertTicker(LANG === 'en' ? 'BOAR · ran off into the woods' : '野猪 · 已跑回林子');
+        } else {
+          log(LANG === 'en' ? 'The bandit slipped out of town with the loot.' : '盗匪带着赃物溜出了镇口，没追上。','bad');
+          alertTicker(LANG === 'en' ? '⚠ BANDIT ESCAPED · loot lost' : '⚠ 盗匪逃出镇口 · 赃物没追回');
+        }
         continue;
       }
+      // 跑一段没靠近镇口（被楼挡住 / 绕不出来）：改走最近的那个镇口
+      f.escT = (f.escT || 0) + dt;
+      if(f.escBest == null || dist < f.escBest - 8){ f.escBest = dist; f.escT = 0; }
+      if(f.escT > 2.6){
+        const esc2 = foeEscapeNear(f);
+        f.escapeX = esc2.x; f.escapeY = esc2.y;
+        f.escT = 0; f.escBest = null;
+        f.fpath = null; f.fpathTo = null; f.pathT = 0;
+        if(f.type === 'boar') f.speed = 42;
+      }
       // 逃跑也走大路/空地，免得一头扎进街边的房子
-      if(ex != null && ey != null) foeWalk(f, ex, ey, dt, null);
+      if(ex != null && ey != null) foeWalk(f, f.escapeX, f.escapeY, dt, null);
       continue;
     }
     // 盗匪被联防队员堵住时也会还手，队员会受伤
@@ -7027,8 +7239,31 @@ function updateNight(dt){
     v.venueSpot = null;
     v.atWorkSpot = false;
     if(v.errand){ v.errand = null; v.carry = null; v.jobType = ''; }
+    /* 农业管理局排的守夜人：在自家田边守着，猪靠近了才往镇上躲 */
+    if(v.farmNight && v.farmCrew){
+      const threat = (state.foes || []).some(f => Math.hypot(f.x - v.x, f.y - v.y) < 150);
+      const fb = v.farmTarget ? findBuilding(v.farmTarget) : null;
+      if(fb && !threat){
+        v.inside = false; v.sleeping = false; v.working = false;
+        v.nightSpotT = (v.nightSpotT == null ? rnd(3, 7) : v.nightSpotT) - dt;
+        if(v.nightSpotT <= 0 || v.tx == null){
+          v.nightSpotT = rnd(4, 9);
+          const ring = farmRingTiles(fb).concat(farmRowTiles(fb).filter(t => {
+            const q = state.map[t.y] && state.map[t.y][t.x];
+            return !!(q && (!q.b || npcBuildWalkable(q.b)));
+          }));
+          const sp = ring.length ? ring[Math.floor(Math.random() * ring.length)] : null;
+          if(sp){ v.tx = sp.x * T + T/2 + rnd(-6, 6); v.ty = sp.y * T + T/2 + rnd(-5, 5); }
+        }
+        if(Number.isFinite(v.tx) && Number.isFinite(v.ty)){
+          const moved = moveNpcTo(v, v.tx, v.ty, dt, 20);
+          if(!moved){ v.moving = false; v.wait = rnd(.4, 1.2); }
+        }
+        continue;
+      }
+    }
     if(!v.sleeping){
-      const home = v.sleepHome ? findBuilding(v.sleepHome) : villagerHome(v);
+      const home = v.sleepHome ? findBuilding(v.sleepHome) : homeWithRoom(v);
       let tx, ty;
       if(home){
         if(!v.sleepHome) v.sleepHome = home.id;
@@ -7056,6 +7291,21 @@ function updateNight(dt){
   }
 }
 
+/* 睡醒时人还站在楼里（大房子的中间格四周全被楼占住），寻路连起点都出不去，
+   结果一整天钉在屋里：这里直接把人挪到最近的空地，出门干活 */
+function wakeOutOfBuilding(v){
+  if(!v) return;
+  const t = npcTileOf(v.x, v.y);
+  const tile = state.map[t.y] && state.map[t.y][t.x];
+  if(!tile || !tile.b) return;
+  if(npcBuildWalkable(tile.b)) return;
+  const land = nearestWalkTile(t.x, t.y);
+  if(!land) return;
+  v.x = land.x*T + T/2 + rnd(-5,5);
+  v.y = land.y*T + T/2 + rnd(-4,4);
+  v.path = null; v.pathTarget = null; v.pathFailKey = null; v.pathFailT = 0;
+  v.wait = rnd(.2,.9);
+}
 function endNight(){
   const ni = state.nightInfo;
   state.lastNight = {
@@ -7087,6 +7337,7 @@ function endNight(){
   for(const v of state.villagers){
     v.sleeping = false; v.inside = false; v.insideT = 0; v.homeTrip = false;
     v.path = null; v.pathTarget = null;
+    wakeOutOfBuilding(v);
   }
 }
 
@@ -7146,8 +7397,8 @@ function drawGua(quiet){
   const hour = Number.isFinite(state.hour) ? state.hour : DAY_START_HOUR;
   const rec = {
     id: def.id, day: state.day, hour: hour,
-    untilDay: state.day + (hour + STEP_HOURS >= 24 ? 1 : 0),
-    untilHour: (hour + STEP_HOURS) % 24,
+    untilDay: state.day + 1,
+    untilHour: hour,
     effects: effects, resolved: false,
     disasterHit: null, eventHit: null
   };
@@ -7484,8 +7735,8 @@ function nextDay(opts){
     state.phase = isNightHour(state.hour) ? 'night' : 'day';
   }
 
-  // 新一阶段起一卦，作为下一阶段的推演（先起卦，再按卦象定天气）
-  safeStep('guaDraw', drawGua);
+  // 每天清晨 08:00 起一卦，管一整天（不再每 4 小时一卦）
+  if(oldHour === 4) safeStep('guaDraw', drawGua);
 
   const oldWeather = state.weather;
   safeStep('weather', rollWeather);
@@ -7797,10 +8048,10 @@ function enterNight(){
   for(const v of state.villagers){
     v.combat = false; v.moving = false; v.working = false; v.atkT = 0;
     v.sleeping = false;
-    const home = villagerHome(v);
-    v.sleepHome = home ? home.id : null;
     v.path = null; v.pathTarget = null;
   }
+  /* 床位按每栋的容量分，谁家满了就换到有空床的楼，不再一窝蜂挤进最近的别墅 */
+  assignVillagerHomes();
   for(const g of state.guards){
     g.sleeping = false; g.sleepSpot = null; g.path = null; g.pathTarget = null;
     g.holstered = false; g.ptx = null; g.pty = null; g.patrolHold = null;
@@ -8207,7 +8458,7 @@ function showWeeklyReport(day){
     const zhList = shownNames.join('、') + (restKinds > 0 ? ' 等' : '');
     const enList = shownNames.join(', ') + (restKinds > 0 ? ' and more' : '');
     pushIssue('warn', T(
-      '有 ' + unstaffedList.length + ' 座生产建筑缺工人，产出会停：' + zhList + '。',
+      '有 ' + unstaffedList.length + ' 座生产建筑缺人手，产出会停：' + zhList + '。',
       unstaffedList.length + ' production buildings have no workers — output is paused: ' + enList + '.'
     ));
   }
@@ -8327,7 +8578,7 @@ function showGuaDetail(rec){
   if(!g || !BAGUA_MAP[g.id]){
     showDialog('<h2 style="font-size:26px;letter-spacing:3px">卦象</h2>'
       + '<div class="en">OMENS</div>'
-      + '<div class="reportsec"><div class="rd">还没有起过卦。每推进 4 小时，镇上的卦摊会替小镇起一卦，推演下一阶段的天时人事。</div></div>'
+      + '<div class="reportsec"><div class="rd">还没有起过卦。每天清晨 08:00，镇口的卦摊替小镇起一卦，管一整天；今天的卦起过了，第二天早上再起。</div></div>'
       + '<div class="dbtns"><button class="primary" data-dlg="close">知道了</button></div>');
     return;
   }
@@ -8348,7 +8599,7 @@ function showGuaDetail(rec){
     disHtml = T('约有 <b>' + Math.round(e.disaster.chance * 100) + '%</b> 的可能：' + kinds + '。',
                 'About <b>' + Math.round(e.disaster.chance * 100) + '%</b> chance of: ' + kinds + '.');
     if(g.disasterHit) disHtml += '<div class="rd" style="color:#ff9a9a">' + T('已应验：', 'Came true: ') + g.disasterHit.text + '</div>';
-    else if(g.resolved) disHtml += '<div class="rd" style="color:#9fd08a">' + T('这一阶段没有应验。', 'It did not come to pass.') + '</div>';
+    else if(g.resolved) disHtml += '<div class="rd" style="color:#9fd08a">' + T('今天没有应验。', 'It did not come to pass today.') + '</div>';
   } else {
     disHtml = T('无大灾，可安心做事。', 'No major disaster expected.');
   }
@@ -9187,6 +9438,49 @@ function drawDistricts(time){
       const g = 4 + pulse * 4;
       ctx.strokeRect(x - g, y - g, w + g * 2, h + g * 2);
     }
+    // 定位高亮：点击「定位」后在小区上打亮 6 秒，外面一圈圈波纹扩散，顶上箭头下指
+    const dpin = state.districtPin;
+    if(dpin && dpin.id === d.id && dpin.t > 0){
+      const fade = Math.min(1, dpin.t / 0.9);
+      const hp = 0.5 + 0.5 * Math.sin((Tt || 0) * 6);
+      ctx.globalAlpha = fade * (0.20 + hp * 0.20);
+      ctx.fillStyle = '#ffeaa0';
+      ctx.fillRect(x, y, w, h);
+      ctx.globalAlpha = fade;
+      ctx.shadowColor = 'rgba(255,240,170,1)';
+      ctx.shadowBlur = 22 + hp * 18;
+      ctx.strokeStyle = '#fffdf0';
+      ctx.lineWidth = 4.5;
+      ctx.strokeRect(x + 2, y + 2, w - 4, h - 4);
+      ctx.shadowBlur = 0;
+      for(let k = 0; k < 3; k++){
+        const ph = (((Tt || 0) / 1.25) + k / 3) % 1;
+        const g = 4 + ph * 54;
+        ctx.globalAlpha = fade * (1 - ph);
+        ctx.strokeStyle = 'rgba(255,222,110,1)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(x - g, y - g, w + g * 2, h + g * 2);
+      }
+      // 顶部跳动箭头
+      const ax = x + w / 2;
+      const ay = y - 12 - Math.abs(Math.sin((Tt || 0) * 3)) * 9;
+      ctx.globalAlpha = fade;
+      ctx.fillStyle = '#ffcf4a';
+      ctx.strokeStyle = '#6b4a2f';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(ax, ay + 11);
+      ctx.lineTo(ax - 8, ay);
+      ctx.lineTo(ax - 3, ay);
+      ctx.lineTo(ax - 3, ay - 8);
+      ctx.lineTo(ax + 3, ay - 8);
+      ctx.lineTo(ax + 3, ay);
+      ctx.lineTo(ax + 8, ay);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
     // 四角小勾，表示这是一块有主的范围
     const c = 13;
     ctx.strokeStyle = editing ? '#fff8d2' : ('rgba(' + tint.strokeRgb + ',.95)');
@@ -9207,16 +9501,23 @@ function drawDistrictLabels(time){
   if(!list.length) return;
   ctx.save();
   for(const d of list){
-    const editing = !!(state.estateEdit && state.estateEdit.did === d.id);
+    const pin = state.districtPin;
+    const flashing = !!(pin && pin.id === d.id && pin.t > 0);
+    const editing = flashing || !!(state.estateEdit && state.estateEdit.did === d.id);
     const x = d.x * T, y = d.y * T;
     const label = districtLabel(d);
     ctx.font = 'bold 11px "Microsoft YaHei",sans-serif';
     const tw = ctx.measureText(label).width;
     ctx.fillStyle = editing ? 'rgba(74,50,8,.90)' : 'rgba(30,52,20,.84)';
     ctx.fillRect(x + 6, y + 6, tw + 12, 15);
+    if(flashing){
+      ctx.shadowColor = 'rgba(255,236,150,1)';
+      ctx.shadowBlur = 12;
+    }
     ctx.strokeStyle = editing ? 'rgba(255,228,150,.9)' : 'rgba(170,226,130,.75)';
     ctx.lineWidth = 1;
     ctx.strokeRect(x + 6.5, y + 6.5, tw + 11, 14);
+    ctx.shadowBlur = 0;
     ctx.fillStyle = editing ? '#ffe9a8' : '#dff5c4';
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     ctx.fillText(label, x + 12, y + 14);
@@ -9795,16 +10096,27 @@ function clampCam(){
   cam.x = clamp(cam.x, 0, Math.max(0, CW - viewW));
   cam.y = clamp(cam.y, 0, Math.max(0, CH - viewH));
 }
+/* 最小缩放 = 0.5：视野正好是整张地图（左右留边，不拉伸） */
+function minCamZoom(){ return 0.5; }
 function updateViewRect(){
   const rect = canvas.getBoundingClientRect();
   const w = rect.width || 780, h = rect.height || 546;
   const aspect = w / h;
-  const z = clamp(cam.zoom || 1, 1, 2);
-  let vw = CW / z;
-  let vh = vw / aspect;
-  if(vh > CH){ vh = CH; vw = CH * aspect; }
-  if(vw > CW){ vw = CW; vh = CW / aspect; }
-  viewW = vw; viewH = vh;
+  const z = clamp(Number(cam.zoom) || 1, 0.5, 2);
+  if(z >= 1){
+    // 1× 以上：放大看细节，视野宽度 = 地图宽 / 缩放
+    let vw = CW / z;
+    let vh = vw / aspect;
+    if(vh > CH){ vh = CH; vw = CH * aspect; }
+    if(vw > CW){ vw = CW; vh = CW / aspect; }
+    viewW = vw; viewH = vh;
+  } else {
+    // 1× 以下：宽度铺满，视线高度一路涨到整张地图
+    const h0 = Math.min(CH, CW / aspect);
+    const u = clamp((1 - z) / 0.5, 0, 1);
+    viewW = CW;
+    viewH = h0 + (CH - h0) * u;
+  }
   clampCam();
 }
 function centerCamOn(wx, wy){
@@ -9816,16 +10128,19 @@ function centerCamOn(wx, wy){
 }
 function screenToWorld(clientX, clientY){
   const rect = canvas.getBoundingClientRect();
-  const nx = rect.width ? (clientX - rect.left) / rect.width : 0;
-  const ny = rect.height ? (clientY - rect.top) / rect.height : 0;
-  return {mx: cam.x + nx * viewW, my: cam.y + ny * viewH};
+  const cw = rect.width || 1, chh = rect.height || 1;
+  const s = Math.min(cw / Math.max(1, viewW), chh / Math.max(1, viewH));
+  const ox = (cw - viewW * s) / 2, oy = (chh - viewH * s) / 2;
+  return {mx: cam.x + (clientX - rect.left - ox) / s, my: cam.y + (clientY - rect.top - oy) / s};
 }
 /* 世界坐标 → 屏幕坐标（DOM 飘字/飞入动画用；超出视野时贴到画布边缘） */
 function worldToScreen(wx, wy){
   const rect = canvas.getBoundingClientRect();
   if(!rect.width || !rect.height) return {x:0, y:0};
-  const sx = (wx - cam.x) / viewW * rect.width;
-  const sy = (wy - cam.y) / viewH * rect.height;
+  const s = Math.min(rect.width / Math.max(1, viewW), rect.height / Math.max(1, viewH));
+  const ox = (rect.width - viewW * s) / 2, oy = (rect.height - viewH * s) / 2;
+  const sx = ox + (wx - cam.x) * s;
+  const sy = oy + (wy - cam.y) * s;
   return {
     x: rect.left + clamp(sx, 2, rect.width - 2),
     y: rect.top + clamp(sy, 2, rect.height - 2)
@@ -9838,6 +10153,11 @@ function presentWorld(){
   viewCtx.setTransform(1,0,0,1,0,0);
   viewCtx.imageSmoothingEnabled = false;
   viewCtx.clearRect(0, 0, bw, bh);
+  if(paintOffX || paintOffY){
+    // 整图视角两侧留边：垫深绿，不要一块死黑
+    viewCtx.fillStyle = '#131d0e';
+    viewCtx.fillRect(0, 0, bw, bh);
+  }
   viewCtx.drawImage(worldCanvas, 0, 0, bw, bh, 0, 0, bw, bh);
   if(!vignetteGrad || vignetteW !== bw || vignetteH !== bh){
     vignetteGrad = viewCtx.createRadialGradient(bw/2, bh/2, Math.min(bw,bh)*0.42, bw/2, bh/2, Math.max(bw,bh)*0.78);
@@ -9859,11 +10179,16 @@ function syncWorldCanvasSize(){
     paintCtx = ctx;
   }
 }
+let paintOffX = 0, paintOffY = 0;
 function applyCameraTransform(){
   const sx = canvas.width / Math.max(1, viewW);
   const sy = canvas.height / Math.max(1, viewH);
-  paintScaleX = sx; paintScaleY = sy;
-  ctx.setTransform(sx, 0, 0, sy, -cam.x * sx, -cam.y * sy);
+  // 等比缩放：两者取小的那个，短出来的方向以黑边补，画面不会被拉扁
+  const s = Math.min(sx, sy);
+  paintScaleX = s; paintScaleY = s;
+  paintOffX = Math.round((canvas.width - viewW * s) / 2);
+  paintOffY = Math.round((canvas.height - viewH * s) / 2);
+  ctx.setTransform(s, 0, 0, s, paintOffX - cam.x * s, paintOffY - cam.y * s);
   ctx.imageSmoothingEnabled = false;
 }
 function syncCanvasResolution(){
@@ -9987,7 +10312,28 @@ function drawRadar(){
   rctx.lineWidth = 2;
   rctx.strokeRect(cam.x/CW*w, cam.y/CH*h, viewW/CW*w, viewH/CH*h);
   const zl = $('radarZoom');
-  if(zl) zl.textContent = (cam.zoom && cam.zoom > 1.01 ? cam.zoom.toFixed(1) : '1') + '×';
+  const zNow = clamp(cam.zoom || 1, minCamZoom(), 2);
+  if(zl) zl.textContent = (Math.abs(zNow - 1) < 0.02 ? '1' : (zNow < 0.1 ? zNow.toFixed(2) : zNow.toFixed(1))) + '×';
+  if(typeof updateRadarZoomBtns === 'function') updateRadarZoomBtns();
+}
+/* 雷达上的 ＋/－：以当前视野中心为轴缩放，最小到能看全图，最大 2× */
+function radarZoomStep(dir){
+  updateViewRect();
+  const cx = cam.x + viewW / 2, cy = cam.y + viewH / 2;
+  const cur = clamp(cam.zoom || 1, minCamZoom(), 2);
+  const next = clamp(dir > 0 ? cur * 1.25 : cur / 1.25, minCamZoom(), 2);
+  cam.zoom = Math.abs(next - 1) < 0.02 ? 1 : next;
+  updateViewRect();
+  centerCamOn(cx, cy);
+  updateMapZoomLabel && updateMapZoomLabel();
+  if(typeof sfx === 'function') sfx('click');
+}
+function updateRadarZoomBtns(){
+  const zin = $('radarZoomIn'), zout = $('radarZoomOut');
+  if(!zin || !zout) return;
+  const z = clamp(cam.zoom || 1, minCamZoom(), 2);
+  zin.disabled = z >= 1.99;
+  zout.disabled = z <= minCamZoom() + 0.001;
 }
 function radarToWorld(e){
   const rc = $('radar');
@@ -10035,6 +10381,9 @@ function radarToWorld(e){
   window.__radarApply = apply;
   window.__radarRelayout = function(){ apply(); };
   state0.apply = apply; state0.persist = persist;
+  const zin = $('radarZoomIn'), zout = $('radarZoomOut');
+  if(zin) zin.addEventListener('click', function(e){ e.stopPropagation(); if(zin.disabled) return; radarZoomStep(1); updateRadarZoomBtns(); });
+  if(zout) zout.addEventListener('click', function(e){ e.stopPropagation(); if(zout.disabled) return; radarZoomStep(-1); updateRadarZoomBtns(); });
   const tog = $('radarToggle');
   if(tog) tog.addEventListener('click', function(e){
     e.stopPropagation();
@@ -10051,7 +10400,7 @@ function radarToWorld(e){
     updateHint();
   };
   wrap.addEventListener('pointerdown', function(e){
-    if(e.target && e.target.closest && e.target.closest('#radarToggle')) return;
+    if(e.target && e.target.closest && e.target.closest('#radarToggle, #radarZoomBtns')) return;
     e.preventDefault();
     if(!box) return;
     const br = box.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
@@ -11527,6 +11876,10 @@ function drawBuilding(b){  const def = BUILD[b.type];
       drawTaxOffice(b, x, y);
       break;
     }
+    case 'agriBureau': {
+      drawAgriBureauArt(b, x, y);
+      break;
+    }
     case 'police': {
       drawPoliceStation(b, x, y);
       break;
@@ -12937,7 +13290,10 @@ function drawVillager(v){
   const y = gy - hop + bow;
   const moving = v.moving, working = v.working;
   const step = moving ? Math.floor(v.anim * 8) % 4 : 0;
-  const bob = moving && (step === 1 || step === 3) ? -1 : 0;
+  /* 站着不动的乡亲也有一点呼吸起伏，不然人多时像一排贴纸钉在门口 */
+  const idleBob = (!moving && !working && !v.riding && !v.sleeping && !v.inside
+    && (Math.floor(Tt * 1.7 + (v.id || 0) * 0.37) % 5 === 0)) ? -1 : 0;
+  const bob = (moving && (step === 1 || step === 3) ? -1 : 0) + idleBob;
   const skin = look.skin, hair = look.hair, shirt = look.shirt, pants = look.pants;
   const bw = look.body === 'broad' ? 8 : look.body === 'slim' ? 6 : 7;
   const bx = x - (bw === 8 ? 4 : 3);
@@ -13980,7 +14336,7 @@ function drawFoe(f){
   const x = Math.round(f.x + shake), y = Math.round(f.y);
   if(f.type === 'boar'){
     p(x-9,y+2,18,3,'rgba(0,0,0,.22)');
-    if(f.state === 'fight'){
+    if(f.state === 'fight' || f.state === 'rage'){
       p(x-13,y+1,4,2,'rgba(210,180,130,.5)');
       p(x+10,y+1,4,2,'rgba(210,180,130,.5)');
       p(x-8,y-6+lunge,16,9,'#6b4a32');
@@ -14201,7 +14557,8 @@ function drawNightScene(){
   const nsy = Math.max(0, Math.min(nightCv.height - 1, cam.y * NIGHT_SCALE));
   const nsw = Math.min(nightCv.width - nsx, Math.max(1, viewW * NIGHT_SCALE));
   const nsh = Math.min(nightCv.height - nsy, Math.max(1, viewH * NIGHT_SCALE));
-  ctx.drawImage(nightCv, nsx, nsy, nsw, nsh, 0, 0, nbw, nbh);
+  // 整图视角下地图只占中间一条，暗幕也要贴到同样的位置，别整块拉伸
+  ctx.drawImage(nightCv, nsx, nsy, nsw, nsh, paintOffX, paintOffY, viewW * paintScaleX, viewH * paintScaleY);
   // 天光：跟着镜头走的月光，屏幕空间一层径向光，省得每帧重建夜幕
   const mg = ctx.createRadialGradient(nbw - 90, 40, 10, nbw - 90, 40, Math.max(nbw, nbh) * 0.9);
   mg.addColorStop(0, 'rgba(150,180,255,.10)');
@@ -14210,7 +14567,7 @@ function drawNightScene(){
   ctx.fillStyle = mg;
   ctx.fillRect(0, 0, nbw, nbh);
   ctx.globalCompositeOperation = 'source-over';
-  ctx.setTransform(paintScaleX, 0, 0, paintScaleY, -cam.x * paintScaleX, -cam.y * paintScaleY);
+  ctx.setTransform(paintScaleX, 0, 0, paintScaleY, paintOffX - cam.x * paintScaleX, paintOffY - cam.y * paintScaleY);
   ctx.imageSmoothingEnabled = prevSmooth;
   // 月亮和星星跟着镜头走（天幕是视野效果，不该钉在整张地图的角落）
   const skyX = cam.x + viewW - 92, skyY = cam.y + 26;
@@ -14241,7 +14598,7 @@ function drawNightScene(){
     }
     drawFoe(f);
     const tag = f.type === 'boar'
-      ? (f.state === 'fight' ? (LANG==='en'?'BOAR · FIGHT':'野猪 · 对打') : (LANG==='en'?'BOAR':'野猪'))
+      ? (f.state === 'rage' ? (LANG==='en'?'BOAR · RUNNING WILD':'野猪 · 乱窜') : (f.state === 'fight' ? (LANG==='en'?'BOAR · FIGHT':'野猪 · 对打') : (LANG==='en'?'BOAR':'野猪')))
       : (f.state === 'flee' ? (LANG==='en'?'BANDIT · FLEE':'盗匪 · 逃跑') : (LANG==='en'?'BANDIT':'盗匪'));
     ctx.font = 'bold 10px "Microsoft YaHei",sans-serif';
     const tw = ctx.measureText(tag).width;
@@ -14554,7 +14911,13 @@ function render(time){
   }
   syncWorldCanvasSize();
   applyCameraTransform();
-  ctx.clearRect(cam.x - T, cam.y - T, viewW + T * 2, viewH + T * 2);
+  if(paintOffX || paintOffY){
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    applyCameraTransform();
+  } else {
+    ctx.clearRect(cam.x - T, cam.y - T, viewW + T * 2, viewH + T * 2);
+  }
   drawTerrain(time);
   drawParticles();
   drawDistricts(time);
@@ -14994,8 +15357,12 @@ function npcPathTileOpen(x, y, opts){
   if(!npcTileBlocked(x, y)) return true;
   const tile = state.map[y] && state.map[y][x];
   if(!tile || tile.t === 'water') return false;
-  /* 照料村民可以在自己负责的那块田里走动 */
-  if(opts && opts.farmId != null && tile.b === opts.farmId) return true;
+  /* 照料村民可以在田里走动：自家那块要去，邻着的一片田也得能踩过去，不然被围在田中间就进不了地 */
+  if(opts && opts.farmId != null && tile.b != null){
+    if(tile.b === opts.farmId) return true;
+    const _fb = findBuilding(tile.b);
+    if(_fb && _fb.type === 'farm') return true;
+  }
   /* 渔港工人可以从港口自己的码头格子穿过去 */
   if(opts && typeof opts.openTile === 'function' && opts.openTile(x, y)) return true;
   if(!tile.b) return false;
@@ -15092,7 +15459,7 @@ function npcStepDirect(v, tx, ty, dt, speed, opts){
 }
 /* 闲逛选点：一半在自家附近转，一半跑到全图各处，且尽量不和别人扎堆 */
 function npcHomeAnchor(v){
-  const home = v.sleepHome ? findBuilding(v.sleepHome) : villagerHome(v);
+  const home = v.sleepHome ? findBuilding(v.sleepHome) : homeWithRoom(v);
   if(home){
     if(!v.sleepHome) v.sleepHome = home.id;
     return home;
@@ -15315,7 +15682,20 @@ function ensureNpcPath(v, tx, ty, opts){
   if(v.path && v.pathTarget && v.pathTarget.x === to.x && v.pathTarget.y === to.y
     && v.pathMode === mode && v.pathIdx < (v.path || []).length) return true;
   const path = findNpcPath(from.x, from.y, to.x, to.y, opts);
-  if(!path || !path.length){ v.path = null; v.pathTarget = null; return false; }
+  if(!path || !path.length){
+    /* 起点在楼里、四周全被楼占住：寻路连一格都迈不出去，先请出门再重算，别整天钉在屋里 */
+    const _ft = state.map[from.y] && state.map[from.y][from.x];
+    if(_ft && _ft.b && !npcBuildWalkable(_ft.b)){
+      const _land = nearestWalkTile(from.x, from.y);
+      if(_land){
+        npcHopTo(v, _land.x*T + T/2 + rnd(-4,4), _land.y*T + T/2 + rnd(-4,4));
+        const f2 = npcTileOf(v.x, v.y);
+        const p2 = findNpcPath(f2.x, f2.y, to.x, to.y, opts);
+        if(p2 && p2.length){ v.path = p2; v.pathIdx = 0; v.pathTarget = to; v.pathMode = mode; return true; }
+      }
+    }
+    v.path = null; v.pathTarget = null; return false;
+  }
   v.path = path;
   v.pathIdx = 0;
   v.pathTarget = to;
@@ -15392,14 +15772,27 @@ function npcFreezeWatch(dt){
         const _soft = !!_trB && (TOURIST_FUN_TYPES.includes(_trB.type) || VENUE_INDOOR_TYPES.includes(_trB.type)
           || (e.farmCrew && _trB.type === 'farm'));   // 管理员在自己田里巡田是本职，不算站错地方
         if(!_soft){
+          /* 站在楼里（楼格上）不是能落脚的地方：先让他自己朝街面走，1 秒还挪不出去就直接请出门。
+             以前这里只换个目标就 continue，遇到大房子的中间格（四周全被楼格堵死）寻路连起点都出不去，
+             人就整天钉在屋里，走不出去也看不见。 */
+          e._inBT = (Number(e._inBT) || 0) + dt;
+          if(e._inBT < 1){
+            e.path = null; e.pathTarget = null; e.pathFailKey = null; e.pathFailT = 0;
+            e.tx = null; e.ty = null;
+            e.wait = rnd(0.1, 0.3);
+            if(e.farmCrew){ e.farmRest = 0; e.farmSpot = null; e.farmSpotT = 0; }
+            const _sp = (typeof npcWanderSpot === 'function') ? npcWanderSpot(e) : null;
+            if(_sp){ e.tx = _sp.x; e.ty = _sp.y; e.wander = true; }
+            e._fzx = e.x; e._fzy = e.y; e._fzT = 0; e._fzRun = 0;
+            continue;
+          }
+          e._inBT = 0;
           e.path = null; e.pathTarget = null; e.pathFailKey = null; e.pathFailT = 0;
           e.tx = null; e.ty = null;
-          e.wait = rnd(0.3, 0.9);
+          e.wait = rnd(0.2, 0.7);
+          e.wander = false;
           if(e.farmCrew){ e.farmRest = 0; e.farmSpot = null; e.farmSpotT = 0; }
-          /* 先让他自己走回街上；只有周围实在没处走才瞬移，别一进楼缝就「蹦」出来 */
-          const _sp = (typeof npcWanderSpot === 'function') ? npcWanderSpot(e) : null;
-          if(_sp){ e.tx = _sp.x; e.ty = _sp.y; e.wander = true; }
-          else if(!npcHopToOpenTile(e, 10)){
+          if(!npcHopToOpenTile(e, 12)){
             const _c0 = npcTileOf(e.x, e.y);
             const _land = nearestWalkTile(_c0.x, _c0.y);
             if(_land) npcHopTo(e, _land.x * T + T / 2, _land.y * T + T / 2);
@@ -15407,9 +15800,13 @@ function npcFreezeWatch(dt){
           e._fzx = e.x; e._fzy = e.y; e._fzT = 0; e._fzRun = 0;
           continue;
         }
+        e._inBT = 0;
       }
     }
-    if(e.working || e.assigned || e.farmRest || e.errand || e.training || e.courier || (e.wait || 0) > 0) { e._fzT = 0; e._fzx = e.x; e._fzy = e.y; continue; }
+    /* 以前 assigned 一律放过，结果「有班上但走不到岗」的人能整天钉在别人家门口；
+       现在只放过真正在岗的（working / atWorkSpot）和正走在路上的 */
+    const _onTheWay = !!(e.path && e.pathIdx < (e.path || []).length);
+    if(e.working || e.atWorkSpot || e.farmRest || e.errand || e.training || e.courier || _onTheWay || (e.wait || 0) > 0) { e._fzT = 0; e._fzx = e.x; e._fzy = e.y; continue; }
     if(e._fzx == null){ e._fzx = e.x; e._fzy = e.y; e._fzT = 0; e._fzRun = 0; continue; }
     e._fzRun = (Number(e._fzRun) || 0) + (e._fpx == null ? 0 : Math.hypot(e.x - e._fpx, e.y - e._fpy));
     if(Math.hypot(e.x - e._fzx, e.y - e._fzy) > 6){ e._fzx = e.x; e._fzy = e.y; e._fzT = 0; e._fzRun = 0; continue; }
@@ -16260,6 +16657,10 @@ function update(dt){
     state.upgradeFlash.t -= dt;
     if(state.upgradeFlash.t <= 0) state.upgradeFlash = null;
   }
+  if(state.districtPin){
+    state.districtPin.t -= dt;
+    if(state.districtPin.t <= 0) state.districtPin = null;
+  }
   if(state.pin){
     state.pin.t -= dt;
     if(state.pin.t <= 0) state.pin = null;
@@ -16516,7 +16917,8 @@ function update(dt){
         v.inside = false;
         const backHome = npcHomeAnchor(v);
         const back = backHome ? buildingStandTile(backHome) : null;
-        if(back){ v.x = back.x * T + T / 2 + rnd(-8, 8); v.y = back.y * T + T / 2 + rnd(-5, 5); }
+        /* 同一栋楼十几户人家都从这一个门口出来，站位散得开一点，不然叠成一坨像卡住 */
+        if(back){ v.x = back.x * T + T / 2 + rnd(-16, 16); v.y = back.y * T + T / 2 + rnd(-11, 9); }
         v.wander = false; v.homeTrip = false;
         v.path = null; v.pathTarget = null;
         v.wait = rnd(0.4, 1.4);
@@ -16526,7 +16928,9 @@ function update(dt){
         targetX = v.tx; targetY = v.ty;
         if(Math.hypot(targetX - v.x, targetY - v.y) < 8){
           v.homeTrip = false; v.wander = false; v.inside = true;
-          v.insideT = rnd(9, 26);
+          /* 以前一进屋要待 9~26 秒，人多的时候门口一大片站着不动的乡亲；
+             现在只当回家坐一会儿，按 id 错开时长，免得整栋楼同一秒进出 */
+          v.insideT = rnd(3.5, 7.5) + ((v.id || 0) % 4) * 0.7;
           v.moving = false; v.path = null; v.pathTarget = null;
           continue;
         }
@@ -16628,13 +17032,15 @@ function update(dt){
       }
       if(v.farmWork >= (v.farmShift || 7)){
         v.farmWork = 0;
-        v.farmRest = rnd(2.5, 4.6);
+        const _admR = farmAdmin();
+        const _rot = agriBureauBuilding() ? Math.max(1, Math.ceil((_admR.crew || 1) / Math.max(1, _admR.perShift || 1))) : 1;
+        /* 这块田看得差不多了，直接换下一块：只停半拍，不坐下歇，也不喊「歇会儿」 */
+        v.farmRest = rnd(0.2, 0.7) * Math.min(2, _rot);
         v.farmTarget = null;
         v.farmSpot = null;
         v.farmSpotT = 0;
         v.path = null; v.pathTarget = null;
         v.working = false;
-        if(!v._chat) v.bubble = {text: LANG === 'en' ? 'Break' : '歇会儿', life: 1.6};
       }
     } else if(v.assigned && arriveDist < 18){
       v.working = true;
@@ -16679,9 +17085,26 @@ function update(dt){
       }
     } else {
       v.working = false;
-      v.wait = rnd(1.2, 3.6);
-      v.wander = false;
-      v.tx = v.x; v.ty = v.y;
+      /* 以前这里不管三七二十一就把目标改回脚底下、再等两三秒：
+         一旦挑到的闲逛点根本走不过去，人就一直「站定 → 试一步 → 站定」，
+         在人家门口一杵就是几分钟。现在没目标就换新点，有目标过不去就过几秒蹦一格。 */
+      const _noGoal = (v.tx == null || v.ty == null
+        || (Math.abs(v.tx - v.x) < 2 && Math.abs(v.ty - v.y) < 2));
+      if(_noGoal){
+        const sp = (typeof npcWanderSpot === 'function') ? npcWanderSpot(v) : null;
+        if(sp){ v.tx = sp.x; v.ty = sp.y; v.wander = true; }
+        v.wait = rnd(0.2, 0.9);
+        v._idleN = 0;
+      } else {
+        v._idleN = (Number(v._idleN) || 0) + 1;
+        v.wait = rnd(0.4, 1.2);
+        v.wander = false;
+        if(v._idleN >= 3){
+          v._idleN = 0;
+          (typeof npcUnstick === 'function') && npcUnstick(v, v.tx, v.ty);
+          v.tx = null; v.ty = null; v.wander = false;
+        }
+      }
     }
   }
   if(state.started && state.phase === 'day') updateGuardsDay(dt);
@@ -17229,7 +17652,7 @@ function prodPopHTML(key){
   const rowsHTML = rows.length
     ? rows.map(r => '<div class="pp-row' + (r.running ? '' : ' off') + '">'
         + '<span class="nm">' + r.name + '</span>'
-        + '<span class="dd">' + (r.running ? r.detail : (LANG === 'en' ? 'no workers' : '缺工人 · 停产')) + '</span>'
+        + '<span class="dd">' + (r.running ? r.detail : (LANG === 'en' ? 'short of staff · stopped' : '缺人手 · 停产')) + '</span>'
       + '</div>').join('')
     : '<div class="pp-empty">' + (LANG === 'en' ? 'Nothing produces this yet' : '还没有能产出' + title + '的建筑') + '</div>';
   const sub = (LANG === 'en'
@@ -17364,7 +17787,7 @@ function updateHUD(){
     } else {
       gc.textContent = LANG === 'en' ? '☯ No omen' : '☯ 未起卦';
       gc.classList.remove('luck-1', 'luck-2', 'luck-3', 'luck-4');
-      gc.title = LANG === 'en' ? 'One omen is drawn every 4 hours' : '每推进 4 小时起一卦';
+      gc.title = LANG === 'en' ? 'One omen at 08:00 each day, good for the whole day' : '每天 08:00 起一卦，管一整天';
     }
   }
   if(LANG === 'en'){
@@ -17699,7 +18122,7 @@ function syncTouchAssist(){
       const def = BUILD[b.type];
       title = tr(def.name);
       sub = def.jobs
-        ? (LANG==='en' ? 'Workers '+b.workers.length+'/'+def.jobs+' · tap Manage for details' : '工人 '+b.workers.length+'/'+def.jobs+' · 点「管理」查看')
+        ? jobTitle(b) + ' ' + b.workers.length + '/' + def.jobs + (LANG==='en' ? ' · tap Manage for details' : ' · 点「管理」查看')
         : (LANG==='en' ? 'Tap Manage for details' : '点「管理」查看详情');
       cls += ' idle';
     } else { state.selected = null; el.classList.add('hidden'); return; }
@@ -17842,7 +18265,7 @@ function updateHint(){
             : '')
         + (b.edge ? ' · ' + (LANG==='en' ? 'road edge / no tile' : '路边 · 不占格') : '')
         + (b.harvestReady ? ' · ' + tr('成熟可收，点击收获') : '')
-        + (def.jobs ? ' · ' + tr('工人') + ' '+b.workers.length+'/'+def.jobs : '');
+        + (def.jobs ? ' · ' + jobTitle(b) + ' '+b.workers.length+'/'+def.jobs : '');
     } else {
       const tile = state.map[hoverTile.y] && state.map[hoverTile.y][hoverTile.x];
       const info = tile ? TILE_INFO[tile.t] : null;
@@ -18144,7 +18567,7 @@ function builtStatusText(b, en){
   const bits = [];
   if(def.jobs){
     const staffed = b.workers ? b.workers.length : 0;
-    bits.push((en ? 'Staff ' : '工人 ') + staffed + '/' + def.jobs);
+    bits.push(jobTitle(b, en) + ' ' + staffed + '/' + def.jobs);
   }
   if(isResidential(b)) bits.push((en ? 'Lv.' : '等级') + houseLevel(b) + (RES_TOWERS[b.type] ? (en ? 'F' : ' 层') : ''));
   if(b.type === 'townhall') bits.push((en ? 'Lv.' : '等级') + townhallLevel(b));
@@ -18214,7 +18637,7 @@ function builtListHTML(){
     + '</div>'
     + '<div class="searchrow"><span class="sicon">🔍</span>'
     + '<input id="builtSearchInput" class="buildsearch" type="search" autocomplete="off" spellcheck="false"'
-    + ' placeholder="' + (en ? 'Search built buildings, coordinates, workers…' : '搜索已建建筑、坐标或工人状态…') + '"'
+    + ' placeholder="' + (en ? 'Search built buildings, coordinates, workers…' : '搜索已建建筑、坐标或人手状态…') + '"'
     + ' value="' + String(state.builtSearch || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;') + '">'
     + '</div>'
     + '<div class="buildcount" id="builtCount">' + (en ? 'Showing ' : '显示 ') + initialShown + (en ? '' : ' 座') + '</div>';
@@ -19210,26 +19633,28 @@ function renderDetail(){
   if(!b){ state.selected = null; return renderBuild(); }
   const def = BUILD[b.type];
   const en = LANG === 'en';
+  /* 打开农田面板时如果没人照料，先补一班，面板上的数字才不会停在 0 */
+  if(b.type === 'farm' && !farmCrew().length) syncFarmCrew();
   let workerHTML = '';
   if(def.jobs > 0){
     for(const v of state.villagers){
-      if(v.assigned === b.id) workerHTML += '<div class="workerline"><span>'+personName(v)+(en?' · working':' · 正在上工')+((v.skills&&v.skills.length) ? ' · '+v.skills.map(k=>'<span class="vtech">'+techName(k)+'</span>').join(' ') : '')+'</span><button class="mini danger" data-action="unassign" data-vid="'+v.id+'">'+(en?'Rest':'让他休息')+'</button></div>';
+      if(v.assigned === b.id) workerHTML += '<div class="workerline"><span>'+personName(v)+(en?' · working as '+jobTitle(b, true):' · 正在当'+jobTitle(b))+((v.skills&&v.skills.length) ? ' · '+v.skills.map(k=>'<span class="vtech">'+techName(k)+'</span>').join(' ') : '')+'</span><button class="mini danger" data-action="unassign" data-vid="'+v.id+'">'+(en?'Rest':'让他休息')+'</button></div>';
     }
     if(b.workers.length < def.jobs){
       const idle = state.villagers.filter(v => !v.assigned && !v.training && !v.farmCrew);
       workerHTML += '<div class="workerline"><span>'+(en
-          ? 'Needs workers ' + b.workers.length + '/' + def.jobs + ' (' + idle.length + ' idle)'
-          : '缺工人 '+b.workers.length+'/'+def.jobs+'（空闲 '+idle.length+' 人）')+'</span>'
-        + (idle.length ? '<button class="mini" data-action="assign" data-bid="'+b.id+'">'+(en?'Assign worker':'安排工人')+'</button>' : '<span style="font-size:10px;color:#a0522d">'+(en?'Build a cottage to bring people in':'先建农舍引人来')+'</span>')
+          ? 'Needs ' + String(jobTitle(b, true)).toLowerCase() + ' ' + b.workers.length + '/' + def.jobs + ' (' + idle.length + ' idle)'
+          : '缺'+jobTitle(b)+' '+b.workers.length+'/'+def.jobs+'（空闲 '+idle.length+' 人）')+'</span>'
+        + (idle.length ? '<button class="mini" data-action="assign" data-bid="'+b.id+'">'+(en?'Assign '+String(jobTitle(b, true)).toLowerCase():'安排'+jobTitle(b))+'</button>' : '<span style="font-size:10px;color:#a0522d">'+(en?'Build a cottage to bring people in':'先建农舍引人来')+'</span>')
         + '</div>';
     } else {
-      workerHTML += '<div class="workerline"><span>'+(en?'Fully staffed ':'工人已满 ')+b.workers.length+'/'+def.jobs+'</span></div>';
+      workerHTML += '<div class="workerline"><span>'+(en?'Fully staffed · ':'')+jobTitle(b)+(en?' ':' ')+b.workers.length+'/'+def.jobs+(en?'':'（已满）')+'</span></div>';
     }
   } else {
-    workerHTML = '<div class="workerline"><span>'+(en?'No staff needed — it works once built.':'不需要工人，建好就生效。')+'</span></div>';
+    workerHTML = '<div class="workerline"><span>'+(en?'No staff needed — it works once built.':'不需要安排人手，建好就生效。')+'</span></div>';
   }
   if(b.type === 'vocational'){
-    workerHTML = '<div class="workerline"><span>'+(en?'The school needs no workers; graduates become technicians on their own.':'技校不占工人，学员毕业就自动成为技师。')+'</span></div>';
+    workerHTML = '<div class="workerline"><span>'+(en?'The school needs no staff; graduates become technicians on their own.':'技校不占人手，学员毕业就自动成为技师。')+'</span></div>';
   }
   if(b.type === 'farm'){
     const crew = farmCrew();
@@ -19270,6 +19695,9 @@ function renderDetail(){
   if(b.type === 'securities'){
     extra = securitiesDetailHTML(b);
   }
+  if(b.type === 'agriBureau'){
+    extra = agriBureauDetailHTML(b);
+  }
   if(b.type === 'inn'){
     extra = innDetailHTML(b);
   }
@@ -19286,7 +19714,11 @@ function renderDetail(){
     const status = ready
       ? (LANG === 'en' ? 'Ripe! Tap the farm or Harvest below.' : '成熟了！点农田或下方「收获」。')
       : noWorker
-        ? (LANG === 'en' ? 'No farm crew — crops will not grow.' : '暂无村民照料农田，作物不会生长。')
+        ? (() => {
+            const idleN = state.villagers.filter(v => !v.assigned && !v.training && !v.farmCrew).length;
+            if(idleN > 0) return LANG === 'en' ? 'No farm crew — crops will not grow.' : '暂无村民照料农田，作物不会生长。';
+            return LANG === 'en' ? 'Every villager already has a job — free someone up, or recruit more.' : '村里没有空闲村民，作物没人照料：先招人，或让某位村民歇下来。';
+          })()
         : (left <= 1
             ? (LANG === 'en' ? 'Ready to harvest next morning.' : '明天清晨就能收获。')
             : (LANG === 'en' ? 'Ready in ' + leftTxt + ' days.' : '还需 ' + leftTxt + ' 天成熟。'));
@@ -19442,7 +19874,7 @@ function renderDetail(){
             ? '<button class="big" data-action="upClinic" data-bid="' + b.id + '">升级为 ' + next.name + ' · 幸福 +' + next.happy + ' / 繁荣 +' + next.pros + '</button>'
               + '<div class="cost" style="margin-top:4px;display:flex;gap:8px;align-items:center;font-size:11px">需要 ' + costHTML(next.cost) + '</div>'
             : '<div class="rwarn">已经是最高等级，镇上医疗齐备。</div>')
-        + '<div class="rd" style="margin-top:5px">每座卫生院固定 1 间急救室，病床随等级为 2 / 4 / 6 张，多建一座就多一组急救室与病床。扩建只提高幸福和繁荣，不增加工人；仍由 1 位医生值守。</div>'
+        + '<div class="rd" style="margin-top:5px">每座卫生院固定 1 间急救室，病床随等级为 2 / 4 / 6 张，多建一座就多一组急救室与病床。扩建只提高幸福和繁荣，不多占医生；仍由 1 位医生值守。</div>'
         + '</div>';
     }
     extra += clinicWardHTML(LANG === 'en');
@@ -19477,7 +19909,7 @@ function renderDetail(){
             ? '<button class="big" data-action="upHotel" data-bid="' + b.id + '">升级为 ' + next.name + ' · 客房 ' + next.rooms + ' 间 · 金 +' + next.income + '/天</button>'
               + '<div class="cost" style="margin-top:4px;display:flex;gap:8px;align-items:center;font-size:11px">需要 ' + costHTML(next.cost) + '</div>'
             : '<div class="rwarn">已经是最高等级，全县最有面子的大酒店。</div>')
-        + '<div class="rd" style="margin-top:5px">升级只增加客房和营业额，不增加工人，仍由 2 位店员照应。</div>'
+        + '<div class="rd" style="margin-top:5px">升级只增加客房和营业额，不多占人手，仍由 2 位店员照应。</div>'
         + '</div>';
     }
   }
@@ -19566,7 +19998,7 @@ function renderDetail(){
             ? '<button class="big" data-action="upShop" data-bid="' + b.id + '">升级为 ' + next.name + ' · 货架 ' + next.products.length + ' 种 · 金 +' + next.income + '/天</button>'
               + '<div class="cost" style="margin-top:4px;display:flex;gap:8px;align-items:center;font-size:11px">需要 ' + costHTML(next.cost) + '</div>'
             : '<div class="rwarn">已经是最高等级，方圆最气派的大商场。</div>')
-        + '<div class="rd" style="margin-top:5px">升级只增加商品种类和营业额，不增加工人，仍由 1 位店员看店。</div>'
+        + '<div class="rd" style="margin-top:5px">升级只增加商品种类和营业额，不多占人手，仍由 1 位店员看店。</div>'
         + '</div>';
     }
   }
@@ -19602,7 +20034,7 @@ function renderDetail(){
     } else {
       extra = '<div class="recruitbox">'
         + '<div class="rt">打铁炉 · '+lvl+' 级</div>'
-        + '<div class="rd">武器库没满时工人持续打造，轮流补最短缺的已解锁种类：'
+        + '<div class="rd">武器库没满时铁匠持续打造，轮流补最短缺的已解锁种类：'
         + WEAPON_KEYS.slice(0, lvl).map(k=>WEAPONS[k].name).join(' / ')
         + '。库存满后自动停工。当前库存：'+armsText()+'</div>'
         + (lvl < 3 ? engineerLineHTML() : '')
@@ -19635,7 +20067,7 @@ function renderDetail(){
       + '</div>'
       + '<div class="rd" style="margin-top:6px">' + (LANG === 'en'
           ? 'At dawn, if a worker is on duty, one lost animal arrives automatically. Intake pauses when the shelter is full.'
-          : '每天清晨，有工人值守时会自动收容一只走丢的小动物；收容满 ' + cap + ' 只后暂停。')
+          : '每天清晨，有人值守时会自动收容一只走丢的小动物；收容满 ' + cap + ' 只后暂停。')
         + '</div>'
       + '</div>';
   }
@@ -19719,7 +20151,7 @@ function renderDetail(){
         ? '<div class="statbox">'+(LANG === 'en' ? 'Farm crew' : '照料村民')+'<b>'+farmCrew().length+'/'+farmCrewTarget()+'</b></div>'
         : b.type === 'logistics'
           ? '<div class="statbox">'+(LANG === 'en' ? 'Couriers' : '快递员')+'<b>'+logiCourierIds(b).length+'/'+logiCarrierCap(b)+'</b></div>'
-          : '<div class="statbox">'+(LANG === 'en' ? 'Workers' : '工人')+'<b>'+b.workers.length+'/'+def.jobs+'</b></div>';
+          : '<div class="statbox">'+jobTitle(b)+'<b>'+b.workers.length+'/'+def.jobs+'</b></div>';
   return '<div class="dhead"><button class="back" data-action="back">← 返回</button><h3>'+title+'</h3></div>'
     + (b.district ? '<div class="rd" style="font-size:11px;color:#6c7a4a;font-weight:700">🏘 '+buildingAddress(b)+'</div>' : '')
     + '<div class="desc" style="font-size:12px;color:#6b5a44">'+descText+'</div>'
@@ -19747,6 +20179,83 @@ function renderDetail(){
     + '<button class="mini danger" data-action="demolish" data-bid="'+b.id+'">拆除（返还一半材料）</button></div>';
 }
 
+/* 农业管理局面板：总数、夜间值守、每轮下地人数，自动或手动 */
+function agriBureauDetailHTML(b){
+  const en = LANG === 'en';
+  const a = farmAdmin();
+  const farms = farmBuildings().length;
+  const crew = farmCrew().length;
+  const nightNames = farmCrew().filter(v => v.farmNight).map(personName);
+  const row = (label, hint, key, val, canDown) =>
+    '<div class="workerline"><span>' + label + ' <b>' + val + '</b>'
+      + '<span style="display:block;font-size:10px;color:#8a7a5a">' + hint + '</span></span>'
+      + '<button class="mini" data-action="farmAdminSet" data-key="' + key + '" data-delta="-1"' + (canDown ? '' : ' disabled style="opacity:.4"') + '>－</button>'
+      + '<button class="mini" data-action="farmAdminSet" data-key="' + key + '" data-delta="1">＋</button></div>';
+  return '<div class="recruitbox" style="border-color:#8a9b6a;background:#f4f7ea">'
+    + '<div class="rt">' + (en ? 'Farm office' : '农田排班') + '<span style="font-size:11px;color:#6c7a4a">'
+      + (en ? farms + ' fields · crew ' + crew + ' / ' + farmCrewTarget() : farms + ' 块田 · 照料 ' + crew + '/' + farmCrewTarget() + ' 人') + '</span></div>'
+    + '<div class="rd">' + (en
+        ? (a.auto ? 'Automatic: numbers follow the number of fields.' : 'Manual: your numbers stay until you switch back to automatic.')
+        : (a.auto ? '现在是自动排班：人数跟着农田数量走。' : '现在是手动排班：数字按你定的来，直到切回自动。')) + '</div>'
+    + row(en ? 'Villagers on shift' : '轮班村民', en ? 'Total villagers tending all fields' : '全镇一共派多少村民照料农田', 'crew', a.crew, a.crew > 0)
+    + row(en ? 'Night watch' : '夜间值守', en ? 'Keep watch by the fields at night' : '夜里留在田边打更的人数', 'night', a.night, a.night > 0)
+    + row(en ? 'Per round' : '每轮下地', en ? 'How many go out each round' : '每一轮派几个村民下地', 'perShift', a.perShift, a.perShift > 1)
+    + '<div class="rd" style="color:#5a6b3a">' + (en ? 'On watch tonight: ' : '今夜值守：')
+      + (nightNames.length ? nightNames.join(en ? ', ' : '、') : (en ? 'nobody' : '无人')) + '</div>'
+    + '<div class="btnline"><button class="mini' + (a.auto ? ' on' : '') + '" data-action="farmAdminAuto"'
+      + (a.auto ? ' style="background:#e2b95e;border-color:#8a6a2a;color:#4a3308;font-weight:700"' : '') + '>'
+      + (en ? (a.auto ? 'Automatic ✓' : 'Switch to automatic') : (a.auto ? '自动排班 ✓' : '改回自动排班')) + '</button></div>'
+    + '<div class="rd" style="font-size:10px">' + (en
+        ? 'Night watch walks the fields and shelters in town when boars come.'
+        : '夜间值守的人会提灯在田边转，野猪靠近就先往镇上躲。') + '</div></div>';
+}
+function drawAgriBureauArt(b, x, y){
+  const w = b.w*T, h = b.h*T;
+  const base = y + h - 6;
+  const top = base - 40;
+  // 院坝
+  p(x+3, base+3, w-6, 4, '#b9ab8a');
+  p(x+3, base+3, w-6, 1, '#d6cab0');
+  // 主楼：两层小楼，米白墙面
+  p(x+7, top, w-14, base-top, '#f4efdd');
+  p(x+7, top, w-14, 1, '#fffaf0');
+  p(x+w-8, top+1, 1, base-top-1, '#ddd2b8');
+  p(x+7, base-2, w-14, 2, '#d3c8ad');
+  // 绿琉璃檐口 + 屋顶
+  p(x+4, top-5, w-8, 6, '#6f8f5a');
+  p(x+4, top-5, w-8, 2, '#8fb070');
+  p(x+4, top+1, w-8, 1, '#587446');
+  p(x+18, top-10, w-36, 5, '#5f8049');
+  p(x+18, top-10, w-36, 1, '#7fa163');
+  // 两层窗
+  for(let i=0;i<3;i++){
+    const wx = x + 13 + i*15;
+    p(wx, top+7, 9, 7, '#5f7c8f');
+    p(wx, top+7, 9, 1, '#a2c4d6');
+    p(wx, top+22, 9, 7, '#5f7c8f');
+    p(wx, top+22, 9, 1, '#a2c4d6');
+  }
+  // 大门与台阶
+  const gx2 = x + Math.round(w/2);
+  p(gx2-6, base-14, 12, 14, '#7c6a4f');
+  p(gx2-6, base-14, 12, 1, '#a08a68');
+  p(gx2-1, base-14, 1, 14, '#5d4d38');
+  p(gx2-9, base-1, 18, 2, '#cfc3a6');
+  // 招牌：门楣一块小匾
+  p(gx2-11, base-20, 22, 5, '#4f6b3a');
+  p(gx2-10, base-19, 20, 3, '#6f8f5a');
+  // 门口两垛谷种
+  p(x+9, base-9, 8, 9, '#c9a24a');
+  p(x+9, base-9, 8, 2, '#e0c070');
+  p(x+9, base-4, 8, 1, '#a8832f');
+  p(x+w-17, base-9, 8, 9, '#c9a24a');
+  p(x+w-17, base-9, 8, 2, '#e0c070');
+  p(x+w-17, base-4, 8, 1, '#a8832f');
+  // 旗杆与绿旗
+  p(gx2+16, top-18, 1, 12, '#9aa2a2');
+  p(gx2+17, top-18, 8, 5, '#5f8f4a');
+  p(gx2+17, top-18, 8, 1, '#7faf66');
+}
 function gateStyleBlock(b){
   if(!b || b.type !== 'gate') return '';
   const en = LANG === 'en';
@@ -19864,7 +20373,7 @@ function personCardHTML(p, kind, en){
       ? (en ? 'Warehouse guard' : '在「仓库」当保安')
       : (b.type === 'logistics'
         ? (p.courier ? (en ? 'Courier · riding the town' : '在「物流公司」当快递员') : (en ? 'Logistics manager' : '在「物流公司」当经理'))
-        : (en ? 'Working at “' + tr(BUILD[b.type].name) + '”' : '在「' + BUILD[b.type].name + '」上工'))) : (en ? 'Idle' : '待业');
+        : (en ? 'Working as ' + jobTitle(b, true) + ' at “' + tr(BUILD[b.type].name) + '”' : '在「' + BUILD[b.type].name + '」当' + jobTitle(b, false)))) : (en ? 'Idle' : '待业');
   } else {
     job = en ? 'Idle' : '待业';
   }
@@ -20972,6 +21481,24 @@ $('panel').addEventListener('click', function(e){
   else if(action === 'locateBuilt'){
     locateBuilding(+el.dataset.bid);
   }
+  else if(action === 'farmAdminAuto'){
+    const a = farmAdmin();
+    a.auto = !a.auto;
+    if(a.auto){ const d = farmAdminDefaults(); a.crew = d.crew; a.night = d.night; a.perShift = d.perShift; }
+    syncFarmCrew(); syncFarmNight();
+    sfx('click'); renderPanel();
+  }
+  else if(action === 'farmAdminSet'){
+    const a = farmAdmin();
+    a.auto = false;
+    const key = el.dataset.key;
+    const dv = Number(el.dataset.delta) || 0;
+    if(key === 'crew') a.crew = Math.max(0, (a.crew || 0) + dv);
+    else if(key === 'night') a.night = Math.max(0, (a.night || 0) + dv);
+    else if(key === 'perShift') a.perShift = Math.max(1, (a.perShift || 1) + dv);
+    syncFarmCrew(); syncFarmNight();
+    sfx('click'); renderPanel();
+  }
   else if(action === 'buildCat'){
     const cat = el.dataset.cat;
     if(BUILD_CATS.some(c => c.id === cat)){
@@ -21054,12 +21581,13 @@ $('panel').addEventListener('click', function(e){
     const b = findBuilding(+el.dataset.bid);
     if(!b) return;
     const def = BUILD[b.type];
-    if(b.workers.length >= def.jobs){ toast('工人已经够了。'); return; }
+    if(b.workers.length >= def.jobs){ toast(LANG === 'en' ? 'Already fully staffed.' : jobTitle(b)+'已经够了。'); return; }
     const v = idleVillagerFor(b);
     if(!v){ toast('没有空闲村民，先建农舍。'); sfx('error'); return; }
     v.assigned = b.id;
     b.workers.push(v.id);
-    log((v.skills && v.skills.length ? personName(v)+'（'+v.skills.map(techName).join('、')+'）' : personName(v)) + ' 开始在「'+def.name+'」上工。','good');
+    log((v.skills && v.skills.length ? personName(v)+'（'+v.skills.map(techName).join('、')+'）' : personName(v)) + ' 去「'+def.name+'」当了' + jobTitle(b, false) + '。','good');
+    syncFarmCrew();
     sfx('click');
     updateHUD(); renderPanel();
   }
@@ -21324,7 +21852,14 @@ $('panel').addEventListener('click', function(e){
   else if(action === 'districtCancel'){ cancelDistrictPlan(); }
   else if(action === 'districtLocate'){
     const d = districtById(+el.dataset.did);
-    if(d) centerCamOn((d.x + d.w / 2) * T, (d.y + d.h / 2) * T);
+    if(d){
+      centerCamOn((d.x + d.w / 2) * T, (d.y + d.h / 2) * T);
+      // 地图上给这块小区打亮 6 秒，免得点完定位不知道在哪
+      state.districtPin = {id: d.id, t: 6};
+      if(isMobileUI()) closeMobileSheet();
+      updateHint();
+      sfx('click');
+    }
   }
   else if(action === 'districtJoin'){ assignBuildingToDistrict(+el.dataset.bid, +el.dataset.did); }
   else if(action === 'districtLeave'){ removeBuildingFromDistrict(+el.dataset.bid); }
@@ -22668,7 +23203,7 @@ function aiRunTool(call, opts){
     b.workers = b.workers || [];
     if(b.workers.indexOf(v.id) < 0) b.workers.push(v.id);
     updateHUD(); renderPanel(); autoSave();
-    return {ok:true, text: (en ? 'Assigned ' : '把 ') + personName(v) + (en ? ' to ' : ' 派到 ') + tr((BUILD[type] && BUILD[type].name) || type) + (en ? '.' : ' 上工了。')};
+    return {ok:true, text: (en ? 'Assigned ' : '把 ') + personName(v) + (en ? ' to work as ' : ' 去当') + (BUILD[type] ? jobTitle(type, en) : (en ? 'worker' : '工人')) + (en ? ' at ' : '，在「') + tr((BUILD[type] && BUILD[type].name) || type) + (en ? '.' : '」上工了。')};
   }
   if(id === 'trade'){
     const good = String(args.good || '').trim().toLowerCase();
@@ -23605,7 +24140,7 @@ $('overlay').addEventListener('click', function(e){
     openLoadDialog();
   }
   else if(act === 'loadauto'){
-    if(loadGame()){ hideDialog(); }
+    loadGame().then(ok => { if(ok) hideDialog(); });
   }
   else if(act === 'start'){
     /* 新局先看开场剧情，看完才落地；跳过过的、老存档不再打扰 */
@@ -23664,9 +24199,9 @@ const INTRO_ZH = [
     '订单、宝箱、路过的旅人，还有夜里吓人的动静，都会让这座镇子慢慢转起来。'
   ] },
   { t: '让镇子转起来', p: [
-    '生产建筑要安排工人：点开建筑，再点「安排工人」。招新村民需要空房，外加 60 金 8 粮。',
+    '生产建筑要安排人手：点开建筑，再点「安排伐木工」这类按钮。伐木场请伐木工，采石场请采石工，煤矿请煤矿工。招新村民要空房，外加 60 金 8 粮。',
     '时间按 4 小时一格往前走。天黑了，野猪会拱田、盗匪会摸仓库——先盖瞭望塔和武器工厂，联防队才拿得起家伙。',
-    '再往后还有集市换粮换木、技校教手艺、卫生院救命、路灯把夜路照亮。'
+    '镇口那副旧卦摊还在。每天清晨 08:00 替你起一卦，管一整天——今天这卦已经起了，第二天早上再换新的。'
   ] },
   { t: '让离开的人想回来', p: [
     '民心与繁荣一点点攒，攒到 120，家乡就出了名——走出去的人，会自己找回来。',
@@ -23686,9 +24221,9 @@ const INTRO_EN = [
     'Orders, chests, passing travellers, and the noises after dark all set the town turning.'
   ] },
   { t: 'Set the town turning', p: [
-    'Production buildings need workers: open the building, then tap Assign worker. Recruiting needs a free home, plus 60 coins and 8 food.',
+    'Production buildings need staff: open the building, then tap the button named after the trade — Loggers for the lumber camp, Quarriers for the quarry, Coal miners for the mine. Recruiting needs a free home, plus 60 coins and 8 food.',
     'Time moves in 4-hour steps. After dark, boars root up farms and bandits creep into the warehouse — build a watchtower and Weapon Works so the militia has something to hold.',
-    'Later come the market, the vocational school, the clinic, and lamps that light the night roads.'
+    'The old fortune stall by the gate still stands. It draws one omen at 08:00 each day, and it holds for the whole day — today\'s is already drawn; a new one comes tomorrow morning.'
   ] },
   { t: 'Make the ones who left come home', p: [
     'Joy and prosperity add up. Reach 120 and the hometown becomes known — and those who left find their own way back.',
@@ -23729,7 +24264,7 @@ function showHelp(){
     showDialog('<h2 style="font-size:24px;letter-spacing:2px">How to Play</h2>'
       + '<div class="rule">'
       + '1. Pick a building in <b>Build</b>. On a phone, drag the marker on the map, nudge with the arrows, then tap <b>Place</b>.<br>'
-      + '2. Production buildings need <b>workers</b>: tap the building, then Assign worker.<br>'
+      + '2. Production buildings need <b>staff</b>: tap the building, then assign the trade it names (Loggers, Quarriers, Coal miners, Bakers…).<br>'
       + '3. Food is consumed each day; running out hits morale hard.<br>'
       + '4. Grow population by <b>recruiting</b>: 60 coins + 8 food, and a spare home.<br>'
       + '5. <b>Orders</b> trade goods for coins. <b>Advance 4h</b> or the N key moves time forward.<br>'
@@ -23756,7 +24291,7 @@ function showHelp(){
   showDialog('<h2 style="font-size:24px;letter-spacing:4px">怎么玩</h2>'
     + '<div class="rule">'
     + '1. 右侧「建造」选建筑；手机上是拖动地图上的准星，配合箭头微调，再点「放置」确认。<br>'
-    + '2. 生产建筑需要<b>工人</b>：点建筑 → 安排工人。<br>'
+    + '2. 生产建筑需要<b>人手</b>：点建筑 → 按上面的称呼安排（伐木场叫伐木工、采石场叫采石工、煤矿叫煤矿工、面包坊叫面包师…）。<br>'
     + '3. 每天消耗粮食，粮食不足会大幅掉民心。<br>'
     + '4. 人口靠<b>招募</b>：村民页花 60 金 + 8 粮招人，需要空房。<br>'
     + '5. 「订单」交资源换金币；「推进 4 小时」按钮或 N 键推进时间。<br>'
@@ -23780,6 +24315,8 @@ function showHelp(){
       + '22. 联防队员被打倒会被抬进卫生院急救室抢救，下一回合转病床，至少躺 30 天，期间状态是受伤。卫生院每座 1 间急救室，病床随等级 2/4/6 张。镇公所可以派人去慰问（20 金抚恤 + 5 粮营养品，康复提前一天）；队里缺人会红字提醒补员，康复的队员转为待业，可以安排别的活。<br>'
     + '23. 背包里点一件东西可以「锁定」——锁定的不会被卖出（一键卖出也会跳过），但能送人；「放进保险箱」的东西同样不参与一键卖出；稀有物件可以「上架」摆摊，不占背包格，往后每天早上按摆摊价卖掉一些。<br>'
     + '24. 地图左侧的像素小人就是镇长助理（AI）。点开可以聊镇务、讨主意，也能直接使唤她干活：收作物、播种、盖房、招人、派人上工、集市买卖、起卦、推进一天。浮钮可以拖到屏幕任意位置，面板按住标题栏能拖动，位置会随存档记住。面板右上 📋 里是她的操作记录和日常安排；对她说「以后每天收一次庄稼」这种话，她会记下来按天/按回合自动做。名字和接口在「设置」里改：Base 地址填到 /v1 即可，API Key 只存本机存档。商汤 Token Plan 的 token.sensenova.cn 不支持浏览器跨域：双击游戏目录的「启动AI中转.bat」，用 http://127.0.0.1:8787/ 打开游戏即可（Base 自动填好）；也可以线上玩，Base 填 http://127.0.0.1:8787/v1 并允许访问本地网络。'
+    + '25. 雷达地图上有一对「＋ / －」：点「－」一路缩小，最后能看到整张地图（两侧留深色边，不拉扯画面）；点「＋」放大看细节。缩放到头时按钮会变灰。<br>'
+    + '26. 镇口卦摊每天清晨 08:00 起一卦，管一整天：卦象定当天的天时、收成和吉凶，当天的卦应验一次就结束。今天的卦起过了，就等第二天早上再来。<br>'
     + '</div>'
     + '<div class="dbtns"><button class="primary" data-dlg="close">知道了</button></div>');
 }
@@ -23825,11 +24362,48 @@ function showFail(){
 }
 
 /* ===================== 存档 ===================== */
-function autoSave(){
+/* 存档压缩：镇上人一多，状态就有 1.7MB 上下，本机 localStorage 只有 5MB，
+   以前存两个档位就写不进去了。这里用浏览器自带的 deflate 压成 base64，同样一份只要 400KB 左右。 */
+const SAVE_PACK_PREFIX = 'D1:';
+async function packSave(obj){
+  const json = JSON.stringify(obj);
   try{
-    state.savedAt = Date.now();
-    localStorage.setItem('lovehome_save_v1', JSON.stringify(state));
+    if(typeof CompressionStream === 'undefined' || typeof Response === 'undefined') return json;
+    const stream = new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    const buf = await new Response(stream).arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    let bin = '';
+    for(let i = 0; i < bytes.length; i += 0x8000){
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    }
+    return SAVE_PACK_PREFIX + btoa(bin);
+  }catch(e){
+    return json;
+  }
+}
+async function unpackSave(raw){
+  if(raw == null) return null;
+  if(typeof raw !== 'string') return raw;
+  if(raw.indexOf(SAVE_PACK_PREFIX) !== 0) return JSON.parse(raw);
+  const bin = atob(raw.slice(SAVE_PACK_PREFIX.length));
+  const bytes = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  const buf = await new Response(stream).arrayBuffer();
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+const AUTO_META_KEY = 'lovehome_save_meta_v1';
+function autoSave(){
+  state.savedAt = Date.now();
+  let snap;
+  try{ snap = saveSnapshot(); }catch(e){ snap = state; }
+  try{
+    localStorage.setItem(AUTO_META_KEY, JSON.stringify({ savedAt: state.savedAt, day: state.day, pop: (state.villagers || []).length, happiness: state.happiness || 0 }));
   }catch(e){}
+  packSave(snap).then(str => {
+    try{ localStorage.setItem('lovehome_save_v1', str); }
+    catch(e){ toast(LANG === 'en' ? 'Not enough storage for the autosave — delete an old slot.' : '本机存储空间不足，自动存档没写进去：删掉一个旧档位再试。'); }
+  }).catch(() => {});
 }
 function saveGame(showToast){
   if(showToast){ openSaveDialog(); return; }
@@ -23847,7 +24421,26 @@ function getSlots(){
   }catch(e){ return []; }
 }
 function putSlots(arr){
-  try{ localStorage.setItem(SLOT_KEY, JSON.stringify(arr)); }catch(e){ toast('存储空间不足，删掉一个旧档位再试。'); sfx('error'); }
+  try{ localStorage.setItem(SLOT_KEY, JSON.stringify(arr)); return true; }
+  catch(e){
+    toast(LANG === 'en' ? 'Not enough storage — delete one old slot and try again.' : '本机存储空间不足，删掉一个旧档位再试。');
+    sfx('error');
+    return false;
+  }
+}
+function trimSaveSnapshot(snap){
+  const cap = (arr, n) => (Array.isArray(arr) && arr.length > n) ? arr.slice(arr.length - n) : arr;
+  snap.log = cap(snap.log, 200);
+  snap.studyLog = cap(snap.studyLog, 200);
+  snap.guaHist = cap(snap.guaHist, 24);
+  if(snap.ai && Array.isArray(snap.ai.log)) snap.ai.log = cap(snap.ai.log, 20);
+  const drop = ['path','pathIdx','pathTarget','pathMode','pathFailKey','pathFailT',
+    '_fpx','_fpy','_fzx','_fzy','_fzT','_fzRun','_stT','_stX','_stY','_stD','_stuckN','_hopN','_retry','_inBT','_pmDt','_dirAnim','_errandChk',
+    'bubble','moving','entering','nightSpotT','anim','fxT','workT','atkT','_chatCd'];
+  for(const v of (snap.villagers || [])){ for(const k of drop) delete v[k]; }
+  for(const g of (snap.guards || [])){ for(const k of drop) delete g[k]; }
+  for(const t of (snap.tourists || [])){ for(const k of drop) delete t[k]; }
+  return snap;
 }
 function saveSnapshot(){
   const snap = JSON.parse(JSON.stringify(state));
@@ -23855,7 +24448,7 @@ function saveSnapshot(){
   snap.foes = []; snap.shots = []; snap.nightInfo = null;
   snap.selected = null; snap.buildMode = null; snap.renov = null; snap.moveSel = null;
   snap.view = 'home';
-  return snap;
+  return trimSaveSnapshot(snap);
 }
 function defaultSlotName(){
   return LANG === 'en' ? 'Town · Day ' + state.day : '小镇 · 第 ' + state.day + ' 天';
@@ -23941,10 +24534,17 @@ function escHtml(s){
 function openLoadDialog(){
   const en = LANG === 'en';
   let auto = null;
-  try{ auto = JSON.parse(localStorage.getItem('lovehome_save_v1') || 'null'); }catch(e){ auto = null; }
+  try{
+    auto = JSON.parse(localStorage.getItem(AUTO_META_KEY) || 'null');
+    if(!auto){
+      const raw = localStorage.getItem('lovehome_save_v1');
+      if(raw && raw.indexOf(SAVE_PACK_PREFIX) !== 0) auto = JSON.parse(raw || 'null');
+      else if(raw) auto = { savedAt: 0, day: '?', villagers: [], happiness: 0 };
+    }
+  }catch(e){ auto = null; }
   const slots = getSlots();
   let rows = '';
-  if(auto && auto.map){
+  if(auto && (auto.map || auto.savedAt !== undefined)){
     const d = auto.savedAt ? new Date(auto.savedAt) : null;
     const when = d ? d.toLocaleString(en ? 'en-US' : 'zh-CN', {month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'}) : '';
     const meta = en
@@ -23997,36 +24597,41 @@ function openSaveDialog(){
   showDialog(html, true);
   sfx('click');
 }
-function saveNewSlot(){
+async function saveNewSlot(){
   const input = $('saveName');
   const name = ((input && input.value) || '').trim().slice(0, 16) || defaultSlotName();
   const slots = getSlots();
   if(slots.length >= SLOT_MAX){ toast(LANG === 'en' ? 'Save slots are full (10).' : '存档位已满（最多 10 个）。'); sfx('error'); return; }
+  const packed = await packSave(saveSnapshot());
   slots.push({
     id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
-    name, time: Date.now(), day: state.day, pop: state.villagers.length, data: saveSnapshot()
+    name, time: Date.now(), day: state.day, pop: state.villagers.length, data: packed
   });
-  putSlots(slots);
+  if(!putSlots(slots)){ openSaveDialog(); return; }
   toast((LANG === 'en' ? 'Saved “' : '已保存「') + name + (LANG === 'en' ? '”.' : '」。'));
   sfx('coin');
   openSaveDialog();
 }
-function overwriteSlot(id){
+async function overwriteSlot(id){
   const slots = getSlots();
   const i = slots.findIndex(s => s.id === id);
   if(i < 0) return;
   const input = $('saveName');
   const name = slots[i].name || ((input && input.value) || '').trim().slice(0,16) || defaultSlotName();
-  slots[i] = { id: slots[i].id, name, time: Date.now(), day: state.day, pop: state.villagers.length, data: saveSnapshot() };
-  putSlots(slots);
+  const packed = await packSave(saveSnapshot());
+  slots[i] = { id: slots[i].id, name, time: Date.now(), day: state.day, pop: state.villagers.length, data: packed };
+  if(!putSlots(slots)){ openSaveDialog(); return; }
   toast((LANG === 'en' ? 'Overwrote “' : '已覆盖「') + name + (LANG === 'en' ? '”.' : '」。'));
   sfx('coin');
   openSaveDialog();
 }
-function loadSlot(id){
+async function loadSlot(id){
   const slot = getSlots().find(s => s.id === id);
   if(!slot){ toast(LANG === 'en' ? 'Save not found.' : '没有找到这个存档。'); sfx('error'); return; }
-  if(applySaveData(slot.data)){
+  let data = null;
+  try{ data = await unpackSave(slot.data); }
+  catch(e){ toast(LANG === 'en' ? 'This save is damaged.' : '这个存档坏了，读不出来。'); sfx('error'); return; }
+  if(applySaveData(data)){
     hideDialog();
     toast(LANG === 'en' ? 'Loaded “' + slot.name + '”.' : '已读取「' + slot.name + '」。');
   }
@@ -24228,6 +24833,7 @@ function applySaveData(data){
     if(!Array.isArray(state.logiOrders)) state.logiOrders = [];
     state.parcels = Math.max(0, parseInt(state.parcels, 10) || 0);
     state.pin = null;
+  state.districtPin = null;
     bagEnsure();
     state.failed = !!state.failed;
     state.miseryWeeks = Math.max(0, parseInt(state.miseryWeeks, 10) || 0);
@@ -24279,6 +24885,8 @@ function applySaveData(data){
       }
     }
     syncFarmCrew();
+    /* 老存档可能把一栋楼塞超员（比如别墅住到 21 人），读档后按床位重新分一遍 */
+    assignVillagerHomes();
     makeParticles();
     hoverTile = null;
     centerCamOn(10 * T, 8 * T);
@@ -24291,12 +24899,12 @@ function applySaveData(data){
     toast(LANG === 'en' ? 'Save could not be loaded.' : '存档读取失败。'); sfx('error'); return false;
   }
 }
-function loadGame(){
+async function loadGame(){
   let raw;
   try{ raw = localStorage.getItem('lovehome_save_v1'); }catch(e){ raw = null; }
   if(!raw){ toast(LANG === 'en' ? 'No save found.' : '没有找到存档。'); sfx('error'); return false; }
   try{
-    return applySaveData(JSON.parse(raw));
+    return applySaveData(await unpackSave(raw));
   }catch(e){
     toast(LANG === 'en' ? 'Save could not be loaded.' : '存档读取失败。'); sfx('error'); return false;
   }
@@ -24653,6 +25261,20 @@ function boot(){
     },
     homes: () => { assignVillagerHomes(); return state.villagers.map(v => v.sleepHome || 0); },
     load: (data) => applySaveData(data),
+    save: () => saveSnapshot(),
+    packSave: (o) => packSave(o || saveSnapshot()),
+    unpackSave: (s) => unpackSave(s),
+    getSlots: () => getSlots(),
+    putSlots: (a) => putSlots(a),
+    saveNewSlot: () => saveNewSlot(),
+    loadSlot: (id) => loadSlot(id),
+    autoSave: () => autoSave(),
+    endNight: () => endNight(),
+    enterNight: () => enterNight(),
+    building: (id) => findBuilding(id),
+    walkable: (x, y) => !npcTileBlocked(x, y),
+    pathProbe: (x, y, tx, ty) => { const p = findNpcPath(x, y, tx, ty, null); return p ? p.length : -1; },
+    standTile: (id) => { const b = findBuilding(id); return b ? buildingStandTile(b) : null; },
     day: nextDay,
     spawn: () => spawnTourist(),
     foe: () => spawnFoe(),
