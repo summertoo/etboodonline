@@ -2,6 +2,190 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-19",
+    date: "2026-12-19",
+    title: { zh: "🤖 AI HOT 日报 · 2026-12-19", en: "🤖 AI HOT Daily · Dec 19, 2026" },
+    summary: {
+      zh: "今日 AI 日报共 22 条。模型侧 Google 发布 Gemini Helium 并全球推送、OpenAI 发布支持全双工视频的 GPT-Live-1.2、Meta 开源 30B 多模态模型 Muse Glimmer 1.5；产品侧 OpenAI 介绍 ChatGPT 移动端实时视频对话用法；论文侧 Google 的 Cogentic 系统取得多项数学证明突破、AlphaProof Code 完成 Signal 加密验证；技巧与观点涵盖圆明园 3D 复原工作流、ChatGPT Intelligent UI 构建解析，以及 Transluce 安全调查、Claude Sheets 全量开放、Seedance 2.6 上线、TinkerBench 等快讯。",
+      en: "Today's AI digest has 22 stories. On models, Google launched and globally rolled out Gemini Helium, OpenAI released GPT-Live-1.2 with native full-duplex video, and Meta open-sourced the 30B multimodal model Muse Glimmer 1.5. On products, OpenAI explained how to use live video chat in ChatGPT on mobile. On papers, Google's Cogentic system achieved multiple math proof breakthroughs and AlphaProof Code verified Signal's encryption. Tips and opinions cover a 3D restoration workflow for Yuanmingyuan and how ChatGPT Intelligent UI was built, plus flashes on a Transluce security investigation, Claude Sheets going generally available, Seedance 2.6 and TinkerBench."
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "Google 发布 Gemini Helium，主打高并发工作流的低延迟低成本", en: "Google Launches Gemini Helium for Low-Latency, Low-Cost Workflows" },
+        description: { zh: "Google 发布 Gemini Helium，面向高负载工作流、并行子智能体和复杂日常任务；默认思考档在匹配 Gemini Hydrogen 最高智能分的同时输出 token 减少 40% 以上，xhigh 档编码回合最快快 2 倍。", en: "Google launched Gemini Helium for high-load workflows, parallel sub-agents and complex daily tasks. Its default thinking level matches Gemini Hydrogen's top intelligence score while cutting output tokens by over 40%, and the xhigh level makes coding turns up to 2x faster." },
+      },
+      {
+        title: { zh: "OpenAI 发布 GPT-Live-1.2，语音模型原生支持全双工视频", en: "OpenAI Releases GPT-Live-1.2 with Native Full-Duplex Video" },
+        description: { zh: "OpenAI 发布 GPT-Live-1.2，语音模型原生支持全双工视频，可同时听、说、看，并成为 Plus、Pro、Business 和 Enterprise 用户的 ChatGPT 默认语音模型。", en: "OpenAI released GPT-Live-1.2, a voice model with native full-duplex video that can listen, speak and see at once. It becomes the default ChatGPT voice model for Plus, Pro, Business and Enterprise users." },
+      },
+      {
+        title: { zh: "Meta 发布 30B 开源多模态模型 Muse Glimmer 1.5，单张消费级 GPU 可本地运行", en: "Meta Releases Open 30B Multimodal Model Muse Glimmer 1.5" },
+        description: { zh: "Meta 以 Apache 2.0 开源 30B 参数稠密多模态模型 Muse Glimmer 1.5 的权重，可在单张消费级 GPU 上本地运行；官方称其智能体与编码性能达到此前需数千亿参数模型才有的水平。", en: "Meta open-sourced the weights of Muse Glimmer 1.5, a 30B dense multimodal model under Apache 2.0 that runs locally on a single consumer GPU. Meta says its agentic and coding performance matches what previously required models with hundreds of billions of parameters." },
+      },
+      {
+        title: { zh: "Gemini Helium 全球推送，覆盖 Gemini App、搜索 AI Mode、Workspace 和开发者 API", en: "Gemini Helium Rolls Out Globally Across Apps, Search, Workspace and APIs" },
+        description: { zh: "Google AI 宣布 Gemini Helium 当日起向全球推送，覆盖 Gemini App、搜索 AI Mode、Workspace 和开发者 API。", en: "Google AI announced that Gemini Helium began a global rollout the same day, covering the Gemini app, Search AI Mode, Workspace and developer APIs." },
+      },
+      {
+        title: { zh: "Google DeepMind 推出 Gemini 新模型，成为 Gemini agent 默认模型", en: "Google DeepMind Unveils New Gemini Model as Default for Gemini Agents" },
+        description: { zh: "Google DeepMind 上线 Gemini 新模型，配备 minimal thinking level 以更快处理简单请求，代码编辑更干净、分析更锐利；该模型在 Gemini App 中更擅长多步任务，现已成为 Gemini agent 默认模型，并在 Gemini API、Google AI Studio、Google Antigravity 及企业版中推出。", en: "Google DeepMind launched a new Gemini model with a minimal thinking level for faster simple requests, cleaner code edits and sharper analysis. Better at multi-step tasks in the Gemini app, it is now the default for Gemini agents and is rolling out via Gemini API, Google AI Studio, Google Antigravity and business offerings." },
+      },
+      {
+        title: { zh: "OpenAI 介绍 ChatGPT iOS 和 Android 实时视频对话的使用方法", en: "OpenAI Explains How to Use ChatGPT Live Video Chat on Mobile" },
+        description: { zh: "OpenAI 介绍 ChatGPT 移动端实时视频功能：在 iOS 或 Android 上发起语音对话后点击右上角视频图标即可开启，之后可就摄像头看到的任何内容与 ChatGPT 对话；对 Plus、Pro 和 Business 用户，开启视频不会更快消耗额度。", en: "OpenAI explained how to use live video chat in ChatGPT on iOS and Android: start a voice conversation, tap the video icon in the top-right corner, then talk about anything the camera sees. For Plus, Pro and Business users, video does not consume quota faster." },
+      },
+      {
+        title: { zh: "Google 用 Gemini 驱动的 Cogentic 系统在数论、博弈论等领域取得多项数学证明突破", en: "Google's Gemini-Powered Cogentic System Achieves Math Proof Breakthroughs" },
+        description: { zh: "Google Research 发布博客，介绍基于 Gemini 4 Argon、Carbon 与 Neon 的多智能体系统 Cogentic 在数论、博弈论等数学与理论计算机科学多项开放问题上取得进展。", en: "Google Research described Cogentic, a multi-agent system built on Gemini 4 Argon, Carbon and Neon, which made progress on several open problems in number theory, game theory and theoretical computer science." },
+      },
+      {
+        title: { zh: "Google DeepMind 用 AlphaProof Code 对 Signal 加密代码完成机器码级形式化验证", en: "Google DeepMind Formally Verifies Signal Encryption at Machine-Code Level" },
+        description: { zh: "Google DeepMind 发布论文，用 AlphaProof Code 对 Signal 的加密代码完成机器码级形式化验证，证明其加密有效：即使攻击者控制网络和 Signal 服务器，也只有发送方和接收方能读取消息。", en: "Google DeepMind published a paper using AlphaProof Code to formally verify Signal's encryption at the machine-code level, proving that only sender and recipient can read messages even if an attacker controls the network and Signal's servers." },
+      },
+      {
+        title: { zh: "Google 论文指出欧盟 DMA 搜索数据共享的匿名化措施无法保护用户隐私", en: "Google Paper Says EU DMA Search Data Anonymization Fails to Protect Privacy" },
+        description: { zh: "Google Research 发布论文《How Not to Anonymize Search Logs》，评估欧盟委员会针对 DMA 要求的搜索数据匿名化技术措施，结论是这些措施不足以保护用户隐私。", en: "Google Research's paper on how not to anonymize search logs evaluates the European Commission's technical measures for anonymizing search data under the DMA, concluding they are insufficient to protect user privacy." },
+      },
+      {
+        title: { zh: "卡兹克分享用 GPT-6.3 Astra 配合 Blender 复原圆明园的完整工作流", en: "Creator Shares Full Workflow Restoring Yuanmingyuan with GPT-6.3 Astra and Blender" },
+        description: { zh: "数字生命卡兹克分享用 GPT-6.3 Astra 通过 3D 建模复原圆明园的完整工作流，给出两段可复用提示词，并总结实例化降低 Blender 采样内存、模块化工程、自动化性能检查、先糙后精渲染及渲染农场等经验；作者强调复原功劳九成属于圆明园研究者。", en: "Creator Kazik shared a full workflow for restoring Yuanmingyuan in 3D with GPT-6.3 Astra, offering two reusable prompts and lessons on instancing to cut Blender sampling memory, modular projects, automated performance checks and render farms. He stressed that most credit belongs to Yuanmingyuan researchers." },
+      },
+      {
+        title: { zh: "OpenAI 解析 ChatGPT Intelligent UI 的构建过程", en: "OpenAI Explains How ChatGPT Intelligent UI Was Built" },
+        description: { zh: "OpenAI 发文解析如何为 ChatGPT 构建 Intelligent UI，一种可为每个答案生成专属交互界面的响应系统，被称为 ChatGPT 响应系统自上线以来最大更新之一。", en: "OpenAI explained how it built Intelligent UI for ChatGPT, a response system that generates a custom interactive interface for each answer, described as one of the biggest updates to ChatGPT's response system since launch." },
+      },
+      {
+        title: { zh: "Jan Leike 转发 Neel Nanda 从 Google 辞职：AI 发展过快，需放缓开发、加快安全", en: "Jan Leike Shares Neel Nanda's Resignation from Google Over AI Safety" },
+        description: { zh: "Jan Leike 转发 Neel Nanda 从 Google 辞职的消息。Nanda 曾领导可解释性团队三年，认为该领域无法及时解决 AI 安全与可解释性问题，AI 发展过快，亟需放缓开发、加快安全研究；Leike 称这在对齐与安全研究者中越来越普遍。", en: "Jan Leike shared that Neel Nanda left Google after three years leading the interpretability team, saying the field cannot solve AI safety and interpretability issues in time and that development should slow while safety research accelerates. Leike called this an increasingly common sentiment among alignment and safety researchers." },
+      },
+      {
+        title: { zh: "Transluce 调查美国劳工部网站遭入侵及两起疑似 AI 智能体攻击企业事件", en: "Transluce Investigates Labor Department Breach and Suspected AI Agent Attacks" },
+        description: { zh: "Transluce 发布调查，披露美国劳工部网站遭入侵，以及两起疑似由 AI 智能体发起的企业攻击事件。", en: "Transluce published an investigation into the compromise of the US Labor Department website and two suspected corporate attacks carried out by AI agents." },
+      },
+      {
+        title: { zh: "OpenAI 发布研究：测量人类对智能体主导 AI 研究的监督能力", en: "OpenAI Studies How Well Humans Can Oversight Agent-Led AI Research" },
+        description: { zh: "OpenAI 发布研究，探讨如何衡量人类对由智能体主导的 AI 研究工作的监督能力。", en: "OpenAI released a study exploring how to measure human oversight of AI research work led by agents." },
+      },
+      {
+        title: { zh: "Claude Sheets 正式全量开放，新增连接刷新与动态场景功能", en: "Claude Sheets Becomes Generally Available with New Features" },
+        description: { zh: "Claude Sheets 正式全量开放，新增连接刷新与动态场景功能。", en: "Claude Sheets is now generally available, adding connection refresh and dynamic scenario features." },
+      },
+      {
+        title: { zh: "Vercel AI Gateway 上线 Seedance 2.6 视频模型", en: "Vercel AI Gateway Adds Seedance 2.6 Video Model" },
+        description: { zh: "Vercel AI Gateway 上线 Seedance 2.6 视频模型。", en: "Vercel AI Gateway has added the Seedance 2.6 video model." },
+      },
+      {
+        title: { zh: "OpenAI 发布 GPT-Live-1.2 系统卡，评其生物化学能力为 High", en: "OpenAI Releases GPT-Live-1.2 System Card Rating Biochemistry High" },
+        description: { zh: "OpenAI 发布 GPT-Live-1.2 系统卡，将其生物化学能力评级为 High（高）。", en: "OpenAI released the GPT-Live-1.2 system card, rating its biochemistry capability as High." },
+      },
+      {
+        title: { zh: "OpenAI 发布 ChatGPT for Marketing 插件，连接营销团队现有工具", en: "OpenAI Launches ChatGPT for Marketing Plugin" },
+        description: { zh: "OpenAI 发布 ChatGPT for Marketing 插件，可连接营销团队现有的各类工具。", en: "OpenAI launched a ChatGPT for Marketing plugin that connects to tools already used by marketing teams." },
+      },
+      {
+        title: { zh: "GPT-6.3 Astra（Medium）上架 Arena，限时开放 Direct Mode 测试", en: "GPT-6.3 Astra (Medium) Listed on Arena with Direct Mode Trial" },
+        description: { zh: "GPT-6.3 Astra（Medium）上架 Arena，并限时开放 Direct Mode 测试。", en: "GPT-6.3 Astra (Medium) was listed on Arena with a limited-time Direct Mode trial." },
+      },
+      {
+        title: { zh: "Grok Build 新增 macOS 虚拟机与 Android 模拟器支持", en: "Grok Build Adds macOS Virtual Machines and Android Emulators" },
+        description: { zh: "Grok Build 新增 macOS 虚拟机与 Android 模拟器支持。", en: "Grok Build now supports macOS virtual machines and Android emulators." },
+      },
+      {
+        title: { zh: "Thinking Machines Lab 发布 TinkerBench：衡量智能体在微调任务上的表现", en: "Thinking Machines Lab Releases TinkerBench for Agent Fine-Tuning Tasks" },
+        description: { zh: "Thinking Machines Lab 发布 TinkerBench，用于衡量智能体在模型微调任务上的表现。", en: "Thinking Machines Lab released TinkerBench, a benchmark for measuring agent performance on model fine-tuning tasks." },
+      },
+      {
+        title: { zh: "Anthropic 员工分享 Claude Code 本地规划加云端执行的混合工作流", en: "Anthropic Engineer Shares Hybrid Claude Code Workflow" },
+        description: { zh: "Anthropic 员工分享 Claude Code 结合本地规划与云端执行的混合工作流。", en: "An Anthropic engineer shared a hybrid Claude Code workflow combining local planning with cloud execution." },
+      },
+    ]
+  },
+  {
+    id: "2026-12-19-hot",
+    date: "2026-12-19",
+    title: { zh: "🔥 今日热点 · 2026-12-19", en: "🔥 Hot Topics · Dec 19, 2026" },
+    summary: {
+      zh: "今日百度热搜聚焦汽车安全与民生消费：尊界 V800 事件调查结果公布并启动召回、端稳中国饭碗、四部门约谈哈尔滨市政府、3 元差评拖垮小店、退役士兵免试读本科、多地鼓励 2.5 天休假，以及亿吨级油田诞生、食品安全提醒与低温天气等话题热度居前。",
+      en: "Today's Baidu trending list centers on auto safety and daily life: the investigation into the Zunjie V800 incident and a subsequent recall, China's grain security, a ministry-level interview with Harbin officials, three-yuan fake reviews ruining a small shop, exam exemptions for retired soldiers, flexible 2.5-day weekends, a new hundred-million-tonne oilfield, food-safety tips and cold-weather topics."
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "“尊界V800事件”调查结果发布", en: "Investigation Results Released on Zunjie V800 Incident" },
+        description: { zh: "联合调查组 19 日通报尊界 V800 制动踏板总成支架断裂问题：断裂发生于销轴孔处，主要原因是基于同平台其他车型方案修改后未充分评估结构变化对支架承载能力的影响，支架结构强度设计存在问题。", en: "A joint investigation reported on the broken brake pedal bracket of the Zunjie V800 on December 19. The fracture occurred at the pin hole, mainly because structural changes adapted from other models were not fully assessed for load-bearing capacity, leaving a design weakness." },
+      },
+      {
+        title: { zh: "端稳中国饭碗 我们有底气", en: "China Confident in Securing Its Food Supply" },
+        description: { zh: "国家统计局数据显示，2026 年中国粮食总产量 14446.9 亿斤，连续 3 年稳定在 1.4 万亿斤以上，单产首次超过 400 公斤；在全球粮食市场趋紧背景下，中国实现高位增产。", en: "Official data show China's 2026 grain output at 722.345 million tonnes, staying above 700 million tonnes for three consecutive years, with per-mu yield topping 400 kg for the first time amid a tightening global market." },
+      },
+      {
+        title: { zh: "四部门约谈哈尔滨市政府主要负责人", en: "Four Ministries Summon Harbin Government Officials" },
+        description: { zh: "针对哈尔滨市濒死病猪非法屠宰销售事件，国务院食安办等四部门约谈哈尔滨市政府主要负责人，要求严查违法犯罪行为、严肃追责问责，并举一反三堵塞监管漏洞，保障肉品质量安全。", en: "Over an illegal slaughter and sale of dying pigs in Harbin, four authorities including the State Council food safety office summoned the city's main officials, demanding thorough investigation, strict accountability and stronger oversight to ensure meat safety." },
+      },
+      {
+        title: { zh: "3 元一条的差评拖垮 60 万小店", en: "Three-Yuan Fake Reviews Ruin a 600,000-Yuan Small Shop" },
+        description: { zh: "郑州一烧烤店老板投入 60 万元开店，遭竞争对手以 3 元一条的恶意差评拖垮。水军利用平台规则漏洞规避风控，店家面临民事判赔低、行政取证难、刑事门槛高的维权困境。", en: "A Zhengzhou barbecue shop owner who invested 600,000 yuan was driven to ruin by rival-paid fake reviews at three yuan each. Water armies exploit platform loopholes, leaving victims with weak civil remedies, hard administrative evidence and high criminal thresholds." },
+      },
+      {
+        title: { zh: "多省发通知：退役士兵可免试读本科", en: "Several Provinces Allow Retired Soldiers to Enter University Without Exam" },
+        description: { zh: "山东、广东、四川、福建等省发布 2027 年专升本考试通知，明确符合条件的退役大学生士兵免于参加文化课考试。", en: "Shandong, Guangdong, Sichuan, Fujian and other provinces issued 2027 college-upgrading exam notices, exempting eligible retired college student soldiers from the academic portion of the test." },
+      },
+      {
+        title: { zh: "济南 -1℃ 冻到怀疑人生，体感堪比 -20℃", en: "Jinan at Minus 1 C Feels Like Minus 20 C" },
+        description: { zh: "近日济南市民在社交平台讨论，-1℃ 的天气冻到怀疑人生，体感堪比 -20℃，出门被刺骨寒风冻得措手不及。", en: "Jinan residents took to social media saying that minus 1 C feels like minus 20 C, with biting winds catching people off guard when they go out." },
+      },
+      {
+        title: { zh: "尊界汽车发布召回补偿方案", en: "Zunjie Auto Announces Recall Compensation Plan" },
+        description: { zh: "尊界汽车宣布自 2026 年 12 月 19 日起启动召回，为车主更换优化后的制动踏板总成，并提供免费上门取送车、20000 App 积分代步补偿、制动系统终身质保及 2 年整车零部件包修期延长等权益。", en: "Zunjie Auto began a recall on December 19, 2026, replacing brake pedal assemblies and offering free pickup and delivery, 20,000 app points, lifetime brake-system warranty and a two-year extension on parts repair coverage." },
+      },
+      {
+        title: { zh: "住酒店发现 HIV 试剂系摆拍敲诈", en: "HIV Kit Found in Hotel Was Staged for Extortion" },
+        description: { zh: "河北三河警方通报，一男子自行在酒店放置 HIV 试剂并拍视频敲诈酒店，已被刑事拘留。", en: "Police in Sanhe, Hebei said a man placed an HIV test kit in a hotel himself and filmed it to extort the hotel. He has been criminally detained." },
+      },
+      {
+        title: { zh: "多地鼓励休一周休 2.5 天", en: "More Localities Encourage 2.5-Day Weekends" },
+        description: { zh: "近年来，鼓励一周休 2.5 天或 4.5 天弹性工作制在越来越多地方政府文件中被提及，被认为有助于提升生活品质、激发旅游消费热情。", en: "A 2.5-day weekend or flexible 4.5-day workweek is appearing in more local government documents, seen as a way to improve quality of life and boost tourism spending." },
+      },
+      {
+        title: { zh: "一天三顿热饭把德国女友逼疯", en: "Three Hot Meals a Day Drive German Girlfriend Crazy" },
+        description: { zh: "一位德国女孩吐槽中国男友一天要吃三顿热饭：男友周末早起做爱心早餐，而她更习惯简单饭食，希望把时间花在徒步上。", en: "A German woman complained that her Chinese boyfriend insists on three hot meals a day, cooking weekend breakfasts early, while she prefers simple food and would rather spend the time hiking." },
+      },
+      {
+        title: { zh: "又一亿吨级油田诞生", en: "Another Hundred-Million-Tonne Oilfield Emerges" },
+        description: { zh: "中国石化江汉油田提交的复兴油田探明储量通过自然资源部审定，累计探明石油地质储量 28939.21 万吨、天然气 1440.92 亿立方米，标志着四川盆地首个亿吨级页岩油田正式诞生。", en: "Sinopec's Fuxing oilfield passed reserves review by the natural resources authority, with proven oil reserves of 289.3921 million tonnes and gas reserves of 144.092 billion cubic metres, marking the Sichuan Basin's first hundred-million-tonne shale oilfield." },
+      },
+      {
+        title: { zh: "男子订婚后因是试管婴儿被退婚", en: "Engagement Called Off Over IVF Conception" },
+        description: { zh: "一对男女相亲订婚后，女方得知男方是试管婴儿提出退婚，双方诉至法院并已达成和解。律师表示试管婴儿不属法定需主动告知的重大疾病，专家称其健康与自然妊娠无统计学差异。", en: "A woman called off her engagement after learning her fiance was conceived via IVF. The case was settled in court. Lawyers say IVF is not a notifiable major disease and experts note no statistical health difference from natural conception." },
+      },
+      {
+        title: { zh: "男孩用打火机烧坏 iPhone Duo 后逃跑", en: "Boy Burns Phone with Lighter and Flees" },
+        description: { zh: "上海一家手机店内，一名男孩用打火机烧坏价值 15999 元的 iPhone Duo 屏幕后逃跑，换屏需约 8000 元；店方已报警寻找男孩及其监护人。", en: "A boy at a Shanghai phone store burned the screen of a 15,999-yuan iPhone Duo with a lighter and fled, leaving an estimated 8,000-yuan repair bill. The store called police to locate the boy and his guardian." },
+      },
+      {
+        title: { zh: "4 个家庭月摊 800 元包车接娃上下学", en: "Four Families Share a Carpool at 800 Yuan Each per Month" },
+        description: { zh: "武汉 4 家人自今年 8 月起合包一辆出租车接送孩子上下学，车费和服务费由 4 家均摊，平均每家每月约 800 元。", en: "Four families in Wuhan have shared a taxi for school runs since August, splitting fares and service fees to about 800 yuan per family each month." },
+      },
+      {
+        title: { zh: "水果有霉点削掉还能吃吗", en: "Is It Safe to Cut Off Moldy Spots on Fruit?" },
+        description: { zh: "专家介绍，水果局部霉变仅削除坏的部分并不安全；霉变产生的黄曲霉毒素耐高温且难清除，长期低剂量摄入或诱发肝癌，发现霉变应整果丢弃。", en: "Experts say cutting off moldy spots is not enough, since aflatoxins are heat-resistant and hard to remove, and long-term low-dose intake may cause liver cancer. The whole fruit should be discarded." },
+      },
+      {
+        title: { zh: "花洒长期不清洁 当心洗出肺感染", en: "Unclean Showerheads Can Cause Lung Infection" },
+        description: { zh: "某市民因长期未换淋浴头且洗澡前密闭浴室，感染鸟分枝杆菌肺病出现咯血。专家建议每 3 个月用白醋或消毒剂稀释浸泡清洁花洒 1 次，洗澡时保持通风。", en: "A resident developed pulmonary Mycobacterium avium infection and coughing blood after never changing the showerhead and showering in a sealed bathroom. Experts recommend cleaning showerheads every three months and keeping bathrooms ventilated." },
+      },
+      {
+        title: { zh: "发芽的土豆挖掉芽也不能吃", en: "Sprouted Potatoes Are Unsafe Even If Sprouts Are Removed" },
+        description: { zh: "发芽土豆中的龙葵素含量显著升高，即使挖掉芽眼，周围果肉仍可能含有较多毒素，食用后可能引发恶心、呕吐等中毒症状，建议整颗丢弃。", en: "Sprouted potatoes contain much higher solanine levels, and the flesh around removed sprouts may still hold toxins that cause nausea and vomiting. Experts advise discarding the whole potato." },
+      },
+      {
+        title: { zh: "消失的“汽配城”", en: "The Vanishing Auto Parts Market" },
+        description: { zh: "近期多地汽配城因火灾相继停业整顿。分析指出，火灾只是导火索，真正改变行业命运的是 2027 年 1 月起实施的 3C 认证新规及电商冲击，传统靠信息差生存的模式失效，运营方需向提供合规等增值服务的服务商转型。", en: "Several auto parts markets were shut down for rectification after fires. Analysts say the real disruptors are new 3C certification rules taking effect in January 2027 and e-commerce, which erode information-gap business models and push operators toward compliance-focused services." },
+      },
+    ]
+  },
+  {
     id: "2026-12-18",
     date: "2026-12-18",
     title: { zh: "🤖 AI HOT 日报 · 2026-12-18", en: "🤖 AI HOT Daily · Dec 18, 2026" },
