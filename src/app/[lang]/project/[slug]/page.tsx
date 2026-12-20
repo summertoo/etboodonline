@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import AdSlot from "@/components/AdSlot";
 import GameFrame from "@/components/GameFrame";
 import TrackedLink from "@/components/TrackedLink";
+import { getGameSeo } from "@/data/game-seo";
 import {
   getProjectById,
   getProjectDetailPath,
@@ -48,13 +49,24 @@ export function generateMetadata({ params }: PageProps): Metadata {
 
   const { lang, project } = data;
   const { title, description } = getLocalizedProject(project, lang);
-  const metadataTitle = `${title} - ${getCategoryLabel(project, lang)}`;
+  const gameSeo = getGameSeo(project.id);
+  const metadataTitle = gameSeo
+    ? lang === "zh"
+      ? "我爱家乡 - 小镇建设经营网页游戏｜免下载在线试玩"
+      : "Love My Hometown - Free Browser Town Building Game"
+    : `${title} - ${getCategoryLabel(project, lang)}`;
+  const metadataDescription = gameSeo
+    ? gameSeo.intro[lang][0]
+    : description;
   const path = getProjectDetailPath(project, lang);
   const canonical = `${siteConfig.url}${path}`;
 
   return {
     title: metadataTitle,
-    description,
+    description: metadataDescription,
+    ...(gameSeo
+      ? { keywords: Array.from(new Set([...siteConfig.keywords, ...gameSeo.keywords[lang]])) }
+      : {}),
     alternates: {
       canonical,
       languages: {
@@ -70,13 +82,20 @@ export function generateMetadata({ params }: PageProps): Metadata {
       alternateLocale: [lang === "zh" ? "en_US" : "zh_CN"],
       siteName: siteConfig.name,
       title: metadataTitle,
-      description,
-      images: [{ url: project.logoUrl, alt: title }],
+      description: metadataDescription,
+      images: [
+        {
+          url: project.logoUrl,
+          alt: title,
+          width: 512,
+          height: 512,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: metadataTitle,
-      description,
+      description: metadataDescription,
       images: [project.logoUrl],
     },
     robots: {
@@ -119,12 +138,25 @@ function getEntitySchema(
   };
 
   if (project.category === "webgame" || project.category === "roblox") {
+    const gameSeo = getGameSeo(project.id);
     return {
       ...common,
       "@type": "VideoGame",
       gamePlatform:
         project.platform === "roblox" ? "Roblox" : "Web browser",
       applicationCategory: "Game",
+      operatingSystem: project.platform === "roblox" ? "Roblox" : "Web browser",
+      ...(gameSeo
+        ? {
+            genre: lang === "zh" ? "模拟经营" : "Simulation",
+            playMode: "SinglePlayer",
+            audience: {
+              "@type": "Audience",
+              audienceType: lang === "zh" ? "休闲玩家" : "Casual gamers",
+            },
+            featureList: gameSeo.features[lang].map((feature) => feature.title),
+          }
+        : {}),
       ...(project.publishedAt
         ? { datePublished: project.publishedAt }
         : {}),
@@ -159,7 +191,10 @@ export default function ProjectDetailPage({ params }: PageProps) {
   const { lang, project } = data;
   const { title, description } = getLocalizedProject(project, lang);
   const highlights = getProjectHighlights(project, lang);
-  const faqs = getProjectFaqs(project, lang, title, description);
+  const gameSeo = getGameSeo(project.id);
+  const faqs = gameSeo
+    ? gameSeo.faqs[lang]
+    : getProjectFaqs(project, lang, title, description);
   const entitySchema = getEntitySchema(project, lang, title, description);
   const canonical = `${siteConfig.url}${getProjectDetailPath(project, lang)}`;
   const breadcrumbSchema = {
@@ -346,6 +381,34 @@ export default function ProjectDetailPage({ params }: PageProps) {
             </p>
           </div>
         </section>
+
+        {gameSeo && (
+          <section className="border-y border-[var(--cyber-border)]">
+            <div className="mx-auto max-w-6xl px-4 py-10">
+              <h2 className="mb-6 text-2xl font-bold">
+                {lang === "zh" ? "游戏玩法与特色" : "Gameplay & features"}
+              </h2>
+              <div className="max-w-3xl space-y-4 leading-7 text-[var(--cyber-muted)]">
+                {gameSeo.intro[lang].map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+              <div className="mt-8 grid gap-5 sm:grid-cols-2">
+                {gameSeo.features[lang].map((feature) => (
+                  <div
+                    key={feature.title}
+                    className="rounded-lg border border-[var(--cyber-border)] p-5"
+                  >
+                    <h3 className="mb-2 font-semibold">{feature.title}</h3>
+                    <p className="text-sm leading-6 text-[var(--cyber-muted)]">
+                      {feature.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className="mx-auto max-w-6xl px-4 py-10">
           <h2 className="mb-6 text-2xl font-bold">

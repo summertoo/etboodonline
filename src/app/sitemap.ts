@@ -32,23 +32,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const projectPages: MetadataRoute.Sitemap = supportedLanguages.flatMap(
     (lang) =>
-      projects.map((project) => ({
-        url: `${siteConfig.url}${getProjectDetailPath(project, lang)}`,
-        lastModified: project.publishedAt
-          ? new Date(project.publishedAt)
-          : lastModified,
-        changeFrequency: "monthly" as const,
-        priority:
-          project.category === "webgame" || project.category === "roblox"
-            ? 0.78
-            : 0.68,
-        alternates: {
-          languages: {
-            en: `${siteConfig.url}${getProjectDetailPath(project, "en")}`,
-            "zh-CN": `${siteConfig.url}${getProjectDetailPath(project, "zh")}`,
+      projects.map((project) => {
+        const isFeaturedGame = project.id === "web-love-my-hometown";
+        return {
+          url: `${siteConfig.url}${getProjectDetailPath(project, lang)}`,
+          lastModified: project.publishedAt
+            ? new Date(project.publishedAt)
+            : lastModified,
+          changeFrequency: (isFeaturedGame ? "weekly" : "monthly") as
+            | "weekly"
+            | "monthly",
+          priority: isFeaturedGame
+            ? 0.9
+            : project.category === "webgame" || project.category === "roblox"
+              ? 0.78
+              : 0.68,
+          alternates: {
+            languages: {
+              en: `${siteConfig.url}${getProjectDetailPath(project, "en")}`,
+              "zh-CN": `${siteConfig.url}${getProjectDetailPath(project, "zh")}`,
+            },
           },
-        },
-      })),
+        };
+      }),
   );
 
   const newsPages: MetadataRoute.Sitemap = supportedLanguages.flatMap((lang) =>

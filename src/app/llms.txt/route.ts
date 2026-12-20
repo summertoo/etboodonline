@@ -4,6 +4,7 @@ import {
   type Project,
 } from "@/data/projects";
 import { newsList } from "@/data/news";
+import { getGameSeo } from "@/data/game-seo";
 import { getLocalizedProject } from "@/lib/project-content";
 import { siteConfig } from "@/lib/seo";
 
@@ -15,7 +16,27 @@ function projectLine(project: Project) {
     .filter((value): value is string => Boolean(value?.startsWith("http")))
     .map((value) => ` External: ${value}`)
     .join("");
-  return `- ${en.title}: ${siteConfig.url}${getProjectDetailPath(project, "en")} | Chinese: ${siteConfig.url}${getProjectDetailPath(project, "zh")} — ${en.description}${external}`;
+  const gameSeo = getGameSeo(project.id);
+  const keywords = gameSeo ? ` Keywords: ${gameSeo.keywords.en.join(", ")}.` : "";
+  return `- ${en.title}: ${siteConfig.url}${getProjectDetailPath(project, "en")} | Chinese: ${siteConfig.url}${getProjectDetailPath(project, "zh")} — ${en.description}${keywords}${external}`;
+}
+
+function gameDetailSection(project: Project) {
+  const gameSeo = getGameSeo(project.id);
+  if (!gameSeo) return "";
+  const en = getLocalizedProject(project, "en");
+  return `
+## Featured game: ${en.title}
+
+- Play: ${siteConfig.url}${project.liveUrl ?? ""}
+- Details (English): ${siteConfig.url}${getProjectDetailPath(project, "en")}
+- Details (Chinese): ${siteConfig.url}${getProjectDetailPath(project, "zh")}
+
+${gameSeo.intro.en.join("\n\n")}
+
+How to play / FAQ:
+${gameSeo.faqs.en.map((faq) => `- ${faq.question} — ${faq.answer}`).join("\n")}
+`;
 }
 
 export function GET() {
@@ -47,7 +68,7 @@ export function GET() {
 ## Projects
 
 ${projects.map(projectLine).join("\n")}
-
+${gameDetailSection(projects.find((project) => project.id === "web-love-my-hometown") ?? projects[0])}
 ## Recent news briefings
 
 ${latestNews}

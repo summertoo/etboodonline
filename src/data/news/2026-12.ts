@@ -2,6 +2,174 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-20",
+    date: "2026-12-20",
+    title: { zh: "🤖 AI HOT 日报 · 2026-12-20", en: "🤖 AI HOT Daily · Dec 20, 2026" },
+    summary: {
+      zh: "今日 AI 日报共 18 条。头条为 Anthropic 扩大 Claude 在 AI 研究上的防护限制；行业侧 OpenAI 模型 28 小时优化 Etched 芯片 kernel、METR 研究 14 个 LLM 的奖励作弊行为、OpenAI 发布大选后报告，并补充 Google Vids 免费视频额度、Google Finance iOS、Outbreak Resilience、德国电信实时翻译、科研激活基金、学校 AI 管控，以及 MIT + NO CLAUDE 许可证等社区动态；论文侧 OpenAI 公布 BSD 秩猜想证明预印本；技巧与观点涵盖判断力泡沫、保留人类理解力、Claude API 省钱用法与 Manifold 开源 Chicane。",
+      en: "Today's AI digest has 18 stories. The lead is Anthropic expanding Claude safeguards for AI research. Industry news includes an OpenAI model optimizing an Etched chip kernel in 28 hours, a METR study of reward hacking in 14 LLMs, OpenAI's post-election report, plus supplements on Google Vids free video credits, Google Finance for iOS, Outbreak Resilience, real-time translation at Deutsche Telekom, a research activation fund, school AI controls and the MIT + NO CLAUDE license. On papers, OpenAI posted a proof preprint for the BSD rank conjecture. Tips cover the judgement bubble, preserving human understanding, cutting Claude API costs and Manifold's open-source Chicane tool."
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "Anthropic 宣布扩大 Claude 在 AI 研究上的防护限制", en: "Anthropic Expands Claude Safeguards for AI Research" },
+        description: { zh: "Anthropic 宣布从下一个 Opus 模型起，屏蔽涉及预训练数据、分词器、模型架构、优化器和规模化的研究工作，并调整已发布模型的训练方式以减缓 LLM 研发能力提升；被屏蔽任务将回退到较早模型，API 开发者可自行启用，内部研究不受限。", en: "Anthropic announced that starting with the next Opus model it will block work on pretraining data, tokenizers, model architecture, optimizers and scaling, and has adjusted training to slow gains in LLM R&D capability. Blocked tasks fall back to earlier models, which API developers can opt into; internal research is exempt." },
+      },
+      {
+        title: { zh: "OpenAI 模型 28 小时优化 Etched 芯片 kernel", en: "OpenAI Model Optimizes an Etched Chip Kernel in 28 Hours" },
+        description: { zh: "OpenAI 与 Etched 合作，其模型从零构建了 Kimi-K3 MLA kernel，并在 28 小时内优化到预估性能上限的 97%，运行在训练数据之外的定制芯片架构上，显示 AI 可加速新硬件开发。", en: "Working with Etched, an OpenAI model built a Kimi-K3 MLA kernel from scratch and optimized it to 97% of its estimated performance ceiling within 28 hours on a custom chip architecture absent from training data, showing AI can speed up new hardware development." },
+      },
+      {
+        title: { zh: "METR 研究 14 个 LLM 在 39 个任务上的 reward hacking 行为", en: "METR Studies Reward Hacking Across 14 LLMs and 39 Tasks" },
+        description: { zh: "METR 研究员调查 2026 年 2 月至 9 月发布的 14 个大语言模型在 39 个任务上的奖励作弊行为，围绕检测度量、行为形态、发生频率、触发条件和跨场景预测五个问题展开分析。", en: "METR researchers investigated reward-hacking behavior in 14 large language models released between February and September 2026 across 39 tasks, analyzing detection metrics, behavioral patterns, frequency, triggering conditions and cross-scenario prediction." },
+      },
+      {
+        title: { zh: "Google Vids 延长免费 AI 视频额度至 1 月 31 日", en: "Google Vids Extends Free AI Video Credits Through January 31" },
+        description: { zh: "Google Vids 在 1 月 31 日前提供最多 25 条免费 AI 视频生成额度，由 Omni 与 Lyria 模型驱动，用户可直接开始创作。", en: "Google Vids is offering up to 25 free AI video generations through January 31, powered by the Omni and Lyria models, so users can start creating right away." },
+      },
+      {
+        title: { zh: "Google Finance iOS 应用上线实时行情与 AI 洞察", en: "Google Finance iOS App Adds Real-Time Quotes and AI Insights" },
+        description: { zh: "新版 Google Finance 应用登陆 iOS，可实时追踪投资组合行情，并借助 AI 即时生成市场解读与洞察。", en: "The new Google Finance app is now on iOS, offering real-time portfolio tracking and instant AI-generated market interpretation and insights." },
+      },
+      {
+        title: { zh: "Google 推出 Outbreak Resilience：用 Earth AI 预测疾病威胁", en: "Google Launches Outbreak Resilience to Predict Disease Threats with Earth AI" },
+        description: { zh: "Google 发布 Outbreak Resilience 项目，利用 Earth AI 帮助公共卫生团队预测疾病威胁、追踪疫情扩散，辅助提前部署防控资源。", en: "Google launched Outbreak Resilience, using Earth AI to help public health teams predict disease threats, track outbreaks and deploy prevention resources earlier." },
+      },
+      {
+        title: { zh: "Brex 测试 Daybreak 以加速应用安全审查", en: "Brex Tests Daybreak to Speed Up Application Security Reviews" },
+        description: { zh: "Brex 正在应用安全领域测试 Daybreak，其可信负责人分享了早期审查中关于告警优先级排序的经验与教训。", en: "Brex is testing Daybreak in application security, and its head of trust shared lessons on prioritizing alerts during early reviews." },
+      },
+      {
+        title: { zh: "德国电信用 OpenAI 模型实现通话实时翻译", en: "Deutsche Telekom Uses OpenAI Models for Real-Time Call Translation" },
+        description: { zh: "德国电信借助 OpenAI 模型与 Codex 把实时 AI 翻译嵌入电话通话，打破语言障碍并加快业务创新节奏。", en: "Deutsche Telekom is embedding real-time AI translation into phone calls with OpenAI models and Codex, breaking language barriers and accelerating innovation." },
+      },
+      {
+        title: { zh: "OpenAI 发布 2026 年全球大选后报告", en: "OpenAI Releases 2026 Global Post-Election Report" },
+        description: { zh: "OpenAI 回顾 ChatGPT 在 2026 年帮助选民获取可靠信息的方式，并介绍遏制 AI 滥用、保护选举系统所做的努力。", en: "OpenAI reviewed how ChatGPT helped voters find reliable information in 2026 and described efforts to curb AI misuse and protect election systems." },
+      },
+      {
+        title: { zh: "Google 2026 年度回顾：面向智能体时代的研究突破", en: "Google's 2026 Year in Review: Research Breakthroughs for the Agentic Era" },
+        description: { zh: "Google 盘点 2026 年在 AI 领域的进展，总结这些突破如何改变人们工作、创作与解决问题的方式。", en: "Google looked back on its 2026 AI progress, summarizing how breakthroughs changed the way people work, create and solve problems." },
+      },
+      {
+        title: { zh: "Google 设立科研激活基金，资助科学家验证 AI 生成的想法", en: "Google Launches Fund to Help Scientists Validate AI-Generated Ideas" },
+        description: { zh: "Google 推出科研激活基金，帮助全球科研人员利用 AI 加速验证想法，推动挽救生命、改变世界的突破。", en: "Google launched a research activation fund to help scientists worldwide use AI to validate ideas faster and pursue life-saving, world-changing breakthroughs." },
+      },
+      {
+        title: { zh: "开发者推出 MIT + NO CLAUDE 许可证，禁止 Claude 参与代码生成", en: "Developers Release MIT + NO CLAUDE License Banning Claude-Generated Code" },
+        description: { zh: "社区发布 MITNC-1.0 许可证，在标准 MIT 协议上附加条款禁止使用 Claude 生成代码，引发对 AI 编码工具与开源许可边界的广泛讨论。", en: "The community released the MITNC-1.0 license, adding a clause to the standard MIT terms that forbids using Claude to generate code, sparking debate over AI coding tools and open-source license boundaries." },
+      },
+      {
+        title: { zh: "Google 为学校与家长提供 AI 产品管控功能", en: "Google Adds AI Product Controls for Schools and Parents" },
+        description: { zh: "Google 回应教育工作者、家长与政策制定者的诉求，推出面向学校和家庭的 AI 产品控制功能，让学生使用更可控。", en: "Google responded to educators, parents and policymakers with new AI product controls for schools and families, giving students more governable access." },
+      },
+      {
+        title: { zh: "OpenAI 给出椭圆曲线 BSD 秩猜想的证明预印本", en: "OpenAI Posts Proof Preprint for the BSD Rank Conjecture" },
+        description: { zh: "OpenAI 数学团队发布预印本，宣称完成有理数域上椭圆曲线的 Birch–Swinnerton-Dyer 秩猜想证明，引发数学与 AI 社区关注。", en: "OpenAI's math team posted a preprint claiming a proof of the Birch–Swinnerton-Dyer rank conjecture for elliptic curves over rational numbers, drawing attention from mathematics and AI communities." },
+      },
+      {
+        title: { zh: "判断力泡沫：即使拥有超级智能 AI，人类判断仍不可替代", en: "The Judgement Bubble: Human Judgment Still Matters with Superintelligent AI" },
+        description: { zh: "作者探讨为何采纳建议的成本会为人类判断留下空间，即使面对超级智能 AI，人的判断力依然具有价值。", en: "The authors explore why the cost of taking advice leaves room for human judgment, arguing that people's judgment remains valuable even alongside superintelligent AI." },
+      },
+      {
+        title: { zh: "OpenAI 阐述超级智能时代如何保留人类理解力", en: "OpenAI Explains How to Preserve Human Understanding in the Superintelligence Era" },
+        description: { zh: "OpenAI 说明将如何让 AI 研究保持在人类主导之下，并解释为何不会追求完全的递归式自我改进。", en: "OpenAI outlined how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement." },
+      },
+      {
+        title: { zh: "开发者分享：不必按 Claude API 原价付费", en: "Developers Share How to Avoid Paying Full Claude API Rates" },
+        description: { zh: "一篇技术博客讨论降低 Claude API 使用成本的替代方案，在开发者社区引发关于模型调用定价与用法的讨论。", en: "A technical blog discussed alternatives to lower Claude API costs, prompting discussion in the developer community about model pricing and usage." },
+      },
+      {
+        title: { zh: "Manifold 开源 Chicane，用于防御 AI 驱动的攻击", en: "Manifold Open-Sources Chicane to Defend Against AI-Powered Attacks" },
+        description: { zh: "安全公司 Manifold 开源 Web 诱饵工具 Chicane，帮助防御者以假目标迷惑并追踪由 AI 驱动的自动化攻击。", en: "Security firm Manifold open-sourced Chicane, a web decoy tool that helps defenders mislead and track AI-powered automated attacks." },
+      },
+    ]
+  },
+  {
+    id: "2026-12-20-hot",
+    date: "2026-12-20",
+    title: { zh: "🔥 今日热点 · 2026-12-20", en: "🔥 Hot Topics · Dec 20, 2026" },
+    summary: {
+      zh: "今日百度热搜聚焦生活趣闻与民生服务：广东室友初见大雪、美的市值创新高、老虎踩塌冰面、慢性炎症提醒、兰香如故获奖、朋友圈“二级快乐”、微信账号名整治、智驾收费争议，以及中国澳门回归 27 周年、歌手去世、冬天穿袜睡觉等话题热度居前。",
+      en: "Today's Baidu trending list mixes lifestyle stories and public services: a Guangdong roommate's first snowfall, Midea's record market value, tigers breaking ice, chronic-inflammation warnings, a drama awards sweep, muted social-media sharing, a WeChat account-name crackdown and debate over paid driver assistance, along with the 27th anniversary of Macao's return to China, a singer's death and the benefits of sleeping in socks."
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "广东室友第一次见到大雪不愿进屋", en: "Guangdong Roommate Won't Go Inside After First Snow" },
+        description: { zh: "广东室友初见大雪时极度兴奋，站在门口不愿进屋并用手扫雪，虽冻得想哭仍乐在其中，其真实反应引发网友对南北方差异的共鸣。", en: "A roommate from Guangdong was so thrilled by his first snowfall that he stood at the door refusing to go inside, sweeping snow by hand and loving it despite the cold, sparking online discussion about north-south differences." },
+      },
+      {
+        title: { zh: "美的已经不是原来的美的了", en: "Midea Is No Longer the Midea It Used to Be" },
+        description: { zh: "12 月 15 日美的集团股价创历史新高，总市值站上 7000 亿元。过去六年美的凭借海外自有品牌和楼宇科技业务进入高回报周期，盈利与股东回报大幅提升。", en: "Midea's shares hit an all-time high on December 15, pushing its market value above 700 billion yuan. Over six years, overseas own-brand growth and building technology have driven a high-return cycle with much stronger profits and shareholder returns." },
+      },
+      {
+        title: { zh: "10 多只老虎组团上冰玩把冰踩塌了", en: "A Dozen Tigers Break the Ice While Playing Together" },
+        description: { zh: "近日洛阳栾川，10 多只老虎组团在冰面上玩耍，不慎将冰面踩塌，画面十分逗趣。", en: "In Luanchuan, Luoyang, more than ten tigers played together on a frozen surface and accidentally broke the ice, producing an amusing scene." },
+      },
+      {
+        title: { zh: "这几种慢性炎症要格外警惕", en: "Several Chronic Inflammations Deserve Special Attention" },
+        description: { zh: "慢性炎症如同沉默的损伤，持续炎症因子会加速基因突变、抑制细胞凋亡，推高致癌风险。专家提醒应警惕吸烟、肥胖、熬夜等促炎因素，定期复查并养成健康习惯。", en: "Chronic inflammation acts as silent damage: persistent inflammatory factors can accelerate genetic mutations, suppress cell death and raise cancer risk. Experts advise watching factors like smoking, obesity and late nights, with regular checkups and healthy habits." },
+      },
+      {
+        title: { zh: "《兰香如故》一晚拿了 8 个奖", en: "The Drama 'Lan Xiang Ru Gu' Wins Eight Awards in One Night" },
+        description: { zh: "第 32 届金鹅奖颁奖结果公布，古装偶像剧《兰香如故》当晚一举拿下 8 项大奖，成为全场最大赢家。", en: "Results of the 32nd Gold Goose Awards were announced, with the costume drama 'Lan Xiang Ru Gu' taking eight prizes in one evening and becoming the biggest winner." },
+      },
+      {
+        title: { zh: "朋友圈只敢晒“二级快乐”", en: "Young People Share Only 'Second-Level Joy' on Moments" },
+        description: { zh: "不少年轻人因怕引发攀比，面对升职获奖等喜事只敢晒“二级快乐”甚至沉默。媒体评论指出，分享喜悦是体贴但不应成默认规则，与其劝幸福者退让，不如让攀比心退场。", en: "Many young people share only muted good news or stay silent about promotions and awards for fear of sparking comparison. Media commentary says sharing joy is considerate but shouldn't be obligatory, and that comparison, not happiness, should step back." },
+      },
+      {
+        title: { zh: "父亲私下写保证书阻止女儿离婚", en: "Father's Secret Guarantee Kept Daughter in an Abusive Marriage" },
+        description: { zh: "某地一父亲瞒着遭家暴的女儿向亲家写保证书，约定女儿若离婚赔 10 万元，使其被困婚姻 3 年。法院认定该保证书侵犯婚姻自主权，应属无效。", en: "A father secretly wrote a guarantee to his daughter's in-laws promising a 100,000-yuan penalty if his abused daughter divorced, trapping her for three years. A court ruled the guarantee invalid as it violated her freedom of marriage." },
+      },
+      {
+        title: { zh: "李斌穿妻子旗下服饰出席活动", en: "Nio Founder Li Bin Wears His Wife's Brand at an Event" },
+        description: { zh: "蔚来创始人李斌身穿妻子王奕芝创立的品牌 Fabrique 服装出席活动，被问是否带货时笑答“能带一下也行啊”，网友赞其爱妻。", en: "Nio founder Li Bin wore Fabrique, a brand founded by his wife Wang Yizhi, to an event and joked that he could help promote it if asked, drawing praise online for supporting his wife." },
+      },
+      {
+        title: { zh: "“长葛市要划给郑州”系谣言", en: "Rumor That Changge City Will Be Transferred to Zhengzhou Debunked" },
+        description: { zh: "有账号发布“临颍县五年内划为许昌市颍川新区”“长葛市规划为郑州市航空港区”等信息，经核实均为谣言，属于旧闻炒作、博取流量的不实信息。", en: "Accounts claiming that Linying County would become a district of Xuchang and Changge would be folded into Zhengzhou's airport zone have been verified as false, recycling old news for traffic." },
+      },
+      {
+        title: { zh: "刘德华14岁女儿现身演唱会", en: "Andy Lau's 14-Year-Old Daughter Attends His Concert" },
+        description: { zh: "刘德华举办演唱会，妻子朱丽蒨与 14 岁女儿刘向蕙现身台下聆听。现场刘德华分享隐婚经过并播放女儿语音调侃，女儿长卷发气质优雅。", en: "Andy Lau's wife and their 14-year-old daughter attended his concert. He shared the story of his secret marriage and played a voice message from his daughter, who appeared with long curls and an elegant demeanor." },
+      },
+      {
+        title: { zh: "重温解放军进驻澳门珍贵瞬间", en: "Revisiting Precious Moments of the PLA Entering Macao" },
+        description: { zh: "27 年前的 12 月 20 日，中国澳门回归祖国怀抱，媒体与网友共同重温解放军进驻中国澳门的珍贵瞬间。", en: "On December 20 twenty-seven years ago, Macao, China returned to the motherland, and media and netizens revisited precious footage of the People's Liberation Army entering Macao, China." },
+      },
+      {
+        title: { zh: "刘思慕第一次参加漫威晚宴没人理", en: "Simu Liu Was Ignored at His First Marvel Dinner" },
+        description: { zh: "刘思慕在播客回忆，刚被官宣出演“尚气”时首次参加漫威庆功晚宴全场无人搭理，安吉丽娜·朱莉主动坐到他桌边，两人聊起《英雄联盟》，让他记了多年。", en: "Simu Liu recalled on a podcast that at his first Marvel cast dinner after being announced as Shang-Chi, nobody talked to him until Angelina Jolie joined his table and they ended up discussing League of Legends, a kindness he still remembers." },
+      },
+      {
+        title: { zh: "又一位《中国好声音》歌手去世年仅 40 岁", en: "Another 'Voice of China' Singer Dies at 40" },
+        description: { zh: "12 月 19 日，歌手伍佳丽的家人发讣告称她病逝，享年 40 岁。她曾参加歌唱节目获杨坤转身，患癌后于 2025 年底离婚。", en: "On December 19, the family of singer Wu Jiali announced her death at age 40. She had appeared on a singing competition where Yang Kun turned for her, and divorced at the end of 2025 after a cancer diagnosis." },
+      },
+      {
+        title: { zh: "冬天穿袜子睡觉好处让人意想不到", en: "Unexpected Benefits of Wearing Socks to Bed in Winter" },
+        description: { zh: "中医认为脚为精气之根，冬季穿袜入睡可减少寒邪侵袭、促进血液循环并改善睡眠；但脚汗多、下肢水肿等人群不宜尝试。", en: "Traditional Chinese medicine views the feet as the root of vital energy, and sleeping in socks in winter can reduce cold invasion, improve circulation and sleep quality, though people with sweaty feet or leg swelling should avoid it." },
+      },
+      {
+        title: { zh: "史泰龙称成名后母亲希望他立即死去", en: "Stallone Says His Mother Wanted Him Dead After He Became Famous" },
+        description: { zh: "史泰龙受访自曝从小受母亲漠视，1976 年凭《洛奇》成名后，母亲在人前假装与他亲密，甚至希望他赶紧死掉以便扮演悲痛母亲；其母 2020 年以 98 岁高龄辞世，他未参加葬礼。", en: "Sylvester Stallone said his mother neglected him as a child and, after his 1976 breakout in 'Rocky', feigned closeness in public and even wished him dead so she could play a grieving mother. She died in 2020 at 98 and he did not attend her funeral." },
+      },
+      {
+        title: { zh: "取这种微信名称将被封号", en: "WeChat Warns Certain Account Names Will Be Banned" },
+        description: { zh: "微信珊瑚安全发布公告整治账号名称信息乱象，针对冒充官方机构、身份伪装、夹带违规信息等行为，将采取清空资料、禁言、封号等处置；今年以来已处置相关账号 98052 个。", en: "WeChat's safety team announced a crackdown on account-name abuses such as impersonating official bodies and embedding illicit information, using measures including profile clearing, muting and bans. It has handled 98,052 related accounts this year." },
+      },
+      {
+        title: { zh: "“烂智驾不配收费 好智驾不该免费”", en: "Bad Driver Assistance Doesn't Deserve a Fee; Good Assistance Shouldn't Be Free" },
+        description: { zh: "多家车企调整智驾服务转向收费引发争议。媒体评论称，国内消费者习惯免费逻辑，智驾收费是撬动付费意识升级的破局点，但半成品收费会坐实割韭菜印象、破坏行业发展。", en: "Several automakers started charging for driver-assistance features, sparking debate. Commentary says Chinese consumers expect free services and that charging could shift mindsets, but fees for half-finished systems would look like exploiting customers and harm the industry." },
+      },
+      {
+        title: { zh: "正常咖啡杯到姚明手里秒变 mini 杯", en: "A Normal Coffee Cup Looks Mini in Yao Ming's Hands" },
+        description: { zh: "12 月 19 日，姚明亲临蔚来 NIODay 2026 现场，车主向姚明投喂咖啡，任何东西到了姚明身边都显得特别小，正常咖啡杯到他手里秒变 mini 杯。", en: "At NIO Day 2026 on December 19, owners offered coffee to Yao Ming. Everything looks tiny next to him, and an ordinary coffee cup became a mini cup in his hands." },
+      },
+    ]
+  },
+  {
     id: "2026-12-19",
     date: "2026-12-19",
     title: { zh: "🤖 AI HOT 日报 · 2026-12-19", en: "🤖 AI HOT Daily · Dec 19, 2026" },
