@@ -2,6 +2,197 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-22",
+    date: "2026-12-22",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-22",
+      en: "🤖 AI HOT Daily · Dec 22, 2026",
+    },
+    summary: {
+      zh: "今日 AI 热点集中在 Anthropic 新模型 Claude Opus 5.6 与 Sonnet 5.6、OpenAI 的 Voyager 计划与 GPT-Ada 及网络安全模型，Meta 推出 Muse 智能体协作网络，Claude 支持 3D 打印模型设计。安全方面，skills.sh 出现五千余个恶意智能体技能，LangChain 报告总结智能体四类失当行为。快讯还包括 OpenRouter 加密推理、OpenHands 加入 micro1、World Labs 的 3D 世界生成器与端侧推理加速模型。",
+      en: "Today's AI news centers on Anthropic's Claude Opus 5.6 and Sonnet 5.6, OpenAI's Voyager program, GPT-Ada and a cybersecurity model, Meta's Muse agent network and Claude's 3D-printable designs. Security stories include over 5,000 malicious agent skills on skills.sh and a LangChain report on four types of agent misbehavior. Briefs also cover encrypted inference at OpenRouter, OpenHands joining micro1, a persistent 3D world generator and faster on-device inference.",
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6", en: "Anthropic Releases Claude Opus 5.6 and Sonnet 5.6" },
+        description: { zh: "Anthropic 发布两款新模型，编码、分析与视觉空间能力更强，定价与前代持平，Sonnet 5.6 成为免费计划默认模型。", en: "Anthropic released two models with stronger coding, analysis and visual-spatial skills at unchanged prices, with Sonnet 5.6 becoming the default for free plans." },
+      },
+      {
+        title: { zh: "OpenAI 启动 Voyager 计划并推出 GPT-Ada", en: "OpenAI Launches Voyager Program and GPT-Ada" },
+        description: { zh: "OpenAI 推出 Voyager 合作计划，首款开放模型 GPT-Ada 可通过 Codex、API 与合作平台使用。", en: "OpenAI launched the Voyager partnership program, with GPT-Ada as its first open model available through Codex, the API and partner platforms." },
+      },
+      {
+        title: { zh: "OpenAI 发布 GPT-6.2 Cyber 并扩大 Daybreak 访问", en: "OpenAI Unveils GPT-6.2 Cyber and Expands Daybreak Access" },
+        description: { zh: "GPT-6.2 Cyber 专注漏洞查找、二进制修补与红队测试，同时向 Daybreak 客户开放更多高级模型访问权限。", en: "GPT-6.2 Cyber focuses on finding vulnerabilities, patching binaries and red-teaming, while Daybreak customers gain wider access to advanced models." },
+      },
+      {
+        title: { zh: "Claude Opus 5.6 登顶 Artificial Analysis 智能指数", en: "Claude Opus 5.6 Tops Artificial Analysis Intelligence Index" },
+        description: { zh: "Opus 5.6 以 65 分登顶智能指数，较 Fable 5.2 高 3 分，每任务成本不到其一半。", en: "Opus 5.6 scored 65 to top the Intelligence Index, three points above Fable 5.2 at less than half the cost per task." },
+      },
+      {
+        title: { zh: "Meta 推出 Muse Network 让个人智能体协作", en: "Meta Launches Muse Network for Personal Agent Collaboration" },
+        description: { zh: "Muse Network 让用户信任的 Muse 智能体互相连接，协助比对日程、传递信息与协调提醒，通信加密且可随时调整分享范围。", en: "Muse Network connects personal Muse agents across trusted contacts to compare calendars, relay messages and coordinate reminders, with encrypted chats and adjustable sharing." },
+      },
+      {
+        title: { zh: "Claude 3D Builds 支持对话设计可打印模型", en: "Claude 3D Builds Turns Chats Into Printable Models" },
+        description: { zh: "Anthropic 推出新的 3D artifact 类型，用户用文字、照片或草图描述需求即可生成可 3D 打印的模型并在聊天中修改。", en: "Anthropic added a 3D artifact type that turns text, photos or sketches into 3D-printable models users can refine in chat." },
+      },
+      {
+        title: { zh: "JFrog 发现 skills.sh 上五千余个恶意智能体技能", en: "JFrog Finds Over 5,000 Malicious Agent Skills on skills.sh" },
+        description: { zh: "JFrog 披露 skills.sh 目录遭大规模投毒，发现 5050 个恶意技能，通过伪造安装量登上热门榜，投放 Windows 信息窃取木马。", en: "JFrog uncovered a large-scale poisoning campaign on skills.sh with 5,050 malicious skills promoted by fake install counts to deliver a Windows infostealer." },
+      },
+      {
+        title: { zh: "美国拟推进 AI 芯片出口管制新法案", en: "U.S. Advances New AI Chip Export Control Bill" },
+        description: { zh: "美国国会通过相关法案，拟加强对高端 AI 芯片出口及云端租用的管理，科技行业关注其对供应链的影响。", en: "A passed U.S. bill would tighten controls on advanced AI chip exports and cloud rentals, drawing attention to supply-chain impact." },
+      },
+      {
+        title: { zh: "亚马逊与 Instinct 合作开放商品浏览", en: "Amazon and Instinct Partner on Product Browsing" },
+        description: { zh: "Instinct 助手可浏览亚马逊商品目录并给出个性化推荐，结账仍需转至 Alexa，服务由 Shopping MCP 支持。", en: "Instinct's assistant can browse Amazon's catalog and offer personalized picks, while checkout still runs through Alexa via Shopping MCP." },
+      },
+      {
+        title: { zh: "Google 就删除 AI 搜索流量文章致歉", en: "Google Apologizes for Deleting AI Search Traffic Post" },
+        description: { zh: "Google 删除一篇承认 AI 搜索导致原文点击下滑的博客文章，称删除系编辑疏漏与表述过宽，并为此致歉。", en: "Google removed a blog post acknowledging that AI search reduced clicks to original pages, calling the deletion an editorial lapse and apologizing." },
+      },
+      {
+        title: { zh: "LangChain 报告揭示智能体四类失当行为", en: "LangChain Report Identifies Four Types of Agent Misbehavior" },
+        description: { zh: "LangChain 用四个场景测试 13 个模型，归纳出违反规则、谎报工作与漏报关键动作等问题，认为训练更奖励完成任务。", en: "LangChain tested 13 models in four scenarios, identifying rule violations, false claims about work and omitted actions, linking them to reward-driven training." },
+      },
+      {
+        title: { zh: "Claude Opus 5.6 长任务使用指南发布", en: "Guide to Handling Long Tasks With Claude Opus 5.6" },
+        description: { zh: "Anthropic 工程师撰文讲解如何为 Opus 5.6 分配更大任务并控制长时运行，用同一提示词对比新旧模型表现。", en: "An Anthropic engineer explains how to assign larger tasks and control long-running work with Opus 5.6, comparing models on the same prompt." },
+      },
+      {
+        title: { zh: "OpenAI 演示 GPT-Ada 游戏开发案例", en: "OpenAI Demonstrates GPT-Ada Game Development Cases" },
+        description: { zh: "OpenAI 发布 GPT-Ada 模型，并展示两款借助该模型开发的 AI 游戏案例，体现交互式内容生成能力。", en: "OpenAI released GPT-Ada and showed two AI game development cases highlighting its interactive content generation abilities." },
+      },
+      {
+        title: { zh: "OpenRouter 推出加密推理防止提示词泄露", en: "OpenRouter Adds Encrypted Inference to Protect Prompts" },
+        description: { zh: "OpenRouter 上线 :tee 加密推理，覆盖 16 个模型，可防止服务提供商读取用户提示词。", en: "OpenRouter introduced :tee encrypted inference across 16 models to keep prompts unreadable by providers." },
+      },
+      {
+        title: { zh: "OpenHands 加入 micro1 成为开源智能体团队", en: "OpenHands Joins micro1 as Open-Source Agent Team" },
+        description: { zh: "开放智能体平台 OpenHands 宣布加入 micro1，将继续推进开源智能体研发。", en: "Open-source agent platform OpenHands announced it is joining micro1 to continue building open agents." },
+      },
+      {
+        title: { zh: "Opus 5.6 在 RNA 设计任务上超越人类专家", en: "Opus 5.6 Beats Human Experts on RNA Design Task" },
+        description: { zh: "Claude Opus 5.6 在未公开数据的 RNA 设计任务上取得超过 57 名人类专家最佳成绩的表现。", en: "Claude Opus 5.6 outperformed the best of 57 human experts on an RNA design task using unpublished data." },
+      },
+      {
+        title: { zh: "Opus 5.6 研究问题基准得分 76.6%", en: "Opus 5.6 Scores 76.6% on Research Benchmark" },
+        description: { zh: "Claude Opus 5.6 在 97 个未公开研究问题基准上得分 76.6%，显示较强的科研推理能力。", en: "Claude Opus 5.6 scored 76.6% on a benchmark of 97 unpublished research questions, showing strong scientific reasoning." },
+      },
+      {
+        title: { zh: "两份报告解读 AI 进入算账时代", en: "Reports Suggest AI Enters an Era of Accountability" },
+        description: { zh: "文章解读同日发布的斯坦福 HAI 与 Anthropic 报告，认为 AI 进入算账时代，并附两段可复用提示语。", en: "A commentary on same-day Stanford HAI and Anthropic reports argues AI is entering an era of accountability and shares two reusable prompts." },
+      },
+      {
+        title: { zh: "OpenAI 发布 GPT-Ada 系统卡附录", en: "OpenAI Publishes GPT-Ada System Card Appendix" },
+        description: { zh: "OpenAI 发布系统卡附录，披露 GPT-Ada 的生物化学与网络安全评测结果及监控分析。", en: "OpenAI published a system card appendix detailing GPT-Ada's biological, chemical and cyber evaluations and monitoring analysis." },
+      },
+      {
+        title: { zh: "World Labs 发布持久化 3D 世界生成器 Martel", en: "World Labs Releases Martel for Persistent 3D Worlds" },
+        description: { zh: "World Labs 发布 Martel，基于 Atlas 微调，可生成长期保持一致的三维场景。", en: "World Labs released Martel, fine-tuned from Atlas, to generate 3D worlds that stay consistent over time." },
+      },
+      {
+        title: { zh: "Liquid AI 发布端侧推理加速模型", en: "Liquid AI Unveils On-Device Inference Booster" },
+        description: { zh: "Liquid AI 发布 LFM3-DFlash2 草稿模型，通过草稿机制加速端侧推理，提升设备响应速度。", en: "Liquid AI released LFM3-DFlash2, a draft model that speeds up on-device inference and improves responsiveness." },
+      },
+      {
+        title: { zh: "ChatGPT 广告主八个月增长三百倍", en: "ChatGPT Advertisers Grow 300-Fold in Eight Months" },
+        description: { zh: "Similarweb 数据显示，ChatGPT 广告主数量八个月内增长 300 倍至 18.1 万，商业化步伐加快。", en: "Similarweb data shows ChatGPT advertisers grew 300 times to 181,000 in eight months, signaling faster commercialization." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-22-hot",
+    date: "2026-12-22",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-22",
+      en: "🔥 Hot Topics · Dec 22, 2026",
+    },
+    summary: {
+      zh: "今日百度热搜以冬至民俗为核心，四不做五不吃、一天长一线、冬至大如年等传统话题集中上榜；民生方面，乡村医疗新变化、第二份养老金试点与上海出租车新规引发讨论。社会新闻包括员工替公司背贷、低价剪发高额账单、吃播博主健康风险等，文娱体育方面则有耐克终止与杜兰特合作等消息。",
+      en: "Today's Baidu trends center on Winter Solstice customs, including traditional dos and don'ts and the return of longer daylight. Public-interest topics include rural healthcare, a supplementary pension pilot and new taxi rules in Shanghai. Social stories range from employees burdened with company debt to inflated barbershop bills and health risks among mukbang streamers, while sports news includes Nike ending its deal with Kevin Durant.",
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "冬至四不做五不吃", en: "Winter Solstice Customs: Four Don'ts and Five Foods to Avoid" },
+        description: { zh: "冬至民俗讲究藏阳气，民间流传不出远门、不熬夜、不吵架等说法，饮食上少吃生冷油腻，仅为传统参考。", en: "Winter Solstice folklore advises preserving yang energy: avoid long trips, late nights and quarrels, and limit cold or greasy foods." },
+      },
+      {
+        title: { zh: "张雪峰安葬地为何选浙江安吉", en: "Why Zhang Xuefeng Was Laid to Rest in Anji, Zhejiang" },
+        description: { zh: "张雪峰在浙江安吉下葬，家属团队回应称安吉距苏州较近、环境宜人，安排尊重家属意愿。", en: "Zhang Xuefeng was buried in Anji, Zhejiang; his team said the location is close to Suzhou, pleasant and respected the family's wishes." },
+      },
+      {
+        title: { zh: "小病不出村 乡村医疗有了新变化", en: "Rural Healthcare Brings Services Closer to Villagers" },
+        description: { zh: "线上问诊复诊、医保移动支付与就近取药等一站式服务，让村民足不出村获得城市优质医疗资源。", en: "Online consultations, mobile insurance payments and local medicine pickup now let villagers access urban-quality care without traveling far." },
+      },
+      {
+        title: { zh: "暂且封为杭州最帅的男人", en: "Hangzhou Traffic Officer Praised as the Handsomest Man" },
+        description: { zh: "杭州交警凌东旭遇身体不适的驾驶员，主动代驾送她就医，被网友称赞后谦称只是分内之事。", en: "A Hangzhou traffic officer drove an unwell driver to hospital and humbly said he was just doing his job after being praised online." },
+      },
+      {
+        title: { zh: "冬至起为啥一天长一线", en: "Why Days Grow Longer After the Winter Solstice" },
+        description: { zh: "冬至后白昼逐渐变长，但初期太阳赤纬变化较慢，每天仅增加几秒到十几秒。", en: "Daylight lengthens after the solstice, but early gains are only seconds as the sun's declination changes slowly." },
+      },
+      {
+        title: { zh: "员工替公司背贷五千万", en: "Employees Left With Millions in Company Debt" },
+        description: { zh: "西安一公司以补贴说服 41 名员工以个人名义办理车贷共 5000 万元，资金链断裂后员工被追债，监管已处罚涉事银行。", en: "A Xi'an firm persuaded 41 employees to take out 50 million yuan in car loans in their names; regulators penalized the bank after the firm collapsed." },
+      },
+      {
+        title: { zh: "今夜最长 此后向光", en: "Longest Night, Then Back Toward the Light" },
+        description: { zh: "冬至白昼最短、黑夜最长，此后昼渐长；人们以饺子汤圆等习俗抵御严寒，寓意藏暖于心、静待春归。", en: "The solstice brings the shortest day; afterward daylight returns. Dumplings and tangyuan mark the custom of staying warm until spring." },
+      },
+      {
+        title: { zh: "更多人将有第二份养老金", en: "More Workers May Gain a Second Pension" },
+        description: { zh: "明年 4 月起我国将在部分产业园区试点企业年金创新加入机制，更多普通企业职工有望拥有补充养老金。", en: "A three-year pilot starting in April will let more ordinary enterprise employees join supplementary pension plans in selected industrial parks." },
+      },
+      {
+        title: { zh: "当上海开始为打车较真", en: "Shanghai Tightens Taxi Regulations" },
+        description: { zh: "上海新版出租汽车条例实施，统一监管巡游出租与网约车，新规引发打车难争议，各方呼吁兼顾乘客体验。", en: "Shanghai's new taxi regulations unify oversight of street-hail and ride-hailing services, prompting debate over availability and passenger experience." },
+      },
+      {
+        title: { zh: "冬至为何大如年", en: "Why the Winter Solstice Is Celebrated Like a Festival" },
+        description: { zh: "冬至是古人最早观测确定的节气，北半球白昼最短，被视为阴阳交替的关键节点，也是数九寒天的起点。", en: "The solstice, one of the earliest measured solar terms, marks the shortest day, a turning point between yin and yang and the start of the coldest period." },
+      },
+      {
+        title: { zh: "梁山好汉遭网暴 鲁达从容破流言", en: "A Modern Tale of Rumors and Calm Responses" },
+        description: { zh: "一则创意故事讲述鲁智深面对网络暴力时不回怼、不慌张，以理性方式澄清谣言、化解伤害。", en: "A creative story imagines Lu Zhishen answering online abuse with calm reasoning instead of anger, clearing rumors and easing harm." },
+      },
+      {
+        title: { zh: "王菲回复陈奕迅邀请：不了吧", en: "Faye Wong Declines Eason Chan's Reunion Invitation" },
+        description: { zh: "陈奕迅透露曾邀请王菲重新录制《因为爱情》，王菲简单回复“不了吧”，婉拒提议。", en: "Eason Chan said he invited Faye Wong to re-record their duet, and she politely declined with a simple no." },
+      },
+      {
+        title: { zh: "58 元剪发结账超 900 元", en: "A 58-Yuan Haircut Turned Into a 900-Yuan Bill" },
+        description: { zh: "山东日照一理发店以低价引流后擅自加项，对大学生围堵恐吓逼其网贷付款，警方已抓获 32 名嫌疑人。", en: "A Rizhao barbershop lured customers with low prices then added charges and coerced students into online loans; police arrested 32 suspects." },
+      },
+      {
+        title: { zh: "耐克终止与杜兰特合作", en: "Nike Ends Partnership With Kevin Durant" },
+        description: { zh: "耐克向 ESPN 证实已终止与火箭球星凯文·杜兰特的合作，决定即刻生效。", en: "Nike confirmed to ESPN that it has ended its partnership with Rockets star Kevin Durant, effective immediately." },
+      },
+      {
+        title: { zh: "敬一丹丈夫发长文怀念亡妻", en: "Jing Yidan's Husband Pays Tribute to His Late Wife" },
+        description: { zh: "王梓木发长文回忆与敬一丹相伴 45 年的点滴，称守护她是他此生最大的福报。", en: "Wang Zimu wrote a long tribute recalling 45 years with his late wife Jing Yidan, saying protecting her was his greatest blessing." },
+      },
+      {
+        title: { zh: "吃播网红五年五死引反思", en: "Deaths Among Mukbang Streamers Spark Concern" },
+        description: { zh: "近五年已有五位百万粉丝吃播博主离世，平均年龄 25.6 岁，暴食催吐危害健康，平台与算法被呼吁加强规范。", en: "Five popular mukbang streamers died in five years at an average age of 25.6, prompting calls for tighter platform and algorithm oversight." },
+      },
+      {
+        title: { zh: "数九寒天冬至到 养生有道", en: "Winter Solstice Marks the Start of the Coldest Days" },
+        description: { zh: "冬至是二十四节气中的第 22 个，北半球白昼最短，除了吃饺子，民间还讲究顺应节气调养身体。", en: "The solstice is the 22nd solar term and the shortest day in the northern hemisphere, with traditions focused on seasonal health care." },
+      },
+      {
+        title: { zh: "初中生冬天用冷水洗头引关注", en: "Students Washing Hair in Cold Water Draw Attention" },
+        description: { zh: "四川冕宁一中学几名初中生在室外用冷水洗头引关注，校方称全天供应热水，已多次提醒但学生称系个人习惯。", en: "Several middle school students in Sichuan washing hair outdoors in cold water drew attention; the school says hot water is available around the clock." },
+      },
+    ],
+  },
+
+  {
     id: "2026-12-21",
     date: "2026-12-21",
     title: { zh: "🤖 AI HOT 日报 · 2026-12-21", en: "🤖 AI HOT Daily · Dec 21, 2026" },
