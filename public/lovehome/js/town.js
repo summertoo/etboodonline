@@ -8,7 +8,7 @@
   const GROUND_SS = 2;
   const VILLAGERS = 2;
   /* 版本号沿用原版风格 vX.Y.Z：原版到 v0.7.69，LayaAir 重制版从这里接 v0.8.x */
-  const GAME_VERSION = window.GAME_VERSION || 'v0.8.0';
+  const GAME_VERSION = window.GAME_VERSION || 'v0.0.0-dev';
 
   /* 地图尺寸随存档变（原版存档是 20 列 × 40 行）；没读存档时用默认镇子 */
   let COLS = 36, ROWS = 26, W = COLS * T, H = ROWS * T;
@@ -6393,7 +6393,7 @@
 
     /* 游客 / 货郎：独立于 people 的表演精灵，不进结算、不进人口统计 */
     const performers = [];
-    const PERF_CAP = 20;   /* 同屏表演人数上限，性能优先 */
+    const PERF_CAP = 24;   /* 同屏表演人数上限，性能优先 */
     function venueList() {
       const out = [];
       for (const b of buildings) {
@@ -6459,6 +6459,7 @@
         life: kind === 'fisher' ? (70 + rnd() * 70) : kind === 'golfer' ? (60 + rnd() * 40) : kind === 'greenkeeper' ? (80 + rnd() * 50) : 0
       };
       performers.push(p);
+      if (kind === 'golfer') golfClub(p);
       return p;
     }
     /* 游玩型场馆：照原版 TOURIST_FUN_TYPES，游客优先来这里玩 */
@@ -6936,14 +6937,38 @@
       }
     }
     /* ===== 高尔夫：挥杆的人 + 飞出去的白球；球场养护工 ===== */
+    /* 球杆：挂在人物精灵身上（父子关系，人一走杆跟着走、人删了杆自动没） */
+    function golfClub(p) {
+      if (p.club) return;
+      const s = new Laya.Sprite();
+      s.graphics.drawLine(0, 0, 1, -14, '#6b4a2f', 3);      /* 杆身描边 */
+      s.graphics.drawLine(0, 0, 1, -14, '#e6e6e6', 2);      /* 银色杆身 */
+      s.graphics.drawRect(-2, -18, 5, 4, '#8a8a8a');        /* 杆头 */
+      s.graphics.drawRect(-1, -17, 3, 2, '#e2e2e2');
+      s.pos(V_OX + 9, V_OY - 13);
+      s.zOrder = 5;
+      p.s.addChild(s);
+      p.club = s;
+    }
+    function golfPose(p, dt) {
+      if (!p.club) return;
+      if (p.swingT > 0) {
+        p.swingT -= dt;
+        const k = Math.max(0, Math.min(1, 1 - p.swingT / 0.5));
+        p.club.rotation = (-52 + 96 * k);                /* 上举 → 挥下 */
+      } else {
+        p.club.rotation = -38;                            /* 闲着就搭在肩上 */
+      }
+    }
     const balls = [];
     function golfBall(x, y, dirX, dirY) {
       const s = new Laya.Sprite();
-      s.graphics.drawCircle(0, 0, 1.6, '#ffffff');
+      s.graphics.drawCircle(0, 0, 2.2, '#ffffff');
+      s.graphics.drawCircle(0, 0, 3.4, 'rgba(255,255,255,.28)');
       world.addChild(s);
       s.pos(Math.round(x), Math.round(y));
       s.zOrder = Math.round(y) + 40;
-      balls.push({ s, x, y, vx: dirX * (34 + rnd() * 26), vy: dirY * (26 + rnd() * 18), t: 0, life: 1.1 });
+      balls.push({ s, x, y, vx: dirX * (46 + rnd() * 30), vy: dirY * (34 + rnd() * 22), t: 0, life: 1.25 });
     }
     function ballTick(dt) {
       for (let i = balls.length - 1; i >= 0; i--) {
@@ -7211,11 +7236,12 @@
         golfClock = 5 + rnd() * 4;
         const cs = buildings.filter(b => b.type === 'golf');
         if (cs.length && state.hour >= 7 && state.hour < 19) {
-          const wantG = Math.min(2, cs.length), wantK = Math.min(1, cs.length);
+          const wantG = Math.min(3, cs.length), wantK = Math.min(1, cs.length);
           const haveG = performers.filter(q => q.kind === 'golfer').length;
           const haveK = performers.filter(q => q.kind === 'greenkeeper').length;
           if (haveG < wantG) { const np = makePerformer('golfer'); if (np) perfGoal(np); }
           else if (haveK < wantK) { const np = makePerformer('greenkeeper'); if (np) perfGoal(np); }
+          else if (haveK < wantK + 1) { const np = makePerformer('greenkeeper'); if (np) perfGoal(np); }
         }
       }
       ballTick(dt);
@@ -7314,12 +7340,14 @@
             continue;
           } else if (p.kind === 'golfer' && !more) {
             /* 站位摆好，挥一杆，白球飞出去 */
+            golfClub(p);
+            p.swingT = 0.5;
             p.strokes = (p.strokes || 0) + 1;
             const dirs = [[1, -1], [1, 0], [-1, -1], [0, -1], [1, 1], [-1, 1]];
             const dv = dirs[ri(0, dirs.length - 1)];
-            golfBall(p.px, p.py - 6, dv[0], dv[1]);
-            if (rnd() < 0.45) popBubble(GOLF_LINES[ri(0, GOLF_LINES.length - 1)], p.px, p.py - 34, 2.4);
-            p.hold = 1.8 + rnd() * 1.8;
+            golfBall(p.px + dv[0] * 8, p.py - 4, dv[0], dv[1]);
+            if (rnd() < 0.55) popBubble(GOLF_LINES[ri(0, GOLF_LINES.length - 1)], p.px, p.py - 34, 2.4);
+            p.hold = 1.6 + rnd() * 1.4;
             /* 打够四杆就换到球道另一头 */
             if (p.strokes >= 4) { p.strokes = 0; }
             continue;
@@ -7356,6 +7384,7 @@
         p.anim += dt * (d > 2 ? 6 : 1.5);
         const step = d > 2 ? (Math.floor(p.anim) % 4) : 0;
         p.s.texture = vTex[p.lookIdx * FRAMES_PER_LOOK + dir * 4 + step];
+        if (p.kind === 'golfer') golfPose(p, dt);
         p.s.pos(Math.round(p.px) - V_OX, Math.round(p.py) - V_OY);
         p.s.zOrder = Math.round(p.py) + 12;
       }
