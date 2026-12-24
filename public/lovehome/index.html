@@ -533,6 +533,29 @@
     box-shadow:0 2px 0 #6b4708;
   }
   #estateBar #ebDone:active{transform:translateY(2px); box-shadow:none;}
+  /* 放置 / 规划 / 改造工具：贴在地图上的“取消”条（手机没有 Esc，得能点） */
+  #actBar{
+    position:absolute; left:8px; top:8px; z-index:8;
+    display:none; align-items:center; gap:10px;
+    padding:6px 8px 6px 12px; background:rgba(30,21,5,.93);
+    border:2px solid #e9a33e; box-shadow:0 4px 16px rgba(0,0,0,.5);
+    color:#ffeec2; font-size:12px; line-height:1.2; white-space:nowrap;
+  }
+  #actBar.on{display:flex;}
+  #actBar .ebname{font-weight:800; letter-spacing:1px; color:#ffe9b8;}
+  #actBar .ebsub{font-size:10px; opacity:.75;}
+  #actBar #abCancel{
+    border:2px solid #7a2a1c; background:linear-gradient(180deg,#f0a08a,#cf6a52);
+    color:#2a0d05; font-family:inherit; font-weight:900; font-size:13px;
+    padding:6px 14px; cursor:pointer; letter-spacing:1px; box-shadow:0 2px 0 #6b2a1c;
+    touch-action:manipulation;
+  }
+  #actBar #abCancel:active{transform:translateY(2px); box-shadow:none;}
+  @media (max-width:760px){
+    #actBar{left:4px; top:4px; padding:4px 6px 4px 9px; gap:6px; max-width:96%;}
+    #actBar .ebsub{display:none;}
+    #actBar #abCancel{font-size:12px; padding:5px 10px;}
+  }
   @media (max-width:760px){
     #estateBar{left:4px; top:4px; padding:4px 6px 4px 9px; gap:6px; max-width:96%;}
     #estateBar .ebsub{display:none;}
@@ -1564,8 +1587,8 @@ html,body{margin:0;height:100%;overflow:hidden}
 <script src="js/buildings-art.js?v=8"></script>
 <script src="js/full-art.js?v=0.8.26"></script>
 <script src="js/villager-art.js?v=1"></script>
-<script>window.GAME_VERSION="v0.8.47";</script>
-<script src="js/town.js?v=0.8.47"></script>
+<script>window.GAME_VERSION="v0.8.55";</script>
+<script src="js/town.js?v=0.8.55"></script>
 <style>
 .buildsearch{width:100%;margin:6px 0 4px;padding:5px 7px;font-size:12px;border:2px solid #9a7a55;background:#fffaf0;color:#3a2a12;font-family:inherit;box-sizing:border-box;}
 .cropgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin:4px 0 8px;}
@@ -1594,9 +1617,116 @@ html,body{margin:0;height:100%;overflow:hidden}
 #mailList .mrow .mbody{font-size:12px;line-height:1.55;margin-top:5px;white-space:pre-wrap;color:#5a4128}
 #mailList .mrow:not(.open) .mbody{display:none}
 #mailList .empty{padding:18px 6px;font-size:12px;color:#8a7350;text-align:center}
+
+/* ===================== 预加载（照原版 #loader 搬） ===================== */
+body.loading{overflow:hidden;}
+#loader{
+  position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center;
+  padding:18px; background:
+    radial-gradient(circle at 50% 10%, rgba(70,105,55,.5), transparent 55%),
+    linear-gradient(180deg,#1a2a1b 0%,#0b120c 70%,#070b08 100%);
+  transition:opacity .42s ease, visibility .42s ease;
+}
+#loader.done{opacity:0; visibility:hidden; pointer-events:none;}
+#loader::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.22;
+  background:repeating-linear-gradient(0deg, rgba(255,255,255,.055) 0 1px, transparent 1px 4px);
+}
+.loadcard{
+  position:relative; width:min(430px, calc(100vw - 36px)); padding:24px 24px 20px;
+  text-align:center; color:#ffe8b5;
+  background:linear-gradient(180deg,#f9efd3,#e8d3a5);
+  border:4px solid #17110c;
+  box-shadow:0 0 0 3px #61764f, 8px 8px 0 rgba(0,0,0,.5);
+  image-rendering:pixelated;
+}
+.loadcard::after{content:""; position:absolute; inset:6px; border:2px dashed #b28a52; pointer-events:none;}
+.loadpix{display:flex; justify-content:center; gap:6px; margin-bottom:14px;}
+.loadpix i{width:9px; height:9px; background:#4f743b; border:2px solid #2f4526; box-shadow:2px 2px 0 #8f6b3c; animation:loadpix 1.05s ease-in-out infinite;}
+.loadpix i:nth-child(2){animation-delay:.08s; background:#7a9a4a;}
+.loadpix i:nth-child(3){animation-delay:.16s; background:#e9a33e;}
+.loadpix i:nth-child(4){animation-delay:.24s; background:#7a9a4a;}
+.loadpix i:nth-child(5){animation-delay:.32s; background:#4f743b;}
+@keyframes loadpix{0%,100%{transform:translateY(0);} 45%{transform:translateY(-7px);}}
+.loadbrand{font-size:42px; font-weight:900; letter-spacing:9px; color:#33210f; text-shadow:3px 3px 0 #d5bd8a, 5px 5px 0 rgba(0,0,0,.12); line-height:1.15; padding-left:9px;}
+.loadsub{font-size:10px; letter-spacing:4px; color:#8a6a45; margin-top:3px;}
+.loadnumwrap{display:flex; align-items:baseline; justify-content:center; gap:2px; margin:16px 0 8px;}
+.loadnum{display:inline-block; min-width:105px; font:900 58px/1 Consolas,"Courier New",monospace; color:#3d5a2e; text-shadow:3px 3px 0 #d8c48c;}
+.loadnum.pulse{animation:loadpulse .22s ease-out 1;}
+@keyframes loadpulse{0%{transform:translateY(0) scale(1.08);} 55%{transform:translateY(-12px) scale(1.3); color:#b86d12;} 100%{transform:translateY(0) scale(1);}}
+.loadpctsign{font:900 27px/1 Consolas,monospace; color:#6b4a2f;}
+.loadbar{height:18px; border:3px solid #5b4228; background:#cbb58a; box-shadow:inset 2px 2px 0 rgba(0,0,0,.2); overflow:hidden;}
+.loadbar i{display:block; height:100%; width:0%; background:repeating-linear-gradient(90deg,#7a9a4a 0 10px,#8fb35a 10px 20px); transition:width .14s linear; box-shadow:inset 0 3px 0 rgba(255,255,255,.22);}
+.loadstage{font-size:12px; font-weight:700; color:#5b4228; margin-top:10px; min-height:18px;}
+.loadfoot{font-size:9px; letter-spacing:2px; color:#9a7a55; margin-top:8px;}
+body[data-lang="en"] .loadbrand{font-size:33px; letter-spacing:4px;}
+body[data-lang="en"] .loadsub{letter-spacing:2px;}
+@media (max-width:480px){
+  .loadcard{padding:18px 15px 16px;}
+  .loadbrand{font-size:32px; letter-spacing:5px;}
+  .loadnum{font-size:46px; min-width:82px;}
+  .loadpctsign{font-size:22px;}
+  body[data-lang="en"] .loadbrand{font-size:26px; letter-spacing:2px;}
+}
 </style>
 </head>
-<body><div id="app">
+<body class="loading">
+<div id="loader" role="status" aria-live="polite">
+  <div class="loadcard">
+    <div class="loadpix" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="loadbrand">我爱家乡</div>
+    <div class="loadsub">LOVE · MY · HOMETOWN</div>
+    <div class="loadnumwrap"><span class="loadnum" id="loadPct">0</span><span class="loadpctsign">%</span></div>
+    <div class="loadbar"><i id="loadFill"></i></div>
+    <div class="loadstage" id="loadStage">正在打开小镇的大门…</div>
+    <div class="loadfoot">小镇建设 · 经营</div>
+  </div>
+</div>
+<script>
+/* 加载进度：先自己往前跑，主程序每到一步就 __LOAD.step(n)，一切就绪后 __LOAD.done() */
+window.__LOAD = (function () {
+  var pct = 0, shown = -1;
+  var fill = document.getElementById('loadFill'), num = document.getElementById('loadPct'), stageEl = document.getElementById('loadStage');
+  var brand = document.querySelector('.loadbrand'), foot = document.querySelector('.loadfoot');
+  var en = document.body && document.body.dataset && document.body.dataset.lang === 'en';
+  var stages = en
+    ? ['Opening the town gates…', 'Waking the villagers…', 'Lighting the lamps…', 'Stocking the market…', 'Your town is ready!']
+    : ['正在打开小镇的大门…', '正在唤醒村民…', '正在点亮街灯…', '正在整理集市货架…', '小镇准备好了！'];
+  if (en && brand) brand.textContent = 'Love My Hometown';
+  if (en && foot) foot.textContent = 'TOWN BUILDING · MANAGEMENT';
+  function paint() {
+    var s = pct >= 100 ? 4 : pct >= 78 ? 3 : pct >= 52 ? 2 : pct >= 24 ? 1 : 0;
+    if (s !== shown) { shown = s; if (stageEl) stageEl.textContent = stages[s]; }
+    if (num) {
+      var v = Math.round(pct);
+      if (num.textContent !== String(v)) {
+        num.textContent = v;
+        num.classList.remove('pulse');
+        void num.offsetWidth;
+        num.classList.add('pulse');
+      }
+    }
+    if (fill) fill.style.width = pct + '%';
+  }
+  paint();
+  var timer = setInterval(function () { if (pct < 64) { pct = Math.min(64, pct + 2 + Math.random() * 4); paint(); } }, 95);
+  window.addEventListener('error', function () { /* 出错也别把人卡在黑屏里 */ try { window.__LOAD.done(); } catch (e) { } });
+  return {
+    step: function (p) { if (p > pct) { pct = p; paint(); } },
+    done: function () {
+      clearInterval(timer);
+      pct = 100; paint();
+      var L = document.getElementById('loader');
+      setTimeout(function () {
+        if (L) L.classList.add('done');
+        document.body.classList.remove('loading');
+        setTimeout(function () { if (L) L.style.display = 'none'; }, 520);
+      }, 240);
+    }
+  };
+})();
+</script>
+<div id="app">
   <header>
     <div class="brand">
       <span class="title">我爱家乡</span>
@@ -1652,6 +1782,10 @@ html,body{margin:0;height:100%;overflow:hidden}
         <div id="estateBar">
           <div class="ebtext"><span class="ebname" id="ebName"></span><span class="ebsub" id="ebSub"></span></div>
           <button id="ebDone" type="button">完成改造</button>
+        </div>
+        <div id="actBar">
+          <div class="ebtext"><span class="ebname" id="abName"></span><span class="ebsub" id="abSub"></span></div>
+          <button id="abCancel" type="button">取消</button>
         </div>
         <div id="skyWash" aria-hidden="true"></div>
         <div id="guaReveal" class="hidden"></div>

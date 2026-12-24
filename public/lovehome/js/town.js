@@ -430,6 +430,35 @@
     box(px + 19, py + 23, 9, 6, '#2f6f8a', '#eef4ff');
     box(px + 12, py + 12, 7, 7, '#3f7f4a', XM.red);
   }
+  /* 圣诞袜：一根小木杆上挂两只袜子，袜口白毛边、袜身红、袜跟金色，脚趾朝外 */
+  function drawStockingArt(c, px, py) {
+    /* 木杆 + 横担 + 顶上的雪 */
+    pxr(c, px + 15, py + 8, 2, 19, '#8a5a34');
+    pxr(c, px + 15, py + 8, 2, 2, '#6f4728');
+    pxr(c, px + 5, py + 8, 22, 2, '#a06a3c');
+    pxr(c, px + 6, py + 6, 20, 2, XM.snow);
+    const sock = (sx, dirRight) => {
+      /* 袜口白毛 */
+      pxr(c, sx, py + 10, 7, 3, '#fbfcff');
+      pxr(c, sx, py + 12, 7, 1, 'rgba(226,236,255,.85)');
+      /* 袜身 */
+      pxr(c, sx, py + 13, 7, 6, XM.red);
+      pxr(c, sx + 1, py + 13, 2, 5, XM.red2);
+      /* 脚踝折向脚趾 */
+      const tx = dirRight ? sx + 4 : sx - 3;
+      pxr(c, tx, py + 19, 6, 4, XM.red);
+      /* 脚跟金补丁 + 脚尖白 */
+      pxr(c, sx + (dirRight ? 0 : 4), py + 18, 3, 3, XM.gold);
+      pxr(c, tx + (dirRight ? 3 : 0), py + 21, 3, 2, '#fbfcff');
+      /* 挂在杆上的小环 */
+      pxr(c, sx + 3, py + 9, 1, 2, '#d8d8d8');
+    };
+    sock(px + 4, false);
+    sock(px + 19, true);
+    /* 袜子里露出来的小礼物角 */
+    pxr(c, px + 20, py + 9, 3, 2, '#3f7f4a');
+    pxr(c, px + 5, py + 9, 2, 2, XM.gold);
+  }
   /* 圣诞老人：26×34，脚底 oy，四向两帧 */
   function drawSantaFrame(c, ox, oy, dir, step) {
     const B = (dx, dy, w, h, col) => pxr(c, ox + dx, oy + dy, w, h, col);
@@ -576,41 +605,84 @@
         }
       }
     }
-    /* 2) 广场 / 路边装饰：树、雪人、礼物、彩灯 */
-    const plaza = [], edges = [];
+    /* 2) 街边装饰：沿道路两侧的空草地摆圣诞树、雪人、礼物，路上挂彩灯
+          （不看"广场"格：小镇没有广场格，只认 road/bridge，任何存档都能布置） */
+    const roads = [], grass = [];
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
-      const tile = map[y][x];
-      if (tile.t === 'plaza') {
-        plaza.push({ x, y });
-        const roadNbr = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([ox, oy]) => map[y + oy] && map[y + oy][x + ox] && map[y + oy][x + ox].t !== 'plaza');
-        if (roadNbr) edges.push({ x, y });
+      const t = map[y][x].t;
+      if (t === 'road' || t === 'bridge') roads.push({ x, y });
+      else if (t === 'grass') grass.push({ x, y });
+    }
+    const isRoadTile = (x, y) => !!(map[y] && map[y][x] && (map[y][x].t === 'road' || map[y][x].t === 'bridge'));
+    const curb = grass.filter(p => isRoadTile(p.x + 1, p.y) || isRoadTile(p.x - 1, p.y) || isRoadTile(p.x, p.y + 1) || isRoadTile(p.x, p.y - 1));
+    const pool = curb.length >= 6 ? curb : grass;
+    if (pool.length) {
+      const step = Math.max(1, Math.floor(pool.length / 12));
+      let k = 0;
+      for (let i = 0; i < pool.length; i += step) {
+        const p = pool[i];
+        if (map[p.y][p.x].t !== 'grass') continue;
+        XMAS_SPOTS.push({ x: p.x * T + T / 2, y: p.y * T + 16 });
+        const kind = k % 4;
+        if (kind === 0) drawXmasTreeArt(c, p.x * T, p.y * T);
+        else if (kind === 1) drawSnowmanArt(c, p.x * T, p.y * T);
+        else if (kind === 2) drawGiftPile(c, p.x * T, p.y * T);
+        else drawStockingArt(c, p.x * T, p.y * T);
+        k++;
+      }
+      /* 圣诞袜再单独密一层：沿路边草地挂，每 7 个点补一处，街边到处是袜子 */
+      const stepS = Math.max(3, Math.floor(pool.length / 7));
+      const usedStk = new Set();
+      for (let i = Math.floor(stepS / 2); i < pool.length; i += stepS) {
+        const p = pool[i];
+        const kk = p.x + ',' + p.y;
+        if (usedStk.has(kk)) continue;
+        if (map[p.y][p.x].t !== 'grass') continue;
+        usedStk.add(kk);
+        XMAS_SPOTS.push({ x: p.x * T + T / 2, y: p.y * T + 14 });
+        drawStockingArt(c, p.x * T, p.y * T);
       }
     }
-    if (!plaza.length) return;
-    const step = Math.max(1, Math.floor(plaza.length / 7));
-    let k = 0;
-    for (let i = 0; i < plaza.length; i += step) {
-      const p = plaza[i];
-      if (map[p.y][p.x].t !== 'plaza') continue;
-      const kind = k % 4;
-      XMAS_SPOTS.push({ x: p.x * T + T / 2, y: p.y * T + 16 });
-      if (kind === 0) drawXmasTreeArt(c, p.x * T, p.y * T);
-      else if (kind === 1) drawSnowmanArt(c, p.x * T, p.y * T);
-      else if (kind === 2) drawGiftPile(c, p.x * T, p.y * T);
-      else drawXmasTreeArt(c, p.x * T, p.y * T);
-      k++;
+    if (roads.length) {
+      const stepR = Math.max(2, Math.floor(roads.length / 24));
+      for (let i = 0; i < roads.length; i += stepR) {
+        const p = roads[i];
+        drawLightString(c, p.x * T + 2, p.y * T + 1, T - 4);
+      }
     }
-    for (let i = 0; i < edges.length; i += Math.max(2, Math.floor(edges.length / 6))) {
-      const p = edges[i];
-      drawLightString(c, p.x * T + 2, p.y * T + 1, T - 4);
-    }
-    /* 3) 圣诞老人巡游路线：广场外圈按极角排一圈 */
+    /* 3) 圣诞老人巡游路线：在路网里取最长的一条路（BFS 两次求直径），
+          路上来回走，不穿房子、不飞水面 */
     XMAS_RING.length = 0;
-    if (edges.length >= 4) {
-      const cx = edges.reduce((a, p) => a + p.x, 0) / edges.length;
-      const cy = edges.reduce((a, p) => a + p.y, 0) / edges.length;
-      edges.slice().sort((a, b) => Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx))
-        .forEach(p => XMAS_RING.push(p));
+    if (roads.length >= 4) {
+      const key = (x, y) => x + ',' + y;
+      const roadSet = new Set(roads.map(p => key(p.x, p.y)));
+      const bfs = (start) => {
+        const dist = new Map([[key(start.x, start.y), 0]]);
+        const prev = new Map();
+        const q = [start];
+        let far = start;
+        for (let qi = 0; qi < q.length; qi++) {
+          const cur = q[qi], d = dist.get(key(cur.x, cur.y));
+          if (d > dist.get(key(far.x, far.y))) far = cur;
+          for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const nx = cur.x + ox, ny = cur.y + oy, kk = key(nx, ny);
+            if (!roadSet.has(kk) || dist.has(kk)) continue;
+            dist.set(kk, d + 1); prev.set(kk, key(cur.x, cur.y)); q.push({ x: nx, y: ny });
+          }
+        }
+        return { far, prev };
+      };
+      const farA = bfs(roads[0]).far;
+      const res = bfs(farA);
+      let node = key(res.far.x, res.far.y);
+      const pts = [];
+      while (node) {
+        const [x, y] = node.split(',').map(Number);
+        pts.push({ x, y });
+        node = res.prev.get(node);
+      }
+      pts.reverse();
+      pts.forEach(p => XMAS_RING.push(p));
     }
   }
   /* 夜里点亮：圣诞树 / 雪人 / 礼物堆周围一圈暖光 + 星星点点 */
@@ -777,6 +849,8 @@
     c.imageSmoothingEnabled = false;
     A.setCtx(c); A.setSeason(state.season);
     const pal = A.PAL[state.season];
+    const isW = (tt) => !!(tt && (tt.t === 'water' || tt.t === 'river' || tt.t === 'pond' || tt.t === 'lake' || tt.t === 'sea'));
+    const at = (x, y) => (map[y] && map[y][x]) || null;
     for (let y = 0; y < ROWS; y++) {
       for (let x = 0; x < COLS; x++) {
         const px = x * T, py = y * T, tile = map[y][x];
@@ -786,10 +860,32 @@
           A.p(px + 9, py + 21, 2, 6, 'rgba(60,90,40,.3)');
         }
         if (A.hash(x + 2, y + 9) > 0.8) A.p(px + 24, py + 10, 3, 2, 'rgba(255,255,255,.18)');
-        if (tile.t === 'water' || tile.t === 'river' || tile.t === 'pond' || tile.t === 'lake' || tile.t === 'sea') {
+        if (isW(tile)) {
+          /* 水面：整片一个底色（不按格子做深浅，一格一档就会看成一块块田），
+             只在朝陆地的那一侧压两三层渐变泡沫当岸线 */
           A.p(px, py, T, T, pal.water);
-          if (A.hash(x * 3, y * 5) > 0.6) A.p(px + 6 + Math.floor(A.hash(x, y) * 10), py + 12, 12, 2, pal.water2);
-          if (A.hash(x + 4, y + 6) > 0.75) A.p(px + 18, py + 24, 9, 2, pal.water2);
+          if (!isW(at(x, y - 1))) {
+            A.p(px, py, T, 1, 'rgba(255,255,255,.46)');
+            A.p(px, py + 1, T, 1, 'rgba(226,246,255,.26)');
+            A.p(px, py + 2, T, 1, 'rgba(226,246,255,.13)');
+            A.p(px + 4, py + 3, 9, 1, 'rgba(255,255,255,.22)');
+            A.p(px + 22, py + 2, 7, 1, 'rgba(255,255,255,.16)');
+          }
+          if (!isW(at(x, y + 1))) {
+            A.p(px, py + T - 1, T, 1, 'rgba(255,255,255,.34)');
+            A.p(px, py + T - 2, T, 1, 'rgba(226,246,255,.18)');
+            A.p(px + 13, py + T - 4, 10, 1, 'rgba(255,255,255,.14)');
+          }
+          if (!isW(at(x - 1, y))) {
+            A.p(px, py, 1, T, 'rgba(255,255,255,.34)');
+            A.p(px + 1, py, 1, T, 'rgba(226,246,255,.18)');
+            A.p(px + 2, py + 8, 1, 9, 'rgba(255,255,255,.14)');
+          }
+          if (!isW(at(x + 1, y))) {
+            A.p(px + T - 1, py, 1, T, 'rgba(255,255,255,.32)');
+            A.p(px + T - 2, py, 1, T, 'rgba(226,246,255,.16)');
+            A.p(px + T - 3, py + 17, 1, 10, 'rgba(255,255,255,.12)');
+          }
         } else if (tile.t === 'bridge') {
           /* 照原版 drawTerrainStatic：桥面朝向按 bridgeAxis，竖桥/横桥两套画法 */
           const vertical = (tile.bridgeAxis || bridgeAxisAt(x, y)) === 'v';
@@ -847,6 +943,30 @@
         }
       }
     }
+    /* 水面再补一层「不按格子走」的长波纹：按行找连续水面段，段内随机放长横条，
+       这样海面有自己的走势，不会出现方格纹 */
+    for (let y = 0; y < ROWS; y++) {
+      const row = map[y];
+      if (!row) continue;
+      let x = 0;
+      while (x < COLS) {
+        if (!row[x] || !isW(row[x])) { x++; continue; }
+        let e = x;
+        while (e + 1 < COLS && row[e + 1] && isW(row[e + 1])) e++;
+        const segW = (e - x + 1) * T;
+        if (segW > T + 6) {
+          for (let i = 0; i < 2; i++) {
+            const hsh = A.hash(x * 3 + i, y * 11 + 2);
+            const len = Math.min(segW - 10, 24 + hsh * 52);
+            if (len < 12) continue;
+            const sx = x * T + 4 + ((segW - 10 - len) * A.hash(y * 13 + i, x * 5 + i));
+            const sy = y * T + 7 + A.hash(y + i * 3, x + 4) * (T - 14);
+            A.p(sx, sy, len, 1, 'rgba(226,246,255,' + (0.028 + hsh * 0.03).toFixed(3) + ')');
+          }
+        }
+        x = e + 1;
+      }
+    }
     if (XMAS) bakeXmas(c);
     drawChests(c);
     return cv;
@@ -889,6 +1009,22 @@
       } catch (e) { }
     }
   };
+
+  /* 导出用：建筑上还挂着 Laya 精灵/纹理，直接 stringify 会撞循环引用，这里只留普通数据 */
+  function safeJSONStringify(obj) {
+    const seen = new WeakSet();
+    return JSON.stringify(obj, (k, v) => {
+      if (typeof v === 'function') return undefined;
+      if (v && typeof v === 'object') {
+        const cn = v.constructor && v.constructor.name;
+        if (cn && cn !== 'Object' && cn !== 'Array') return undefined;
+        if (seen.has(v)) return undefined;
+        seen.add(v);
+      }
+      return v;
+    });
+  }
+  window.__safeJSONStringify = safeJSONStringify;
 
   /* 导出成和原版同格式的 JSON，方便原版读回去对照 */
   function buildSaveJSON() {
@@ -961,7 +1097,8 @@
   }
 
   function downloadJSON(obj, name) {
-    const blob = new Blob([JSON.stringify(obj, null, 1)], { type: 'application/json' });
+    const txt = typeof safeJSONStringify === 'function' ? safeJSONStringify(obj) : JSON.stringify(obj);
+    const blob = new Blob([txt], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = name;
@@ -1140,6 +1277,7 @@
       if (!SAVE) buildDefaultTown();
     };
     preload().then(() => {
+      if (window.__LOAD) window.__LOAD.step(22);
       if (typeof Laya.init === 'function') {
         let r;
         try { r = Laya.init(vw, vh); } catch (e) { console.error(e); }
@@ -1158,9 +1296,11 @@
     const groundCV = bakeGround();
     window.__GROUND = groundCV;
     const vCVs = bakeVillagerSet();
+    if (window.__LOAD) window.__LOAD.step(38);
 
     const urls = [groundCV].concat(vCVs).map(cv => cv.toDataURL('image/png'));
     await Laya.loader.load(urls);
+    if (window.__LOAD) window.__LOAD.step(66);
     const tex = urls.map(u => {
       const t = new Laya.Texture(Laya.loader.getRes(u));
       try { if (Laya.FilterMode) t.filterMode = Laya.FilterMode.Bilinear; } catch (e) { }
@@ -1175,6 +1315,39 @@
     g.zOrder = -10000;
     world.addChild(g);
     const groundSprite = g;
+    /* 水面动效层：贴在地面之上、建筑之下。横向波纹缓缓推移 + 明暗起伏，
+       静态贴图再细也是一块块方格，动起来才像海 */
+    const waterLayer = new Laya.Sprite();
+    waterLayer.zOrder = -9500;
+    world.addChild(waterLayer);
+    /* 水格判断 + 水面「行段」：波纹按一整段水面画连续起伏的线，
+       不按单格画横杠，否则每格一条白杠很难看 */
+    const isWaterTile = (tl) => {
+      const t = tl && tl.t;
+      return t === 'water' || t === 'river' || t === 'pond' || t === 'lake' || t === 'sea';
+    };
+    let waterRuns = [];
+    const collectWaterTiles = () => {
+      waterRuns = [];
+      for (let y = 0; y < ROWS; y++) {
+        const row = map[y];
+        if (!row) continue;
+        let x = 0;
+        while (x < COLS) {
+          if (!isWaterTile(row[x])) { x++; continue; }
+          let e = x;
+          while (e + 1 < COLS && isWaterTile(row[e + 1])) e++;
+          waterRuns.push({
+            x0: x, x1: e, y,
+            ph: A.hash(x * 3 + 1, y * 5 + 2) * 6.28,
+            sp: 0.35 + A.hash(x + 7, y * 2 + 3) * 0.5,
+            lines: A.hash(x * 7 + 5, y * 3 + 1) > 0.45 ? 2 : 1
+          });
+          x = e + 1;
+        }
+      }
+    };
+    collectWaterTiles();
     /* 圣诞夜灯：贴在地面之上、夜色之下会发灰，所以压在夜色层上方 */
     let xmasLight = null;
     if (XMAS && XMAS_SPOTS.length) {
@@ -1193,6 +1366,7 @@
       window.__GROUND = cv;
       const t = await texOf0(cv.toDataURL('image/png'));
       groundSprite.texture = t;
+      collectWaterTiles();
     }
 
     /* ================= 市政规划楼：升级 = 向南扩地（照原版 PLANNING_*） ================= */
@@ -1276,22 +1450,27 @@
       console.log('我爱家乡 · LayaAir 重制版 ' + GAME_VERSION);
     }
 
-    /* 圣诞飘雪：整张地图铺一层小雪片，落在世界坐标里（跟着地图走，不是糊在窗口上） */
+    /* 圣诞飘雪：整张地图铺一层雪片，落在世界坐标里（跟着地图走，不是糊在窗口上）
+       用一个 sprite 的 graphics 批量画，比几百个 sprite 省 draw call */
     const flakes = [];
+    let snowG = null;
     if (XMAS) {
-      /* 张数按地图面积给，最多 520 张，帧率优先 */
-      const snowN = Math.max(240, Math.min(420, Math.round(W * H / 4200)));
+      const snowN = Math.max(520, Math.min(1200, Math.round(W * H / 850)));
+      snowG = new Laya.Sprite();
+      snowG.zOrder = 8800;   /* 夜晚蒙版之上、气泡之下：雪落在镇子里，夜里也看得见 */
+      world.addChild(snowG);
       for (let i = 0; i < snowN; i++) {
-        const f = new Laya.Sprite();
-        const r = 0.7 + rnd() * 0.9;
-        f.graphics.drawCircle(0, 0, r, r > 1.9 ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.8)');
-        f.zOrder = 8800;   /* 夜晚蒙版之上、气泡之下：雪落在镇子里，夜里也看得见 */
-        world.addChild(f);
-        flakes.push({ s: f, x: rnd() * W, y: rnd() * H, vy: 18 + rnd() * 26, sway: rnd() * 6.28, amp: 6 + rnd() * 10 });
+        const depth = rnd();                 /* 0 远 / 1 近：近的稍大稍快，但别大得挡视线 */
+        const a = (0.42 + depth * 0.38).toFixed(2);
+        flakes.push({
+          x: rnd() * W, y: rnd() * H,
+          vy: 22 + depth * 74, sway: rnd() * 6.28, amp: 4 + depth * 16,
+          r: +(0.6 + depth * 1.2).toFixed(2), c: 'rgba(255,255,255,' + a + ')'
+        });
       }
     }
 
-    /* 圣诞老人 + 巡鹿：沿广场外圈巡游（?santa=0 关掉） */
+    /* 圣诞老人 + 巡鹿：沿路网最长那条路来回巡游（?santa=0 关掉） */
     const SANTA_ON = XMAS && new URLSearchParams(location.search).get('santa') !== '0' && XMAS_RING.length >= 4;
     const santaActors = [];
     let santaTex = [], deerTex = [], santaBubbles = [], santaBubbleIdx = 0;
@@ -1323,6 +1502,90 @@
       return { tex: await texOf0(cv.toDataURL('image/png')), w: w, h: h, txt: text };
     }
     let santaPath = null, santaMsg = null, santaMsgT = 0, santaT = 0, santaMsgClock = 6;
+    /* ---- 圣诞老人送礼物：边走边往地上放礼物盒，落地带爆闪、彩屑、暖光 ---- */
+    let santaGiftDoors = [];
+    const santaGifts = [];
+    let santaGiftClock = 0.5, santaGiftFx = null, santaGiftIdx = 0;
+    const GIFT_COLORS = ['#c8342c', '#2f6f8a', '#3f7f4a', '#c98a2b'];
+    const GIFT_THANKS = ['谢谢圣诞老人！', '礼物收到啦', '今年有礼物啦', '圣诞快乐！'];
+    /* #rrggbb + 透明度 → rgba() */
+    function hexA(hex, a) {
+      const h = String(hex).replace('#', '');
+      const r = parseInt(h.slice(0, 2), 16) || 0, g = parseInt(h.slice(2, 4), 16) || 0, b = parseInt(h.slice(4, 6), 16) || 0;
+      return 'rgba(' + r + ',' + g + ',' + b + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')';
+    }
+    function giftFxNode() {
+      if (!santaGiftFx) {
+        santaGiftFx = new Laya.Sprite();
+        santaGiftFx.zOrder = 5200;   /* 礼物压在人和建筑之上，气泡之下 */
+        world.addChild(santaGiftFx);
+      }
+      return santaGiftFx;
+    }
+    function dropSantaGift(x, y, big) {
+      if (santaGifts.length >= 26) santaGifts.shift();
+      santaGifts.push({
+        x: x, y: y, t: 0, life: (big ? 7 : 5) + Math.random() * 3,
+        c: GIFT_COLORS[(santaGiftIdx++) % GIFT_COLORS.length],
+        sp: Math.random() * 6.283, big: !!big
+      });
+    }
+    /* 礼物与特效统一画在一个 sprite 的 graphics 里，只画视口内的，不额外增节点 */
+    function drawSantaGifts(dt) {
+      const node = santaGiftFx;
+      if (!node) return;
+      const g = node.graphics;
+      g.clear();
+      const wx0 = cam.x - 80, wy0 = cam.y - 80;
+      const wx1 = cam.x + viewW() / cam.zoom + 80, wy1 = cam.y + viewH() / cam.zoom + 80;
+      for (let i = santaGifts.length - 1; i >= 0; i--) {
+        const q = santaGifts[i];
+        q.t += dt;
+        if (q.t >= q.life) { santaGifts.splice(i, 1); continue; }
+        if (q.x < wx0 || q.x > wx1 || q.y < wy0 || q.y > wy1) continue;
+        const t = q.t;
+        /* 落地那一下：白光扩散圈 */
+        if (t < 0.5) {
+          const r = 4 + t * 46, a = Math.max(0, 0.55 * (1 - t / 0.5));
+          const N = 14;
+          for (let k = 0; k < N; k++) {
+            const ang = k / N * 6.283 + q.sp;
+            g.drawRect(Math.round(q.x + Math.cos(ang) * r), Math.round(q.y - 3 + Math.sin(ang) * r * 0.6), 2, 2,
+              'rgba(255,244,210,' + a.toFixed(3) + ')');
+          }
+        }
+        /* 盒子：从地面弹出、轻微起伏 */
+        const pop = Math.min(1, t / 0.2);
+        const sc = pop * (1 + Math.sin(t * 7 + q.sp) * 0.04);
+        const w = Math.max(4, Math.round((q.big ? 14 : 11) * sc));
+        const h = Math.max(3, Math.round((q.big ? 12 : 9) * sc));
+        const lift = Math.sin(Math.min(1, t / 1.1) * 1.5708) * 3 + Math.sin(t * 2.2 + q.sp) * 0.8;
+        const bx = Math.round(q.x - w / 2), by = Math.round(q.y - h - lift);
+        const fade = t > q.life - 0.9 ? Math.max(0, (q.life - t) / 0.9) : 1;
+        /* 地面暖光斑 */
+        for (let k = 3; k >= 1; k--) {
+          g.drawRect(bx - k, q.y - 2, w + k * 2, 2, 'rgba(255,214,120,' + (0.10 * fade).toFixed(3) + ')');
+        }
+        /* 盒身 + 缎带 + 蝴蝶结 */
+        const body = hexA(q.c, 0.96 * fade);
+        g.drawRect(bx, by + 2, w, h, body);
+        g.drawRect(bx, by + 2, w, 2, hexA('#ffffff', 0.22 * fade));
+        g.drawRect(bx + Math.floor(w / 2) - 1, by + 2, 2, h, hexA('#f3c95a', 0.95 * fade));
+        g.drawRect(bx, by + 2 + Math.floor(h / 2) - 1, w, 1, hexA('#f3c95a', 0.8 * fade));
+        g.drawRect(bx + Math.floor(w / 2) - 2, by - 1, 4, 3, hexA('#ffe9a8', 0.95 * fade));
+        /* 绕着礼物转的星星（前 2.2 秒密，之后偶尔闪） */
+        const sparkN = t < 2.2 ? 5 : 2;
+        for (let k = 0; k < sparkN; k++) {
+          const ang = t * 2.4 + q.sp + k * 6.283 / sparkN;
+          const rr = (q.big ? 13 : 10) + Math.sin(t * 3 + k) * 2;
+          const sxp = Math.round(q.x + Math.cos(ang) * rr);
+          const syp = Math.round(q.y - h - 2 + Math.sin(ang * 1.3) * rr * 0.55);
+          const sa = (t < 2.2 ? 0.95 : 0.45 + 0.5 * Math.abs(Math.sin(t * 4 + k))) * fade;
+          g.drawRect(sxp - 1, syp, 3, 1, hexA('#fff7d6', sa));
+          g.drawRect(sxp, syp - 1, 1, 3, hexA('#fff7d6', sa));
+        }
+      }
+    }
     if (SANTA_ON) {
       const santaCVs = [], deerCVs = [];
       for (let dir = 0; dir < 4; dir++) for (let st = 0; st < 2; st++) {
@@ -1336,25 +1599,30 @@
       const sTex = santaTex, dTex = deerTex;
       for (const cv of santaCVs) sTex.push(await texOf0(cv.toDataURL('image/png')));
       for (const cv of deerCVs) dTex.push(await texOf0(cv.toDataURL('image/png')));
-      /* 路线：广场外圈格心连成闭环，算累计长度便于按里程取点 */
+      /* 路线：路网最长那条路的格心连成折线，走到头再折回来（ping-pong），
+         所以 posAt 里按 2*total 取模，里程再大也在这条路上 */
       const P = XMAS_RING.map(p => ({ x: p.x * T + T / 2, y: p.y * T + T / 2 }));
       const seg = [];
       let total = 0;
-      for (let i = 0; i < P.length; i++) {
-        const a = P[i], b = P[(i + 1) % P.length];
+      for (let i = 0; i < P.length - 1; i++) {
+        const a = P[i], b = P[i + 1];
         const d = Math.hypot(b.x - a.x, b.y - a.y);
         seg.push(d); total += d;
       }
       const posAt = (s) => {
         if (total <= 0) return P[0];
-        s = ((s % total) + total) % total;
+        const span = total * 2;
+        let m = ((s % span) + span) % span;
+        if (m > total) m = span - m;
         let i = 0;
-        while (i < seg.length - 1 && s > seg[i]) { s -= seg[i]; i++; }
-        const a = P[i], b = P[(i + 1) % P.length];
-        const k = seg[i] ? Math.min(1, s / seg[i]) : 0;
+        while (i < seg.length - 1 && m > seg[i]) { m -= seg[i]; i++; }
+        const a = P[i], b = P[i + 1];
+        const k = seg[i] ? Math.min(1, m / seg[i]) : 0;
         return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
       };
       santaPath = { total, posAt };
+      /* 送礼物路线用的「能送礼的地方」：每座建筑的门口（有人住、有店就有礼物） */
+      santaGiftDoors = buildings.map(b => doorOf(b)).filter(Boolean);
       const mk = (kind, lag) => {
         const s = new Laya.Sprite();
         s.texture = kind === 'santa' ? sTex[0] : dTex[0];
@@ -1363,9 +1631,16 @@
         return { s, kind, lag, dir: 3, anim: rnd() * 3, x: 0, y: 0 };
       };
       santaActors.push(mk('santa', 0), mk('deer', 64), mk('deer', 122));
-      santaBubbles = [await bakeBubble('圣诞快乐！'), await bakeBubble('HO HO HO!')];
+      santaBubbles = [
+        await bakeBubble('圣诞快乐！'),
+        await bakeBubble('HO HO HO!'),
+        await bakeBubble('送礼咯！'),
+        await bakeBubble('礼物放门口啦')
+      ];
       santaMsgClock = 4;
+      window.__GIFTS = santaGifts;
       window.__XRING = XMAS_RING;
+      window.__XSPOTS = XMAS_SPOTS;
       window.__SANTA = santaActors;
       window.__SANTAART = { santa: drawSantaFrame, deer: drawReindeerFrame };
       const startP = posAt(0);
@@ -1705,6 +1980,8 @@
       attachSprite(b);
       syncHUD();
       runQuestChecks();
+      try { pushLog('建成「' + ((FullArt.BUILD[type] || {}).name || type) + '」' + (b.w + '×' + b.h)); } catch (e) { }
+      try { autoSaveSoon(); } catch (e) { }
       return { ok: true, b };
     }
 
@@ -1771,7 +2048,7 @@
       return '<div class="card bcard" id="planCard"><div class="binfo"><div class="n">小区规划'
         + ' <span class="size">' + state.districts.length + ' 个小区</span></div>'
         + '<div class="desc">' + (on
-          ? (state.planStage.step === 1 ? '在地图上点左上角，再点右下角；Esc 取消。' : '起个名字就建好了。')
+          ? (state.planStage.step === 1 ? '在地图上点左上角，再点右下角；点左上「取消」或按 Esc 退出。' : '起个名字就建好了。')
           : '在地图上框一块地、起个名字，范围内建筑自动编门牌号；附近的建筑以后还能用改造卡归进来。')
         + '</div></div>'
         + '<div style="align-self:center"><button class="mini' + (on ? ' danger' : '') + '" data-action="plan">' + (on ? '取消规划' : '规划新小区') + '</button></div></div>'
@@ -1861,7 +2138,7 @@
         }
         panelEl.innerHTML = '<div class="hintbox" style="margin:0 0 8px">正在放置 <b>' + def.name + '</b>：'
         + (isEdgeType(state.placing) ? '点道路格（或紧挨道路的草地）立在路边，不占格子，可连续放；' : '点地图上的空草地放置，可连续放；')
-        + '按 <b>Esc</b> 或右键退出。</div>'
+        + '点地图左上「取消」退出（电脑按 <b>Esc</b> / 右键也行）。</div>'
           + '<div class="card bcard" data-type="' + state.placing + '"><div class="binfo"><div class="n">' + def.name + ' <span class="size">' + dim.w + '×' + dim.h + '</span></div>'
           + '<div class="out">' + def.out + '</div><div class="desc">' + def.desc + '</div>'
           + '<div class="cost">' + costHTML(def.cost) + '</div></div>'
@@ -1890,8 +2167,8 @@
           + '<i>' + Object.keys(FullArt.BUILD).filter(k => c.id === 'all' || catOf(k) === c.id).length + '</i></button>').join('')
         + '</div>'
         + '<input id="buildSearch" class="buildsearch" placeholder="搜建筑：伐木、学堂、渔港…" value="' + (state.buildSearch || '').replace(/"/g, '&quot;') + '">'
-        + '<div class="buildcount">显示 ' + keys.length + ' 座建筑</div></div>'
-        + districtPlanHTML();
+        + '<div class="buildcount">显示 ' + keys.length + ' 座建筑</div></div>';
+      /* 小区规划卡只在「改造」页签出现（建造里不再重复一份） */
       for (const key of keys) {
         const def = FullArt.BUILD[key];
         const lock = lockText(def);
@@ -2186,20 +2463,22 @@
       refreshRenovMark();
       if (type === 'gate' || type === 'gateSide') state.buildRot = 0;
       renderPanel();
+      updateHint();
       ghost.visible = true; ghostBox.visible = true;
       ghostPos = {
         x: Math.floor((cam.x + viewW() / cam.zoom / 2) / T),
         y: Math.floor((cam.y + viewH() / cam.zoom / 2) / T)
       };
       toast(isEdgeType(type)
-        ? ('点道路格或紧挨道路的草地，把「' + FullArt.BUILD[type].name + '」立在路边，Esc 退出')
-        : ('点地图上的空草地放置「' + FullArt.BUILD[type].name + '」，Esc 退出'));
+        ? ('点道路格或紧挨道路的草地，把「' + FullArt.BUILD[type].name + '」立在路边 · 点左上「取消」退出')
+        : ('点地图上的空草地放置「' + FullArt.BUILD[type].name + '」 · 点左上「取消」退出'));
       await refreshGhost();
     }
     function stopPlacing() {
       state.placing = null;
       ghost.visible = false; ghostBox.visible = false;
       renderPanel();
+      updateHint();
       refreshRenovMark();
     }
     async function refreshGhost() {
@@ -2400,8 +2679,10 @@
       world.addChild(s);
       const hw = homeOfWork(v, i);
       const strollOk = (personCount <= 12 ? (i < 2) : (i % 17 === 0));
+      /* 一部分人回家前会在楼下站一会儿（楼道口透口气、跟邻居搭话），楼门口才有人味 */
+      const porchOk = (i % 3 === 0);
       people.push({
-        s, lookIdx, tx: t0.x, ty: t0.y, px, py, spd: 22 + rnd() * 26, moving: false, anim: rnd() * 3, strollOk: strollOk,
+        s, lookIdx, tx: t0.x, ty: t0.y, px, py, spd: 22 + rnd() * 26, moving: false, anim: rnd() * 3, strollOk: strollOk, porchOk: porchOk,
         name: v ? v.name : null, vid: v ? v.id : null, home: hw.home, work: hw.work, mode: null, inside: false,
         goal: null, path: null, hj: (rnd() * 1.4 - 0.7), stuck: 0, wslot: i + ri(0, 5), idx: i, hold: 0, lastFarm: null,
         /* 开局人在屋里：街上只会有出门办事的那几个人 */
@@ -2679,13 +2960,17 @@
     canvas.addEventListener('contextmenu', ev => {
       if (state.placing) { ev.preventDefault(); stopPlacing(); }
     });
+    /* Esc / 手机上的「取消」按钮走同一套：先退出当前这一步操作 */
+    function escapeAction() {
+      if (state.planStage) { state.planStage = null; drawDraft(); renderPanel(); renderModify(); updateHint(); toast('取消小区规划'); return; }
+      if (state.estateEdit) { endEstateEdit(); return; }
+      if (state.placing) { stopPlacing(); toast('已取消放置'); return; }
+      if (state.renov) { state.renov = null; state.moveSel = null; renderModify(); updateHint(); refreshRenovMark(); toast('已退出改造工具'); return; }
+      clearSel(); state.modifyMode = false;
+    }
     window.addEventListener('keydown', ev => {
       if (ev.key === 'Escape') {
-        if (state.planStage) { state.planStage = null; drawDraft(); renderPanel(); renderModify(); toast('取消小区规划'); return; }
-        if (state.estateEdit) { endEstateEdit(); return; }
-        if (state.placing) stopPlacing();
-        else if (state.renov) { state.renov = null; state.moveSel = null; renderModify(); updateHint(); refreshRenovMark(); toast('已退出改造工具'); }
-        else { clearSel(); state.modifyMode = false; }
+        escapeAction();
       }
       /* R 键：建造时转朝向（大门横竖、侧门四向）——照原版 */
       if ((ev.key === 'r' || ev.key === 'R') && state.placing) {
@@ -2914,12 +3199,45 @@
     }
     /* 图上的悬停提示条（#hint）：放置 / 规划 / 改造 / 建筑 / 地块，跟原版一致 */
     const TILE_CN = { grass: '空地', road: '石板路', water: '水面', plaza: '广场', bridge: '小桥', tree: '树', rock: '石头', flower: '野花', built: '建筑' };
+    /* 地图上的「取消」条：放置 / 小区规划 / 改造工具时出现，手机上不用 Esc 也能退出 */
+    function syncActBar() {
+      const bar = document.getElementById('actBar');
+      if (!bar) return;
+      const nEl = document.getElementById('abName'), sEl = document.getElementById('abSub');
+      let name = '', sub = '';
+      if (state.placing) {
+        const def = FullArt.BUILD[state.placing] || {};
+        name = '放置「' + (def.name || '') + '」';
+        sub = '点地图上空地放下';
+      } else if (state.planStage) {
+        name = '小区规划';
+        sub = state.planStage.step === 1 ? '点这块地的左上角' : '点右下角';
+      } else if (state.estateEdit) {
+        const d = districtById(state.estateEdit.did);
+        name = '正在改造「' + (d ? districtLabel(d) : '小区') + '」';
+        sub = '点绿框建筑移入小区';
+      } else if (state.renov && state.renov !== 'move') {
+        name = (RENOV_TOOLS.find(x => x[0] === state.renov) || [])[1] || '改造';
+        sub = '点地图格子施工';
+      }
+      if (nEl) nEl.textContent = name;
+      if (sEl) sEl.textContent = sub;
+      bar.classList.toggle('on', !!name);
+    }
+    document.addEventListener('click', ev => {
+      const btn = ev.target && ev.target.closest ? ev.target.closest('#abCancel') : null;
+      if (!btn) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      escapeAction();
+    });
     function updateHint() {
+      syncActBar();
       const el = document.getElementById('hint');
       if (!el) return;
       if (state.planStage) {
         el.style.display = 'block';
-        el.textContent = '小区规划 · 点这块地的' + (state.planStage.step === 1 ? '左上角' : '右下角') + ' · Esc 取消';
+        el.textContent = '小区规划 · 点这块地的' + (state.planStage.step === 1 ? '左上角' : '右下角') + ' · 点左上「取消」退出';
         return;
       }
       if (state.estateEdit) {
@@ -2931,7 +3249,7 @@
       if (state.renov && state.renov !== 'move') {
         const label = (RENOV_TOOLS.find(x => x[0] === state.renov) || [])[1] || '改造';
         el.style.display = 'block';
-        el.textContent = label + '·点击地图格子（' + (RENOV_COST[state.renov] || 1) + ' 张券，现有 ' + (state.tickets | 0) + ' 张）· Esc 取消';
+        el.textContent = label + '·点击地图格子（' + (RENOV_COST[state.renov] || 1) + ' 张券，现有 ' + (state.tickets | 0) + ' 张）· 点左上「取消」退出';
         return;
       }
       if (state.placing) {
@@ -2940,7 +3258,7 @@
           ? ' · 按 R 切换横放 2×1 / 竖放 1×2'
           : (state.placing === 'gateSide' ? ' · 当前' + SIDE_GATE_DIRS[(state.buildRot || 0) % 4].cn + ' · 按 R 转动朝向' : '');
         el.style.display = 'block';
-        el.textContent = '放置「' + (def.name || '') + '」 · 点击草地 · Esc 取消' + rotTip;
+        el.textContent = '放置「' + (def.name || '') + '」 · 点击草地 · 点左上「取消」退出' + rotTip;
         return;
       }
       const hv = state.hoverTile;
@@ -2990,16 +3308,18 @@
       try { shelterDailyIntake(); shelterReconcile(); } catch (e) { console.error(e); }
       const workers = state.pop;
       state.wood += workers * 2; state.stone += workers; state.food += workers * 2; state.coins += workers * 3;
-      /* 每座建筑的日产（数值照原版） */
+      /* 每座建筑的日产（数值照原版，产能等级每级 +25%） */
       for (const b of buildings) {
+        const lvMul = 1 + Math.min(9, Math.max(0, (parseInt(b.prodLevel, 10) || 1) - 1)) * 0.25;
+        const lvN = (v) => Math.max(0, Math.round(v * lvMul));
         switch (b.type) {
-          case 'lumber':   state.wood += 4; break;
-          case 'quarry':   state.stone += 3; break;
-          case 'coalMine': state.coal += 2; break;
+          case 'lumber':   state.wood += lvN(4); break;
+          case 'quarry':   state.stone += lvN(3); break;
+          case 'coalMine': state.coal += lvN(2); break;
           case 'bakery':
-            if (state.food >= 2) { state.food -= 2; state.coins += 12; }
+            if (state.food >= 2) { state.food -= 2; state.coins += lvN(12); }
             break;
-          case 'market':   state.coins += Math.floor(state.pop / 2) + 2; break;
+          case 'market':   state.coins += lvN(Math.floor(state.pop / 2) + 2); break;
           case 'school':   state.happy += 4; break;
           case 'clinic':   state.happy += 6; break;
           case 'petHospital':
@@ -3128,6 +3448,7 @@
 
     function advance(h) {
       const prevHour = state.hour;
+      const prevDay = state.day;
       const prevNightNow = nightNow();
       state.hour += h;
       if (typeof logiTick === 'function' && logiTick(h)) { if (curTab === 'orders') renderOrdersPanel(); }
@@ -3161,29 +3482,49 @@
       runQuestChecks();
       /* 每天 08:00 起一卦（同一天只起一次） */
       if (state.hour >= 8 && state.hour < 12 && !guaToday()) drawGua(false);
+      try { if (state.day !== prevDay) pushLog('进入第 ' + state.day + ' 天'); } catch (e) { }
+      try { autoSaveSoon(); } catch (e) { }
     }
     syncHUD();
 
     const btnNext = $('btnNext');
-    if (btnNext) btnNext.onclick = () => advance(4);
+    if (btnNext) btnNext.onclick = () => { advance(4); autoReset(); };
     const btnAuto = $('btnAuto');
-    let autoTimer = null;
-    if (btnAuto) btnAuto.onclick = () => {
-      if (autoTimer) {
-        clearInterval(autoTimer); autoTimer = null;
-        btnAuto.textContent = '自动 · 关'; btnAuto.classList.remove('on');
-      } else {
-        autoTimer = setInterval(() => advance(4), 25000);
-        btnAuto.textContent = '自动 · 开'; btnAuto.classList.add('on');
-      }
-    };
+    /* 自动推进：按钮上直接显示还有几秒到下一次（原来只写「自动 · 开」，看不出节奏） */
+    const AUTO_MS = 25000;
+    let autoTimer = null, autoNextAt = 0;
+    function paintAuto() {
+      if (!btnAuto) return;
+      if (!autoTimer) { btnAuto.textContent = '自动 · 关'; btnAuto.classList.remove('on'); return; }
+      const left = Math.max(0, Math.ceil((autoNextAt - performance.now()) / 1000));
+      btnAuto.textContent = '自动 · 开 ' + left + 's';
+      btnAuto.classList.add('on');
+    }
+    function autoReset() { if (autoTimer) autoNextAt = performance.now() + AUTO_MS; paintAuto(); }
+    function autoStop() {
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+      autoNextAt = 0; paintAuto();
+    }
+    function autoStart() {
+      autoStop();
+      autoNextAt = performance.now() + AUTO_MS;
+      autoTimer = setInterval(() => {
+        const now = performance.now();
+        if (now < autoNextAt) { paintAuto(); return; }
+        autoNextAt = now + AUTO_MS;
+        paintAuto();
+        try { advance(4); } catch (e) { console.error(e); }
+      }, 250);
+      paintAuto();
+    }
+    if (btnAuto) btnAuto.onclick = () => { if (autoTimer) autoStop(); else autoStart(); };
 
     /* ---- 点建筑：农田收成 / 看信息 ---- */
     const HOUSE_NAME = ['农舍', '平房', '楼房', '别墅', '豪华别墅', '城堡'];
     function harvestFarm(b) {
       const crop = FullArt.CROPS[b.crop] || FullArt.CROPS[FullArt.DEFAULT_CROP];
       const gm = (state.gua && state.gua.day === state.day && +state.gua.mul) ? +state.gua.mul : 1;
-      const got = Math.round(crop.yield * (1 + ((b.prodLevel || 1) - 1) * 0.1) * gm);
+      const got = Math.round(crop.yield * (1 + ((b.prodLevel || 1) - 1) * 0.25) * gm);
       state.food += got;
       b.growth = 0; b.harvestReady = false;
       attachSprite(b);
@@ -3679,7 +4020,7 @@
       if (lenEl) lenEl.textContent = String(b.customName || '').length + ' / 8';
     }
     function openEstatePickDialog() {
-      if (!state.districts.length) { toast('还没有小区，先在「建造 → 小区规划」划一个'); return; }
+      if (!state.districts.length) { toast('还没有小区，先在「改造 → 小区规划」划一个'); return; }
       const rows = state.districts.map(d => {
         const n = districtBuildings(d).length;
         return '<div class="workerline"><span>' + districtLabel(d) + ' · ' + d.w + '×' + d.h + ' · ' + n + ' 座</span>'
@@ -3971,7 +4312,7 @@
       const crop = C[b.crop] || C[FullArt.DEFAULT_CROP];
       const cat = state.cropCat || 'vegetable';
       const pct = b.harvestReady ? 100 : Math.min(100, Math.round((b.growth || 0) / crop.days * 100));
-      const outN = Math.round(crop.yield * (1 + ((b.prodLevel || 1) - 1) * 0.1));
+      const outN = Math.round(crop.yield * (1 + ((b.prodLevel || 1) - 1) * 0.25));
       const status = b.harvestReady
         ? '<b style="color:#3f7f35">已成熟</b>，点一下田就能收 ' + outN + ' 粮'
         : '生长 <b>' + (b.growth || 0) + ' / ' + crop.days + '</b> 天（每天推进一次）';
@@ -4341,7 +4682,7 @@
         + (b.type === 'logistics' ? logiUpgradeHTML(b) : '')
         + ((b.type === 'logistics' || b.edge) ? '' : (lv < cap
           ? '<div class="card bcard" id="modUp"><div class="binfo"><div class="n">升级到 ' + (isHouse ? HOUSE_NAME[Math.min(5, lv)] : ('Lv.' + (lv + 1)))
-          + '</div><div class="desc">' + (isHouse ? ('床位 ' + HOUSE_BED[lv] + ' 人') : ('产能等级 +1 · 产出 +10%')) + '</div>'
+          + '</div><div class="desc">' + (isHouse ? ('床位 ' + HOUSE_BED[lv] + ' 人') : ('产能等级 +1 · 每天产出 +25% · 店面外观跟着变样')) + '</div>'
           + '<div class="cost">' + costHTML(cost) + '</div></div></div>'
           : '<div class="hintbox" style="margin:0 0 8px">已经到顶了（' + lvName + '）。</div>'))
         + (b.type === 'farm' ? farmModifyHTML(b) : '')
@@ -4379,6 +4720,8 @@
       b.sprite = null;
       attachSprite(b);
       syncHUD(); renderModify();
+      try { autoSaveSoon(); } catch (e) { }
+      try { pushLog('「' + ((FullArt.BUILD[b.type] || {}).name || b.type) + '」升到 ' + (b.type === 'house' ? HOUSE_NAME[Math.min(5, b.houseLevel - 1)] : ('Lv.' + b.prodLevel))); } catch (e) { }
       toast('升级完成：' + (b.type === 'house' ? HOUSE_NAME[Math.min(5, b.houseLevel - 1)] : ('Lv.' + b.prodLevel)));
     }
     function doDemolish() {
@@ -4400,6 +4743,8 @@
       buildings.splice(buildings.indexOf(b), 1);
       clearSel();
       syncHUD(); renderModify();
+      try { autoSaveSoon(); } catch (e) { }
+      try { pushLog('拆掉了「' + (def.name || b.type) + '」'); } catch (e) { }
       toast('已拆除「' + (def.name || b.type) + '」');
     }
 
@@ -4791,6 +5136,7 @@
       state.stats.orders = (state.stats.orders || 0) + 1;
       if (!state.orders.length) state.ordersDone = true;
       toast('交付完成，收到 ' + o.reward + ' 金币');
+      try { pushLog('交付订单：' + (o.amount || '') + ' 份' + (o.res || '资源') + '，拿到 ' + o.reward + ' 金币'); } catch (e) { }
       syncHUD(); renderOrdersPanel(); runQuestChecks();
     }
     /* ---- 任务：主线四章 + 支线 ---- */
@@ -5007,6 +5353,7 @@
       const boar = Math.random() < 0.5;
       const who = boar ? '野猪' : '盗匪';
       const rec = { d: state.day, who: who, guards: guards, arms: drawArms, def: +def.toFixed(2), threat: +threat.toFixed(2), win: def >= threat };
+      try { pushLog('夜袭：' + who + '来袭，联防 ' + guards + ' 人' + (def >= threat ? ' 击退了' : ' 没挡住')); } catch (e) { }
       if (def >= threat) {
         state.happy = Math.min(100, state.happy + 2);
         toast('联防队' + (guards ? ('（' + guards + ' 人，领了 ' + drawArms + ' 支矛）') : '') + '击退了' + who + '，幸福 +2');
@@ -5766,7 +6113,20 @@
         + '<p style="font-size:11px;color:#8a7350">今日收成 ×' + def.mul.toFixed(2) + '，天一黑就换新卦。</p>';
     }
     function showGuaCard(rec) {
-      dlgOpen(guaCardHTML(rec) + '<div class="dbtns"><button data-dlg="close">知道了</button></div>');
+      const box = dlgOpen(guaCardHTML(rec) + '<div class="dbtns"><button data-dlg="close">知道了</button></div>');
+      /* 5 秒后自己收起，别一直挡着地图；手动关掉就不再管 */
+      const tip = document.createElement('div');
+      tip.id = 'guaAutoTip';
+      tip.style.cssText = 'font-size:11px;color:#8a7350;margin-top:6px;text-align:center';
+      let left = 5;
+      tip.textContent = left + ' 秒后自动收起';
+      box.appendChild(tip);
+      const iv = setInterval(() => {
+        if (!tip.isConnected || document.getElementById('guaAutoTip') !== tip) { clearInterval(iv); return; }
+        left--;
+        if (left <= 0) { clearInterval(iv); dlgClose(); return; }
+        tip.textContent = left + ' 秒后自动收起';
+      }, 1000);
     }
     window.__GUA = { draw: drawGua, today: guaToday, html: guaCardHTML };
     updateQuestUI(); refreshAIFab();
@@ -5807,16 +6167,28 @@
         location.reload();
       } catch (e) { alert('这份记录读不了：' + e.message); }
     }
-    /* 读取：原版自动存档 / 原版 10 个档位 / 本地 JSON 文件，三选一 */
+    /* 读取：本机存档（保存下来的）/ 原版自动存档与档位 / 本地 JSON 文件 */
     function openLoadDialog() {
       const meta = origMeta();
       const autoRaw = localStorage.getItem(ORIG_AUTO_KEY);
       const slots = origSlots();
-      const card = (title, desc, act, badge) =>
+      const mine = slotMetaAll();
+      const card = (title, desc, act, badge, label) =>
         '<div class="card bcard" style="margin:0 0 6px"><div class="binfo">'
         + '<div class="n">' + esc(title) + (badge ? ' <span class="size">' + esc(badge) + '</span>' : '') + '</div>'
         + '<div class="desc">' + esc(desc) + '</div></div>'
-        + '<div style="align-self:center"><button class="mini" data-dlg="' + act + '">读取</button></div></div>';
+        + '<div style="align-self:center"><button class="mini" data-dlg="' + act + '">' + (label || '读取') + '</button></div></div>';
+      let mineRows = '';
+      for (let i = 1; i <= SLOT_N; i++) {
+        const m = mine['slot' + i];
+        if (!m) continue;
+        mineRows += card('存档位 ' + i, '第 ' + (m.day || '?') + ' 天 · 人口 ' + (m.pop || '?') + ' · ' + (m.buildings || 0) + ' 座建筑 · ' + fmtSaveAt(m.ts), 'mine:slot' + i, i === 1 ? '最近保存' : '');
+      }
+      if (mine.auto) {
+        const m = mine.auto;
+        mineRows += card('自动存档', '第 ' + (m.day || '?') + ' 天 · 人口 ' + (m.pop || '?') + ' · ' + (m.buildings || 0) + ' 座建筑 · ' + fmtSaveAt(m.ts), 'mine:auto', '每步自动');
+      }
+      if (!mineRows) mineRows = '<div class="hintbox" style="margin:0 0 8px">本机还没有存档。点底栏「保存」可以存在这台设备里，刷新不会丢进度。</div>';
       let rows = '';
       if (autoRaw) {
         const when = fmtWhen(meta.savedAt);
@@ -5832,15 +6204,29 @@
       if (!rows) rows = '<div class="hintbox" style="margin:0 0 8px">这台设备的浏览器里没找到原版记录（原版的自动存档和档位都存在同一个域名下，先在原版存一次档就能在这里读到）。</div>';
       dlgOpen(
         '<h2 style="font-size:26px;letter-spacing:4px">读取记录</h2>'
-          + '<div class="en">原版存档直接读，也可以挑一份 JSON 文件</div>'
+          + '<div class="en">本机存档 / 原版存档 / JSON 文件都能读</div>'
+          + '<div style="font-size:12px;color:#7a5a28;margin:2px 0 4px">本机存档</div>'
+          + mineRows
+          + '<div style="font-size:12px;color:#7a5a28;margin:8px 0 4px">原版存档</div>'
           + rows
           + '<div class="card bcard" style="margin:6px 0 0"><div class="binfo"><div class="n">本地 JSON 文件</div>'
           + '<div class="desc">原版「导出游戏数据」得到的 .json 也能直接读。</div></div>'
           + '<div style="align-self:center"><button class="mini" data-dlg="file">选文件</button></div></div>'
-          + '<div class="dbtns"><button data-dlg="close">关闭</button></div>',
+          + '<div class="card bcard" style="margin:6px 0 0"><div class="binfo"><div class="n">存档数据（高级）</div>'
+          + '<div class="desc">逐条查看和改存档里的建筑、农田、小区门牌、村民，是调试用的数据面板；平时玩不用管。</div></div>'
+          + '<div style="align-self:center"><button class="mini" data-dlg="adv">打开</button></div></div>'
+          + '<div class="dbtns"><button data-dlg="export">导出 JSON</button><button data-dlg="close">关闭</button></div>',
         (act) => {
           if (act === 'close') { dlgClose(); return; }
+          if (act === 'export') {
+            const j = buildSaveJSON();
+            downloadJSON(j, 'lovehome-laya-day' + state.day + '.json');
+            toast('已导出存档 JSON，可以拿到线上原版载入对照');
+            return;
+          }
+          if (act === 'adv') { dlgClose(); try { SC.open(); } catch (e) { } return; }
           if (act === 'file') { dlgClose(); btnLoadFile(); return; }
+          if (act.indexOf('mine:') === 0) { dlgClose(); loadSlot(act.slice(5)); return; }
           if (act === 'auto') { dlgClose(); loadOrigRaw(localStorage.getItem(ORIG_AUTO_KEY)); return; }
           if (act.indexOf('slot:') === 0) {
             const s = origSlots()[parseInt(act.slice(5), 10)];
@@ -5861,15 +6247,147 @@
         } catch (e) { alert('这份存档读不了：' + e.message); }
       });
     }
-    if (btnSave) btnSave.onclick = () => {
-      const j = buildSaveJSON();
-      downloadJSON(j, 'lovehome-laya-day' + state.day + '.json');
-      toast('已导出存档 JSON，可回线上原版载入对照');
-    };
+    if (btnSave) btnSave.onclick = () => openSaveDialog();
     if (btnNew) btnNew.onclick = async () => {
       await IDB.del('active'); await IDB.del('pending');
+      for (let i = 1; i <= SLOT_N; i++) await IDB.del('save_slot' + i);
+      await IDB.del('save_auto');
+      try { localStorage.removeItem(SLOT_META_KEY); } catch (e) { }
       location.reload();
     };
+
+    /* ---- 本机存档：5 个可管理的存档位 + 一份自动存档，都存在这台浏览器里 ---- */
+    const SLOT_N = 5;
+    const SLOT_META_KEY = 'lovehome_laya_slotmeta';
+    const slotMetaAll = () => { try { return JSON.parse(localStorage.getItem(SLOT_META_KEY) || '{}') || {}; } catch (e) { return {}; } };
+    const setSlotMeta = (key, info) => {
+      try {
+        const m = slotMetaAll();
+        if (info) m[key] = info; else delete m[key];
+        localStorage.setItem(SLOT_META_KEY, JSON.stringify(m));
+      } catch (e) { }
+    };
+    const fmtSaveAt = (ts) => {
+      const d = new Date(ts || 0), p = (n) => String(n).padStart(2, '0');
+      return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    };
+    async function writeSlot(key, json) {
+      /* 存成字符串：建筑上挂着 Laya 精灵，直接塞对象会触发结构化克隆失败 */
+      const raw = typeof json === 'string' ? json : safeJSONStringify(json);
+      await IDB.set('save_' + key, raw);
+      setSlotMeta(key, { ts: Date.now(), day: state.day, pop: state.pop, coins: Math.round(state.coins || 0), buildings: buildings.length });
+    }
+    async function loadSlot(key) {
+      const rec = await IDB.get('save_' + key);
+      if (!rec) { toast('这份本机存档已经找不到了'); return; }
+      const json = typeof rec === 'string' ? JSON.parse(rec) : rec;
+      try {
+        adoptSavePreview(json);
+        await IDB.set('active', json);
+        await IDB.del('pending');
+        location.reload();
+      } catch (e) { alert('这份存档读不了：' + e.message); }
+    }
+    async function deleteSlot(i) {
+      await IDB.del('save_slot' + i);
+      setSlotMeta('slot' + i, null);
+      toast('存档位 ' + i + ' 已删除');
+    }
+    let pendingOverwrite = 0;
+    function slotCardHTML(i) {
+      const m = slotMetaAll(), s = m['slot' + i];
+      const info = s
+        ? ('第 ' + (s.day || '?') + ' 天 · 人口 ' + (s.pop || '?') + ' · ' + (s.buildings || 0) + ' 座建筑 · ' + fmtSaveAt(s.ts))
+        : '空存档位，点「存入」把现在的小镇存在这里';
+      let acts;
+      if (!s) acts = '<button class="mini" data-dlg="save:' + i + '">存入</button>';
+      else if (pendingOverwrite === i) acts = '<button class="mini danger" data-dlg="over:' + i + '">确认覆盖</button><button class="mini" data-dlg="cancel">取消</button>';
+      else acts = '<button class="mini" data-dlg="save:' + i + '">覆盖</button><button class="mini" data-dlg="load:' + i + '">读取</button><button class="mini danger" data-dlg="del:' + i + '">删除</button>';
+      return '<div class="card bcard" style="margin:0 0 6px"><div class="binfo"><div class="n">存档位 ' + i
+        + (s ? ' <span class="size">已占用</span>' : ' <span class="size">空</span>') + '</div>'
+        + '<div class="desc">' + esc(info) + '</div></div>'
+        + '<div style="align-self:center;display:flex;gap:6px">' + acts + '</div></div>';
+    }
+    function openSaveDialog(keepPending) {
+      if (!keepPending) pendingOverwrite = 0;
+      const m = slotMetaAll();
+      const used = Object.keys(m).length;
+      let body = '';
+      for (let i = 1; i <= SLOT_N; i++) body += slotCardHTML(i);
+      dlgOpen(
+        '<h2 style="font-size:26px;letter-spacing:4px">存档</h2>'
+          + '<div class="en">存在这台设备里 · 已用 ' + used + ' / ' + SLOT_N + ' 个存档位</div>'
+          + body
+          + '<div class="dbtns"><button data-dlg="export">导出 JSON 文件</button><button data-dlg="close">关闭</button></div>',
+        (act) => {
+          if (act === 'close') { dlgClose(); return; }
+          if (act === 'export') {
+            downloadJSON(buildSaveJSON(), 'lovehome-laya-day' + state.day + '.json');
+            toast('已导出存档 JSON，可以拿到线上原版载入对照');
+            return;
+          }
+          if (act === 'cancel') { reopenSave(); return; }
+          const k = act.split(':')[0], i = parseInt(act.split(':')[1], 10);
+          if (k === 'save') { saveToSlot(i, false); return; }
+          if (k === 'over') { pendingOverwrite = 0; saveToSlot(i, true); return; }
+          if (k === 'load') { dlgClose(); loadSlot('slot' + i); return; }
+          if (k === 'del') { deleteSlot(i).then(reopenSave); return; }
+        }
+      );
+    }
+    function reopenSave() {
+      dlgClose();
+      const keep = pendingOverwrite > 0;
+      setTimeout(() => { try { openSaveDialog(keep); } catch (e) { } }, 30);
+    }
+    async function saveToSlot(i, force) {
+      const m = slotMetaAll();
+      if (m['slot' + i] && !force) { pendingOverwrite = i; reopenSave(); return; }
+      try {
+        await writeSlot('slot' + i, buildSaveJSON());
+        toast('已存到存档位 ' + i + ' · 第 ' + state.day + ' 天');
+        try { pushLog('存了一次档（存档位 ' + i + '）'); } catch (e) { }
+        reopenSave();
+      } catch (e) {
+        try { downloadJSON(buildSaveJSON(), 'lovehome-laya-day' + state.day + '.json'); toast('本机存档位写不进去，已导出 JSON 文件'); }
+        catch (e2) { alert('保存失败：' + ((e && e.message) || e)); }
+      }
+    }
+    let autoSaveTimer = 0;
+    function autoSaveSoon() {
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => {
+        try { writeSlot('auto', buildSaveJSON()); } catch (e) { }
+      }, 3500);
+    }
+    window.__SAVE_SLOT = { save: (i) => writeSlot('slot' + (i || 1), buildSaveJSON()), load: loadSlot, meta: slotMetaAll, autosave: autoSaveSoon, del: deleteSlot };
+
+    /* ================= 小镇记录：底栏「记录」看最近发生的事 ================= */
+    let EVENT_LOG = null;
+    function pushLog(txt) {
+      if (!txt) return;
+      if (!EVENT_LOG) EVENT_LOG = [];
+      EVENT_LOG.push({ d: state.day, h: state.hour, s: txt });
+      if (EVENT_LOG.length > 200) EVENT_LOG.shift();
+    }
+    function openLogDialog() {
+      const rows = (EVENT_LOG || []).slice().reverse().slice(0, 120);
+      const body = rows.length
+        ? rows.map(e => '<div style="display:flex;gap:10px;padding:4px 0;border-bottom:1px dotted #d8c7a0">'
+          + '<span style="flex:none;width:74px;color:#7a5a28;white-space:nowrap">第' + e.d + '天</span>'
+          + '<span style="flex:none;width:46px;color:#7a5a28">' + String(Math.floor(e.h) % 24).padStart(2, '0') + ':00</span>'
+          + '<span style="flex:1">' + esc(e.s) + '</span></div>').join('')
+        : '<div class="hintbox">还没有记录。推进时间、建造、升级、收到订单、夜袭都会记在这里。</div>';
+      dlgOpen(
+        '<h2 style="font-size:26px;letter-spacing:4px">小镇记录</h2>'
+          + '<div class="en">最近 ' + rows.length + ' 条 · 最新的在上面</div>'
+          + '<div style="max-height:52vh;overflow:auto;margin:8px 0 4px">' + body + '</div>'
+          + '<div class="dbtns"><button data-dlg="close">关闭</button></div>',
+        (act) => { if (act === 'close') dlgClose(); }
+      );
+    }
+    const btnLogEl = document.getElementById('btnLog');
+    if (btnLogEl) btnLogEl.onclick = () => openLogDialog();
 
     /* 读之前先校验一遍字段，错了就别 reload */
     function adoptSavePreview(json) {
@@ -6293,15 +6811,7 @@
     })();
     window.__SAVE = SC;
 
-    /* 底栏加一个「存档中心」入口 */
-    if (btnSave && btnSave.parentNode) {
-      const btnSc = document.createElement('button');
-      btnSc.id = 'btnArchive';
-      btnSc.textContent = '存档中心';
-      btnSc.title = '读取 / 管理 / 导出原始数据记录';
-      btnSc.onclick = () => SC.open();
-      btnSave.parentNode.insertBefore(btnSc, btnSave);
-    }
+    /* 存档中心不占底栏：它是调试用的数据面板，入口放在「读取」弹窗里的「存档数据（高级）」 */
     /* 顶部提示当前是存档模式 */
     if (SAVE) {
       const dt = document.getElementById('dayChip');
@@ -6393,7 +6903,28 @@
 
     /* 游客 / 货郎：独立于 people 的表演精灵，不进结算、不进人口统计 */
     const performers = [];
-    const PERF_CAP = 24;   /* 同屏表演人数上限，性能优先 */
+    const PERF_CAP = 30;   /* 同屏表演人数上限，性能优先（居民楼区要多给几个人，否则整片小区空荡荡） */
+    /* 每个小区院子里至少要有几个人，按小区面积给名额，够大就多给 */
+    function districtQuota(d) {
+      const area = Math.max(1, (d.w || 1) * (d.h || 1));
+      return Math.max(4, Math.min(8, Math.ceil(area / 30)));
+    }
+    function yardHasRoom(d) {
+      /* 小区里得真有能站的空地（纯楼堆满的老小区放开到外圈便道） */
+      for (const box of [d, yardBoxPad(d, 2)]) {
+        const free = yardFreeFn(box);
+        let n = 0;
+        for (let y = box.y; y < box.y + box.h && n < 6; y++)
+          for (let x = box.x; x < box.x + box.w && n < 6; x++) if (free(x, y)) n++;
+        if (n >= 3) return true;
+      }
+      return false;
+    }
+    /* 楼与楼挨得太密的老小区：允许人站到小区外一圈的便道上（还是本小区的人） */
+    function yardBoxPad(d, pad) {
+      pad = pad == null ? 2 : pad;
+      return { x: d.x - pad, y: d.y - pad, w: d.w + pad * 2, h: d.h + pad * 2, name: d.name, id: d.id, pad: pad };
+    }
     function venueList() {
       const out = [];
       for (const b of buildings) {
@@ -6403,7 +6934,7 @@
       }
       return out;
     }
-    function makePerformer(kind) {
+    function makePerformer(kind, wantYard) {
       if (!PERF_ON || performers.length >= PERF_CAP) return null;
       const s = new Laya.Sprite();
       const lookIdx = ri(0, LOOKS.length - 1);
@@ -6432,17 +6963,22 @@
         }
       }
       if (kind === 'neighbor') {
-        /* 小区居民：直接在自己小区院子里冒出来（楼与楼之间的空地），挨个小区试，总能找到站处 */
-        const ds = (state.districts || []).filter(d => d.w && d.h);
+        /* 小区居民：直接在自己小区院子里冒出来（楼与楼之间的空地）；
+           指定了小区就只在该小区里找站处，没指定就挨个小区试 */
+        const ds = wantYard ? [wantYard] : (state.districts || []).filter(d => d.w && d.h);
         const order = ds.slice();
         for (let i = order.length - 1; i > 0; i--) { const j = ri(0, i); const tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
         for (const d of order) {
-          const free = yardFreeFn(d);
-          for (let i = 0; i < 60 && !t0; i++) {
-            const x = d.x + ri(0, d.w - 1), y = d.y + ri(0, d.h - 1);
-            if (free(x, y)) t0 = { x, y };
+          /* 先在小区别墅里的空地找，找不到就放开到小区外一圈便道 */
+          for (const box of [d, yardBoxPad(d, 2)]) {
+            const free = yardFreeFn(box);
+            for (let i = 0; i < 80 && !t0; i++) {
+              const x = box.x + ri(0, box.w - 1), y = box.y + ri(0, box.h - 1);
+              if (free(x, y)) t0 = { x, y };
+            }
+            if (t0) { yard = d; break; }
           }
-          if (t0) { yard = d; break; }
+          if (t0) break;
         }
       }
       if (!t0) t0 = pickRoadTileSparse();
@@ -7036,22 +7572,46 @@
         return;
       }
       if (p.kind === 'neighbor') {
-        /* 小区居民：在自家院子里换个地方站着（绕开楼格） */
+        /* 小区居民：在自家院子里换个地方站/走，站在楼下、两三个人凑一块说家常 */
         const d = p.yard;
         if (!d) { p.life = 0; return; }
-        const free = yardFreeFn(d);
+        const box = yardBoxPad(d, 2);
+        const free = yardFreeFn(box);
+        /* 一半概率往「别的邻居」身边凑，让楼下看起来像在聊天，不是一个人瞎转 */
+        let anchor = null;
+        if (rnd() < 0.55) {
+          const mates = performers.filter(q => q.kind === 'neighbor' && q !== p && q.yard === d);
+          if (mates.length) anchor = mates[ri(0, mates.length - 1)];
+        }
         let best = null, bestD = 1e9;
-        for (let i = 0; i < 24; i++) {
-          const x = d.x + ri(0, d.w - 1), y = d.y + ri(0, d.h - 1);
-          if (!free(x, y)) continue;
-          const dd = Math.abs(x - p.tx) + Math.abs(y - p.ty);
-          if (dd < 1) continue;
-          const s = dd + rnd() * 1.5;
-          if (s < bestD) { bestD = s; best = { x, y }; }
+        if (anchor) {
+          for (let i = 0; i < 26; i++) {
+            const x = Math.round(anchor.tx) + ri(-2, 2), y = Math.round(anchor.ty) + ri(-2, 2);
+            if (!free(x, y)) continue;
+            if (x === p.tx && y === p.ty) continue;
+            const s = Math.abs(x - p.tx) + Math.abs(y - p.ty) + rnd() * 2;
+            if (s < bestD) { bestD = s; best = { x, y }; }
+          }
+        }
+        if (!best) {
+          for (let i = 0; i < 26; i++) {
+            const x = box.x + ri(0, box.w - 1), y = box.y + ri(0, box.h - 1);
+            if (!free(x, y)) continue;
+            const dd = Math.abs(x - p.tx) + Math.abs(y - p.ty);
+            if (dd < 1) continue;
+            const s = dd + rnd() * 1.5;
+            if (s < bestD) { bestD = s; best = { x, y }; }
+          }
         }
         if (!best) { p.life = 0; return; }
         p.goal = best;
-        p.path = yardPath(p.tx, p.ty, best.x, best.y, d) || [{ x: best.x, y: best.y }];
+        const path = yardPath(p.tx, p.ty, best.x, best.y, box);
+        if (path && path.length) { p.path = path; return; }
+        /* 院子被楼道挡住算不出路，就走身边一格，别瞬移 */
+        let step = null;
+        for (const [ox, oy] of ROAD_NB) { if (free(p.tx + ox, p.ty + oy)) { step = { x: p.tx + ox, y: p.ty + oy }; break; } }
+        p.goal = step || { x: p.tx, y: p.ty };
+        p.path = step ? [step] : [];
         return;
       }
       const occ = occupancyMap();
@@ -7177,7 +7737,8 @@
         const vsN = venueList().length;
         if (dayNow && vsN) {
           const pros = Math.max(0, Number(state.pros) || 0);
-          const want = Math.min(PERF_CAP, 3 + Math.floor(pros / 60) + Math.min(6, vsN));
+          /* 给香客/钓客/球手/小区居民留出名额，别让游客把同屏人数全吃光 */
+          const want = Math.min(PERF_CAP - 12, 3 + Math.floor(pros / 60) + Math.min(6, vsN));
           const have = performers.filter(q => q.kind === 'tourist').length;
           if (have < want) { const np = makePerformer('tourist'); if (np) perfGoal(np); }
         }
@@ -7196,16 +7757,24 @@
           if (have < want) { const np = makePerformer('pilgrim'); if (np) perfGoal(np); }
         }
       }
-      /* 小区院子里的人气：每个小区同时在院子里转 2 位居民（纯表演） */
+      /* 小区院子里的人气：按每个小区的面积给名额（3~6 人），谁缺人就给谁补，
+         不再全靠随机抽小区，避免有的楼区挤一堆、有的楼区一个人都没有 */
       neighborClock -= dt;
       if (neighborClock <= 0) {
-        neighborClock = 3.5 + rnd() * 3;
-        const ds = (state.districts || []).filter(d => d.w && d.h);
-        if (ds.length && state.hour >= 6 && state.hour < 22) {
-          const want = Math.min(8, ds.length * 2);
-          const have = performers.filter(q => q.kind === 'neighbor').length;
-          if (have < want) {
-            const np = makePerformer('neighbor');
+        neighborClock = 1.3 + rnd() * 1.2;
+        const ds = (state.districts || []).filter(d => d.w && d.h && yardHasRoom(d));
+        if (ds.length && state.hour >= 6 && state.hour < 23) {
+          /* 每个小区目前有几个人 */
+          const cnt = new Map();
+          for (const q of performers) if (q.kind === 'neighbor' && q.yard) cnt.set(q.yard, (cnt.get(q.yard) || 0) + 1);
+          /* 找「缺口最大」的小区补人 */
+          let pick = null, bestGap = 0;
+          for (const d of ds) {
+            const gap = districtQuota(d) - (cnt.get(d) || 0);
+            if (gap > bestGap) { bestGap = gap; pick = d; }
+          }
+          if (pick && performers.length < PERF_CAP) {
+            const np = makePerformer('neighbor', pick);
             if (np) perfGoal(np);
           }
         }
@@ -7302,8 +7871,8 @@
               /* 逛够三个摊子就回家 */
               if ((p.visits || 0) >= 3 || !fairStalls.length) { p.s.removeSelf(); performers.splice(i, 1); i--; continue; }
             } else if (p.kind === 'neighbor') {
-              /* 在院子里转够了就回屋 */
-              if ((p.visits || 0) >= 7) { p.s.removeSelf(); performers.splice(i, 1); i--; continue; }
+              /* 在院子里转够了就回屋（换一拨人，院子里一直有人） */
+              if ((p.visits || 0) >= 16) { p.s.removeSelf(); performers.splice(i, 1); i--; continue; }
             } else if (p.kind === 'fisher') {
               /* 继续钓，不换地方 */
               fisherTick(p, 0);
@@ -7356,10 +7925,10 @@
             p.hold = 1.4 + rnd() * 1.6;
             continue;
           } else if (p.kind === 'neighbor' && !more) {
-            /* 小区居民在院子里站一下，偶尔跟人搭一句 */
+            /* 小区居民在院子里站一下，偶尔跟人搭一句（站得久一点，别一直走来走去） */
             p.visits = (p.visits || 0) + 1;
             if (rnd() < 0.55) popBubble(YARD_LINES[ri(0, YARD_LINES.length - 1)], p.px, p.py - 32, 2.8);
-            p.hold = 2.6 + rnd() * 3;
+            p.hold = 4 + rnd() * 5;
             continue;
           } else if (!more && p.target) {
             /* 走到场馆门口：玩一会儿、爆金币（钱在推进结算里已算过，这里只演） */
@@ -8315,11 +8884,24 @@ const VISIT_TEXT = {
       }
       if (p2.mode === 'watch') { const b = bureauNow(); const d = b && doorOf(b); if (d) return d; }
       if (p2.mode === 'stroll') {
-        /* 住小区的居民有相当一部分就在自己小区里转：院子里、楼门口都有人，不用全到街上去 */
-        if (p2.home && p2.home.district && rnd() < 0.55) {
+        /* 住小区的居民大部分就在自己小区里转：院子里、楼门口都有人，不用全涌到街上 */
+        if (p2.home && p2.home.district && rnd() < 0.8) {
           const d = districtById(p2.home.district);
           const t = districtFreeTile(d);
           if (t) return t;
+        }
+        /* 没小区的独栋住宅：也在自家楼下、门口一带转，别都跑到主干道去 */
+        if (p2.home && rnd() < 0.5) {
+          const hd = doorOf(p2.home);
+          if (hd) {
+            for (let i = 0; i < 16; i++) {
+              const x = p2.home.x + ri(-3, p2.home.w + 2), y = p2.home.y + ri(-3, p2.home.h + 2);
+              const t = map[y] && map[y][x];
+              if (!t || t.b) continue;
+              if (t.t === 'water' || t.t === 'river' || t.t === 'pond' || t.t === 'lake' || t.t === 'sea') continue;
+              return { x, y };
+            }
+          }
         }
         const q = pickRoadNearHome(p2); return { x: q.x, y: q.y };
       }
@@ -8535,7 +9117,14 @@ const VISIT_TEXT = {
     }
     let jsAvg = 0, tuneClock = 0;
     let chatClock = 0, chatNext = 3;
+    let bootedFrame = 0;
     Laya.timer.frameLoop(1, null, () => {
+      /* 首帧真画出来了才收加载层：前面几帧留着挡黑屏 */
+      if (bootedFrame < 6) {
+        bootedFrame++;
+        if (bootedFrame === 2 && window.__LOAD) window.__LOAD.step(88);
+        if (bootedFrame === 6 && window.__LOAD) window.__LOAD.done();
+      }
       const jsT0 = performance.now();
       const now = jsT0;
       /* 夜里：灯位/建筑变了才重烘夜幕（签名一致时直接跳过） */
@@ -8588,6 +9177,7 @@ const VISIT_TEXT = {
           if (want !== p2.mode) {
             p2.mode = want;
             p2.workHold = 0; p2.workEntered = false;
+            p2.doorWait = 0; p2.porchDone = false;
             if (p2.commuting) { p2.commuting = false; commuters = Math.max(0, commuters - 1); }
             if (want === 'indoor') {
               /* 没班上、也不出门办事：待在楼里，街上不留闲人 */
@@ -8626,6 +9216,12 @@ const VISIT_TEXT = {
             p2.workHold = 0; p2.workEntered = true; p2.inside = true; p2.s.visible = false;
             if (p2.commuting) { p2.commuting = false; commuters = Math.max(0, commuters - 1); }
           }
+          continue;
+        }
+        /* 在自家楼门口站着透口气：站够了再进屋 */
+        if (p2.doorWait > 0) {
+          p2.doorWait -= dt; p2.moving = false;
+          if (p2.doorWait <= 0) { p2.doorWait = 0; p2.path = null; }
           continue;
         }
         /* 专门去一处：站够时间就回去，mode 置空会重算作息 */
@@ -8695,6 +9291,17 @@ const VISIT_TEXT = {
             continue;
           }
           if (g && p2.tx === g.x && p2.ty === g.y && (p2.mode === 'work' || p2.mode === 'home')) {
+            /* 回家的人先在楼门口站一会儿（一部分人），楼道口有人靠着门框、跟邻居搭句话 */
+            if (p2.mode === 'home' && p2.porchOk && !p2.porchDone) {
+              p2.porchDone = true;
+              p2.doorWait = 2.5 + rnd() * 4.5;
+              p2.moving = false; p2.path = null;
+              p2.faceWork = true;
+              if (PERF_ON && typeof popBubble === 'function' && rnd() < 0.45) {
+                popBubble(YARD_LINES[ri(0, YARD_LINES.length - 1)], p2.px, p2.py - 34, 2.2);
+              }
+              continue;
+            }
             p2.inside = true;
             p2.workEntered = true;
             p2.s.visible = false;
@@ -8820,6 +9427,33 @@ const VISIT_TEXT = {
           else a.s.pos(Math.round(p.x) - 17, Math.round(p.y) - 26);
           a.s.zOrder = Math.round(p.y) + (a.kind === 'santa' ? 3 : 1);
         }
+        /* 边走边送礼物：每隔一小会儿往街边放一份，偶尔放到某家门口 */
+        santaGiftClock -= dt;
+        if (santaGiftClock <= 0) {
+          santaGiftClock = 0.55 + Math.random() * 0.5;
+          let giftX = lead.x + (Math.random() * 26 - 13);
+          let giftY = lead.y + 6 + (Math.random() * 10 - 5);
+          const toDoor = santaGiftDoors.length && Math.random() < 0.35;
+          if (toDoor) {
+            /* 挑一处门口，礼物落在台阶前；门口轮着换，全镇都能收到 */
+            const d0 = santaGiftDoors[(santaGiftIdx * 7 + 3) % santaGiftDoors.length];
+            giftX = d0.x * T + T / 2; giftY = d0.y * T + T - 4;
+            dropSantaGift(giftX, giftY, true);
+          } else {
+            dropSantaGift(giftX, giftY, false);
+          }
+          /* 附近的人收到了：道个谢（就近一位，别一窝蜂） */
+          if (PERF_ON && Math.random() < 0.45) {
+            let near = null, bd = 1e9;
+            for (const q of performers) {
+              const dd = Math.hypot(q.px - giftX, q.py - giftY);
+              if (dd < bd) { bd = dd; near = q; }
+            }
+            if (near && bd < 56 && typeof popBubble === 'function') {
+              popBubble(GIFT_THANKS[ri(0, GIFT_THANKS.length - 1)], near.px, near.py - 34, 2.2);
+            }
+          }
+        }
         if (santaMsg) {
           santaMsgT -= dt;
           if (santaMsgT <= 0) { santaMsg.removeSelf(); santaMsg = null; }
@@ -8830,7 +9464,7 @@ const VISIT_TEXT = {
         } else {
           santaMsgClock -= dt;
           if (santaMsgClock <= 0) {
-            santaMsgClock = 11 + Math.random() * 5;
+            santaMsgClock = 9 + Math.random() * 4;
             if (santaBubbles.length) {
               const bub = santaBubbles[santaBubbleIdx++ % santaBubbles.length];
               santaMsg = new Laya.Sprite();
@@ -8839,6 +9473,33 @@ const VISIT_TEXT = {
               world.addChild(santaMsg);
               santaMsgT = 2.6;
               window.__SANTA_MSG = bub.txt;
+            }
+          }
+        }
+      }
+      /* 礼物的落地爆闪、彩屑、暖光（统一在 giftFx 一个节点里画） */
+      if (santaGiftFx || santaGifts.length) { giftFxNode(); drawSantaGifts(dt); }
+      /* 水面波纹：按整段水面画连续起伏的细波，随时间横向推移、明暗起伏 */
+      if (waterRuns.length) {
+        const g2 = waterLayer.graphics;
+        g2.clear();
+        const tsec = performance.now() / 1000;
+        const wx0 = cam.x - T, wy0 = cam.y - T;
+        const wx1 = cam.x + viewW() / cam.zoom + T, wy1 = cam.y + viewH() / cam.zoom + T;
+        for (const r of waterRuns) {
+          const rx0 = r.x0 * T, rx1 = (r.x1 + 1) * T, ry0 = r.y * T;
+          if (rx1 < wx0 || rx0 > wx1 || ry0 + T < wy0 || ry0 > wy1) continue;
+          const len = rx1 - rx0;
+          for (let k = 0; k < r.lines; k++) {
+            const baseRel = (r.lines === 1 ? 17 : (k ? 26 : 10)) + Math.sin(tsec * 0.5 + r.ph + k * 2) * 1.2;
+            const amp = 1.6, waveLen = 42 + k * 13;
+            const drift = tsec * (12 + r.sp * 20) + r.ph * 26 + k * 17;
+            const a = 0.09 + 0.06 * (0.5 + 0.5 * Math.sin(tsec * (0.5 + r.sp) + r.ph + k * 1.6));
+            for (let sx = 0; sx < len; sx += 6) {
+              const wx = rx0 + sx;
+              if (wx > wx1 || wx + 6 < wx0) continue;
+              const yy = Math.round(baseRel + Math.sin((sx + drift) / waveLen * 6.283) * amp);
+              g2.drawRect(Math.round(wx), Math.round(ry0 + yy), 6, 1, 'rgba(236,250,255,' + a.toFixed(3) + ')');
             }
           }
         }
@@ -8853,15 +9514,22 @@ const VISIT_TEXT = {
       perfTick(dt);
       yardTick(dt);
       carryTick();
-      if (flakes.length) {
+      if (snowG && flakes.length) {
+        const g = snowG.graphics;
+        g.clear();
+        /* 只画镜头里那一片（视口外的不画，手机上省一大半） */
+        const vx0 = cam.x - 40, vy0 = cam.y - 40;
+        const vx1 = cam.x + viewW() / cam.zoom + 40, vy1 = cam.y + viewH() / cam.zoom + 40;
         for (const f of flakes) {
           f.y += f.vy * dt;
           f.sway += dt * 1.6;
           const fx = f.x + Math.sin(f.sway) * f.amp;
           /* 落到地图外就从顶上重新飘下来（雪属于地图，镜头拖动时跟着世界走） */
           if (f.y > H + 30) { f.y = -20; f.x = Math.random() * W; }
-          f.s.pos(Math.round(fx), Math.round(f.y));
+          if (fx < vx0 || fx > vx1 || f.y < vy0 || f.y > vy1) continue;
+          g.drawCircle(Math.round(fx), Math.round(f.y), f.r, f.c);
         }
+        snowG.zOrder = 8800;
       }
       if (n % 10 === 0) {
         fpsShow = String(Math.round(1 / dt));
