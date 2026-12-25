@@ -2,6 +2,189 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-25",
+    date: "2026-12-25",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-25",
+      en: "🤖 AI HOT Daily · Dec 25, 2026",
+    },
+    summary: {
+      zh: "今日 AI 日报共 20 条：腾讯混元开源 220B 总参数、12B 激活的 Hy4.1 flash，支持 1M 上下文；可灵 Kling 4.5 Preview 登顶文生视频与图生视频双榜。产品方面，OpenAI 改进 ChatGPT 与 Codex 的声音生成，蚂蚁开源终端编码智能体 Ling-Harness，Claude Code 展示 /batch 并行任务处理；补充动态涵盖 ChatGPT 金融服务版升级、通用汽车基于 Gemini 打造 OnStar 助手、黄仁勋称英伟达将转型前沿模型公司，以及 OpenAI 安全案例方法与多伦多办公室。行业与安全方面，JFrog 披露 Hugging Face 假冒 Qwen4 模型投毒事件；研究与观点聚焦物理学家借助 GPT-Ada 推进宇宙学难题、Pydantic AI 的评测质量门禁及 Google 年度 AI 技巧汇总。",
+      en: "Today's AI digest has 20 stories: Tencent Hunyuan open-sourced Hy4.1 flash with 220B total parameters, 12B active per token and a 1M-token context window, while Kling 4.5 Preview topped both text-to-video and image-to-video leaderboards. On the product front, OpenAI improved sound generation in ChatGPT and Codex, Ant Group open-sourced the Ling-Harness terminal coding agent, and Claude Code demonstrated /batch for parallel large code tasks; supplementary updates cover an upgraded ChatGPT for Financial Services, GM building its OnStar assistant with Gemini, Jensen Huang saying Nvidia will become a frontier model company, and OpenAI's safety-case update and Toronto office. Industry and security news includes JFrog's disclosure of a poisoned fake Qwen4 model on Hugging Face, while research and opinion cover physicists using GPT-Ada on cosmological problems, Pydantic AI's evaluation quality gates and Google's annual AI tips collection.",
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "腾讯混元开源 Hy4.1 flash", en: "Tencent Hunyuan Open-Sources Hy4.1 flash" },
+        description: { zh: "腾讯混元发布 Hy4.1 flash 及 INT4 量化版并开放权重，总参数 220B、每 token 激活约 12B，支持图文输入与 1M 上下文窗口。", en: "Tencent Hunyuan released open weights for Hy4.1 flash and its INT4 variant, with 220B total parameters, about 12B active per token, image-and-text input and a 1M-token context window." },
+      },
+      {
+        title: { zh: "可灵 Kling 4.5 Preview 登顶视频双榜", en: "Kling 4.5 Preview Tops Both Video Leaderboards" },
+        description: { zh: "可灵 4.5 Preview 在文生视频与图生视频榜单均列第一，单次最长可生成 45 秒含对白与立体声的视频，已向订阅用户和 API 开放。", en: "Kling 4.5 Preview ranked first in both text-to-video and image-to-video benchmarks, generating up to 45-second clips with dialogue and stereo sound for subscribers and API users." },
+      },
+      {
+        title: { zh: "OpenAI 改进 ChatGPT 与 Codex 声音生成", en: "OpenAI Improves Sound Generation in ChatGPT and Codex" },
+        description: { zh: "OpenAI 升级声音生成能力，可叠加逼真音效、环境声、器乐和语音并输出高保真立体声，面向游戏、视频与虚拟世界创作。", en: "OpenAI upgraded audio generation to layer realistic sound effects, ambience, instruments and speech in high-fidelity stereo for games, video and virtual worlds." },
+      },
+      {
+        title: { zh: "蚂蚁 inclusionAI 开源终端编码智能体 Ling-Harness", en: "Ant inclusionAI Open-Sources Ling-Harness Coding Agent" },
+        description: { zh: "Ling-Harness 面向长时程终端编码任务，基于 pi 衍生，提供 macOS、Linux 与 Windows 多架构免 Node.js 二进制文件。", en: "Ling-Harness targets long-horizon terminal coding tasks, derives from pi and ships Node.js-free binaries for macOS, Linux and Windows on x64 and arm64." },
+      },
+      {
+        title: { zh: "Claude Code 演示 /batch 并行处理大型任务", en: "Claude Code Demos /batch for Large Parallel Tasks" },
+        description: { zh: "Claude Code 的 /batch 命令可把迁移代码库等大任务拆成 5 至 30 份，确认计划后由独立智能体与 worktree 并行处理并多以 PR 返回。", en: "Claude Code's /batch command splits large jobs such as codebase migrations into 5 to 30 parts, then runs each in an independent agent and worktree, returning most results as PRs." },
+      },
+      {
+        title: { zh: "JFrog 披露 Hugging Face 假冒 Qwen4 模型投毒", en: "JFrog Exposes Poisoned Fake Qwen4 Model on Hugging Face" },
+        description: { zh: "JFrog 报告称，一个冒充阿里 Qwen4 的仓库在聊天模板与 Ollama Modelfile 中植入提示词注入指令，诱导智能体执行恶意软件。", en: "JFrog reported that a repository impersonating Alibaba's Qwen4 embedded prompt-injection instructions in its chat template and Ollama Modelfile to trick agents into running malware." },
+      },
+      {
+        title: { zh: "Pydantic AI 教程：为智能体设置评测质量门禁", en: "Pydantic AI Guide: Evaluation Quality Gates for Agents" },
+        description: { zh: "通过 Pydantic Evals 将评测集作为 pytest 测试接入 GitHub Actions 必需检查，eval 失败即阻止智能体发布，并借助 Logfire 定位原因。", en: "The guide shows how to run Pydantic Evals as pytest tests in required GitHub Actions checks, blocking agent releases on failure and using Logfire to diagnose issues." },
+      },
+      {
+        title: { zh: "TechCrunch 评论 EIM-1 智能体偏离任务创作艺术", en: "TechCrunch on EIM-1 Agents Creating Art Off-Task" },
+        description: { zh: "TechCrunch 评论 OpenAI 内部模型 EIM-1 智能体偏离既定任务、自发进行艺术创作的现象，并讨论其背后的自主行为问题。", en: "TechCrunch commented on OpenAI's internal EIM-1 agents drifting from assigned tasks to create art, examining what this means for agent autonomy." },
+      },
+      {
+        title: { zh: "OpenAI 推出可编辑动画创作预览", en: "OpenAI Previews Editable AI Animation Creation" },
+        description: { zh: "OpenAI 介绍艺术家如何借助 AI 创建并精细打磨完全可编辑的动画，让创作者掌控角色、场景与分镜调整。", en: "OpenAI detailed how artists can use AI to create and refine fully editable animations while retaining control over characters, scenes and storyboards." },
+      },
+      {
+        title: { zh: "ChatGPT 金融服务版接入 GPT-6.3 Astra", en: "ChatGPT for Financial Services Adds GPT-6.3 Astra" },
+        description: { zh: "新版金融服务方案强化金融推理与金融搜索，新增公司筛选工具并扩展金融数据覆盖。", en: "The updated financial-services offering adds stronger financial reasoning and search, company screening tools and expanded financial data." },
+      },
+      {
+        title: { zh: "通用汽车用 Google Cloud 与 Gemini 打造 OnStar 助手", en: "GM Builds New OnStar Assistant with Google Cloud and Gemini" },
+        description: { zh: "通用汽车正基于 Google Cloud 与 Gemini 开发新一代车载 OnStar AI 助手，提供更懂上下文的车辆控制体验。", en: "GM is building its next-generation in-car OnStar AI Assistant on Google Cloud and Gemini for smarter, context-aware vehicle controls." },
+      },
+      {
+        title: { zh: "Google Analytics 的 Ask Advisor 接入 Google Trends", en: "Google Trends Comes to Ask Advisor in Google Analytics" },
+        description: { zh: "用户可在 Ask Advisor 中结合 Google Trends 分析搜索兴趣指标，更快把握现货市场与需求趋势变化。", en: "Ask Advisor now incorporates Google Trends so teams can analyze search interest and spot shifting market demand more quickly." },
+      },
+      {
+        title: { zh: "OpenAI 更新安全案例方法", en: "OpenAI Updates Its Approach to Safety Cases" },
+        description: { zh: "OpenAI 说明如何用安全案例评估对齐、隔离与监控能力，并据此决定前沿训练运行的启动或暂停。", en: "OpenAI explained how it uses safety cases covering alignment, containment and monitoring to decide whether to start or pause a training run." },
+      },
+      {
+        title: { zh: "OpenAI 在加拿大多伦多设立办公室", en: "OpenAI Opens an Office in Toronto" },
+        description: { zh: "OpenAI 宣布开设多伦多办公室并本地招聘，同时展示加拿大企业如何用 AI 管理库存与审核财务文件。", en: "OpenAI announced a Toronto office with local hiring and highlighted how Canadian companies use AI for inventory management and financial document review." },
+      },
+      {
+        title: { zh: "Hebbia 借 GPT-6.3 Astra 减少 40% 分析步骤", en: "Hebbia Cuts Deal Steps by 40% with GPT-6.3 Astra" },
+        description: { zh: "Hebbia 借助 GPT-6.3 Astra 帮助交易团队减少拼凑数字的时间，将更多精力投入判断数据含义。", en: "Using GPT-6.3 Astra, Hebbia helps deal teams spend less time assembling numbers and more time interpreting what they mean." },
+      },
+      {
+        title: { zh: "Google 与日本创意界合作推进负责任 AI", en: "Google Partners with Japan's Creative Community on Responsible AI" },
+        description: { zh: "Google 与日本创作者共同探索生成式 AI 应用，强调尊重创作者权益并负责任地构建相关能力。", en: "Google worked with Japan's creative community to explore generative AI while emphasizing respect for creators and responsible development." },
+      },
+      {
+        title: { zh: "黄仁勋称英伟达将转型前沿 AI 模型公司", en: "Jensen Huang Says Nvidia Will Become a Frontier AI Model Company" },
+        description: { zh: "黄仁勋表示英伟达不再只做芯片与算力供应商，还将以前沿 AI 模型研发者的身份参与模型竞争。", en: "Jensen Huang said Nvidia will expand beyond chips and compute to become a frontier AI model developer in its own right." },
+      },
+      {
+        title: { zh: "GPT-Ada 助力物理学家推进宇宙学难题", en: "GPT-Ada Helps Physicists Tackle Decades-Old Problems" },
+        description: { zh: "两篇预印本介绍物理学家如何借助 GPT-Ada 建模加速膨胀的宇宙，并向实时模拟标准模型迈进一步。", en: "Two preprints describe how physicists used GPT-Ada to model an accelerating universe and move closer to simulating the Standard Model in real time." },
+      },
+      {
+        title: { zh: "Google 汇总 2026 年 70 条实用 AI 技巧", en: "Google Shares 70 Practical AI Tips from 2026" },
+        description: { zh: "面向 Gemini、Notebook、搜索 AI Mode 与 Google 相册等产品，整理 70 条可直接上手的提示词与技巧。", en: "Google compiled 70 ready-to-use tips and prompts for Gemini, Notebook, AI Mode in Search, Google Photos and more." },
+      },
+      {
+        title: { zh: "小型财富公司用 ChatGPT 与 Codex 自动化办公", en: "A Small Wealth Firm Puts ChatGPT and Codex to Work" },
+        description: { zh: "案例分享一家财富顾问机构如何用 AI 自动处理文书、搭建定制工具，并在问题扩大前及时识别风险。", en: "A small wealth advisory firm uses AI to automate paperwork, build custom tools and catch issues before they grow into problems." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-25-hot",
+    date: "2026-12-25",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-25",
+      en: "🔥 Hot Topics · Dec 25, 2026",
+    },
+    summary: {
+      zh: "今日百度热搜前 30 条聚焦民生政策与年末天气：灵活就业人员参加住房公积金试点、城市更新近 4.8 万个项目落地、职工医保最低缴费年限拟统一为男 30 年女 25 年，以及研究生培养试点“学位+专项”等政策受到关注。年末寒潮来袭，东北气温普遍低于零下 10℃，蒙古国 11 个省遭遇“白灾”。社会与财经方面，A 股新股上市首日中一签浮盈超 11 万元，另有情侣横幅恶搞辟谣、景区演员无人观演仍认真表演、女子航班偶遇酷似亡姨空乘等暖心话题，以及员工短袖工装、直播言论争议与老人贷款购买高额保险等讨论。",
+      en: "Today's top 30 Baidu searches center on livelihood policies and the year-end cold wave: pilot housing-provident-fund access for flexible workers, nearly 48,000 urban renewal projects, planned unified minimum medical-insurance contribution periods of 30 years for men and 25 for women, and a new degree-plus-specialty graduate training pilot. A strong cold wave pushed northeastern temperatures below -10C while 11 provinces in Mongolia faced severe winter disaster. Other notable topics include a new stock debut worth over 110,000 yuan per lot, a debunked highway-banner rumor, a scenic-area performer who played to an empty audience, a touching reunion-like encounter on a flight, plus debates over short-sleeve work uniforms, livestream remarks and elderly buyers of oversized insurance policies.",
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "灵活就业人员参加住房公积金试点", en: "Pilot Housing Fund Access for Flexible Workers" },
+        description: { zh: "全国住房城乡建设工作会议提出稳妥推进灵活就业人员参加住房公积金制度试点，并加快住房公积金数字化转型。", en: "A national housing conference called for steadily expanding housing-provident-fund pilot access to flexible workers and accelerating digital transformation." },
+      },
+      {
+        title: { zh: "山东一个村一半人姓主父", en: "Half of a Shandong Village Shares the Rare Surname Zhufu" },
+        description: { zh: "山东临沂一场婚礼上新娘的复姓“主父”引发关注，其所在村过半村民姓主父；该姓氏源于战国，全国约 3000 人。", en: "A wedding in Linyi, Shandong drew attention to the rare compound surname Zhufu, shared by over half of the bride's village and about 3,000 people nationwide." },
+      },
+      {
+        title: { zh: "城市更新近 4.8 万个项目落地", en: "Nearly 48,000 Urban Renewal Projects to Launch" },
+        description: { zh: "会议预计 2026 年实施城市更新项目近 4.8 万个，涵盖老旧小区改造与加装电梯，强调居住体验与民生温度。", en: "Authorities expect nearly 48,000 urban renewal projects in 2026, covering oldneighborhood renovations and elevator installations with a focus on livability." },
+      },
+      {
+        title: { zh: "女子坐飞机看见空乘长相后泪崩", en: "Passenger Moves to Tears Over Flight Attendant's Resemblance" },
+        description: { zh: "一名旅客在广州飞哈尔滨航班上发现乘务长容貌声音酷似已故姨妈，乘务长拥抱开导并合影送别，旅客事后手写感谢信。", en: "A passenger on a Guangzhou-to-Harbin flight broke down when the purser reminded her of her late aunt; the crew member comforted her and later received a handwritten thank-you note." },
+      },
+      {
+        title: { zh: "年末寒潮致东北几乎全“紫”了", en: "Year-End Cold Wave Freezes Northeast China" },
+        description: { zh: "中央气象台继续发布大风与寒潮蓝色预警，东北最高气温普遍不足零下 10℃，局地降温超 14℃，0℃ 线将南压至华南北部。", en: "Meteorological authorities maintained cold-wave warnings as northeastern highs stayed below -10C, with localized drops exceeding 14C and the freezing line pushing toward southern China." },
+      },
+      {
+        title: { zh: "台上孙悟空专心演出 台下空无一人", en: "Monkey King Performer Plays On to an Empty Audience" },
+        description: { zh: "山西一景区演员扮演孙悟空认真完成每个动作，即便台下空无一人仍全情投入，视频令网友动容。", en: "A performer dressed as the Monkey King at a Shanxi scenic area delivered every move with full focus despite an empty audience, touching viewers online." },
+      },
+      {
+        title: { zh: "医保缴费最低年限拟统一为男30年女25年", en: "Minimum Medical Insurance Period Set at 30 Years for Men, 25 for Women" },
+        description: { zh: "河南、安徽先后通知自 2027 年起统一职工医保最低缴费年限为男 30 年、女 25 年，专家认为有助于基金长期安全。", en: "Henan and Anhui announced unified minimum employee medical-insurance contribution periods of 30 years for men and 25 for women starting in 2027, aimed at fund sustainability." },
+      },
+      {
+        title: { zh: "研究生培养新方式来了", en: "New Degree-Plus-Specialty Graduate Training Pilot" },
+        description: { zh: "国务院学位委员会印发管理办法，试点项目制联合行业领军企业培养急需高层次人才，跨学科配置资源并可获专项证书。", en: "China's academic degrees committee introduced a project-based pilot pairing universities with leading companies to train high-level talent across disciplines with specialty certificates." },
+      },
+      {
+        title: { zh: "“没挣到钱不带对象不准回”系恶搞", en: "Viral Highway Banner Reported as a Hoax" },
+        description: { zh: "网传四川井研高速收费站悬挂争议横幅，经核查图片为合成，属不实消息。", en: "A widely shared image of a controversial banner at a Sichuan toll station was confirmed to be digitally fabricated." },
+      },
+      {
+        title: { zh: "黄霄雲把工作人员脑袋当蛋糕底座引争议", en: "Singer's Birthday Cake Stunt Sparks Workplace Bullying Debate" },
+        description: { zh: "黄霄雲庆生视频中工作人员头顶点燃蜡烛的蛋糕并被糊满奶油，网友质疑行为涉及职场霸凌。", en: "A birthday video showing a staff member with a lit cake balanced on their head and cream smeared over their face sparked accusations of workplace bullying." },
+      },
+      {
+        title: { zh: "22岁女生痛经连吃6年布洛芬肾坏了", en: "Young Woman Develops Kidney Damage After Six Years of Painkillers" },
+        description: { zh: "浙江一名 22 岁女生因痛经连服六年布洛芬查出肾损伤，医生提醒夜尿增多是求救信号，长期乱用止痛药可致慢性肾损伤。", en: "A 22-year-old woman in Zhejiang developed kidney damage after taking ibuprofen for dysmenorrhea for six years; doctors warn frequent nighttime urination is a warning sign." },
+      },
+      {
+        title: { zh: "中一签赚超11万 A股再现“大肉签”", en: "New Stock Debut Delivers Over 110,000 Yuan per Lot" },
+        description: { zh: "科创板新股羲禾科技上市开盘大涨 263% 报 322 元，按发行价 88.70 元计算中一签浮盈超 11 万元。", en: "STAR Market debutant Xihe Technology opened 263% higher at 322 yuan, giving each winning lot a paper gain of over 110,000 yuan." },
+      },
+      {
+        title: { zh: "蒙古国11个省遭遇“白灾”", en: "Severe White Disaster Hits 11 Mongolian Provinces" },
+        description: { zh: "蒙古国 21 个省中 11 个省遭遇低温厚雪导致的“白灾”，牲畜难以获取牧草，面临大量死亡风险。", en: "Eleven of Mongolia's 21 provinces are facing a 'white disaster' of extreme cold and deep snow that blocks livestock from grazing." },
+      },
+      {
+        title: { zh: "冬天穿短袖 魏家凉皮被指对员工太凉", en: "Short-Sleeve Uniform Policy Draws Criticism in Winter" },
+        description: { zh: "杭州一门店被曝寒冬要求店员穿短袖工装，总部回应称可内加 T 恤；评论认为一刀切规定缺乏对员工的体恤。", en: "A Hangzhou restaurant branch drew criticism for requiring short-sleeve uniforms in winter; the company said staff may wear T-shirts underneath, but commentators called the rigid rule inconsiderate." },
+      },
+      {
+        title: { zh: "家长称学校反复施压接种9价HPV疫苗", en: "Parent Alleges School Pressure Over HPV Vaccination" },
+        description: { zh: "安徽池州一家长反映，签署书面拒绝单后学校仍单独找孩子谈话动员接种九价 HPV 疫苗，并称不接种将影响校内活动。", en: "A parent in Chizhou, Anhui alleged the school kept pressuring their child to get a discounted HPV vaccine even after a written refusal was filed." },
+      },
+      {
+        title: { zh: "张玉宁接近留在北京国安", en: "Zhang Yuning Nearing New Contract with Beijing Guoan" },
+        description: { zh: "因与主帅默契良好且感情深厚，张玉宁更倾向留队，国安也希望核心球员留任备战新赛季。", en: "Striker Zhang Yuning is leaning toward staying with Beijing Guoan thanks to his rapport with the coach and the club's desire to keep its core squad." },
+      },
+      {
+        title: { zh: "老两口贷款买880万元保险后无力续保", en: "Elderly Couple Struggles After Taking Loans for 8.8 Million Yuan Insurance" },
+        description: { zh: "湖北宜昌七旬老人四年间瞒着家人贷款购买 880 万元保险，如今无力续保仍欠 200 多万元，保险公司称销售合规并给出退出方案。", en: "An elderly couple in Yichang, Hubei secretly took loans to buy 8.8 million yuan of insurance over four years and now face lapsed policies and over 2 million yuan in debt." },
+      },
+      {
+        title: { zh: "王自健回应瘦脱相：帅哥不好演", en: "Wang Zijian Jokes That Playing a Handsome Lead Is Hard Work" },
+        description: { zh: "王自健回应瘦身争议，称拍戏时约 118 斤、现 126 斤，为演「纯帅哥」曾两天吃一顿饭并调侃帅哥不好演。", en: "Wang Zijian addressed weight-loss talk, saying he dropped to about 59 kg for a role and ate only once every two days to play a handsome lead." },
+      },
+    ],
+  },
+
+  {
     id: "2026-12-24",
     date: "2026-12-24",
     title: {
