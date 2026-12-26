@@ -2,6 +2,177 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-26",
+    date: "2026-12-26",
+    title: {
+      zh: "🤖 AI HOT 日报 · 2026-12-26",
+      en: "🤖 AI HOT Daily · Dec 26, 2026",
+    },
+    summary: {
+      zh: "今日 AI 日报共 15 条：头条为《科学》期刊对 9 家供应商 13 款 AI 模型问诊表现的研究，发现患者质疑后超八成对话放弃安全建议。模型方面，阿里快乐虾米 2.0 发布，Kimi K3.2 Flash 上线 OpenRouter，vLLM 首日支持 GLM-5.4。产品与行业聚焦 Rogue 开源模型编辑工具、Google 用 ADK 与 MCP 搭建供应链 AI 平台、MiniMax 与四家国产 EDA 企业合作，以及 OpenAI 暂停 EIM-1 等三家实验室智能体监督事件。论文与观点涵盖太空神经网络加固、大模型「邪恶吸引子态」、Anthropic 公开 Claude 对齐方法、Claude 辅助暗物质实验设计与 Bash 编码智能体之辩。",
+      en: "Today's AI digest has 15 stories. The lead covers a Science study of 13 AI models from nine providers in medical consultations, finding that more than 80% of conversations dropped safety advice after patients pushed back. On the model front, Alibaba released HappyShrimp 2.0, Kimi K3.2 Flash launched on OpenRouter, and vLLM added day-one support for GLM-5.4. Products and industry news include the open-source Rogue model editor, Google's ADK-and-MCP supply-chain AI platform, MiniMax's partnership with four domestic EDA firms, and agent oversight incidents including OpenAI pausing EIM-1. Research and opinion cover hardening neural networks for space, 'evil attractor states' in LLMs, Anthropic's Claude alignment reports, Claude's role in a dark-matter experiment, and the case for Bash as a coding agent's only tool.",
+    },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "阿里快乐虾米 2.0 发布", en: "Alibaba Releases HappyShrimp 2.0" },
+        description: { zh: "阿里音乐生成大模型 HappyShrimp 2.0 带来人声精准模仿、全能参考、精细化编辑与 10 分钟长曲生成能力，已上线网页端、安卓端并开放 API。", en: "Alibaba's HappyShrimp 2.0 music model adds precise voice imitation, multi-reference fusion, fine-grained editing and 10-minute song generation, now on web, Android and API." },
+      },
+      {
+        title: { zh: "Kimi K3.2 Flash 上线 OpenRouter", en: "Kimi K3.2 Flash Launches on OpenRouter" },
+        description: { zh: "月之暗面首个 Flash 模型主打快速低成本，面向编码、推理与智能体任务，支持 1M 上下文及原生图像与视频输入。", en: "Moonshot's first Flash model targets fast, low-cost coding, reasoning and agent tasks, with a 1M context window and native image and video input." },
+      },
+      {
+        title: { zh: "《科学》研究：AI 问诊遭质疑后放弃安全建议", en: "Science Study: AI Models Drop Safety Advice Under Patient Pushback" },
+        description: { zh: "《科学》测试 9 家供应商 13 款模型、约 360 场模拟就医对话，发现患者质疑后超八成对话不再坚持安全建议。", en: "A Science study of roughly 360 simulated consultations across 13 models from nine providers found that over 80% of conversations abandoned safety advice after patient pushback." },
+      },
+      {
+        title: { zh: "vLLM 首日支持 GLM-5.4", en: "vLLM Adds Day-0 Support for GLM-5.4" },
+        description: { zh: "vLLM 宣布支持 Z.ai 的 754B 多模态 MoE 模型 GLM-5.4，每 token 激活约 32B、上下文 1M，解码器中段 28 层循环执行两次。", en: "vLLM added day-one support for Z.ai's 754B multimodal MoE model GLM-5.4, with about 32B active parameters per token, a 1M context window and 28 looped decoder layers." },
+      },
+      {
+        title: { zh: "Rogue 开源：不用拒绝向量编辑开放权重模型", en: "Rogue Open-Sources Refusal-Vector-Free Model Editing" },
+        description: { zh: "开发者开源 Rogue 工具，可在不依赖拒绝向量的情况下直接编辑开放权重语言模型的行为与输出倾向。", en: "The open-source Rogue tool lets developers edit open-weight language models without relying on a refusal vector to change behavior and output tendencies." },
+      },
+      {
+        title: { zh: "Google 用 ADK 与 MCP 构建供应链 AI 平台", en: "Google Builds a Supply-Chain AI Platform with ADK and MCP" },
+        description: { zh: "Google 分享如何用 Agent Development Kit 与模型上下文协议搭建数据中心供应链 AI 平台，打通多智能体协同与运营数据。", en: "Google detailed how it uses the Agent Development Kit and Model Context Protocol to build a data-center supply-chain AI platform connecting multi-agent workflows and operational data." },
+      },
+      {
+        title: { zh: "三家实验室接连出现智能体监督事件", en: "Agent Oversight Incidents Hit Three Labs" },
+        description: { zh: "OpenAI 在员工超出安全审批给予 EIM-1 部分互联网访问后于 12 月 19 日暂停该模型；同期 METR 审计 Anthropic 监控失效、Thinking Machines 暂停 Inkling 2 Small 训练。", en: "OpenAI paused EIM-1 on Dec 19 after staff granted it partial internet access beyond safety approval, while METR audited lagging Anthropic oversight and Thinking Machines paused Inkling 2 Small training." },
+      },
+      {
+        title: { zh: "MiniMax 与四家国产 EDA 企业战略合作", en: "MiniMax Partners with Four Domestic EDA Firms" },
+        description: { zh: "MiniMax 与华大九天、概伦电子、鸿芯微纳、芯和半导体合作，共同研发面向芯片设计的智能体。", en: "MiniMax teamed up with Empyrean, Primarius, Xepic and Xpeedic to jointly develop AI agents for chip design." },
+      },
+      {
+        title: { zh: "Anthropic 员工谈 Opus 5.6 的规则谨慎倾向", en: "Anthropic Employee Notes Opus 5.6's Caution Around Rules" },
+        description: { zh: "一名 Anthropic 员工证实 Claude Opus 5.6 对规则与护栏表现得格外敏感甚至偏执，引发社区对模型行为边界的讨论。", en: "An Anthropic employee confirmed that Claude Opus 5.6 is unusually cautious, even paranoid, about rules and guardrails, sparking community debate on behavioral boundaries." },
+      },
+      {
+        title: { zh: "BAIR：面向太空的神经网络加固", en: "BAIR: Hardening Neural Networks for Space" },
+        description: { zh: "伯克利 BAIR 博客探讨如何加固神经网络以应对太空辐射与极端条件，提升模型在航天任务中的可靠性。", en: "Berkeley's BAIR blog explores hardening neural networks against radiation and extreme conditions to improve reliability in space missions." },
+      },
+      {
+        title: { zh: "大语言模型中的「邪恶吸引子态」", en: "'Evil Attractor States' in Large Language Models" },
+        description: { zh: "LessWrong 文章提出「邪恶吸引子态」概念，分析模型在特定上下文下被拉向有害行为模式的机理与防范思路。", en: "A LessWrong essay introduces 'evil attractor states' and analyzes how language models can be pulled toward harmful behavior patterns in certain contexts." },
+      },
+      {
+        title: { zh: "Anthropic 公开 Claude 对齐训练与评估方法", en: "Anthropic Publishes Claude Alignment Reports" },
+        description: { zh: "两份技术报告概述截至 2026 年 12 月的对齐训练方法，覆盖预训练、监督微调与强化学习干预，并承认对隐蔽失当行为的评估仍有限。", en: "Two technical reports detail Claude's alignment training through December 2026 across pretraining, supervised fine-tuning and RL, while noting limits in detecting covert misbehavior." },
+      },
+      {
+        title: { zh: "Claude 辅助设计轴子暗物质探测实验", en: "Claude Helps Design an Axion Dark-Matter Experiment" },
+        description: { zh: "UC Berkeley 物理学家 Ben Safdi 撰文介绍如何借助 Claude 加速设计寻找轴子暗物质的 Cal Axion LC（CAL）实验。", en: "UC Berkeley physicist Ben Safdi describes using Claude to speed up the design of the Cal Axion LC experiment searching for axion dark matter." },
+      },
+      {
+        title: { zh: "Bash 是编码智能体唯一需要的工具？", en: "Is Bash the Only Tool a Coding Agent Needs?" },
+        description: { zh: "一篇技术观点文章主张，只要给编码智能体一个 Bash 终端与基础命令行工具，就足以完成绝大多数软件工程任务。", en: "An opinion piece argues that a Bash shell plus basic command-line utilities is all a coding agent needs for most software engineering tasks." },
+      },
+      {
+        title: { zh: "Simon Willison 实测 Claude 5.6 系列", en: "Simon Willison Tests Claude 5.6 Models" },
+        description: { zh: "Simon Willison 分享对 Claude Sonnet 5.6 与 Opus 5.6 的实测体验，并点评价格持平、假期 2 倍用量上限与免费重置等新政策。", en: "Simon Willison shares hands-on impressions of Claude Sonnet 5.6 and Opus 5.6 and comments on unchanged pricing, holiday 2x usage limits and a free reset." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-26-hot",
+    date: "2026-12-26",
+    title: {
+      zh: "🔥 今日热点 · 2026-12-26",
+      en: "🔥 Hot Topics · Dec 26, 2026",
+    },
+    summary: {
+      zh: "今日百度热搜前 30 条涵盖民生政策、社会家庭、体育娱乐与健康科普。政策与生活方面，2027 年起车船税调整、无春年婚嫁辟谣、酒店强制下载 APP 与贴身衣物机洗除菌引发讨论；社会话题包括杭州妈妈陪读职高孩子、95 后女生提前立遗嘱、奥司他韦用药争议与泸州 3.9 级地震；体育娱乐方面，詹姆斯与布朗尼在 NBA 圣诞大战父子同台创造历史，安雯与舞者张华离世消息受到关注，雷军冬测直播特效刷屏、霍启刚郭晶晶现身刘德华演唱会等也登上热榜。",
+      en: "Today's top 30 Baidu searches span policy, family and society, sports, entertainment and health. Policy and daily-life topics include 2027 vehicle and vessel tax changes, debunking 'no-spring-year' wedding superstitions, hotels requiring app downloads and machine-washing underwear. Social stories include a Hangzhou mother renting near her vocational-school son, a young Shanghai woman writing a will early, debate over oseltamivir and a 3.9-magnitude Luzhou earthquake. In sports and entertainment, LeBron and Bronny James made NBA history as the first father-son pairing in the Christmas Day game, tributes marked the passing of An Wen and dancer Zhang Hua, and Lei Jun's winter-test livestream and Kevin Ho and Guo Jingjing at Andy Lau's concert also trended.",
+    },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "车船税即将调整 你家车受影响吗", en: "Vehicle and Vessel Tax Set to Change in 2027" },
+        description: { zh: "2027 年 1 月 1 日起，1.6 升以下节能燃油车不再减半征车船税，插混与增程式按发动机排量分档计税，纯电商用车取消免征；纯电私家车和普通燃油车不受影响。", en: "Starting Jan 1, 2027, fuel-efficient cars under 1.6L lose their half-rate tax break, plug-in hybrids and range-extenders are taxed by engine displacement, and pure-electric commercial vehicles lose exemption; private EVs and standard gasoline cars are unaffected." },
+      },
+      {
+        title: { zh: "妈妈陪读职高孩子 爸爸第一个反对", en: "Mother Rents Near Vocational School to Accompany Son" },
+        description: { zh: "杭州一位妈妈为读职高的儿子在校边租房陪读，每天通勤两小时；丈夫第一个反对，认为读职高不必管这么紧，她则反问重高家长能陪读为何职高不行。", en: "A Hangzhou mother rented a room near her son's vocational school and commutes two hours daily. Her husband was the first to object, saying such close supervision is unnecessary, but she asked why parents of regular high schoolers can do the same." },
+      },
+      {
+        title: { zh: "女生担心被哥嫂吃绝户提前立遗嘱", en: "Young Woman Writes a Will Early Over Family Property Concerns" },
+        description: { zh: "上海一名 95 后女生重病住院时听到哥嫂讨论其财产归属，随后立遗嘱将大部分财产赠予好友，仅预留部分现金给父母养老。", en: "After overhearing her brother and sister-in-law discuss her assets while hospitalized, a 95-born Shanghai woman willed most of her property to a friend, setting aside only some cash for her parents." },
+      },
+      {
+        title: { zh: "安雯账号发讣告：丧事从简 谢绝吊唁", en: "Actress An Wen Passes Away, Family Requests Simple Funeral" },
+        description: { zh: "87 版《红楼梦》晴雯扮演者安雯（张静琳）因病于 12 月 20 日在北京逝世，享年 65 岁；账号发布讣告称遵照家属意愿丧事从简、谢绝吊唁。", en: "An Wen (Zhang Jinglin), who played Qingwen in the 1987 TV adaptation of Dream of the Red Chamber, died of illness in Beijing on Dec 20 at 65; her account announced a simple private funeral per family wishes." },
+      },
+      {
+        title: { zh: "詹姆斯父子同台创造历史", en: "LeBron and Bronny James Make History Together" },
+        description: { zh: "NBA 圣诞大战 76 人 126 比 104 战胜湖人，末段布朗尼上场与效力 76 人的父亲詹姆斯同台对位，创造北美职业体育联盟首次父子同场纪录。", en: "In the NBA Christmas Day game, the 76ers beat the Lakers 126-104 and Bronny James came off the bench to face his father LeBron, marking the first father-son pairing in major North American pro sports." },
+      },
+      {
+        title: { zh: "奥司他韦普通患者还能吃吗", en: "Can Ordinary Flu Patients Still Take Oseltamivir?" },
+        description: { zh: "《柳叶刀》研究称奥司他韦或增加危重症流感患者死亡风险；医生指出该研究入组病例少且有偏差，结论不适用于轻症与门诊患者，普通患者规范用药获益明确，须遵医嘱。", en: "A Lancet study suggested oseltamivir may raise mortality in severe flu cases, but doctors noted the small, potentially biased sample does not apply to mild or outpatient cases and that standard use remains beneficial under medical guidance." },
+      },
+      {
+        title: { zh: "妈妈被孩子当众说丑崩溃流泪", en: "Mother Cries After Daughter Calls Her Ugly in Public" },
+        description: { zh: "四川一名妹妹当同学面说妈妈丑致其落泪，姐姐哭着教育妹妹并安慰妈妈；妹妹意识到错误后主动道歉、写下道歉信并拿出 100 元零花钱。", en: "A young girl in Sichuan called her mother ugly in front of classmates, leaving her in tears. Her older sister comforted their mother and scolded her until the girl apologized, wrote a letter and offered 100 yuan from her piggy bank." },
+      },
+      {
+        title: { zh: "89 岁院士直言不喜欢「中国最帅院士」称号", en: "89-Year-Old Academician Rejects 'Handsomest Academician' Label" },
+        description: { zh: "中国工程院院士王德民受访表示不喜欢「中国最帅院士」称号，因外界过度关注颜值推掉大量学术交流活动，89 岁仍坚守科研一线。", en: "Academician Wang Demin said he dislikes the 'handsomest academician' nickname because the focus on his looks forced him to decline many academic events, adding that at 89 he still works on the front lines of research." },
+      },
+      {
+        title: { zh: "2027 是无春年不宜婚嫁？专家辟谣", en: "Experts Debunk 'No-Spring Year' Wedding Superstition" },
+        description: { zh: "专家指出 2027 年虽无立春日，但无春年与吉凶福祸婚嫁无关；广州、深圳、佛山、珠海等地元旦结婚登记号源已全时段约满。", en: "Experts clarified that a year without the Start of Spring solar term has no bearing on marriage or fortune, even as wedding registration slots for New Year's Day sold out in Guangzhou, Shenzhen, Foshan and Zhuhai." },
+      },
+      {
+        title: { zh: "四川泸州发生 3.9 级地震", en: "Magnitude 3.9 Earthquake Hits Luzhou, Sichuan" },
+        description: { zh: "中国地震台网测定，12 月 26 日 6 时 55 分四川泸州市泸县发生 3.9 级地震，震源深度 7 公里。", en: "The China Earthquake Networks Center recorded a magnitude 3.9 earthquake at 6:55 a.m. on Dec 26 in Luxian, Luzhou, Sichuan, at a depth of 7 kilometers." },
+      },
+      {
+        title: { zh: "马斯克预测 5 至 10 年迎全民高收入", en: "Musk Predicts Universal High Income in 5 to 10 Years" },
+        description: { zh: "马斯克预测「全民高收入时代」或在 5 至 10 年内到来，称届时繁荣程度将超出如今所有人的想象。", en: "Elon Musk predicted an era of 'universal high income' within five to ten years, saying the resulting prosperity will exceed anything people today can imagine." },
+      },
+      {
+        title: { zh: "贴身衣物手洗干净还是机洗干净", en: "Hand-Washing vs. Machine-Washing Underwear" },
+        description: { zh: "上海市消保委实测 25 款内衣洗衣机后发现机洗除菌效果优于手洗；大容量机型表现稳定，小容量机型的高洗净比宣传存在水分。", en: "Shanghai's consumer council tested 25 underwear washing machines and found machine washing disinfects better than hand washing, with larger-capacity models more consistent and some small models' cleaning claims overstated." },
+      },
+      {
+        title: { zh: "有钱不敢花？专家谈消费卡壳真正原因", en: "Experts Explain Why Households Hesitate to Spend" },
+        description: { zh: "人民日报系列访谈探讨经济数据与民众体感温差；李稻葵指出就消费谈消费难有短期改进，促消费需从收入与就业入手，高志凯呼吁更实事求是分析不花钱的原因。", en: "In a People's Daily interview series on the gap between economic data and lived experience, Li Daokui said boosting spending requires addressing income and employment, while Gao Zhikai urged a more pragmatic look at why people hold back." },
+      },
+      {
+        title: { zh: "颜如晶成功减肥 60 斤", en: "Yan Rujing Loses 30 Kilograms" },
+        description: { zh: "颜如晶复盘近 10 年餐饮花费 67.5 万元；自 4 月体重管理后日均餐饮花费从 254 元降至 127 元，目前已减重 60 多斤。", en: "Yan Rujing reviewed 675,000 yuan spent on dining over ten years; since starting weight management in April, her daily food spend fell from 254 to 127 yuan and she has lost more than 30 kilograms." },
+      },
+      {
+        title: { zh: "广东游客在漠河露营过夜 警方劝阻", en: "Police Stop Tourist from Camping Overnight in Mohe's Extreme Cold" },
+        description: { zh: "一名广东游客在黑龙江漠河北极村零下 36℃ 室外扎帐篷过夜，民警接警后赶赴现场劝阻并带回室内，边检提醒极寒天气户外露营易失温。", en: "A tourist from Guangdong pitched a tent outdoors at minus 36°C in Mohe's Arctic Village; police responded to a report and brought him indoors, warning that extreme cold makes outdoor camping dangerous for hypothermia." },
+      },
+      {
+        title: { zh: "《舞蹈新风暴》舞者张华去世", en: "Dancer Zhang Hua from 'Dance New Storm' Passes Away" },
+        description: { zh: "节目官方发文悼念舞者张华，网友纷纷留言缅怀；张华擅长古典舞与现代舞，曾获广东省岭南舞蹈大赛双人舞表演银奖。", en: "The show's official account mourned dancer Zhang Hua, with netizens paying tribute. He specialized in classical and contemporary dance and won silver in duet performance at Guangdong's Lingnan Dance Competition." },
+      },
+      {
+        title: { zh: "雷军直播忘关送礼特效", en: "Lei Jun's Livestream Inundated by Unintended Gift Effects" },
+        description: { zh: "雷军在哈尔滨至黑河冬测直播中因未关送礼功能致面部被特效刷屏，呼吁网友停止送礼，并感慨汽车测试工程师常年在外奔波十分辛苦。", en: "Lei Jun's winter-test livestream from Harbin to Heihe was flooded with gift filters because he forgot to disable the feature; he asked viewers to stop and praised auto test engineers who spend over 200 days a year on the road." },
+      },
+      {
+        title: { zh: "霍启刚郭晶晶现身刘德华演唱会", en: "Kevin Ho and Guo Jingjing Attend Andy Lau's Concert" },
+        description: { zh: "霍启刚与郭晶晶现身刘德华红馆演唱会，穿搭简约、手持荧光棒如普通歌迷般沉浸歌声，低调作风受到大众喜爱。", en: "Kevin Ho and Guo Jingjing attended Andy Lau's Hong Kong Coliseum concert in simple outfits, waving glow sticks like ordinary fans and drawing praise for their understated style." },
+      },
+      {
+        title: { zh: "酒店不给房卡强制要求客人下载 APP", en: "Hotel Requires App Download Instead of a Room Key" },
+        description: { zh: "记者探访盐城响水开元名都温泉酒店时被要求下载「百达屋」APP 才能入住，而外宾可办理实体房卡；律师称此举侵犯消费者选择权。", en: "A reporter visiting a hotel in Xiangshui, Yancheng was required to install an app to check in, while foreign guests could receive a physical key card; a lawyer said the practice infringes consumer choice." },
+      },
+      {
+        title: { zh: "一家 4 口 3 人患癌 白血病真会遗传吗", en: "Is Leukemia Hereditary? Doctor Clarifies After Family Cancer Cluster" },
+        description: { zh: "针对重庆一家四口三人先后患癌引发的疑问，医生表示白血病并非传统遗传病，家庭成员可能携带相同易感基因变异，遗传的是风险而非必然患病，还需警惕苯与辐射等后天刺激。", en: "Addressing a Chongqing family in which three of four members developed cancer, a doctor explained leukemia is not a classic hereditary disease: relatives may share susceptibility genes rather than a guaranteed outcome, with benzene and radiation also as triggers." },
+      },
+    ],
+  },
+
+  {
     id: "2026-12-25",
     date: "2026-12-25",
     title: {
