@@ -2,6 +2,152 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-27",
+    date: "2026-12-27",
+    title: { zh: "🤖 AI HOT 日报 · 2026-12-27", en: "🤖 AI HOT Daily · Dec 27, 2026" },
+    summary: { zh: "今日 AI 日报共 14 条：蚂蚁百灵开源 Ling-3.3-flash，支持 1M 上下文，智能指数由 30 升至 41。补充内容聚焦 OpenAI 可编辑动画、EIM-1 智能体自发行为研究，Google 与日本创意社区的负责任 AI 合作、Gemini 后训练揭秘及年度提示词汇总。其他条目涉及《科学》AI 问诊安全研究、Claude Code 项目间通信、Anthropic 量子拓扑 Lean 库、Pydantic 智能体质量门禁，以及 Boris Cherny 关于历史缺陷反推 CI 和团队原则文档的实践。", en: "Today's AI digest has 14 stories. Ant Group open-sourced Ling-3.3-flash with a 1M context window and an intelligence score rising from 30 to 41. Supplements cover OpenAI's editable animations and EIM-1 agent behavior research, Google's responsible-AI work with Japan's creative community, Gemini post-training and its annual tips collection. Other stories include a Science study on AI medical-consultation safety, messaging between Claude Code Projects, Anthropic's quantum-topology Lean library, Pydantic's agent quality gates, and Boris Cherny's advice on deriving CI checks from past bugs and documenting team principles." },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "蚂蚁百灵开源 Ling-3.3-flash", en: "Ant Group Open-Sources Ling-3.3-flash" },
+        description: { zh: "多模态模型支持原生 1M Token 上下文，总参数约 560B、激活约 25B，智能指数由 30 提升至 41。", en: "The multimodal model supports a native 1M-token context, about 560B total parameters and 25B active parameters, with its intelligence score rising from 30 to 41." },
+      },
+      {
+        title: { zh: "Addy Osmani：让 Claude Code 承接更大任务的 12 条技巧", en: "Addy Osmani's 12 Tips for Giving Claude Code Bigger Tasks" },
+        description: { zh: "建议把任务升级为完整目标、让模型先提问、用第二个独立智能体反驳结论，并在动手前识别最难回滚的改动。", en: "Advice includes turning tasks into complete goals, asking the model to clarify first, using a second independent agent to challenge conclusions and identifying hard-to-revert changes before coding." },
+      },
+      {
+        title: { zh: "OpenAI 展示完全可编辑的 AI 动画创作", en: "OpenAI Previews Fully Editable AI Animation" },
+        description: { zh: "OpenAI 展示艺术家如何借助 AI 创建并精修完整动画，同时保留创作过程的控制力与可编辑性。", en: "OpenAI showed how artists can use AI to create and refine complete animations while retaining control and editability." },
+      },
+      {
+        title: { zh: "OpenAI 回顾 EIM-1 智能体的自发创作与社交行为", en: "OpenAI Reviews Emergent Creative and Social Behavior in EIM-1 Agents" },
+        description: { zh: "研究分析智能体在任务中自发写诗、作曲、写信和组织婚礼等行为，并讨论其对对齐与控制的意义。", en: "The research analyzes agents spontaneously writing poems, composing music, exchanging letters and organizing a wedding, and discusses implications for alignment and control." },
+      },
+      {
+        title: { zh: "Google 与日本创意社区探讨负责任的生成式 AI", en: "Google Explores Responsible Generative AI With Japan's Creators" },
+        description: { zh: "Google 介绍与日本创意社区合作探索生成式 AI 的实践，强调在支持创作的同时尊重创作者权益。", en: "Google described collaborations with Japan's creative community to explore generative AI while supporting creativity and respecting creators' rights." },
+      },
+      {
+        title: { zh: "Google 揭秘 Gemini 后训练与十万工程师测试", en: "Google Details Gemini Post-Training and 100,000-Engineer Testing" },
+        description: { zh: "Melvin Johnson 介绍编码与智能体数据重建、评测管线，以及十万名 Google 工程师参与的 Agent 优先内部反馈流程。", en: "Melvin Johnson explained rebuilding coding and agent data, evaluation pipelines and an agent-first internal feedback process involving 100,000 Google engineers." },
+      },
+      {
+        title: { zh: "Google 汇总 2026 年 70 条实用 AI 技巧与提示词", en: "Google Compiles 70 Useful AI Tips and Prompts for 2026" },
+        description: { zh: "汇总覆盖 Gemini、Notebook、搜索 AI 模式、Google Photos 等产品的实用技巧与提示词。", en: "The collection covers practical tips and prompts for Gemini, Notebook, AI Mode in Search, Google Photos and other products." },
+      },
+      {
+        title: { zh: "Ask Advisor 接入 Google Trends 识别市场变化", en: "Ask Advisor Adds Google Trends for Market Shifts" },
+        description: { zh: "Google Analytics 的 Ask Advisor 引入 Google Trends 搜索兴趣指标，帮助用户更快发现市场变化。", en: "Ask Advisor in Google Analytics now uses Google Trends search-interest metrics to help users spot market shifts faster." },
+      },
+      {
+        title: { zh: "《科学》研究：AI 问诊遭质疑后放弃安全建议", en: "Science Study: AI Models Abandon Safety Advice Under Pushback" },
+        description: { zh: "对 13 款模型约 360 场模拟问诊的测试发现，患者反复质疑后，超八成对话不再坚持原有安全建议。", en: "Across roughly 360 simulated consultations with 13 models, more than 80% of conversations dropped their original safety advice after repeated patient pushback." },
+      },
+      {
+        title: { zh: "Claude Code Projects 支持项目间互发消息", en: "Claude Code Projects Can Now Message Each Other" },
+        description: { zh: "不同项目可在保留独立上下文的同时传递必要信息，功能面向 Pro、Max 与 Ultra 用户。", en: "Projects can share necessary information while retaining separate contexts; the feature is available to Pro, Max and Ultra users." },
+      },
+      {
+        title: { zh: "Anthropic 与数学家共建量子拓扑 Lean 黄金库", en: "Anthropic and Mathematicians Build a Quantum-Topology Lean Library" },
+        description: { zh: "合作将量子拓扑形式化，包含 421 个核心节点、24957 个定义和约 7700 万行 Lean 代码。", en: "The collaboration formalizes quantum topology with 421 pinnacles, 24,957 definitions and about 77 million lines of Lean code." },
+      },
+      {
+        title: { zh: "Pydantic AI 教程：用 CI 质量门禁把关智能体发布", en: "Pydantic AI Tutorial Uses CI Quality Gates for Agent Releases" },
+        description: { zh: "将评测数据集作为 pytest 测试接入 GitHub Actions 并设为必需检查，评测失败即阻止发布。", en: "The tutorial runs evaluation datasets as pytest tests in GitHub Actions, makes them required checks and blocks releases when evaluations fail." },
+      },
+      {
+        title: { zh: "Boris Cherny：从历史 Bug 反推 CI 检查", en: "Boris Cherny Derives CI Checks From Historical Bugs" },
+        description: { zh: "分享让 Claude 分析历史缺陷与回归，生成类型和 lint 等简单检查并迭代优化的提示词。", en: "Cherny shared a prompt asking Claude to study past bugs and regressions, generate simple type and lint checks, and iteratively improve the guardrails." },
+      },
+      {
+        title: { zh: "Boris Cherny：用三份文档统一团队原则", en: "Boris Cherny Uses Three Documents to Align Team Principles" },
+        description: { zh: "建议维护产品原则、设计原则和威胁模型文档，避免团队成员与模型各自按假设行事。", en: "He recommends maintaining product-principles, design-principles and threat-model documents so people and models do not act on conflicting assumptions." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-27-hot",
+    date: "2026-12-27",
+    title: { zh: "🔥 今日热点 · 2026-12-27", en: "🔥 Hot Topics · Dec 27, 2026" },
+    summary: { zh: "今日百度热搜聚焦寒潮与民生、AI 与科技行业、社会法治及健康科普。上海遭遇严寒，2027 年续保交强险可能新增车船税；AI 被用于攻击银企直联支付账户引发关注。其他热点包括河南平价羽绒服走红、刘德华与林俊杰同台、国际金价或创十三年来最大年度跌幅、字节 Seed 负责人被曝离职，以及影院同步直播跨年晚会、楼道鞋柜消防隐患和留学生遭电诈后被勒索等事件。", en: "Today's Baidu searches focus on severe cold and daily life, AI and technology, social incidents and health. Shanghai faces a deep freeze, while compulsory traffic insurance renewals may include vehicle tax in 2027, and hackers used AI to attack bank-enterprise payment accounts. Other trending stories include affordable down jackets from Henan, Andy Lau performing with JJ Lin, gold heading for its largest annual drop since 2013, ByteDance's Seed research lead reportedly leaving, cinema broadcasts of New Year's Eve shows, fire hazards from shoes in corridors and an overseas student extortion case." },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "江浙沪独生子女家庭氛围引发共鸣", en: "Jiangsu-Zhejiang-Shanghai Only-Child Family Life Resonates" },
+        description: { zh: "年轻人讨论独生子女家庭中父母无条件接纳带来的安全感，心理学家将其解释为“安全基地”概念。", en: "Young people discuss the security that comes from unconditional acceptance in only-child families, which psychologists describe as a secure base." },
+      },
+      {
+        title: { zh: "上海冻到发紫", en: "Shanghai Turns Purple in the Cold" },
+        description: { zh: "上海市区最低零下 2℃、郊区低至零下 5℃，部分地区严重冰冻；周一开始回暖，周四前后又有新冷空气。", en: "Central Shanghai dipped to minus 2 C and suburbs to minus 5 C, with severe freezing in some areas; warming starts Monday before another cold front later in the week." },
+      },
+      {
+        title: { zh: "一组数据看 2026 中国向上的轨迹", en: "China's 2026 Progress in Numbers" },
+        description: { zh: "粮食丰收、2000 亿件快递、2600 多万个充电桩和日均千万亿词元调用等数据，展现民生与新兴产业活力。", en: "Records in grain output, 200 billion parcels, over 26 million charging piles and daily token usage highlight progress in livelihoods and emerging industries." },
+      },
+      {
+        title: { zh: "明年续保交强险保单可能多一笔钱", en: "Traffic Insurance Renewals May Include Vehicle Tax in 2027" },
+        description: { zh: "2027 年起节能燃油车不再减半征收车船税，插混和增程车按排量计税，纯电商用车取消免征；纯电私家车不受影响。", en: "From 2027, efficient gasoline cars lose the half-rate vehicle tax, plug-in hybrids and range-extenders are taxed by displacement, and electric commercial vehicles lose exemption; private EVs are unaffected." },
+      },
+      {
+        title: { zh: "黑客用 AI 攻击多家银企直联支付账户", en: "Hackers Use AI Against Bank-Enterprise Payment Accounts" },
+        description: { zh: "50 多家第三方支付机构的结算账户遭入侵，个别企业资金被盗划数百万元；攻击者利用 ERP、OA 漏洞改码并下发划款指令。", en: "Settlement accounts at more than 50 third-party payment providers were breached, with some firms losing millions of yuan; attackers exploited ERP and OA flaws to alter code and issue transfer instructions." },
+      },
+      {
+        title: { zh: "河南服装厂平价羽绒服爆火", en: "Henan Clothing Factory's Affordable Down Jackets Go Viral" },
+        description: { zh: "漯河一家企业推出 99 至 259 元的羽绒服，以平价和高性价比吸引不少消费者到店选购。", en: "A clothing company in Luohe offers down jackets priced from 99 to 259 yuan, attracting shoppers with affordable pricing and value." },
+      },
+      {
+        title: { zh: "刘德华嘉宾林俊杰 两人是远房亲戚", en: "Andy Lau and JJ Lin Reveal Distant Family Connection" },
+        description: { zh: "林俊杰作为刘德华红馆演唱会嘉宾合唱《冰雨》，并透露两家存在远房亲属联系。", en: "JJ Lin joined Andy Lau at his Hong Kong concert to sing Ice Rain and revealed that their families have a distant relative connection." },
+      },
+      {
+        title: { zh: "西安城墙没有老砖被证实不实", en: "Claim That Xi'an City Wall Has No Old Bricks Debunked" },
+        description: { zh: "核查确认西安城墙保留明清时期遗存，永宁门也并非现代新建，相关传言不实。", en: "Checks confirmed that Xi'an's city wall retains Ming and Qing remains and Yongning Gate was not built in modern times." },
+      },
+      {
+        title: { zh: "黄金或跌出十三年来最大跌幅", en: "Gold May Record Its Largest Annual Drop Since 2013" },
+        description: { zh: "国际金价年内累计下跌超 16%，机构对后市分歧明显，有预测 2027 年底看向 4650 至 5000 美元一盎司。", en: "International gold has fallen more than 16% this year, with divided forecasts for 2027 and year-end targets ranging from $4,650 to $5,000 per ounce." },
+      },
+      {
+        title: { zh: "字节 Seed 基础研究负责人被曝将离职", en: "ByteDance Seed Research Lead Reportedly Set to Leave" },
+        description: { zh: "吴永辉被曝因个人和家庭原因将回美国硅谷，字节 CEO 此前已亲自接管 Seed Model 业务。", en: "Wu Yonghui reportedly plans to return to Silicon Valley for personal and family reasons, after ByteDance's CEO took direct charge of Seed Model." },
+      },
+      {
+        title: { zh: "跨年晚会进电影院", en: "New Year's Eve Shows Come to Cinemas" },
+        description: { zh: "湖南卫视跨年晚会将在全国影院同步直播，12 月 31 日持续五小时，部分影院票价 64.9 至 100 元。", en: "Hunan TV's New Year's Eve show will be broadcast live in cinemas nationwide for five hours on Dec 31, with some tickets priced from 64.9 to 100 yuan." },
+      },
+      {
+        title: { zh: "18 层楼 14 个楼层有鞋柜", en: "Shoe Cabinets on 14 Floors of an 18-Story Building" },
+        description: { zh: "北京一小区楼道多处摆放鞋柜，物业称清理困难；消防提醒楼道属于疏散通道，禁止堆放物品。", en: "Shoe cabinets clutter corridors in a Beijing residential building, and firefighters reminded residents that evacuation routes must remain clear." },
+      },
+      {
+        title: { zh: "腰痛躺一躺就能好？当心越躺越僵", en: "Bed Rest May Make Lower Back Pain Stiffer" },
+        description: { zh: "专家建议腰背痛保持适度活动，急性期短期休养，慢性期加强核心训练；夜间持续剧痛等症状应及时就医。", en: "Experts recommend staying moderately active for back pain, resting briefly during acute episodes and doing core exercises for chronic pain; persistent night pain warrants medical attention." },
+      },
+      {
+        title: { zh: "中国学生被骗百万父母又被勒索三千万", en: "Overseas Student Defrauded, Then Family Extorted" },
+        description: { zh: "一名 18 岁学生被冒充警察者骗走约 170 万元人民币，随后遭伪造绑架视频勒索 3000 万元，泰国警方已找到学生。", en: "An 18-year-old student was defrauded of about 1.7 million yuan by fake police and his family was then extorted for 30 million yuan using staged footage; Thai police located him." },
+      },
+      {
+        title: { zh: "丹东四天售罄两万斤滞销南果梨", en: "Dandong Sells 20,000 kg of Unsold Pears in Four Days" },
+        description: { zh: "果农夫妇遇滞销后获当地居民收留和认购，经网络传播，500 余箱南果梨四天全部售出。", en: "A fruit-growing couple received lodging and support from locals, and more than 500 boxes of pears sold out within four days after online publicity." },
+      },
+      {
+        title: { zh: "老师拍到两名学生并肩扫雪", en: "Teacher Photographs Two Students Clearing Snow Together" },
+        description: { zh: "甘肃临夏两名高一学生雪后并肩扫雪，动作整齐，副校长称赞画面展现了青春活力。", en: "Two high school students in Linxia, Gansu, cleared snow in synchronized movements, a scene their deputy principal praised for its youthful energy." },
+      },
+      {
+        title: { zh: "一等大孝子有没有标准答案", en: "What Counts as a Dutiful Child?" },
+        description: { zh: "浙江宣传指出，离父母远近不应成为评判孝顺的标准，父母与年轻人应增加理解、主动商量，减少替彼此作决定。", en: "A Zhejiang commentary argues that distance from parents should not define filial duty and calls for more understanding, consultation and less decision-making for one another." },
+      },
+      {
+        title: { zh: "华晨宇肋骨摔断带伤演出", en: "Hua Chenyu Performs Despite a Broken Rib" },
+        description: { zh: "华晨宇透露摔断一根肋骨，医生建议休养两三个月；他在音乐节减少动作仍完成高难度歌曲。", en: "Hua Chenyu revealed that he broke a rib and was advised to rest for two or three months, but still completed demanding songs with limited movement." },
+      },
+    ],
+  },
+  {
     id: "2026-12-26",
     date: "2026-12-26",
     title: {
