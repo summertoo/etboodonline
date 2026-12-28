@@ -2,6 +2,148 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-28",
+    date: "2026-12-28",
+    title: { zh: "🤖 AI HOT 日报 · 2026-12-28", en: "🤖 AI HOT Daily · Dec 28, 2026" },
+    summary: { zh: "今日 AI 日报共 13 条：头条是 OpenAI 在 GitHub 上传预印本宣称证明强 BSD 猜想并附 Lean 形式化文件，Greg Brockman 亦转引 math 仓库更新。Google DeepMind 为 Gemini 上线密码分析防护，并为 AI 智能体引入实时安全监督；另有 Anthropic 社区帖子争议、AI 债务保险成本创纪录、英伟达 AI 芯片占用全球 6% 至 9% 的 EUV 产能等行业动态。技巧与观点涵盖 Addy Osmani 的「左移」纠错法、Boris Cherny 的历史缺陷反推 CI 提示词、红白机运行神经网络、单卡推理优化及 2050 年 AI 展望。", en: "Today's AI digest has 13 stories. The lead is OpenAI posting preprints on GitHub claiming a proof of the strong BSD conjecture with Lean formalization, also highlighted by Greg Brockman. Google DeepMind added cryptanalysis safeguards to Gemini and real-time security oversight for AI agents. Industry stories cover a community moderation dispute involving Anthropic, record AI debt insurance costs and Nvidia's AI chips consuming 6% to 9% of global EUV capacity. Tips and opinions include Addy Osmani's shift-left debugging approach, Boris Cherny's CI prompt from past bugs, running neural nets on the NES, single-GPU inference tuning and a 2050 AI outlook." },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "Google DeepMind 为 Gemini 上线密码分析防护", en: "Google DeepMind Adds Cryptanalysis Safeguards to Gemini" },
+        description: { zh: "更新禁用政策，禁止用模型削弱广泛使用的密码学安全性，并在 Carbon 与 Neon 模型上上线防护；网络防御、后量子迁移与数学证明辅助不受影响。", en: "Google DeepMind updated its prohibited-use policy to bar weakening widely used cryptography and started rolling out safeguards on its Carbon and Neon models, while keeping defensive security, post-quantum migration and math-assistance use cases available." },
+      },
+      {
+        title: { zh: "OpenAI 预印本宣称证明强 BSD 猜想", en: "OpenAI Preprints Claim a Proof of the Strong BSD Conjecture" },
+        description: { zh: "OpenAI 于 12 月 25 日在官方 GitHub 数学仓库上传多篇预印本，宣称证明强 BSD 猜想及数域上阿贝尔簇版本，并附 Lean 形式化证明文件。", en: "On Dec 25, OpenAI uploaded preprints to its official GitHub math repository claiming proofs of the strong BSD conjecture and its abelian-variety version over number fields, accompanied by Lean formalization files." },
+      },
+      {
+        title: { zh: "Greg Brockman 转引 OpenAI math 仓库更新", en: "Greg Brockman Highlights OpenAI Math Repo Update" },
+        description: { zh: "转引消息称 math 仓库更新包含完整 Birch and Swinnerton-Dyer 猜想的证明及相关理论进展，指向仓库的 history.md。", en: "Brockman amplified a note saying the math repository update contains a complete proof of the Birch and Swinnerton-Dyer conjecture plus related theoretical developments, pointing to history.md." },
+      },
+      {
+        title: { zh: "Addy Osmani：让智能体「左移」修正出错流程", en: "Addy Osmani on Making Agents Shift Left on Errors" },
+        description: { zh: "建议发现智能体出错时把检查前移到最早可捕获环节，例如用必然失败的测试接入 CI，或借助类型、lint 规则乃至 TLA+ 提前拦截。", en: "When an agent makes a mistake, move checks as early as possible: add a test that must fail without the missing check to CI, rely on type and lint rules, or use TLA+ to validate designs before coding." },
+      },
+      {
+        title: { zh: "Boris Cherny：从历史 Bug 反推 CI 检查的提示词", en: "Boris Cherny's Prompt for Deriving CI Checks From Past Bugs" },
+        description: { zh: "面向大型存量代码库，让 Claude 研究每一个历史缺陷与回归，生成类型和 lint 等简单检查，迭代出能防止约九成故障的护栏。", en: "For large legacy codebases, ask Claude to examine every historical bug and regression, implement simple type and lint checks, and iterate until guardrails prevent roughly 90% of past failures." },
+      },
+      {
+        title: { zh: "Google DeepMind 为 AI 智能体引入实时安全监督", en: "Google DeepMind Brings Real-Time Security Oversight to AI Agents" },
+        description: { zh: "构建实时监控智能体行为的监督智能体，使 Gemini 面临的提示词注入攻击减少近三分之二。", en: "Google DeepMind built an oversight agent that monitors AI agent behavior in real time, cutting prompt-injection attacks on Gemini by nearly threefold." },
+      },
+      {
+        title: { zh: "Anthropic 被指隐藏 Hacker News 相关帖子引争议", en: "Anthropic Accused of Hiding Hacker News Submissions" },
+        description: { zh: "社区用户反映多篇讨论 Claude「终止权限」的帖子被快速标记或移除，引发对讨论透明度的质疑。", en: "Community members reported that several posts discussing Claude's shutdown authority were flagged or removed quickly, sparking questions about transparency." },
+      },
+      {
+        title: { zh: "AI 债务保险成本飙升至历史新高", en: "AI Debt Insurance Costs Surge to a Record High" },
+        description: { zh: "随着 AI 基础设施融资规模扩大，相关债务保险成本升至创纪录水平，反映市场对资本开支与回报风险的担忧。", en: "As AI infrastructure financing expands, the cost of insuring AI-related debt has hit a record high, reflecting concern over capital spending and return risk." },
+      },
+      {
+        title: { zh: "英伟达 AI 芯片占全球 EUV 产能 6% 至 9%", en: "Nvidia AI Chips Now Use 6-9% of Global EUV Capacity" },
+        description: { zh: "Epoch AI 数据显示，英伟达 AI 芯片占用的全球极紫外光刻产能已从 2023 年的约 1% 升至 6% 至 9%，挤压上游供应链。", en: "Epoch AI data shows Nvidia's AI chips now account for 6% to 9% of worldwide EUV lithography capacity, up from about 1% in 2023, highlighting pressure on the semiconductor supply chain." },
+      },
+      {
+        title: { zh: "在《超级马力欧兄弟》中运行神经网络", en: "Running Neural Networks Inside Super Mario Bros." },
+        description: { zh: "开发者利用任意代码执行漏洞，在经典红白机游戏中成功跑起神经网络，展示在极受限硬件上实现推理的趣味实践。", en: "A developer used an arbitrary-code-execution exploit in the classic NES game to run a neural network, showcasing inference on extremely constrained hardware." },
+      },
+      {
+        title: { zh: "英国皇家学会展望 2050 年的 AI", en: "The Royal Society on AI in 2050" },
+        description: { zh: "文章梳理围绕未来人工智能的三种主流执念，并探讨技术与治理同步演进下可能实现的乐观图景。", en: "The essay outlines three prevailing obsessions about future AI and imagines a constructive 2050 scenario if technology and governance advance together." },
+      },
+      {
+        title: { zh: "在单张 GB10 上优化 DeepSeek 推理性能", en: "Optimizing DeepSeek Inference on a Single GB10" },
+        description: { zh: "技术博客记录单块 GB10 显卡部署 DeepSeek-v4.1-Flash-1214 的实测过程，涵盖显存调度与吞吐调优经验。", en: "A technical write-up details deploying and tuning DeepSeek-v4.1-Flash-1214 on a single GB10 GPU, covering memory scheduling and throughput optimization." },
+      },
+      {
+        title: { zh: "第 40 届混沌通信大会推出「Model_Citizens」议题", en: "Model_Citizens at the 40th Chaos Communication Congress" },
+        description: { zh: "大会公布以「Model_Citizens」为主题的议程，聚焦模型公民身份、智能体治理与开放技术讨论。", en: "The 40th Chaos Communication Congress announced a Model_Citizens program focused on model citizenship, agent governance and open technology." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-28-hot",
+    date: "2026-12-28",
+    title: { zh: "🔥 今日热点 · 2026-12-28", en: "🔥 Hot Topics · Dec 28, 2026" },
+    summary: { zh: "今日百度热搜聚焦民生新规、健康科普、消费与文娱。2027 年一批医保、税费与汽车新规将施行，冰雪旅游持续升温；上海高价苹果、金价回落带动水贝购金热等消费话题受关注。健康方面讨论碎片化睡眠、床单换洗频率与洗涤剂泡沫误区；文娱与社会热点包括缅怀游本昌、《流浪地球》照进现实的国产无人矿车、周雨道歉、高三作文题争议及网络暴力团伙被查处等。", en: "Today's Baidu searches center on new rules, health advice, consumer trends and entertainment. A batch of medical-insurance, tax and auto regulations takes effect in 2027, while ice-and-snow tourism keeps growing; a high-priced fruit gift box in Shanghai and busy gold counters in Shenzhen drew attention. Health topics include fragmented sleep, bed-sheet washing frequency and detergent foam myths. Other popular stories include tributes to You Benchang, Chinese driverless mining trucks in extreme cold, a table-tennis apology, a school essay prompt debate and a crackdown on an online harassment group." },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "2027 年一批民生新规将实施", en: "New Public-Affairs Rules Take Effect in 2027" },
+        description: { zh: "新版国家医保药品目录新增 107 种可报销药品，汽车新车禁用全隐藏式门把手，部分消费税征收环节后移，新修订商标法同日施行。", en: "The updated insurance drug list adds 107 reimbursable medicines, fully hidden door handles are banned on new cars, some consumption taxes shift to retail, and a revised trademark law takes effect the same day." },
+      },
+      {
+        title: { zh: "冰雪旅游撬动万亿产业", en: "Ice-and-Snow Tourism Powers a Trillion-Yuan Industry" },
+        description: { zh: "各地持续打造冬季新场景与新业态，冰雪「冷资源」正成为激发冬日消费活力的热引擎。", en: "New winter attractions and formats across the country are turning cold-weather resources into a major driver of seasonal consumption." },
+      },
+      {
+        title: { zh: "上海水果店 6 个苹果售价 2178 元引热议", en: "Shanghai Fruit Shop's 2,178-Yuan Apple Set Sparks Debate" },
+        description: { zh: "店方回应称套装含 6 个稀缺品种苹果并附赠 3 个，带有荔枝或玫瑰风味，最贵单果标价 599 元。", en: "The shop said the set includes six rare apple varieties plus three bonus fruits with lychee or rose notes, and its priciest single apple is tagged at 599 yuan." },
+      },
+      {
+        title: { zh: "「碎片化睡眠」正在悄悄伤害身体", en: "Fragmented Sleep Quietly Harms Health" },
+        description: { zh: "科普指出夜间频繁醒来若持续三个月以上，可能带来认知损伤、代谢紊乱及免疫力下降等隐患。", en: "Frequent nighttime awakenings lasting over three months may impair cognition, disrupt metabolism and weaken immunity, health experts warn." },
+      },
+      {
+        title: { zh: "国产无人矿车在极寒中稳定作业", en: "Chinese Driverless Mining Trucks Operate in Extreme Cold" },
+        description: { zh: "零下 30℃ 环境下 300 台国产无人矿车稳定运行，科幻般的场景成为现实技术应用。", en: "Three hundred domestic driverless mining trucks operated steadily at minus 30 C, turning a science-fiction scene into real-world technology." },
+      },
+      {
+        title: { zh: "床单换洗别凭感觉", en: "How Often Should You Wash Bedsheets?" },
+        description: { zh: "健康建议冬季每两周换洗一次，夏季每周一次；老人、儿童、孕妇及皮肤病或呼吸道疾病人群需更频繁更换。", en: "Guidance recommends washing sheets every two weeks in winter and weekly in summer, with more frequent changes for children, seniors, pregnant people and those with skin or respiratory conditions." },
+      },
+      {
+        title: { zh: "胡歌唐嫣发文缅怀游本昌", en: "Hu Ge and Tang Yan Pay Tribute to You Benchang" },
+        description: { zh: "《繁花》开播三周年官方发布纪念短片，重现游本昌饰演爷叔的经典场景，两位演员转发表达思念。", en: "A third-anniversary clip for Blossoms Shanghai revisited You Benchang's iconic scenes, and Hu Ge and Tang Yan shared tributes expressing their fondness." },
+      },
+      {
+        title: { zh: "洗涤剂泡沫越多效果越好？不实", en: "More Detergent Foam Does Not Mean Better Cleaning" },
+        description: { zh: "辟谣指出去污关键成分是表面活性剂，泡沫只是其与空气混合的结果，不能代表清洁力强弱。", en: "Fact-checkers note that surfactants do the cleaning while foam is merely a mix with air, so bubbles are not a reliable measure of cleaning power." },
+      },
+      {
+        title: { zh: "20 岁男演员推倒「私生饭」引热议", en: "Young Actor Pushing an Intrusive Fan Sparks Discussion" },
+        description: { zh: "工作室回应称私生行为屡禁不止，多次声明维权并增设安保仍难杜绝，呼吁尊重私人空间。", en: "The actor's studio said intrusive fan behavior persisted despite statements and extra security, calling on fans to respect personal space." },
+      },
+      {
+        title: { zh: "上海警方通报 16 岁女生持刀伤人事件", en: "Shanghai Police Report Stabbing by a 16-Year-Old" },
+        description: { zh: "警方称双方因索要动漫周边未果发生争执，伤者经治疗无大碍，案件正在进一步办理。", en: "Police said an argument over anime merchandise escalated and the injured exhibitor was treated with no serious harm; the case remains under review." },
+      },
+      {
+        title: { zh: "丁磊一年内连续退出 11 家网易系企业", en: "Ding Lei Steps Down From 11 NetEase-Affiliated Firms in a Year" },
+        description: { zh: "网易有道工商信息变更，丁磊卸任董事长由周枫接任，这是他 2026 年退出的第 11 家网易系企业。", en: "Ding Lei stepped down as chairman of NetEase Youdao in favor of Zhou Feng, marking at least the 11th NetEase-affiliated company he has exited in 2026." },
+      },
+      {
+        title: { zh: "最小的一批 00 后也要成年了", en: "The Youngest Post-2000 Generation Turns 18" },
+        description: { zh: "2027 年最小的一批 00 后迎来成年，陪伴童年的动画角色发来寄语，提醒累了就歇一歇。", en: "The youngest members of the post-2000 generation turn 18 in 2027, with beloved childhood characters sending warm messages reminding them to rest when tired." },
+      },
+      {
+        title: { zh: "被中国乒协禁赛一年 周雨道歉", en: "Table Tennis Player Zhou Yu Apologizes After One-Year Ban" },
+        description: { zh: "周雨承认全锦赛因抛球判罚争议情绪失控、摔拍并出言不逊，中国乒协对其禁赛一年，教练与所属队伍亦受处理。", en: "Zhou Yu admitted losing composure over a serve ruling and smashing his racket; the Chinese Table Tennis Association banned him for one year and also penalized his coach and team." },
+      },
+      {
+        title: { zh: "广州高三作文题引发热议", en: "A Guangzhou High-School Essay Prompt Sparks Debate" },
+        description: { zh: "题目问「刚毕业发现专业被时代淘汰怎么办」，网友直呼尖锐，语文老师回应相信学生有能力直面现实。", en: "The prompt asks what graduates should do if their major becomes obsolete; while many called it pointed, a Chinese teacher said students are capable of facing reality." },
+      },
+      {
+        title: { zh: "蒋梦婕自曝 25 岁掏光积蓄解约", en: "Jiang Mengjie Recalls Costly Contract Termination" },
+        description: { zh: "演员在访谈中称 25 岁与第一家经纪公司解约时赔偿远超预期，几乎掏空积蓄，只能趁剧组吃饭时间四处筹钱。", en: "The actress said terminating her first agency contract at 25 cost far more than expected, nearly exhausting her savings as she borrowed money between filming meals." },
+      },
+      {
+        title: { zh: "金价大幅回落 水贝柜台人气旺", en: "Lower Gold Prices Draw Crowds to Shenzhen's Shuibei" },
+        description: { zh: "12 月中旬国内足金价格较年内高点下降约 35%，降至每克 920 多元，叠加双节临近带动购金需求集中释放。", en: "Domestic pure-gold prices fell about 35% from their 2026 peak to just over 920 yuan per gram by mid-December, and holiday demand has filled Shuibei's jewelry counters." },
+      },
+      {
+        title: { zh: "《割猪草》唱哭网友 大秋回应走红", en: "Volunteer Da Qiu Addresses Online Myths After Viral Song" },
+        description: { zh: "大秋澄清网传「卖房支教」「不婚」等说法不实，表示自己领取生活补贴、有房有车，反感被网络造神。", en: "Da Qiu denied viral claims that he sold his home to teach or pledged never to marry, noting he receives a living allowance and dislikes online idolization." },
+      },
+      {
+        title: { zh: "花钱雇人羞辱学生母亲 5 人被刑拘", en: "Five Detained in Paid Online-Harassment Case in Jiangsu" },
+        description: { zh: "丹阳警方打掉一个网络暴力涉恶团伙，张某花万余元雇人在校门口拉侮辱横幅并到小区滋事、传播视频。", en: "Danyang police dismantled a cyberbullying gang after a man paid over 10,000 yuan to hire people to stage public humiliation at a school gate and spread videos; five suspects were detained." },
+      },
+    ],
+  },
+  {
     id: "2026-12-27",
     date: "2026-12-27",
     title: { zh: "🤖 AI HOT 日报 · 2026-12-27", en: "🤖 AI HOT Daily · Dec 27, 2026" },
