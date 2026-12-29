@@ -50,10 +50,8 @@ export function generateMetadata({ params }: PageProps): Metadata {
   const { lang, project } = data;
   const { title, description } = getLocalizedProject(project, lang);
   const gameSeo = getGameSeo(project.id);
-  const metadataTitle = gameSeo
-    ? lang === "zh"
-      ? "我爱家乡 - 小镇建设经营网页游戏｜免下载在线试玩"
-      : "Love My Hometown - Free Browser Town Building Game"
+  const metadataTitle = gameSeo?.metaTitle
+    ? gameSeo.metaTitle[lang]
     : `${title} - ${getCategoryLabel(project, lang)}`;
   const metadataDescription = gameSeo
     ? gameSeo.intro[lang][0]
@@ -148,7 +146,9 @@ function getEntitySchema(
       operatingSystem: project.platform === "roblox" ? "Roblox" : "Web browser",
       ...(gameSeo
         ? {
-            genre: lang === "zh" ? "模拟经营" : "Simulation",
+            genre:
+              gameSeo.genre?.[lang] ??
+              (lang === "zh" ? "模拟经营" : "Simulation"),
             playMode: "SinglePlayer",
             audience: {
               "@type": "Audience",

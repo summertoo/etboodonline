@@ -2,6 +2,63 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-30-cricket-duel-game",
+    date: "2026-12-30",
+    title: {
+      zh: "🎮 新网页游戏《斗蛐蛐 Cricket Duel》上线",
+      en: "🎮 New Browser Game Cricket Duel (斗蛐蛐) Is Live",
+    },
+    summary: {
+      zh: "国风蟋蟀养成对战游戏《斗蛐蛐》已加入网站网页游戏区，并排在最新游戏首位。玩家可在虫舍喂养、训练、休息，培养 10 种特性各异的蛐蛐，再进入黑瓦罐回合制闯关或实时擂台对决；游戏支持中文、English、日本語切换，无需下载。",
+      en: "Cricket Duel (斗蛐蛐), a Chinese-inspired cricket raising and fighting game, has joined the site's browser games section at the top of the latest releases. Raise 10 distinct crickets in the cricket room, then compete in 100-stage turn-based clay-jar duels or real-time arena battles. It supports Chinese, English and Japanese interfaces and requires no download.",
+    },
+    category: "game-release",
+    items: [
+      {
+        title: {
+          zh: "《斗蛐蛐》网页游戏正式上线",
+          en: "Cricket Duel Browser Game Goes Live",
+        },
+        description: {
+          zh: "游戏入口已部署在站点 /dqq/ 路径下，可在项目详情页直接点击开始，也可通过独立试玩链接在浏览器中打开，无需安装。",
+          en: "The game is served from the site's /dqq/ path. Launch it directly from its project page or open the standalone play link in your browser — no installation required.",
+        },
+      },
+      {
+        title: {
+          zh: "虫舍养成、瓦罐博弈与实时擂台",
+          en: "Cricket Room, Turn-Based Jar Duels and Real-Time Arena",
+        },
+        description: {
+          zh: "喂食、练力、练韧与休息构成养成循环，每日任务和赛季宝箱提供铜钱与经验；瓦罐战斗为 100 关回合制博弈且 AI 会记忆出招习惯，擂台对决则支持摇杆或 WASD 走位与四种技能，10 种蛐蛐各具暴击、连击、格挡、反击等特性。",
+          en: "Feeding, power and grit training, and resting form the raising loop, with daily quests and season chests supplying coins and XP. Clay-Jar Battle offers 100 turn-based stages against an adaptive AI, while Arena Duel adds joystick/WASD movement and four skills. Each of the 10 species brings its own crit, combo, guard and counter traits.",
+        },
+      },
+      {
+        title: {
+          zh: "中英日三语界面，双语站点同步展示",
+          en: "Trilingual Game UI and Bilingual Site Listing",
+        },
+        description: {
+          zh: "游戏内可一键切换中文、English、日本語；从站点中文或英文页面进入时会自动匹配游戏语言。新条目已按发布日期排在网页游戏区与项目列表最前面，并配好了专属游戏封面图。",
+          en: "The game switches between Chinese, English and Japanese in one tap, and automatically matches the site language when launched from a Chinese or English page. The new entry is sorted to the top of both the homepage web games section and the project listing, complete with its own cover art.",
+        },
+      },
+    ],
+    sources: [
+      {
+        title: "Cricket Duel — playable demo",
+        url: "https://www.etboodonline.com/dqq/index.html",
+        publisher: "ZD Tech",
+      },
+      {
+        title: "Project page — web-cricket-duel",
+        url: "https://www.etboodonline.com/zh/project/web-cricket-duel",
+        publisher: "ZD Tech",
+      },
+    ],
+  },
+  {
     id: "2026-12-29",
     date: "2026-12-29",
     title: { zh: "🤖 AI HOT 日报 · 2026-12-29", en: "🤖 AI HOT Daily · Dec 29, 2026" },

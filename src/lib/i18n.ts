@@ -216,6 +216,9 @@ export const translations: Record<Lang, Record<string, string>> = {
     "game.loveMyHometownTitle": "Love My Hometown",
     "game.loveMyHometownDesc":
       "Build and run your own hometown! Farm, chop wood, quarry stone and raise buildings, recruit villagers, finish starter quests and shop orders, and grow happiness and prosperity. Visit a model town next door, with a Chinese/English interface and day-night cycle.",
+    "game.cricketDuelTitle": "Cricket Duel",
+    "game.cricketDuelDesc":
+      "A Chinese-inspired cricket raising and dueling game! Feed, train, rest and level up 10 distinct crickets in your cricket room, then battle in turn-based clay-jar duels or real-time arena clashes with movement and skills. Supports Chinese, English and Japanese interfaces.",
 
     // DApp descriptions
     "dapp.ruokDesc":
@@ -494,6 +497,9 @@ export const translations: Record<Lang, Record<string, string>> = {
     "game.loveMyHometownTitle": "我爱家乡",
     "game.loveMyHometownDesc":
       "亲手建设经营自己的家乡！种地、伐木、采石、盖房子，招募村民、完成新手任务与商店订单，让小镇的幸福和繁荣节节攀升。还能去邻镇参观样板，支持中英文切换与昼夜变化。",
+    "game.cricketDuelTitle": "斗蛐蛐",
+    "game.cricketDuelDesc":
+      "国风蟋蟀养成对战游戏！在虫舍里喂食、练力、练韧、休息，培养 10 种不同特性的蛐蛐并升级蜕变；先在黑瓦罐中回合制过招，再挑战实时擂台走位对决。支持中文、English、日本語切换。",
     "game.crazyBirdDesc":
       "用弹弓精准发射小鸟！撞倒顽固的猪头，冲破砖块堡垒，征服基于物理引擎的趣味关卡。",
     "game.threeDMatchTitle": "🧊 立体配对",

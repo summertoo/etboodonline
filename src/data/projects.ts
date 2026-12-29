@@ -40,6 +40,23 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "web-cricket-duel",
+    title: "Cricket Duel",
+    titleKey: "game.cricketDuelTitle",
+    localizedTitle: {
+      en: "Cricket Duel",
+      zh: "斗蛐蛐",
+    },
+    descKey: "game.cricketDuelDesc",
+    category: "webgame",
+    platform: "web",
+    status: "new",
+    logoUrl: "/avatars/dqqlogo.png",
+    liveUrl: "/dqq/index.html",
+    publishedAt: "2026-12-30T01:30:00+08:00",
+    tags: ["featured", "latest", "game"],
+  },
+  {
     id: "web-love-my-hometown",
     title: "Love My Hometown",
     titleKey: "game.loveMyHometownTitle",

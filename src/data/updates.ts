@@ -17,6 +17,30 @@ export interface SiteUpdateItem {
 
 export const siteUpdates: SiteUpdateItem[] = [
   {
+    id: "2026-12-30-cricket-duel-game",
+    date: "2026-12-30",
+    title: {
+      zh: "网页游戏《斗蛐蛐 Cricket Duel》已上线",
+      en: "Cricket Duel (斗蛐蛐) Is Now Live",
+    },
+    summary: {
+      zh: "新增国风蟋蟀养成对战网页游戏：虫舍养成、黑瓦罐回合制与实时擂台对决，支持中英日三语。",
+      en: "A new Chinese-inspired cricket raising and fighting browser game with a cricket room, turn-based clay-jar duels and real-time arena battles, in Chinese, English and Japanese.",
+    },
+    details: {
+      zh: [
+        "新增《斗蛐蛐 Cricket Duel》网页游戏入口与专属封面图，归类到 Web Games。",
+        "游戏内支持中英日三语切换，并从站点中文/英文页面进入时自动匹配语言。",
+        "首页网页游戏区、项目列表与游戏上线新闻已同步展示。",
+      ],
+      en: [
+        "Added Cricket Duel (斗蛐蛐) with its own cover art under Web Games.",
+        "The game supports Chinese, English and Japanese and matches the site language on launch.",
+        "It now appears in the homepage web games section, the project listing and launch news.",
+      ],
+    },
+  },
+  {
     id: "2026-09-26-tidewater-game",
     date: "2026-09-26",
     title: {
