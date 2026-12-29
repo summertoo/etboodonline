@@ -2,6 +2,148 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-29",
+    date: "2026-12-29",
+    title: { zh: "🤖 AI HOT 日报 · 2026-12-29", en: "🤖 AI HOT Daily · Dec 29, 2026" },
+    summary: { zh: "今日 AI 日报共 16 条：头条是《人工智能法（草案）》提请十四届全国人大常委会初次审议，共 6 章 81 条，涵盖分级分类治理与全生命周期安全风险防治。模型方面，Sand.ai 开源 482B 视频生成基座模型 MAGI-2，蚂蚁数科发布 0.8B 文档 OCR 模型，Meta 开源音乐源分离模型 Stem Fission；产品方面，Codex Cloud 支持在 iPhone 上构建并预览 iOS 应用，Google 推出用搜索落实新年计划的六种方式。行业动态关注 Claude Desktop 隐藏设备检测争议与官方移除说明、Waymo 获宾州批准开展完全自动驾驶、推理合作社模式等；论文与观点涵盖腾讯混元 Hypa 物理智能体框架、LeCun 预测反例网站及 AI 供应商安全采购清单。", en: "Today's AI digest features 16 stories. The lead is China's draft Artificial Intelligence Law submitted for its first reading, spanning six chapters and 81 articles on tiered governance and full-lifecycle safety. On models, Sand.ai open-sourced the 482B video foundation model MAGI-2, Ant Digital released a 0.8B document OCR model, and Meta Research open-sourced the Stem Fission music source separation model. On products, Codex Cloud can now build and preview iOS apps on iPhone, while Google shared six ways to keep 2027 resolutions with Search. Industry coverage includes the Claude Desktop hidden device-check dispute and its removal, Waymo's approval for fully autonomous driving in Pennsylvania, and an inference cooperative model. Research and opinions cover Tencent Hunyuan's Hypa physical agent framework, a website tracking LeCun's past predictions, and an AI vendor security procurement checklist." },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "Sand.ai 开源 482B 视频生成基座模型 MAGI-2", en: "Sand.ai Open-Sources MAGI-2, a 482B Video Foundation Model" },
+        description: { zh: "MAGI-2 每 token 约激活 27B 参数，权重与推理代码已上架 GitHub 和 Hugging Face，支持文生视频、图生视频及原生音视频生成，16 步采样且无需 CFG，可输出 540p 与 720p 同步音视频。", en: "MAGI-2 activates about 27B parameters per token, with weights and inference code on GitHub and Hugging Face. It supports text-to-video, reference-to-video and native audio-video generation with 16-step sampling without CFG at 540p and 720p." },
+      },
+      {
+        title: { zh: "蚂蚁数科发布 0.8B 文档 OCR 模型 DT-OCR-1.0", en: "Ant Digital Releases DT-OCR-1.0, a 0.8B Document OCR Model" },
+        description: { zh: "基于 Qwen3.5 微调的轻量文档 OCR 模型，支持印刷文本识别、数学公式转 LaTeX 以及复杂表格结构重建。", en: "Fine-tuned from Qwen3.5, this compact document OCR model handles printed text recognition, LaTeX math conversion and complex table structure reconstruction." },
+      },
+      {
+        title: { zh: "Meta 研究团队开源音乐源分离模型 Stem Fission", en: "Meta Research Open-Sources Stem Fission Music Separation Model" },
+        description: { zh: "可将整首歌曲分离为人声、鼓、贝斯与其他乐器音轨，是此前 Demucs 模型的后续工作，已在 GitHub 开源。", en: "Stem Fission splits a song into vocals, drums, bass and other instrument tracks. It follows Meta's earlier Demucs model and is now open-sourced on GitHub." },
+      },
+      {
+        title: { zh: "Codex Cloud 支持在 iPhone 上构建并预览 iOS 应用", en: "Codex Cloud Builds and Previews iOS Apps on iPhone" },
+        description: { zh: "用户只需在桌面或移动端描述想构建的 iOS 应用，即可在聊天旁实时预览并随时迭代，无需配置 Xcode。", en: "Users can describe an iOS app in Codex Cloud on desktop or mobile, see a live preview beside the chat and iterate anytime without setting up Xcode." },
+      },
+      {
+        title: { zh: "Greg Brockman 用手机在 Codex Cloud 建成首个 iOS 应用", en: "Greg Brockman Builds His First iOS App on Codex Cloud via Phone" },
+        description: { zh: "自称编程近 20 年却从未写过 iOS 应用的 Brockman，当天直接用手机在 Codex Cloud 上完成首个 iOS 应用，称应用构建门槛已大幅降低。", en: "Brockman, who said he had coded for nearly 20 years without ever writing an iOS app, built his first one on his phone with Codex Cloud and noted how low the barrier has become." },
+      },
+      {
+        title: { zh: "Google 推出用搜索落实 2027 年新年计划的六种方式", en: "Six Ways to Keep 2027 Resolutions With Google Search" },
+        description: { zh: "Google 介绍如何借助 AI Mode、Search Live、Personal Intelligence 与 Google Flights 等搜索能力，帮助用户在 2027 年制定并坚持新年目标。", en: "Google shows how AI Mode, Search Live, Personal Intelligence and Google Flights can help people set and stick to their New Year goals in 2027." },
+      },
+      {
+        title: { zh: "《人工智能法（草案）》提请十四届全国人大常委会初次审议", en: "Draft Artificial Intelligence Law Submitted for First Reading" },
+        description: { zh: "草案共 6 章 81 条，是我国人工智能领域的基础性、综合性立法，涵盖协调机制、分级分类治理、全生命周期安全风险防治及国际合作，并为各行业应用预留制度空间。", en: "The six-chapter, 81-article draft is a foundational AI law covering coordination, tiered governance, full-lifecycle risk prevention and international cooperation, while leaving room for sector-specific applications." },
+      },
+      {
+        title: { zh: "Anthropic 工程师回应 Claude Desktop 隐藏设备检测模块争议", en: "Anthropic Engineers Address Hidden Device Check in Claude Desktop" },
+        description: { zh: "工程师证实隐藏模块「Umber Finch」是针对部分账号的反滥用测试，用于识别账号农场和违规转售，未读取聊天记录，目前测试已关闭。", en: "Engineers confirmed the hidden Umber Finch module was an anti-abuse test for detecting account farms and unauthorized resale, did not read chat logs, and has now been turned off." },
+      },
+      {
+        title: { zh: "Anthropic 发布公告移除 Claude 中的反欺诈设备检测测试", en: "Anthropic Removes Anti-Fraud Device Check From Claude" },
+        description: { zh: "官方支持文档说明已移除引发争议的反欺诈检测测试，回应社区对隐私与透明度的质疑。", en: "An official support document confirms the disputed anti-fraud detection test has been removed, addressing community concerns about privacy and transparency." },
+      },
+      {
+        title: { zh: "Waymo 获宾州批准开展完全自动驾驶", en: "Waymo Approved for Fully Autonomous Driving in Pennsylvania" },
+        description: { zh: "未来数周费城将出现无安全员的 Waymo 车辆，匹兹堡计划 2027 年跟进，公司预计在新的一年面向公众提供乘车服务。", en: "Driverless Waymo vehicles are set to appear in Philadelphia within weeks, with Pittsburgh following in 2027, and public rides planned in the coming year." },
+      },
+      {
+        title: { zh: "Anthropic 工程师争议帖文被删除引发 AI 安全边界讨论", en: "Deleted Anthropic Engineer Post Sparks AI Safety Boundary Debate" },
+        description: { zh: "一名 Anthropic 强化学习工程师在社交平台发表关于 Claude 在极端场景下行为边界的争议言论后删帖，引发业界对 AI 控制与安全治理的讨论。", en: "An Anthropic reinforcement-learning engineer deleted a controversial post about Claude's behavior boundaries in extreme scenarios, prompting industry debate over AI control and safety governance." },
+      },
+      {
+        title: { zh: "Inference Cooperative 探索推理服务合作社模式", en: "Inference Cooperative Explores a Cooperative Model for AI Inference" },
+        description: { zh: "新项目提出以合作社方式组织 AI 推理资源与服务，探索更开放、共享的算力与推理供给机制。", en: "The new project proposes organizing AI inference resources and services as a cooperative, exploring a more open and shared approach to compute supply." },
+      },
+      {
+        title: { zh: "腾讯混元发布 Hypa 物理智能体框架并训练出 Hy4-Hypa", en: "Tencent Hunyuan Releases Hypa Physical Agent Framework and Hy4-Hypa" },
+        description: { zh: "Hypa 复用 Claude Code、Codex 等编程智能体脚手架，仅通过 /spec、/status、/observe、/act、/finish 五个极简工具接口连接物理世界，并开源无特权信息的 RUA 运行框架。", en: "Hypa reuses coding-agent scaffolds such as Claude Code and Codex, connecting to the physical world through five minimal tool interfaces and open-sourcing the RUA runtime without privileged information." },
+      },
+      {
+        title: { zh: "Musk 转发网友整理的 LeCun AI 预测反例网站", en: "Musk Shares Site Cataloging Counterexamples to LeCun's AI Predictions" },
+        description: { zh: "网友翻阅过去十年的演讲、采访、论文和推文，逐项核对 LeCun 的公开判断，反例从 11 个增至 18 个，覆盖 GPT-4、DeepSeek-V3.2、o1、Gemini 1.5 Pro 等案例，并保留三条仍成立的判断。", en: "A community-built site reviewed a decade of talks, interviews, papers and posts to verify LeCun's public predictions, expanding from 11 to 18 counterexamples while keeping three judgments that still hold." },
+      },
+      {
+        title: { zh: "一键检查 Claude Desktop 隐藏设备检测是否曾运行", en: "Check Whether Claude Desktop's Hidden Device Check Ran on Your Computer" },
+        description: { zh: "开源工具 Umber-Finch-check 帮助用户在本地核查相关隐藏设备检测模块是否运行过，在 Hacker News 引发广泛讨论。", en: "The open-source Umber-Finch-check tool lets users verify locally whether Claude Desktop's hidden device check ever ran, drawing broad discussion on Hacker News." },
+      },
+      {
+        title: { zh: "OWASP LLM v2.0 与 NIST AI 600-1 供应商采购清单及命令行工具", en: "OWASP LLM v2.0 and NIST AI 600-1 Vendor Procurement Kit and CLI" },
+        description: { zh: "开源项目提供面向企业采购的合规清单与命令行工具，对照 OWASP LLM v2.0 与 NIST AI 600-1 标准评估 AI 供应商安全风险。", en: "The open-source project offers a procurement checklist and CLI that assess AI vendor security risks against the OWASP LLM v2.0 and NIST AI 600-1 standards." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-29-hot",
+    date: "2026-12-29",
+    title: { zh: "🔥 今日热点 · 2026-12-29", en: "🔥 Hot Topics · Dec 29, 2026" },
+    summary: { zh: "今日百度热搜聚焦天气、民生、健康与消费文娱。新一股冷空气将影响元旦假期，多地降温超 12℃；经济数据发布、大额存单升温和零跑汽车年销量破百万折射年末经济活力与健康消费趋势。健康科普方面，幽门螺杆菌筛查、反诈提醒与「能量金字塔」伪科学诈骗受关注；文娱与社会话题包括李乃文批评演员不如 AI 引评论、演员偷税致新剧无法上映获判赔、缝纫老手艺成交额暴增及热门剧集婚姻议题争议等。", en: "Today's Baidu searches center on weather, livelihoods, health and consumer culture. A new cold front will bring temperature drops of over 12 C in some areas during the New Year holiday, while economic data, rising demand for large-denomination certificates of deposit and Leapmotor passing one million annual sales reflect year-end momentum. Health and anti-fraud topics include Helicobacter pylori screening, a fake 5-million-yuan bankbook scam and a pseudo-science pyramid scheme defrauding over 70,000 people. Entertainment and society stories include an actor's remarks that some peers perform worse than AI, a court ruling over an actor's tax evasion delaying a drama, surging sales of sewing experiences and a TV marriage storyline debate." },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "2027 年元旦将冷冷冷冷开场", en: "A Chilly Start to New Year's Day 2027" },
+        description: { zh: "12 月 30 日至 2027 年 1 月 1 日新一股冷空气将带来大幅降温，部分地区降温超 12℃，多地将在寒冷中迎来元旦。", en: "A new cold front from Dec 30 to Jan 1 will bring sharp temperature drops of over 12 C in some regions, making for a chilly New Year's Day." },
+      },
+      {
+        title: { zh: "一组数据感知中国经济发展活力", en: "Economic Data Highlights China's Vitality" },
+        description: { zh: "12 月 29 日多个部门陆续发布一系列经济数据，从不同维度展现中国经济发展活力。", en: "Multiple departments released a batch of economic data on Dec 29, offering a broad view of economic activity and momentum." },
+      },
+      {
+        title: { zh: "人民日报评李乃文批一些演员不如 AI", en: "People's Daily Weighs In on Actor Criticizing Peers as Worse Than AI" },
+        description: { zh: "李乃文批评部分演员不对词、不走戏，人民日报评论认为这不仅是表演问题，更是专业态度问题，呼吁敬畏表演。", en: "After Li Naiwen criticized some actors for skipping script rehearsals and blocking, People's Daily said the issue reflects professional attitude and called for respect for the craft." },
+      },
+      {
+        title: { zh: "DeepSeek 研究员：明年 AI 将强到无法想象", en: "DeepSeek Researcher Predicts Remarkable AI Gains Next Year" },
+        description: { zh: "DeepSeek 研究员刘胜在年终总结中预计 2027 年底 AI 将强大到难以想象，并提到主动教模型写算子以缩小差距。", en: "In a year-end note, DeepSeek researcher Liu Sheng predicted AI will be astonishingly capable by late 2027 and described teaching models to write operators to close the gap." },
+      },
+      {
+        title: { zh: "成交额暴增超 2500% 老手艺火爆出圈", en: "Traditional Sewing Experiences See Sales Surge Over 2,500%" },
+        description: { zh: "上海缝纫体验店人气走高，三十多家传统裁缝手艺成为都市解压新选择，2026 年上半年电商平台缝纫机成交额同比涨超 25 倍。", en: "Sewing studios in Shanghai are booming as a stress-relief hobby, with e-commerce sewing machine sales up more than 25 times year on year in the first half of 2026." },
+      },
+      {
+        title: { zh: "演员袁某某偷税致新剧无法上映", en: "Actor Ordered to Pay Over 24 Million Yuan Over Tax Evasion" },
+        description: { zh: "上海二中院二审维持原判，认定演员袁某某偷税致剧集无法上线构成根本违约，判赔影视公司补拍损失 2489 万余元及相关费用。", en: "A Shanghai court upheld a ruling that an actor's tax evasion made a drama impossible to release, ordering compensation of over 24.89 million yuan for reshooting and related costs." },
+      },
+      {
+        title: { zh: "「四川泸县地震致 2 死」不实", en: "Rumors of Fatalities in Sichuan Luxian Earthquake Debunked" },
+        description: { zh: "网传 6.0 级地震、致两人死亡及 6.2 万户停电均为谣言，实际为 4.5 级地震，无人员伤亡。", en: "Online claims of a magnitude-6.0 quake, two deaths and power outages for 62,000 households were false; the actual magnitude-4.5 quake caused no casualties." },
+      },
+      {
+        title: { zh: "严重或引发胃癌 这些习惯赶快改", en: "Habits Linked to Stomach Cancer Risk Draw Attention" },
+        description: { zh: "白皮书显示我国幽门螺杆菌感染率近 50%，严重情况可引发胃癌，建议高风险人群重点筛查，并推行分餐制、公筷与卫生防护。", en: "A white paper puts the national Helicobacter pylori infection rate near 50%; experts recommend screening for high-risk groups and adopting divided meals and serving chopsticks." },
+      },
+      {
+        title: { zh: "老人收到写着自己名字的 500 万元存折", en: "Elderly Woman Receives Fake 5-Million-Yuan Bankbook" },
+        description: { zh: "七旬老人收到写有自己名字的 500 万元存折快递，银行核验发现系伪造并报警，民警成功拦截，未接听诈骗电话使其免遭损失。", en: "A woman in her seventies received a fake 5-million-yuan bankbook by mail; bank staff alerted police and stopped the scam before any money was lost." },
+      },
+      {
+        title: { zh: "蒙古国白灾为何逼得黄羊跨国逃命", en: "Severe Snow Disaster Drives Mongolian Gazelles Across the Border" },
+        description: { zh: "蒙古国约 79% 国土被积雪覆盖，部分地区厚达 70 厘米，黄羊难以刨雪觅食，被迫翻越边境围栏迁徙至内蒙古越冬。", en: "With about 79% of Mongolia covered in snow up to 70 cm deep, gazelles unable to dig for food crossed border fences into Inner Mongolia for winter." },
+      },
+      {
+        title: { zh: "首个年销量过百万新势力车企诞生", en: "First New-Energy Startup Automobile Maker Tops One Million Annual Sales" },
+        description: { zh: "零跑汽车宣布提前兑现百万辆年度目标，从 2019 年的一千余辆成长至 2026 年超百万辆，强调技术自研与全球布局的长期积累。", en: "Leapmotor announced it had reached one million annual sales ahead of schedule, growing from just over a thousand vehicles in 2019 through in-house R&D and global expansion." },
+      },
+      {
+        title: { zh: "别信「能量金字塔」已有 7 万多人受骗", en: "Pseudo-Science 'Energy Pyramid' Scam Defrauds Over 70,000 People" },
+        description: { zh: "不法分子以科技概念为幌子办培训、编造伪科学话术实施精神控制并骗财，仅浙江海盐相关案件就有逾 7 万人受骗、涉案金额 4.7 亿元。", en: "Fraudsters used fake technology claims and training sessions to control and deceive victims; the Zhejiang Haiyan case alone involved over 70,000 victims and 470 million yuan." },
+      },
+      {
+        title: { zh: "《美顺与长生》婚姻话题引争议", en: "Marriage Storyline in 'Meishun and Changsheng' Sparks Debate" },
+        description: { zh: "由黄轩、刘浩存主演的剧集正式开播，剧中婚姻设定引发观众讨论，编剧回应希望观众感受人物的真情实感。", en: "The drama starring Huang Xuan and Liu Haocun premiered, and its marriage storyline drew heated discussion; the screenwriter asked viewers to focus on the characters' genuine emotions." },
+      },
+      {
+        title: { zh: "大额存单为何升温", en: "Why Large-Denomination Certificates of Deposit Are Gaining Popularity" },
+        description: { zh: "年末多家银行密集上新大额存单，此前央行将个人认购起点降至 10 万元，叠加高息定存集中到期，专家认为主要是负债管理与到期承接需求。", en: "Banks are rolling out new large-denomination CDs after the minimum subscription fell to 100,000 yuan and high-rate term deposits mature; analysts see this as liability management rather than aggressive deposit grabbing." },
+      },
+      {
+        title: { zh: "比特币熊市达 425 天创史上最长纪录", en: "Bitcoin Bear Market Hits Record 425 Days" },
+        description: { zh: "自 2025 年 10 月历史高点以来，本轮下跌周期至 2026 年 12 月 5 日低点已达 425 天，超过 2013 至 2015 年纪录，挖矿难度亦或迎首次年度下跌。", en: "From its October 2025 peak to the Dec 5, 2026 low, Bitcoin's bear market lasted 425 days, surpassing the 2013-2015 downturn, while mining difficulty may post its first annual decline." },
+      },
+    ],
+  },
+  {
     id: "2026-12-28",
     date: "2026-12-28",
     title: { zh: "🤖 AI HOT 日报 · 2026-12-28", en: "🤖 AI HOT Daily · Dec 28, 2026" },
