@@ -190,6 +190,45 @@
   /* 建筑表直接用原版 BUILD（82 种），尺寸/造价/产出/说明与线上完全一致 */
   const defOf = (t) => FullArt.BUILD[t] || { w: 1, h: 1, name: t, cost: {} };
   const catOf = (t) => FullArt.BUILD_CAT_OF[t] || 'life';
+  /* ---- 多语言：NPC 人名按「中文名」稳定映射到当前语言的名字（外观仍由 id 决定） ---- */
+  const NPCN = (n) => {
+    const s = String(n == null ? '' : n);
+    if (!s) return s;
+    try { return window.LH_LOCALE ? (window.LH_LOCALE.npc(s) || s) : s; } catch (e) { return s; }
+  };
+  /* ---- 多语言：建筑名 / 产出 / 说明按标签换语言，切语言时整体重贴 ---- */
+  function applyBldLocale() {
+    const L = window.LH_LOCALE, B = window.FullArt && window.FullArt.BUILD;
+    if (!L || !B) return;
+    for (const t of Object.keys(B)) {
+      const d = B[t];
+      if (!d || typeof d !== 'object') continue;
+      if (!d.__zh) d.__zh = { name: d.name, out: d.out, desc: d.desc };
+      d.name = L.bld(t, 'name', d.__zh.name);
+      d.out = L.bld(t, 'out', d.__zh.out);
+      d.desc = L.bld(t, 'desc', d.__zh.desc);
+    }
+  }
+  window.__applyBldLocale = applyBldLocale;
+  window.__LOCALE = () => {
+    const L = window.LH_LOCALE;
+    if (!L) return { ok: false };
+    const packs = L.packs();
+    return {
+      lang: L.getLang(), langs: L.langs(),
+      keys: Object.keys(packs).map(k => ({
+        code: k, label: L.langLabel(k),
+        bld: Object.keys((packs[k] || {}).bld || {}).length,
+        lex: Object.keys((packs[k] || {}).lex || {}).length,
+        npcFirst: (((packs[k] || {}).npc || {}).first || []).length
+      })),
+      sample: {
+        bldFarmName: L.bld('farm', 'name', (FullArt.BUILD.farm || {}).__zh ? FullArt.BUILD.farm.__zh.name : FullArt.BUILD.farm.name),
+        npc: L.npc('周龙志'), npc2: L.npc('阿禾'), unitCoins: L.unit('coins', '金'),
+        lexHy: L.lex('高尔夫球场')
+      }
+    };
+  };
   const BUILD_CATS = [
     { id: 'all', name: '全部' }, { id: 'housing', name: '居住' }, { id: 'production', name: '生产' },
     { id: 'commerce', name: '商贸' }, { id: 'fun', name: '娱乐' }, { id: 'defense', name: '防御' }, { id: 'life', name: '民生' }
@@ -254,6 +293,28 @@
     spawnChest(true);
   }
 
+  /* 高层住宅的层数与人口上限（照原版 RES_TOWERS：居民楼 15 层 3n+1、错层楼 20 层 3n、叠加楼 6 层 4n）
+     必须定义在读档之前：读档时就要按它算床位 */
+  const TOWER_CAP = {
+    apartment: { max: 15, cap: n => 3 * n + 1 },
+    splitLevel: { max: 20, cap: n => 3 * n },
+    stacked: { max: 6, cap: n => 4 * n }
+  };
+  /* 住人的楼：农舍/别墅线 + 居民楼 / 错层楼 / 叠加楼 */
+  function isResidence(b) {
+    if (!b) return false;
+    const t = typeof b === 'string' ? b : b.type;
+    return t === 'house' || !!TOWER_CAP[t];
+  }
+  function resMaxOf(t) { const d = TOWER_CAP[typeof t === 'string' ? t : (t && t.type)]; return d ? d.max : 6; }
+  function resCapOf(b) {
+    if (!b) return 0;
+    const t = typeof b === 'string' ? b : b.type;
+    const lv = Math.max(1, Math.min(resMaxOf(t), parseInt(b.houseLevel, 10) || 1));
+    const d = TOWER_CAP[t];
+    if (d) return d.cap(lv);
+    return [2, 4, 8, 14, 22, 34][Math.min(5, lv - 1)];
+  }
   /* ================= 读原版存档 ================= */
   function adoptSave(save) {
     const s = (save && save.state) || save;
@@ -294,7 +355,11 @@
       /* 收容站名册：存档里带 animals 就照搬（原版每座站存的是物种 key 数组） */
       if (b.type === 'petShelter') b.animals = Array.isArray(raw.animals) ? raw.animals.slice() : [];
       buildings.push(b);
-      if (raw.type === 'house') bed += [2, 4, 8, 14, 22, 34][Math.min(5, Math.max(0, (raw.houseLevel || 1) - 1))];
+      /* 住宅床位数：农舍按 HOUSE_BED 表，居民楼/错层楼/叠加楼按「层数」算人口上限（照原版 RES_TOWERS） */
+      if (isResidence(raw.type)) {
+        b.houseLevel = Math.max(1, Math.min(resMaxOf(b.type), parseInt(raw.houseLevel, 10) || 1));
+        bed += resCapOf(b);
+      }
       /* 照原版 addBuilding：路灯/红绿灯/指示牌不占格，铺在上面的路不算被建筑打断 */
       const edgeB = raw.edge || isEdgeType(raw.type);
       if (!edgeB) {
@@ -381,8 +446,91 @@
   }
 
 
-  /* ================= 圣诞档期（?xmas=0 可关掉） ================= */
-  const XMAS = (new URLSearchParams(location.search).get('xmas') || '1') !== '0';
+  /* ================= 节日档期：按「今天的真实日期」自动选节日氛围 =================
+     ?fest=0 关掉节日布置；?fest=<id> 强制某个节日（newyear/spring/lantern/dragon/moon/national/xmas） */
+  const FEST_DEFS = {
+    newyear: {
+      theme: 'cn', item: 'cracker', snow: true, zh: '元旦', en: 'New Year',
+      chipZh: '🎊元旦', chipEn: '🎊 New Year',
+      thanks: ['新年快乐！', '红包收到啦', '恭喜发财！', '福气到啦！'],
+      says: ['新年好！', '恭喜发财！', '发红包咯！', '红包放门口啦'],
+      giftZh: ['镇口放着一袋金币', '门口多了一箱年货', '柴房堆满了木柴', '镇上热闹了一天']
+    },
+    spring: {
+      theme: 'cn', item: 'cracker', snow: true, zh: '春节', en: 'Spring Festival',
+      chipZh: '🏮春节', chipEn: '🏮 Spring Festival',
+      thanks: ['新春快乐！', '红包收到啦', '恭喜发财！', '大吉大利！'],
+      says: ['拜年啦！', '恭喜发财！', '发红包咯！', '红包放门口啦'],
+      giftZh: ['镇口放着一袋金币', '门口多了一篮年糕', '柴房堆满了木柴', '镇上守岁守了一夜']
+    },
+    lantern: {
+      theme: 'cn', item: 'lantern', snow: false, zh: '元宵节', en: 'Lantern Festival',
+      chipZh: '🏮元宵', chipEn: '🏮 Lantern Festival',
+      thanks: ['元宵节快乐！', '灯笼真好看', '团团圆圆！', '谢谢财神！'],
+      says: ['闹元宵咯！', '看花灯咯！', '红包放门口啦'],
+      giftZh: ['镇口挂起一串花灯', '门口多了一碗汤圆', '柴房多了一盏灯', '镇上看灯看到半夜']
+    },
+    dragon: {
+      theme: 'cn', item: 'zongzi', snow: false, zh: '端午节', en: 'Dragon Boat Festival',
+      chipZh: '🐉端午', chipEn: '🐉 Dragon Boat',
+      thanks: ['端午安康！', '粽子真香！', '谢谢啦！'],
+      says: ['端午安康！', '吃粽子咯！', '送粽子啦'],
+      giftZh: ['镇口放着一袋金币', '门口多了一篮粽子', '柴房多了一捆艾草', '河上赛了一下午龙舟']
+    },
+    moon: {
+      theme: 'cn', item: 'mooncake', snow: false, zh: '中秋节', en: 'Mid-Autumn Festival',
+      chipZh: '🌕中秋', chipEn: '🌕 Mid-Autumn',
+      thanks: ['中秋快乐！', '月饼真甜！', '团圆啦！'],
+      says: ['中秋快乐！', '吃月饼咯！', '赏月咯'],
+      giftZh: ['镇口放着一袋金币', '门口多了一盒月饼', '柴房多了一筐果子', '镇上赏月赏到半夜']
+    },
+    national: {
+      theme: 'cn', item: 'flag', snow: false, zh: '国庆节', en: 'National Day',
+      chipZh: '🚩国庆', chipEn: '🚩 National Day',
+      thanks: ['国庆快乐！', '红旗真好看', '谢谢啦！'],
+      says: ['国庆快乐！', '红旗挂起来咯！', '红包放门口啦'],
+      giftZh: ['镇口放着一袋金币', '门口多了一箱物资', '柴房堆满了木柴', '镇上热闹了一整天']
+    },
+    xmas: {
+      theme: 'xmas', item: 'tree', snow: true, zh: '圣诞季', en: 'Christmas',
+      chipZh: '🎄圣诞', chipEn: '🎄 Christmas',
+      thanks: ['谢谢圣诞老人！', '礼物收到啦', '今年有礼物啦', '圣诞快乐！'],
+      says: ['圣诞快乐！', 'HO HO HO!', '送礼咯！', '礼物放门口啦'],
+      giftZh: ['镇口放着一袋金币', '门口多了一篮面包', '柴房堆满了木柴', '镇上热闹了一天']
+    }
+  };
+  /* 农历节日的公历日期（2026–2032），其余节日按固定月日区间判断 */
+  const LUNAR_DATES = {
+    spring: ['2026-02-17', '2027-02-06', '2028-01-26', '2029-02-13', '2030-02-03', '2031-01-23', '2032-02-11'],
+    lantern: ['2026-03-03', '2027-02-20', '2028-02-09', '2029-02-27', '2030-02-17', '2031-02-06', '2032-01-29'],
+    dragon: ['2026-06-19', '2027-06-09', '2028-05-28', '2029-06-16', '2030-06-05', '2031-06-24', '2032-06-12'],
+    moon: ['2026-09-25', '2027-09-15', '2028-10-03', '2029-09-22', '2030-09-12', '2031-10-01', '2032-09-19']
+  };
+  /* 某个节日的「前后几天」算在档期里 */
+  const FEST_WINDOW = { newyear: 4, spring: 3, lantern: 1, dragon: 1, moon: 1, national: 3, xmas: 2 };
+  function festOf(dt) {
+    const q = new URLSearchParams(location.search);
+    const force = q.get('fest');
+    if (force === '0' || q.get('xmas') === '0') return { on: false, id: 'none', theme: 'none', item: '', snow: false, zh: '', en: '', chipZh: '', chipEn: '', thanks: [''], says: [], giftZh: [''] };
+    const mk = (id) => Object.assign({ on: true, id }, FEST_DEFS[id]);
+    if (force && FEST_DEFS[force]) return mk(force);
+    const day0 = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+    const diff = (s) => Math.round((day0 - new Date(s + 'T00:00:00')) / 86400000);
+    for (const id of ['spring', 'lantern', 'dragon', 'moon']) {
+      for (const s of (LUNAR_DATES[id] || [])) {
+        if (Math.abs(diff(s)) <= (FEST_WINDOW[id] || 1)) return mk(id);
+      }
+    }
+    const m = dt.getMonth() + 1, d = dt.getDate();
+    /* 元旦：12/28 – 1/6（跨年） */
+    if ((m === 12 && d >= 28) || (m === 1 && d <= 6)) return mk('newyear');
+    if (m === 10 && d >= 1 && d <= 7) return mk('national');
+    if (m === 12 && d >= 20 && d <= 27) return mk('xmas');
+    return { on: false, id: 'none', theme: 'none', item: '', snow: false, zh: '', en: '', chipZh: '', chipEn: '', thanks: [''], says: [], giftZh: [''] };
+  }
+  const FEST = festOf(new Date());
+  window.__FEST = FEST;
+  const XMAS = FEST.on;   /* 旧名沿用：= 当前有节日档期布置 */
   const XM = {
     pine1: '#1d6b36', pine2: '#238043', pine3: '#2b9450',
     snow: 'rgba(255,255,255,.92)', snow2: 'rgba(230,242,255,.8)',
@@ -458,6 +606,170 @@
     /* 袜子里露出来的小礼物角 */
     pxr(c, px + 20, py + 9, 3, 2, '#3f7f4a');
     pxr(c, px + 5, py + 9, 2, 2, XM.gold);
+  }
+  /* ---------- 中式节日装饰：灯笼 / 红包堆 / 鞭炮 / 粽子 / 月饼 / 红旗 ---------- */
+  const CF = { red: '#c8342c', red2: '#e04a3c', gold: '#f3c95a', gold2: '#ffdf8a', dark: '#7a231d', jade: '#2f7d4f' };
+  /* 一盏杆挑红灯笼（挂在路边草地） */
+  function drawLanternWin(c, px, py) {
+    pxr(c, px + 16, py + 10, 2, 21, '#8a5a34');          /* 灯杆 */
+    pxr(c, px + 16, py + 10, 2, 2, '#6f4728');
+    const lantern = (lx, top, s) => {
+      pxr(c, lx, top, 3, 1, CF.gold);                     /* 提梁 */
+      pxr(c, lx - 1, top + 1, 9, 1, CF.gold2);
+      for (let r = 0; r < 8; r++) {                       /* 灯身：中间胖两头收 */
+        const w = 9 - Math.abs(r - 3.5) * 0.8 | 0;
+        pxr(c, lx + 4 - w / 2, top + 2 + r, Math.max(3, w), 1, r % 2 ? CF.red : CF.red2);
+      }
+      pxr(c, lx - 1, top + 2, 1, 8, CF.gold);             /* 竖骨 */
+      pxr(c, lx + 8, top + 2, 1, 8, CF.gold);
+      pxr(c, lx + 1, top + 10, 7, 1, CF.gold);
+      pxr(c, lx + 4, top + 11, 1, 3, CF.gold2);           /* 流苏 */
+      pxr(c, lx + 3, top + 14, 3, 1, CF.gold2);
+    };
+    lantern(px + 4, py + 12, 1);
+    lantern(px + 20, py + 14, 1);
+    pxr(c, px + 3, py + 9, 24, 1, 'rgba(60,50,40,.45)'); /* 挑灯的横杆 */
+  }
+  /* 红包堆：三叠红封，金边金扣 */
+  function drawRedPacketPile(c, px, py) {
+    const pack = (bx, by, w, h) => {
+      pxr(c, bx, by, w, h, CF.red);
+      pxr(c, bx, by, w, 1, CF.red2);
+      pxr(c, bx, by + h - 1, w, 1, CF.dark);
+      pxr(c, bx + Math.floor(w / 2) - 1, by, 2, h, CF.gold);
+      pxr(c, bx + Math.floor(w / 2) - 1, by + Math.floor(h / 2) - 1, 2, 2, CF.gold2);
+    };
+    pack(px + 7, py + 22, 12, 8);
+    pack(px + 20, py + 20, 11, 10);
+    pack(px + 12, py + 12, 10, 8);
+  }
+  /* 鞭炮串：一根红绳挂一排小炮，炮头金、炮身红 */
+  function drawCrackerString(c, px, py) {
+    pxr(c, px + 4, py + 6, 2, 12, '#8a5a34');
+    pxr(c, px + 4, py + 6, 24, 1, '#7a231d');
+    for (let i = 0; i < 6; i++) {
+      const x = px + 8 + i * 4, y = py + 9 + (i % 2) * 2;
+      pxr(c, x, y, 3, 6, i % 2 ? CF.red : CF.red2);
+      pxr(c, x, y, 3, 1, CF.gold);
+      pxr(c, x, y + 6, 3, 1, CF.gold2);
+    }
+    pxr(c, px + 26, py + 14, 2, 6, CF.gold);             /* 垂下来的引信 */
+  }
+  /* 粽子：绿三角 + 金线 + 叶尖 */
+  function drawZongziArt(c, px, py) {
+    for (let r = 0; r < 12; r++) {
+      const w = 2 + r * 1.6;
+      pxr(c, px + 18 - w / 2, py + 12 + r, w, 1, r % 2 ? CF.jade : '#3b9660');
+    }
+    pxr(c, px + 16, py + 14, 4, 8, CF.gold);             /* 绑绳 */
+    pxr(c, px + 17, py + 11, 2, 3, '#2a6b45');
+    pxr(c, px + 9, py + 22, 5, 2, '#3b9660');
+    pxr(c, px + 24, py + 20, 4, 2, '#3b9660');
+  }
+  /* 月饼：金圆饼 + 花纹 + 小红点 */
+  function drawMooncakeArt(c, px, py) {
+    for (let r = 0; r < 9; r++) {
+      const w = 20 - Math.abs(r - 4) * 3;
+      pxr(c, px + 18 - w / 2, py + 14 + r, w, 1, r < 2 ? CF.gold2 : '#d9a13c');
+    }
+    pxr(c, px + 13, py + 17, 10, 4, '#c98a2b');
+    pxr(c, px + 15, py + 18, 6, 2, '#e8b95a');
+    pxr(c, px + 17, py + 15, 2, 2, CF.red);
+  }
+  /* 红旗：旗杆 + 红底 + 金星 */
+  function drawFlagArt(c, px, py) {
+    pxr(c, px + 10, py + 6, 2, 24, '#9a9a9a');
+    pxr(c, px + 12, py + 7, 20, 11, CF.red);
+    pxr(c, px + 12, py + 17, 20, 1, CF.dark);
+    pxr(c, px + 15, py + 10, 2, 2, CF.gold);
+    pxr(c, px + 19, py + 9, 1, 1, CF.gold); pxr(c, px + 21, py + 12, 1, 1, CF.gold);
+    pxr(c, px + 19, py + 15, 1, 1, CF.gold); pxr(c, px + 17, py + 13, 1, 1, CF.gold);
+  }
+  /* 按当前节日选一件「节日小物」画在街边 */
+  function drawFestItemArt(c, px, py) {
+    if (FEST.item === 'cracker') drawCrackerString(c, px, py);
+    else if (FEST.item === 'lantern') drawLanternWin(c, px, py);
+    else if (FEST.item === 'zongzi') drawZongziArt(c, px, py);
+    else if (FEST.item === 'mooncake') drawMooncakeArt(c, px, py);
+    else if (FEST.item === 'flag') drawFlagArt(c, px, py);
+    else drawGiftPile(c, px, py);
+  }
+  /* 财神爷：22×32，红袍金冠长须，怀里捧金元宝；四向两帧 */
+  function drawCaiShenFrame(c, ox, oy, dir, step) {
+    const B = (dx, dy, w, h, col) => pxr(c, ox + dx, oy + dy, w, h, col);
+    const sw = step ? 1 : 0;
+    const RED = '#c8342c', RED2 = '#e04a3c', GOLD = '#f3c95a', GOLD2 = '#ffe9a8', SKIN = '#f0c49c', BEARD = '#2b2b2b', BOOT = '#3a2a22';
+    const robe = () => { B(-5, -13, 11, 10, RED); B(-6, -12, 1, 8, RED2); B(6, -12, 1, 8, RED2); B(-5, -4, 11, 2, GOLD); };
+    const ingot = () => { B(-3, -12, 7, 4, GOLD); B(-2, -13, 5, 1, GOLD2); B(-1, -11, 3, 2, '#c98a2b'); };
+    const feet = () => { B(-4, -2 + sw, 4, 2, BOOT); B(1, -2 - sw, 4, 2, BOOT); };
+    const head = (back) => {
+      B(-3, -20, 7, 5, SKIN);
+      if (!back) { B(-2, -19, 1, 1, '#2a2a2a'); B(2, -19, 1, 1, '#2a2a2a'); }
+      /* 长须 */
+      B(-3, -16, 7, 1, BEARD); B(-2, -15, 5, 3, BEARD); B(-1, -12, 3, 2, BEARD);
+      /* 金冠 */
+      B(-4, -24, 9, 4, '#b8452a'); B(-4, -24, 9, 1, GOLD);
+      B(-3, -26, 7, 2, GOLD); B(-1, -27, 3, 1, GOLD2);
+      B(-5, -22, 1, 2, GOLD); B(5, -22, 1, 2, GOLD);
+      /* 红披肩 */
+      if (!back) B(-5, -17, 11, 2, RED2);
+    };
+    if (dir === 0) {
+      feet(); robe(); ingot(); head(false);
+    } else if (dir === 1) {
+      feet(); robe(); head(true);
+      B(-2, -13, 5, 4, GOLD);   /* 背面也露出元宝一角 */
+    } else if (dir === 2) {
+      feet(); robe();
+      B(6, -13, 5, 4, GOLD); B(7, -12, 3, 3, GOLD2);   /* 元宝抱在左侧 */
+      head(false);
+      B(-6, -18, 2, 6, RED2);
+    } else {
+      feet(); robe();
+      B(-9, -13, 5, 4, GOLD); B(-8, -12, 3, 3, GOLD2);
+      head(false);
+      B(6, -18, 2, 6, RED2);
+    }
+  }
+  /* 舞狮：26×20，红金狮子头 + 狮身，四向两帧 */
+  function drawLionFrame(c, ox, oy, dir, step) {
+    const B = (dx, dy, w, h, col) => pxr(c, ox + dx, oy + dy, w, h, col);
+    const sw = step ? 1 : 0;
+    const RED = '#c8342c', RED2 = '#e04a3c', GOLD = '#f3c95a', GOLD2 = '#ffe9a8', WHT = '#fbfcff';
+    const legs = () => { B(-8, -2 + sw, 3, 2, '#8a5a34'); B(5, -2 - sw, 3, 2, '#8a5a34'); };
+    const body = () => { B(-9, -8, 19, 7, RED); B(-9, -4, 19, 1, GOLD); B(-6, -7, 12, 1, RED2); };
+    if (dir === 0) {
+      legs(); body();
+      B(-6, -14, 13, 7, RED); B(-6, -14, 13, 1, GOLD);          /* 狮头 */
+      B(-5, -12, 3, 2, WHT); B(2, -12, 3, 2, WHT);               /* 眼 */
+      B(-3, -9, 6, 2, GOLD2);                                    /* 嘴 */
+      B(-7, -16, 2, 3, GOLD); B(3, -17, 2, 3, GOLD);             /* 角 */
+      B(-2, -17, 4, 2, RED2);                                     /* 头顶绒球 */
+    } else if (dir === 2 || dir === 3) {
+      legs(); body();
+      const sx = dir === 3 ? 8 : -8;
+      B(sx - 5 + 0, -13, 11, 6, RED); B(sx - 5, -13, 11, 1, GOLD);
+      B(sx - 2, -11, 2, 2, WHT);
+      B(sx - 6, -15, 2, 3, GOLD);
+    } else {
+      legs(); body();
+      B(-8, -13, 15, 6, RED); B(-8, -13, 15, 1, GOLD);
+      B(-5, -11, 3, 2, GOLD); B(-2, -8, 5, 2, RED2);
+      B(-10, -15, 3, 3, GOLD); B(4, -15, 3, 3, GOLD);
+    }
+  }
+  /* 节日小帽：给村民加一点红色喜气（圣诞用圣诞帽，中式节日用红帽箍 + 金点） */
+  function drawFestHat(c) {
+    if (!FEST.on) return;
+    if (FEST.theme === 'xmas') { drawSantaHat(c); return; }
+    const h = headOf(c);
+    if (!h) return;
+    const cx = h.cx, ty = Math.max(7, h.top);
+    const brimW = Math.max(9, Math.min(13, h.w + 4));
+    const half = Math.floor(brimW / 2);
+    pxr(c, cx - half, ty - 1, brimW, 2, '#c8342c');
+    pxr(c, cx - half + 1, ty - 2, brimW - 2, 1, '#e04a3c');
+    pxr(c, cx - 1, ty - 2, 2, 2, '#f3c95a');
   }
   /* 圣诞老人：26×34，脚底 oy，四向两帧 */
   function drawSantaFrame(c, ox, oy, dir, step) {
@@ -582,14 +894,16 @@
   const XMAS_RING = [];
   function bakeXmas(c) {
     XMAS_SPOTS.length = 0;
-    /* 1) 薄雪覆盖 */
-    for (let y = 0; y < ROWS; y++) {
+    /* 1) 薄雪覆盖（只有冬季档期：元旦 / 春节 / 圣诞才铺雪，夏秋节日不铺） */
+    if (FEST.snow) for (let y = 0; y < ROWS; y++) {
       for (let x = 0; x < COLS; x++) {
         const px = x * T, py = y * T, tile = map[y][x];
         const h = A.hash(x * 3 + 1, y * 5 + 2);
         if (tile.t === 'water' || tile.t === 'river' || tile.t === 'pond' || tile.t === 'lake' || tile.t === 'sea') {
-          pxr(c, px, py, T, T, 'rgba(214,236,255,.16)');
-          pxr(c, px + 4, py + 6, 26, 1, 'rgba(255,255,255,.55)');
+          /* 雪天水面只加一层很淡的冷色罩，不再逐格画白横线（一格一道白杠太难看），
+             只在少数格子上留一点点薄霜亮斑 */
+          pxr(c, px, py, T, T, 'rgba(214,236,255,.14)');
+          if (h > 0.74) pxr(c, px + 7, py + 10, 15, 3, 'rgba(255,255,255,.10)');
           continue;
         }
         if (tile.t === 'tree') {
@@ -614,39 +928,64 @@
       else if (t === 'grass') grass.push({ x, y });
     }
     const isRoadTile = (x, y) => !!(map[y] && map[y][x] && (map[y][x].t === 'road' || map[y][x].t === 'bridge'));
-    const curb = grass.filter(p => isRoadTile(p.x + 1, p.y) || isRoadTile(p.x - 1, p.y) || isRoadTile(p.x, p.y + 1) || isRoadTile(p.x, p.y - 1));
-    const pool = curb.length >= 6 ? curb : grass;
-    if (pool.length) {
-      const step = Math.max(1, Math.floor(pool.length / 12));
-      let k = 0;
-      for (let i = 0; i < pool.length; i += step) {
-        const p = pool[i];
-        if (map[p.y][p.x].t !== 'grass') continue;
-        XMAS_SPOTS.push({ x: p.x * T + T / 2, y: p.y * T + 16 });
-        const kind = k % 4;
-        if (kind === 0) drawXmasTreeArt(c, p.x * T, p.y * T);
-        else if (kind === 1) drawSnowmanArt(c, p.x * T, p.y * T);
-        else if (kind === 2) drawGiftPile(c, p.x * T, p.y * T);
-        else drawStockingArt(c, p.x * T, p.y * T);
-        k++;
+    /* 街边范围放宽到「离路 2 格内的草地」，小镇盖满房子后路边能摆装饰的地方才够多 */
+    const nearRoad = (x, y, r) => {
+      for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+        if (Math.abs(dx) + Math.abs(dy) > r) continue;
+        if (isRoadTile(x + dx, y + dy)) return true;
       }
-      /* 圣诞袜再单独密一层：沿路边草地挂，每 7 个点补一处，街边到处是袜子 */
-      const stepS = Math.max(3, Math.floor(pool.length / 7));
-      const usedStk = new Set();
-      for (let i = Math.floor(stepS / 2); i < pool.length; i += stepS) {
-        const p = pool[i];
-        const kk = p.x + ',' + p.y;
-        if (usedStk.has(kk)) continue;
+      return false;
+    };
+    const curb = grass.filter(p => nearRoad(p.x, p.y, 1));
+    const curb2 = grass.filter(p => !nearRoad(p.x, p.y, 1) && nearRoad(p.x, p.y, 2));
+    const pool = curb.concat(curb2);
+    /* 装饰点按「格子坐标」定死（不吃数组下标）：
+       铺路 / 清树 / 盖房 / 扩地会重烘地面，但同一个格子上的装饰和种类永远不变，
+       不会因为重烘而在街上闪来闪去、换位置 */
+    const tileHash = (x, y) => {
+      const s = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+      return s - Math.floor(s);
+    };
+    const usedSpot = new Set();
+    if (pool.length) {
+      for (const p of pool) {
         if (map[p.y][p.x].t !== 'grass') continue;
-        usedStk.add(kk);
+        const h = tileHash(p.x, p.y);
+        if (h < 0.55) continue;                     /* 约四成半的路边草地摆装饰，密度稳定 */
+        const kk = p.x + ',' + p.y;
+        if (usedSpot.has(kk)) continue;
+        usedSpot.add(kk);
+        XMAS_SPOTS.push({ x: p.x * T + T / 2, y: p.y * T + 16 });
+        const kind = Math.floor(h * 997) % 4;
+        if (FEST.theme === 'xmas') {
+          if (kind === 0) drawXmasTreeArt(c, p.x * T, p.y * T);
+          else if (kind === 1) drawSnowmanArt(c, p.x * T, p.y * T);
+          else if (kind === 2) drawGiftPile(c, p.x * T, p.y * T);
+          else drawStockingArt(c, p.x * T, p.y * T);
+        } else {
+          /* 中式节日：红灯笼为主，穿插红包堆与当季小物（鞭炮 / 粽子 / 月饼 / 红旗） */
+          if (kind === 0 || kind === 3) drawLanternWin(c, p.x * T, p.y * T);
+          else if (kind === 1) drawRedPacketPile(c, p.x * T, p.y * T);
+          else drawFestItemArt(c, p.x * T, p.y * T);
+        }
+      }
+      /* 再单独密一层：圣诞档挂袜子，中式节日挂红灯笼（同样按格子哈希，不会挪位、不会叠在同一个格上） */
+      for (const p of pool) {
+        if (map[p.y][p.x].t !== 'grass') continue;
+        const h = tileHash(p.x, p.y);
+        if (h >= 0.55 || h < 0.25) continue;        /* 只补「没摆主装饰」的一段，避免同格重复 */
+        const kk = p.x + ',' + p.y;
+        if (usedSpot.has(kk)) continue;
+        usedSpot.add(kk);
         XMAS_SPOTS.push({ x: p.x * T + T / 2, y: p.y * T + 14 });
-        drawStockingArt(c, p.x * T, p.y * T);
+        if (FEST.theme === 'xmas') drawStockingArt(c, p.x * T, p.y * T);
+        else drawLanternWin(c, p.x * T, p.y * T);
       }
     }
     if (roads.length) {
-      const stepR = Math.max(2, Math.floor(roads.length / 24));
-      for (let i = 0; i < roads.length; i += stepR) {
-        const p = roads[i];
+      /* 彩灯串也按格子哈希挂，重烘后位置不变 */
+      for (const p of roads) {
+        if (tileHash(p.x + 37, p.y + 11) < 0.5) continue;
         drawLightString(c, p.x * T + 2, p.y * T + 1, T - 4);
       }
     }
@@ -863,28 +1202,41 @@
         if (isW(tile)) {
           /* 水面：整片一个底色（不按格子做深浅，一格一档就会看成一块块田），
              只在朝陆地的那一侧压两三层渐变泡沫当岸线 */
+          const wN = isW(at(x, y - 1)), wS = isW(at(x, y + 1));
+          const wW = isW(at(x - 1, y)), wE = isW(at(x + 1, y));
+          const wCnt = (wN ? 1 : 0) + (wS ? 1 : 0) + (wW ? 1 : 0) + (wE ? 1 : 0);
+          /* 一格宽的水道（河沟、引水渠）：两岸各来一条 1px 白线，逐格看就是「每格一道白杠」。
+             这种窄水道不画白泡沫，只给一点暗边，水面干净 */
+          const narrow = (wCnt <= 1) || (wN && wS && !wE && !wW) || (wE && wW && !wN && !wS);
           A.p(px, py, T, T, pal.water);
-          if (!isW(at(x, y - 1))) {
-            A.p(px, py, T, 1, 'rgba(255,255,255,.46)');
-            A.p(px, py + 1, T, 1, 'rgba(226,246,255,.26)');
-            A.p(px, py + 2, T, 1, 'rgba(226,246,255,.13)');
-            A.p(px + 4, py + 3, 9, 1, 'rgba(255,255,255,.22)');
-            A.p(px + 22, py + 2, 7, 1, 'rgba(255,255,255,.16)');
-          }
-          if (!isW(at(x, y + 1))) {
-            A.p(px, py + T - 1, T, 1, 'rgba(255,255,255,.34)');
-            A.p(px, py + T - 2, T, 1, 'rgba(226,246,255,.18)');
-            A.p(px + 13, py + T - 4, 10, 1, 'rgba(255,255,255,.14)');
-          }
-          if (!isW(at(x - 1, y))) {
-            A.p(px, py, 1, T, 'rgba(255,255,255,.34)');
-            A.p(px + 1, py, 1, T, 'rgba(226,246,255,.18)');
-            A.p(px + 2, py + 8, 1, 9, 'rgba(255,255,255,.14)');
-          }
-          if (!isW(at(x + 1, y))) {
-            A.p(px + T - 1, py, 1, T, 'rgba(255,255,255,.32)');
-            A.p(px + T - 2, py, 1, T, 'rgba(226,246,255,.16)');
-            A.p(px + T - 3, py + 17, 1, 10, 'rgba(255,255,255,.12)');
+          if (narrow) {
+            if (!wN) A.p(px, py, T, 1, 'rgba(26,74,108,.14)');
+            if (!wS) A.p(px, py + T - 1, T, 1, 'rgba(26,74,108,.14)');
+            if (!wW) A.p(px, py, 1, T, 'rgba(26,74,108,.12)');
+            if (!wE) A.p(px + T - 1, py, 1, T, 'rgba(26,74,108,.12)');
+          } else {
+            if (!wN) {
+              A.p(px, py, T, 1, 'rgba(255,255,255,.46)');
+              A.p(px, py + 1, T, 1, 'rgba(226,246,255,.26)');
+              A.p(px, py + 2, T, 1, 'rgba(226,246,255,.13)');
+              A.p(px + 4, py + 3, 9, 1, 'rgba(255,255,255,.22)');
+              A.p(px + 22, py + 2, 7, 1, 'rgba(255,255,255,.16)');
+            }
+            if (!wS) {
+              A.p(px, py + T - 1, T, 1, 'rgba(255,255,255,.34)');
+              A.p(px, py + T - 2, T, 1, 'rgba(226,246,255,.18)');
+              A.p(px + 13, py + T - 4, 10, 1, 'rgba(255,255,255,.14)');
+            }
+            if (!wW) {
+              A.p(px, py, 1, T, 'rgba(255,255,255,.34)');
+              A.p(px + 1, py, 1, T, 'rgba(226,246,255,.18)');
+              A.p(px + 2, py + 8, 1, 9, 'rgba(255,255,255,.14)');
+            }
+            if (!wE) {
+              A.p(px + T - 1, py, 1, T, 'rgba(255,255,255,.32)');
+              A.p(px + T - 2, py, 1, T, 'rgba(226,246,255,.16)');
+              A.p(px + T - 3, py + 17, 1, 10, 'rgba(255,255,255,.12)');
+            }
           }
         } else if (tile.t === 'bridge') {
           /* 照原版 drawTerrainStatic：桥面朝向按 bridgeAxis，竖桥/横桥两套画法 */
@@ -1197,7 +1549,7 @@
           c.imageSmoothingEnabled = false;
           try { V.drawVillagerFrame(c, V_OX, V_OY, look, dir, step, true); }
           catch (e) { console.error('bake villager', e); }
-          if (XMAS) drawXmasHat(c);
+          if (XMAS) drawFestHat(c);
           out.push(cv);
         }
       }
@@ -1224,7 +1576,7 @@
     if (maxX < 0) return null;
     return { top, cx: Math.round((minX + maxX) / 2), w: maxX - minX + 1 };
   }
-  function drawXmasHat(c) {
+  function drawSantaHat(c) {
     const h = headOf(c);
     if (!h) return;
     const cx = h.cx, ty = Math.max(7, h.top);
@@ -1273,7 +1625,7 @@
           const kept = await IDB.get('active');
           if (kept) adoptSave(kept);
         }
-      } catch (e) { console.warn('读取存档失败，改用默认小镇', e); }
+      } catch (e) { console.warn('读取存档失败，改用默认小镇', (e && e.stack) || e); }
       if (!SAVE) buildDefaultTown();
     };
     preload().then(() => {
@@ -1337,12 +1689,15 @@
           if (!isWaterTile(row[x])) { x++; continue; }
           let e = x;
           while (e + 1 < COLS && isWaterTile(row[e + 1])) e++;
-          waterRuns.push({
-            x0: x, x1: e, y,
-            ph: A.hash(x * 3 + 1, y * 5 + 2) * 6.28,
-            sp: 0.35 + A.hash(x + 7, y * 2 + 3) * 0.5,
-            lines: A.hash(x * 7 + 5, y * 3 + 1) > 0.45 ? 2 : 1
-          });
+          /* 只有一格宽的这段（窄河沟）不放波纹：不然每格水面里横着一道白线 */
+          if (e > x) {
+            waterRuns.push({
+              x0: x, x1: e, y,
+              ph: A.hash(x * 3 + 1, y * 5 + 2) * 6.28,
+              sp: 0.35 + A.hash(x + 7, y * 2 + 3) * 0.5,
+              lines: A.hash(x * 7 + 5, y * 3 + 1) > 0.45 ? 2 : 1
+            });
+          }
           x = e + 1;
         }
       }
@@ -1450,11 +1805,11 @@
       console.log('我爱家乡 · LayaAir 重制版 ' + GAME_VERSION);
     }
 
-    /* 圣诞飘雪：整张地图铺一层雪片，落在世界坐标里（跟着地图走，不是糊在窗口上）
+    /* 节日的雪：只有冬季档期（元旦 / 春节 / 圣诞）才飘雪，夏秋节日不飘
        用一个 sprite 的 graphics 批量画，比几百个 sprite 省 draw call */
     const flakes = [];
     let snowG = null;
-    if (XMAS) {
+    if (XMAS && FEST.snow) {
       const snowN = Math.max(520, Math.min(1200, Math.round(W * H / 850)));
       snowG = new Laya.Sprite();
       snowG.zOrder = 8800;   /* 夜晚蒙版之上、气泡之下：雪落在镇子里，夜里也看得见 */
@@ -1505,9 +1860,11 @@
     /* ---- 圣诞老人送礼物：边走边往地上放礼物盒，落地带爆闪、彩屑、暖光 ---- */
     let santaGiftDoors = [];
     const santaGifts = [];
-    let santaGiftClock = 0.5, santaGiftFx = null, santaGiftIdx = 0;
-    const GIFT_COLORS = ['#c8342c', '#2f6f8a', '#3f7f4a', '#c98a2b'];
-    const GIFT_THANKS = ['谢谢圣诞老人！', '礼物收到啦', '今年有礼物啦', '圣诞快乐！'];
+    let santaGiftClock = 1.8, santaGiftFx = null, santaGiftIdx = 0;
+    const GIFT_COLORS = FEST.theme === 'xmas'
+      ? ['#c8342c', '#2f6f8a', '#3f7f4a', '#c98a2b']
+      : ['#c8342c', '#d94a34', '#b8281f', '#e0653a'];
+    const GIFT_THANKS = FEST.thanks;
     /* #rrggbb + 透明度 → rgba() */
     function hexA(hex, a) {
       const h = String(hex).replace('#', '');
@@ -1523,9 +1880,9 @@
       return santaGiftFx;
     }
     function dropSantaGift(x, y, big) {
-      if (santaGifts.length >= 26) santaGifts.shift();
+      if (santaGifts.length >= 12) santaGifts.shift();
       santaGifts.push({
-        x: x, y: y, t: 0, life: (big ? 7 : 5) + Math.random() * 3,
+        x: x, y: y, t: 0, life: (big ? 15 : 12) + Math.random() * 4,
         c: GIFT_COLORS[(santaGiftIdx++) % GIFT_COLORS.length],
         sp: Math.random() * 6.283, big: !!big
       });
@@ -1555,24 +1912,32 @@
           }
         }
         /* 盒子：从地面弹出、轻微起伏 */
-        const pop = Math.min(1, t / 0.2);
+        const pop = Math.min(1, t / 0.45);
         const sc = pop * (1 + Math.sin(t * 7 + q.sp) * 0.04);
         const w = Math.max(4, Math.round((q.big ? 14 : 11) * sc));
         const h = Math.max(3, Math.round((q.big ? 12 : 9) * sc));
         const lift = Math.sin(Math.min(1, t / 1.1) * 1.5708) * 3 + Math.sin(t * 2.2 + q.sp) * 0.8;
         const bx = Math.round(q.x - w / 2), by = Math.round(q.y - h - lift);
-        const fade = t > q.life - 0.9 ? Math.max(0, (q.life - t) / 0.9) : 1;
+        const fade = t > q.life - 2 ? Math.max(0, (q.life - t) / 2) : 1;
         /* 地面暖光斑 */
         for (let k = 3; k >= 1; k--) {
           g.drawRect(bx - k, q.y - 2, w + k * 2, 2, 'rgba(255,214,120,' + (0.10 * fade).toFixed(3) + ')');
         }
-        /* 盒身 + 缎带 + 蝴蝶结 */
+        /* 盒身 + 缎带 + 蝴蝶结（中式节日改成红包：红封金扣，竖着立在地上） */
         const body = hexA(q.c, 0.96 * fade);
-        g.drawRect(bx, by + 2, w, h, body);
-        g.drawRect(bx, by + 2, w, 2, hexA('#ffffff', 0.22 * fade));
-        g.drawRect(bx + Math.floor(w / 2) - 1, by + 2, 2, h, hexA('#f3c95a', 0.95 * fade));
-        g.drawRect(bx, by + 2 + Math.floor(h / 2) - 1, w, 1, hexA('#f3c95a', 0.8 * fade));
-        g.drawRect(bx + Math.floor(w / 2) - 2, by - 1, 4, 3, hexA('#ffe9a8', 0.95 * fade));
+        if (FEST.theme !== 'xmas') {
+          g.drawRect(bx, by + 2, w, h, body);
+          g.drawRect(bx, by + 2, w, 1, hexA('#e04a3c', 0.95 * fade));
+          g.drawRect(bx + Math.floor(w / 2) - 1, by + 2, 1, h, hexA('#f3c95a', 0.95 * fade));
+          g.drawRect(bx + Math.floor(w / 2) - 2, by + 2 + Math.floor(h / 2) - 1, 3, 2, hexA('#ffe9a8', 0.98 * fade));
+          g.drawRect(bx, by + h, w, 1, hexA('#7a231d', 0.8 * fade));
+        } else {
+          g.drawRect(bx, by + 2, w, h, body);
+          g.drawRect(bx, by + 2, w, 2, hexA('#ffffff', 0.22 * fade));
+          g.drawRect(bx + Math.floor(w / 2) - 1, by + 2, 2, h, hexA('#f3c95a', 0.95 * fade));
+          g.drawRect(bx, by + 2 + Math.floor(h / 2) - 1, w, 1, hexA('#f3c95a', 0.8 * fade));
+          g.drawRect(bx + Math.floor(w / 2) - 2, by - 1, 4, 3, hexA('#ffe9a8', 0.95 * fade));
+        }
         /* 绕着礼物转的星星（前 2.2 秒密，之后偶尔闪） */
         const sparkN = t < 2.2 ? 5 : 2;
         for (let k = 0; k < sparkN; k++) {
@@ -1587,14 +1952,18 @@
       }
     }
     if (SANTA_ON) {
+      /* 圣诞档：圣诞老人 + 驯鹿；中式节日：财神爷 + 舞狮队 */
+      const cnActor = FEST.theme !== 'xmas';
       const santaCVs = [], deerCVs = [];
       for (let dir = 0; dir < 4; dir++) for (let st = 0; st < 2; st++) {
         const cv = document.createElement('canvas'); cv.width = 26; cv.height = 34;
         const c1 = cv.getContext('2d'); c1.imageSmoothingEnabled = false;
-        drawSantaFrame(c1, 13, 30, dir, st); santaCVs.push(cv);
+        if (cnActor) drawCaiShenFrame(c1, 13, 30, dir, st); else drawSantaFrame(c1, 13, 30, dir, st);
+        santaCVs.push(cv);
         const dv = document.createElement('canvas'); dv.width = 34; dv.height = 30;
         const c2 = dv.getContext('2d'); c2.imageSmoothingEnabled = false;
-        drawReindeerFrame(c2, 17, 26, dir, st); deerCVs.push(dv);
+        if (cnActor) drawLionFrame(c2, 17, 26, dir, st); else drawReindeerFrame(c2, 17, 26, dir, st);
+        deerCVs.push(dv);
       }
       const sTex = santaTex, dTex = deerTex;
       for (const cv of santaCVs) sTex.push(await texOf0(cv.toDataURL('image/png')));
@@ -1631,12 +2000,8 @@
         return { s, kind, lag, dir: 3, anim: rnd() * 3, x: 0, y: 0 };
       };
       santaActors.push(mk('santa', 0), mk('deer', 64), mk('deer', 122));
-      santaBubbles = [
-        await bakeBubble('圣诞快乐！'),
-        await bakeBubble('HO HO HO!'),
-        await bakeBubble('送礼咯！'),
-        await bakeBubble('礼物放门口啦')
-      ];
+      santaBubbles = [];
+      for (const s of (FEST.says.length ? FEST.says : ['节日快乐！'])) santaBubbles.push(await bakeBubble(s));
       santaMsgClock = 4;
       window.__GIFTS = santaGifts;
       window.__XRING = XMAS_RING;
@@ -1807,6 +2172,57 @@
     const canAfford = (cost) => Object.keys(cost || {}).every(k => state[k] >= cost[k]);
     const payCost = (cost) => { for (const k in cost) state[k] -= cost[k]; };
 
+    /* 等级装饰：1 级原样；每升一级多一件家当，右上角一排金点表示等级 */
+    function bakeTierDecor(c, b) {
+      const lv = bLvOf(b);
+      if (lv <= 1) return;
+      const bw = b.w * T, bh = b.h * T;
+      const P = (x, y, w, h, col) => {
+        c.fillStyle = col;
+        c.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h)));
+      };
+      /* 等级星标 */
+      for (let i = 0; i < Math.min(10, lv); i++) {
+        const sx = bw - 5 - (i % 5) * 4, sy = 3 + Math.floor(i / 5) * 4;
+        P(sx, sy, 3, 3, 'rgba(72,54,28,.55)');
+        P(sx, sy, 3, 2, '#ffd35c');
+      }
+      if (lv >= 2) { /* 门前台阶 */
+        const sw = Math.max(12, Math.round(bw * 0.34)), sx = Math.round((bw - sw) / 2);
+        P(sx, bh - 3, sw, 3, '#b3aa98'); P(sx + 2, bh - 5, sw - 4, 2, '#c9c1ae');
+      }
+      if (lv >= 3) { P(2, 1, bw - 4, 1, '#e6c46a'); P(2, 2, bw - 4, 1, 'rgba(255,240,190,.5)'); }
+      if (lv >= 4) { /* 两侧花箱 */
+        P(3, bh - 9, 8, 5, '#8a6a45'); P(4, bh - 12, 6, 3, '#5f9e4a'); P(4, bh - 12, 2, 2, '#e06a5a'); P(7, bh - 12, 2, 2, '#f0c050');
+        P(bw - 11, bh - 9, 8, 5, '#8a6a45'); P(bw - 10, bh - 12, 6, 3, '#5f9e4a'); P(bw - 10, bh - 12, 2, 2, '#f0c050'); P(bw - 7, bh - 12, 2, 2, '#e06a5a');
+      }
+      if (lv >= 5) { /* 屋顶小旗 */
+        const fx = Math.round(bw / 2) - 6;
+        P(fx, 0, 1, 7, '#8a7a5c'); P(fx + 1, 0, 7, 4, '#e06050'); P(fx + 1, 0, 7, 1, '#f4907a');
+      }
+      if (lv >= 6) { /* 二层窗带 */
+        for (let i = 0; i < 3; i++) {
+          const wx = 4 + i * Math.max(7, Math.round((bw - 12) / 3));
+          P(wx, 8, 5, 4, '#6f9aab'); P(wx, 8, 5, 1, '#bfe2ee');
+        }
+      }
+      if (lv >= 7) { /* 立式灯箱 */
+        P(bw - 7, bh - 24, 6, 12, '#3f4a52'); P(bw - 6, bh - 23, 4, 10, '#ffe9a8'); P(bw - 6, bh - 14, 4, 1, '#c9a86a');
+      }
+      if (lv >= 8) { /* 阳台护栏 */
+        P(2, 15, bw - 4, 1, '#8a6a45');
+        for (let x2 = 3; x2 < bw - 3; x2 += 3) P(x2, 13, 1, 3, '#a9835a');
+      }
+      if (lv >= 9) { /* 塔尖 */
+        P(Math.round(bw / 2) - 1, 0, 2, 5, '#b9b2a0'); P(Math.round(bw / 2) - 2, 0, 4, 1, '#e8e2d0');
+      }
+      if (lv >= 10) { /* 满级金光 */
+        P(1, 0, bw - 2, 1, 'rgba(255,232,150,.85)');
+        P(4, 5, 2, 2, 'rgba(255,246,196,.9)');
+        P(bw - 8, 6, 2, 2, 'rgba(255,246,196,.9)');
+        P(Math.round(bw / 2), 3, 2, 2, 'rgba(255,246,196,.9)');
+      }
+    }
     function bakeBuildingCanvas(b, ghost) {
       const pad = isEdgeType(b.type) ? EDGE_PAD : 0;
       const cv = document.createElement('canvas');
@@ -1838,6 +2254,9 @@
         }
       } catch (e) { console.error('bake', b.type, e); }
       if (yardType && typeof A.setYardAnimals === 'function') A.setYardAnimals(true);
+      /* 等级外观：凡是靠等级吃饭的楼，每一级都要看得出变化（小店只画到 3 级、规划楼/酒店读别的字段，
+         这里统一按等级叠「星标 + 逐级装饰」，4 级以上也不会原样不动） */
+      try { if (!isEdgeType(b.type) && b.type !== 'farm' && b.type !== 'park') bakeTierDecor(c, b); } catch (e) { }
       return cv;
     }
     /* 红绿灯 0.7 秒一换相位、路面灯昼夜切换：只重烘这几个小精灵，开销可以忽略 */
@@ -1937,7 +2356,7 @@
         prodLevel: 1, growth: 0, harvestReady: false, workers: 0
       };
       if (type === 'farm') { b.crop = FullArt.DEFAULT_CROP; }
-      if (type === 'house') { b.houseLevel = 1; }
+      if (type === 'house' || TOWER_CAP[type]) { b.houseLevel = 1; }
       if (type === 'clinic') { b.clinicLevel = 1; }
       if (type === 'townPlanning') { b.level = 1; }
       /* 收容站新建成时原版就有猫、狗各一只 */
@@ -1955,7 +2374,7 @@
       if (isEdgeType(type)) {
         const spot = resolveEdgeSpot(gx, gy, mx, my);
         if (!spot) return { ok: false, msg: '路边设施要贴着路放：点道路格或紧挨道路的草地' };
-        if (!free && !canAfford(def.cost)) return { ok: false, msg: '资源不够' };
+        if (!free && !canAfford(def.cost)) { sfx('error'); return { ok: false, msg: '资源不够' }; }
         if (!free) payCost(def.cost);
         const eb = {
           id: nextId++, type, x: spot.x, y: spot.y, w: 1, h: 1,
@@ -1964,6 +2383,7 @@
         buildings.push(eb);
         attachSprite(eb);
         syncHUD(); runQuestChecks();
+        sfx('build');
         return { ok: true, b: eb };
       }
       const dim = dimsOf(type, state.buildRot);
@@ -1976,11 +2396,12 @@
         const t = map[gy + dy][gx + dx];
         t.t = 'built'; t.b = b;
       }
-      if (type === 'house') state.bed += 2;
+      if (isResidence({ type: type })) state.bed += resCapOf({ type: type, houseLevel: 1 });
       attachSprite(b);
       syncHUD();
       runQuestChecks();
       try { pushLog('建成「' + ((FullArt.BUILD[type] || {}).name || type) + '」' + (b.w + '×' + b.h)); } catch (e) { }
+      sfx('build');
       try { autoSaveSoon(); } catch (e) { }
       return { ok: true, b };
     }
@@ -2111,8 +2532,358 @@
       toast('买了 1 张建筑改名卡');
       syncHUD(); renderShopPanel(); renderPanel(); renderModify();
     }
+    /* ================= 英文补充词条 + 面板落字后本地化 =================
+       原版 i18n.js 的 EN 字典覆盖的是原版那份文案；移植版新增的标签、建筑名、
+       效果行（金 +8/天 · 幸福 +3）等在这里补一张表，渲染完再统一替换一遍。 */
+    const ENX = {
+      /* 面板骨架 */
+      '已建造建筑': 'Built', '查看与定位 ›': 'View & locate ›',
+      '全部': 'All', '居住': 'Housing', '生产': 'Production', '商贸': 'Trade',
+      '娱乐': 'Leisure', '防御': 'Defense', '民生': 'Civic',
+      '人口': 'Pop', '/ 床位': '/ Beds', '· 幸福': '· Joy', '· 繁荣': '· Pros',
+      '招募村民': 'Recruit', '招人': 'Hire', '联防队': 'Militia', '本镇乡亲': 'Townsfolk',
+      '进修': 'Train', '闲居': 'Idle', '摊主': 'Stall keeper', '面点师': 'Baker',
+      '伐木工': 'Logger', '采石工': 'Quarrier', '煤矿工': 'Miner',
+      '村民轮班管理 · 成熟收获': 'Villagers tend in shifts · harvest when ripe',
+      /* 建筑名 */
+      '农田': 'Farm', '伐木场': 'Lumber Camp', '采石场': 'Quarry', '煤矿': 'Coal Mine',
+      '农舍': 'Cottage', '面包坊': 'Bakery', '集市': 'Market', '小饭馆': 'Diner',
+      '仓库': 'Warehouse', '小公园': 'Small Park', '学堂': 'School', '卫生院': 'Clinic',
+      '镇公所': 'Town Office', '市政规划楼': 'Planning Hall', '财政大楼': 'Treasury',
+      '路灯': 'Street Lamp', '红绿灯': 'Traffic Light', '指示牌': 'Signpost',
+      '防御塔': 'Watchtower', '武器工厂': 'Weapon Factory', '技校': 'Trade School',
+      '棋牌室': 'Game Room', '麻将馆': 'Mahjong Club', '花坛': 'Flower Bed',
+      '高尔夫球场': 'Golf Course', '游乐场': 'Amusement Park', '养殖场': 'Ranch',
+      '跑马场': 'Racecourse', '花店': 'Flower Shop', '草药铺': 'Herb Shop',
+      '药材商贸公司': 'Herb Trading Co.', '蔬菜商贸公司': 'Veggie Trading Co.',
+      '水果商贸公司': 'Fruit Trading Co.', '粮食商贸公司': 'Grain Trading Co.',
+      '水产商贸公司': 'Seafood Trading Co.', '肉类商贸公司': 'Meat Trading Co.',
+      '工商局': 'Tax Bureau', '公安局': 'Police Station', '市政府大楼': 'City Hall',
+      '电力公司': 'Power Co.', '燃气公司': 'Gas Co.', '游戏厅': 'Arcade',
+      '大电视广告牌': 'Billboard Screen', '电视台': 'TV Station', '科技大厦': 'Tech Tower',
+      '农业管理局': 'Farm Bureau', '寺庙': 'Temple', '旅行社': 'Travel Agency',
+      '宠物店': 'Pet Shop', '宠物医院': 'Pet Clinic', '宠物收容站': 'Shelter',
+      '渔港': 'Fishing Port', '运动器材商场': 'Sports Gear Mall',
+      '运动服装商场': 'Sportswear Mall', '售票口': 'Ticket Booth',
+      '物流公司': 'Logistics Co.', '好鸭超市': 'Duckmart', '大酒店': 'Grand Hotel',
+      '酒店': 'Hotel', '居民楼': 'Apartment', '错层楼': 'Split-level Block',
+      '叠加楼': 'Stacked Block', '银行': 'Bank', '证券公司': 'Brokerage',
+      '烧烤店': 'BBQ Joint', '熟食店': 'Deli', '炸鸡店': 'Fried Chicken',
+      '零食店': 'Snack Shop', '烤鱼店': 'Grilled Fish', '水果店': 'Fruit Stand',
+      '捏脚店': 'Foot Massage', '美若美发店': 'Hair Salon', '火锅店': 'Hotpot',
+      '韩式烤肉店': 'Korean BBQ', '馄饨店': 'Wonton House', '串串香店': 'Skewer House',
+      '拉面店': 'Ramen Shop', '饺子馆': 'Dumpling House', '饮料店': 'Drink Shop',
+      '小区大门': 'Main Gate', '小区侧门': 'Side Gate',
+      /* 效果行里的短词 */
+      '游客消费': 'Visitor spend', '夜间自动射击': 'Auto-fires at night',
+      '造武器 · 自动补联防队': 'Makes weapons · restocks militia',
+      '培养工程师与各类技师': 'Trains engineers and technicians',
+      '工商税收 · 税率可调': 'Business tax · rate adjustable',
+      '财政报表 · 收支与赤字': 'Ledger · income, spending, debt',
+      '收容动物 · 幸福 +6': 'Takes in strays · +6 Joy',
+      '送货订单 · 住家下单': 'Delivery orders · homes order',
+      '出游': 'Trip', '搜建筑：伐木、学堂、渔港…': 'Search: lumber, school, port…',
+      '搜建筑名 / 类型 / 门牌号': 'Search name / type / house no.',
+      '小店': 'shop', '全镇': 'town-wide', '每座': 'each', '最高': 'up to',
+      '冬季省煤': 'saves coal in winter', '人口上限': 'Pop cap', '保护仓储': 'Protected storage',
+      /* 村民页 */
+      '要一间空房，另花 60 金 8 粮。': 'Needs a free bed, plus 60 G and 8 F.',
+      '每座防御塔带 2 名联防队员；武器工厂有工人时每天打造 1 支长矛（库容 20）。夜里可能有野猪或盗匪，联防队会领矛迎战。':
+        'Each watchtower adds 2 militia. A staffed weapon factory forges 1 spear a day (cap 20). Boars or bandits may come at night — the militia meets them with spears.',
+      '学堂在镇上：点「进修」送一位乡亲去读书，一天一次。': 'School is built: tap Train to send one villager to study, once a day.',
+      '每天每位乡亲只能进修一次：35 金 4 粮，随机涨 1～2 点武力 / 敏捷 / 智力。':
+        'One training per villager per day: 35 G and 4 F for +1–2 to Str / Agi / Int at random.',
+      '还没有学堂：建造 → 民生 → 学堂，40 金 12 木。': 'No school yet: Build → Civic → School, 40 G 12 W.',
+      /* 订单页 */
+      '交付资源换金币和幸福度，每天一批，交完要等第二天。': 'Hand in resources for coins and joy. One batch a day; the next batch comes tomorrow.',
+      '今天的委托都交完了，明早镇口会贴新的。': "All of today's requests are done — new ones go up tomorrow morning.",
+      '住家会自己下单，经理派单、快递员骑摩托送上门。一单路上约 8 小时，送到就给钱。':
+        'Homes place orders, the manager dispatches, couriers ride out on scooters. About 8 hours per run, paid on delivery.',
+      '还没有物流公司：建造 → 商贸 → 物流公司（要人口 12），雇上经理才接单。':
+        'No logistics company yet: Build → Trade → Logistics Co. (needs pop 12); hire a manager to take orders.',
+      '这会儿没有住家下单。': 'No home has ordered right now.',
+      /* 背包页 */
+      '木材、石料、煤炭、粮食都收在这里；点格子看行情，可以直接变现。': 'Wood, stone, coal and food are all stored here. Tap a slot to see prices and sell.',
+      '摆到镇口摊位上按两倍行情卖，每天清晨慢慢出手（约四成五的机会卖出一两件）。':
+        'Put on a stall at the town gate to sell at double market price; a few go each morning (about a 45% chance for one or two).',
+      '行情': 'Market', '卖出单价': 'unit price', '全部卖出可得': 'sell all for',
+      '今天还没摆摊。': 'No stall set up today.',
+      /* 商店页 */
+      '划小区不花钱；要改小区里挂哪些建筑、要改门牌号，才需要用卡。':
+        'Zoning a block is free; cards are only needed to change which buildings belong to a block or to renumber houses.',
+      '兑换价每季浮动；买价含 20% 摊位费，卖出按行情 85% 结算。用 − / ＋ 调整倍数，一次买卖多份。':
+        'Trade prices shift each season. Buy price includes a 20% stall fee; selling pays 85% of market. Use − / ＋ to change the amount and trade several at once.',
+      /* 任务页目标 */
+      '「村民」页 → 招募村民，要空房和 60 金 8 粮。': 'People → Recruit: needs a free bed, 60 G and 8 F.',
+      '「建造」→ 商贸 → 集市，粮、木、石都能换': 'Build → Trade → Market: food, wood and stone can all be traded',
+      '「建造」→ 民生 → 卫生院，受伤的人才有地方治': 'Build → Civic → Clinic, so the injured have somewhere to heal',
+      '「建造」→ 民生 → 路灯，路边不占草地': 'Build → Civic → Street Lamp, it sits by the road without using grass',
+      '「建造」→ 防御 → 防御塔，夜里替你守镇口': 'Build → Defense → Watchtower to guard the town gate at night',
+      '「建造」→ 民生 → 寺庙，让镇上重新有香火': 'Build → Civic → Temple to bring incense back to town',
+      '「建造」→ 民生 → 宠物店，猫狗也算镇上的乡亲': 'Build → Civic → Pet Shop, cats and dogs count as townsfolk too',
+      '「建造」→ 商贸 → 大酒店，来往客商都住这儿': 'Build → Trade → Grand Hotel, where travelling traders stay',
+      '「建造」→ 商贸 → 水产商贸公司，海货进镇': 'Build → Trade → Seafood Trading Co. to bring in the catch',
+      '「建造」→ 民生 → 科技大厦，全镇产出跟着涨': 'Build → Civic → Tech Tower, town-wide output goes up with it',
+      '让镇子出名的最后一程：多盖楼、多办事、把人气攒起来': 'The last stretch to fame: build more, serve more, gather a crowd',
+      '「建造」→ 民生 → 指示牌，牌面自己写字': 'Build → Civic → Signpost, write your own sign',
+      '「建造」→ 民生 → 红绿灯，贴路边放': 'Build → Civic → Traffic Light, place it beside the road',
+      '「改造」页 → 铺路，在草地上点 3 下（每格 1 张改造券）': 'Terraform → Pave: tap 3 road tiles on grass (1 card per tile)',
+      '「建造」→ 民生 → 棋牌室，镇上的老人有地方去了': 'Build → Civic → Game Room, so the elders have somewhere to go',
+      '「建造」→ 生产 → 渔港，靠水的地段就能放': 'Build → Production → Fishing Port: place it on waterfront',
+      '「建造」→ 商贸 → 大酒店，来过的人愿意多留一夜': 'Build → Trade → Grand Hotel makes visitors stay another night',
+      '支线随时能做，不分先后，完成即发奖（每条只发一次）。': 'Side quests can be done in any order and pay out once each.',
+      '让田里长出东西': 'Make the fields grow', '让离开的人想回来': 'Make people want to come back',
+      '主线剧情': 'Main Story', '支线剧情': 'Side Quests', '回到家乡': 'Back Home',
+      '直接点地图上的树，换木材石料': 'Tap trees on the map to get wood and stone',
+      '「订单」页，凑齐资源后点交付': 'Orders tab: gather the resources, then tap Deliver',
+      '「村民」页 → 招募村民，要空房和 60 金 8 粮': 'People → Recruit: needs a free bed, 60 G and 8 F',
+      /* 建筑说明（建造页剩下的长句） */
+      '挂着红招牌的办公楼，管全镇商户的登记与收税。两位办事员坐班，税率分优惠、标准、加强三档，收得越狠，民心越受影响。':
+        'A red-sign office that registers and taxes every shop in town. Two clerks on duty; three tax tiers — discount, standard, strict — and the harder you squeeze, the more joy you lose.',
+      '蓝白墙面的派出所，门口停着巡逻车。有警员坐班时，全镇联防队上限每座多 2 人，夜里也更有底气。':
+        'A blue-and-white station with a patrol car outside. With an officer on duty, each watchtower gains 2 extra militia and nights feel safer.',
+      '镇上最有气派的一栋楼，台阶、立柱和旗杆都有。政务理顺之后，全镇市政开支每座减免 12%，最多减免 30%。':
+        'The grandest building in town, with steps, columns and a flagpole. Once the paperwork is sorted, civic upkeep drops 12% per building, up to 30%.',
+      '灰墙厂房加一座输电塔。通电以后，各家作坊机器转得更快，冬天取暖也少烧煤。':
+        'A grey factory block and a transmission tower. With power on, workshops run faster and winter heating burns less coal.',
+      '两只白色储气罐加一间办公楼，橙色管道把燃气送进各家灶台。有工人值班时，冬天取暖少烧一截煤。':
+        'Two white gas tanks and an office; orange pipes feed every stove. With a worker on shift, winter heating saves a chunk of coal.',
+      '一排街机加两台跳舞机，霓虹招牌一亮，放学的孩子就往里钻。需 2 位店员看场。':
+        'Arcade cabinets and two dance machines; when the neon comes on, kids pour in after school. Needs 2 clerks.',
+      '立在路口的大屏，循环播放镇上的铺子。每座让全镇小店多赚 4%，最多 12%。':
+        'A big screen at the corner looping the shops of the town. Each adds 4% income to every shop, up to 12%.',
+      '演播厅加发射塔，镇上有了自己的节目。四人在岗时广告收入满额，并给全镇小店加 6% 营业额。':
+        'A studio and transmitter tower, so the town has its own shows. With four on duty, ad income is full and shops gain 6% turnover.',
+      '统管农田排班 · 繁荣 +18': 'Manages farm shifts · Pros +18',
+      '绿顶小楼，院里晒着谷种。建好之后就能统管全镇农田：派多少人轮班、夜里留几个人值守、每轮下地几个人，自动排或自己调都行。':
+        'A green-roofed building with seed grain drying in the yard. Once built it manages every farm: shift size, night watch, how many go out each round — automatic or set by you.',
+      '青瓦飞檐的大殿，门口一对石狮子，香炉常年不灭。有庙祝值守时每天能收上香火钱，全镇也更有心气。':
+        'A hall with green tiles and flying eaves, stone lions at the door, incense never out. With a keeper on duty you collect incense money daily, and the town feels better.',
+      '橱窗里贴满各地风景画，柜台前排着报名的队伍。有人的旅行社能让来镇上逛的游客多出四成，游客也乐意多花点。':
+        'Scenery posters fill the window and a queue forms at the counter. With staff, 40% more visitors come to town, and they spend a little more.',
+      '两层小楼挂一盏红灯笼，前台、客房、热水都齐。游客和过路客商都乐意在这儿歇一晚。':
+        'A two-storey house with a red lantern, front desk, rooms and hot water. Visitors and passing traders are glad to stay a night.',
+      '人口上限 +4 · 最高 15 层': 'Pop cap +4 · up to 15 floors',
+      '窄高的居民楼，一层层往上盖，最高 15 层（就是 15 层楼）。用工程师逐层加盖。':
+        'A tall narrow block built floor by floor, up to 15 storeys. Engineers add floors one at a time.',
+      '人口上限 +3 · 最高 20 层': 'Pop cap +3 · up to 20 floors',
+      '每层错开半间的楼，采光好、晒衣方便，最高能盖到 20 层。':
+        'Floors offset by half a room: good light, easy laundry, up to 20 storeys.',
+      '人口上限 +4 · 最高 6 层': 'Pop cap +4 · up to 6 floors',
+      '两层高的叠加小楼，一层压一层往上叠，最高 6 层。':
+        'A two-storey stacked block, layer on layer, up to 6 floors.',
+      '金 +14/天 · 存贷生意': 'G +14/day · deposits and loans',
+      '石柱门脸的小银行，镇上存钱贷款都在这儿，钱庄生意最稳。':
+        'A small bank with a stone-columned front; deposits and loans all happen here — the steadiest business in town.',
+      '金 +16/天 · 08:00–16:00 开市': 'G +16/day · open 08:00–16:00',
+      '门口滚动红绿行情牌，8 点到 16 点开市，游客和股民都挤在大厅里下单。':
+        'A scrolling ticker over the door; open 8 to 16, visitors and traders crowd the hall to place orders.',
+      '霓虹灯一闪一闪，包间里唱到半夜。': 'Neon flickers; private rooms sing till midnight.',
+      '炭火一旺，半条街都是孜然味。': 'Once the coals glow, half the street smells of cumin.',
+      '卤味、酱肉、凉菜，切好装盒带走。': 'Braised cuts, sauced pork, cold dishes — sliced, boxed, taken away.',
+      '油锅咕嘟响，孩子们放学都往这儿挤。': 'The oil hisses; kids crowd in after school.',
+      '辣条、话梅、糖果，一整面墙的零嘴。': 'Spicy strips, dried plums, candy — a whole wall of snacks.',
+      '铁盘烤鱼端上桌，配菜堆得冒尖。': 'A grilled fish on an iron plate, sides piled high.',
+      '门口一排果筐，西瓜切开卖。': 'Baskets of fruit outside; watermelons cut open to sell.',
+      '泡脚、修脚、按一按，走累的人都来歇脚。': 'Soak, trim, press — tired walkers come to rest their feet.',
+      '转灯一转，剪发、烫头、洗吹一条龙。': 'The barber pole turns: cut, perm, wash and blow-dry in one.',
+      '红汤翻滚，一桌人从傍晚吃到夜深。': 'Red broth rolling; a table of people eating from dusk till late.',
+      '烤盘上滋滋作响，生菜包肉配小菜。': 'Sizzling on the grill, lettuce wraps with side dishes.',
+      '清汤小馄饨，撒一把葱花和虾皮。': 'Clear-broth wontons with scallion and dried shrimp.',
+      '一把竹签自己挑，煮好按签子算钱。': 'Pick your skewers; pay by the stick.',
+      '师傅当面拉面，汤头熬了一整夜。': 'Noodles pulled in front of you, broth simmered all night.',
+      '现包现煮，韭菜鸡蛋和猪肉白菜都有。': 'Wrapped and boiled to order: chive-egg and pork-cabbage.',
+      '奶茶、果茶、汽水，加冰不加冰都行。': 'Milk tea, fruit tea, soda — with or without ice.',
+      /* 建筑详情 */
+      '当前：': 'Now: ', '产出与岗位': 'Output & jobs', '人手': 'Workers',
+      '门牌号': 'House no.', '建筑名称': 'Building name', '改名': 'Rename',
+      '拆除': 'Demolish', '升级': 'Upgrade', '休息': 'Rest', '改门牌': 'Set no.',
+      '后山的林子，够用很久。': 'The woods behind the hill will last a long while.',
+      '盖房修路，都离不开石头。': "You cannot build or pave without stone.",
+      '挖开山脚的煤层，给镇里添一份燃料。': 'Opens the coal seam at the foot of the hill for fuel.',
+      '还没归入小区；先用「小区规划」划一块地，或用小区改造卡把它移进去。':
+        'Not in a block yet. Zone a block first (Terraform → block planning), or move it in with a block card.',
+      '返还一半造价，腾出这块地。': 'Refunds half the cost and frees the tile.',
+      /* 改造页 */
+      '改造券': 'Cards', '张 · 金币': ' · Gold',
+      '点工具，再点地图上的格子；再点一次工具取消。': 'Pick a tool, then tap map tiles; tap it again to cancel.',
+      '取消当前工具': 'Cancel tool', '取消选中（保留移动工具）': 'Clear selection (keep the move tool)',
+      '先点地图上要移动的建筑。': 'First tap the building you want to move.',
+      /* 背包 / 摊位 */
+      '餐饮': 'Dining', '集市兑换': 'Market trade', '木材': 'Wood', '石料': 'Stone',
+      '煤炭': 'Coal', '粮食': 'Food', '买入': 'Buy', '卖出': 'Sell', '次': 'x',
+      '全卖': 'Sell all', '上架': 'List', '个 · 金/个': '· G each', '摊位还空着。': 'The stall is empty.',
+      '粮食都收在这里': 'Food is stored here',
+      /* 升级卡（含 <b> 拆开的碎片） */
+      '升级到': 'Upgrade to', '外观跟着变样': 'looks change each level',
+      '每天幸福': 'Joy/day', '每天幸福/繁荣': 'Joy + Pros/day', '每天出粮': 'Food/day',
+      '仓容': 'Storage', '集市进账': 'Market income', '这块田收成': 'Harvest',
+      '（等级每级 +25%）': '(each level +25%)', '产能等级': 'Output level',
+      '住宅等级': 'Home level', '门牌号': 'House no.', '小区 ID': 'Block ID',
+      '升级': 'Upgrade', '拆除': 'Demolish', '改造': 'Terraform', '人手': 'Workers',
+      '让他休息': 'Rest', '安排': 'Assign', '休息': 'Rest',
+      '当前产出': 'Now', '产出与岗位': 'Output & jobs', '岗位': 'Jobs',
+      '位置': 'Spot', '在岗': 'on duty', '空闲': 'idle'
+    };
+    const ENX_WORDS = [
+      ['幸福 +', 'Joy +'], ['繁荣 +', 'Pros +'], ['金 +', 'G +'], ['粮 +', 'F +'],
+      ['木 +', 'W +'], ['石 +', 'S +'], ['煤 +', 'Coal +'], ['/天', '/day'],
+      ['人口上限 +', 'Pop cap +'], ['保护仓储 +', 'Protected storage +'],
+      ['库存', 'stock'], ['客房 ', 'rooms '], ['游客 +', 'Visitors +']
+    ];
+    function TRX(s) {
+      if (s === null || s === undefined) return s;
+      const LL = window.LH_LOCALE;
+      const code = LL ? LL.getLang() : (window.LH_I18N ? window.LH_I18N.getLang() : 'zh');
+      if (code === 'zh') return s;
+      const raw = String(s), core = raw.trim();
+      if (!core) return raw;
+      if (ENX[core]) return raw.replace(core, ENX[core]);
+      /* 语言包词条（标签 lex.<中文原文>）：任何语言都先查这一层 */
+      const lx = LL ? LL.lex(core) : null;
+      if (lx) return raw.replace(core, lx);
+      /* 带数字的常见行 */
+      let m;
+      if ((m = core.match(/^显示 (\d+) 座建筑$/))) return raw.replace(core, 'Showing ' + m[1] + ' buildings');
+      if ((m = core.match(/^(\d+) \/ (\d+) 人$/))) return raw.replace(core, m[1] + ' / ' + m[2] + ' people');
+      if ((m = core.match(/^(\d+) 位$/))) return raw.replace(core, m[1] + ' people');
+      if ((m = core.match(/^共 (\d+) 位乡亲$/))) return raw.replace(core, 'All ' + m[1] + ' folks');
+      if ((m = core.match(/^(\d+) 个小区$/))) return raw.replace(core, m[1] + ' blocks');
+      if ((m = core.match(/^买 (\d+) 张$/))) return raw.replace(core, 'Buy ' + m[1]);
+      if ((m = core.match(/^持有 (\d+) 张。用一张进入某个小区/)))
+        return raw.replace(core, 'Holding ' + m[1] + '. Use one to enter a block’s edit mode: add nearby buildings, move ones out; the block lights up while you work.');
+      if ((m = core.match(/^持有 (\d+) 张。用一张给小区里的建筑改门牌号/)))
+        return raw.replace(core, 'Holding ' + m[1] + '. Use it to renumber a building in a block; numbers can’t repeat. Renumbering while in remodel mode is free.');
+      if ((m = core.match(/^持有 (\d+) 张。用一张给任意建筑换个名字/)))
+        return raw.replace(core, 'Holding ' + m[1] + '. Use one to rename any building (8 characters max); the new name shows on the door plate, orders and panels.');
+      if ((m = core.match(/^(\d+) 金 (\d+) 张。铺路 \/ 铺草 \/ 挖河 \/ 铺桥 \/ 拆桥 \/ 填平各 (\d+) 张，移建筑 (\d+) 张。$/)))
+        return raw.replace(core, m[1] + ' G for ' + m[2] + ' cards. Pave / lawn / river / bridge / unbridge / fill cost ' + m[3] + ' card each; moving a building costs ' + m[4] + '.');
+      if ((m = core.match(/^升级到 (.+)$/))) return raw.replace(core, 'Upgrade to ' + m[1]);
+      if ((m = core.match(/^产能等级 \+1 · 每天产出 \+25%（现在 ×([\d.]+) → ×([\d.]+)）$/)))
+        return raw.replace(core, 'Output level +1 · +25% per day (now ×' + m[1] + ' → ×' + m[2] + ')');
+      if ((m = core.match(/^产能等级 \+1 · 每天产出 \+25%（现在 ×([\d.]+) → ×([\d.]+)） · 外观跟着变样$/)))
+        return raw.replace(core, 'Output level +1 · +25% per day (now ×' + m[1] + ' → ×' + m[2] + ') · looks change each level');
+      if ((m = core.match(/^共 (\d+) 条$/))) return raw.replace(core, m[1] + ' items');
+      /* 被 <b> 拆开的碎片：交付 61 木（现有 21.7K）在 DOM 里是 「交付」「61」「木（现有 21.7K）」 */
+      if (core === '交付') return raw.replace(core, 'Deliver');
+      if (core === '要') return raw.replace(core, 'Needs');
+      if ((m = core.match(/^([金木石煤粮])（现有\s*([^）]+)\s*）$/)))
+        return raw.replace(core, ({ '金': 'G', '木': 'W', '石': 'S', '煤': 'Coal', '粮': 'F' }[m[1]]) + ' (have ' + m[2] + ')');
+      if ((m = core.match(/^份([金木石煤粮])（现有\s*([^）]+)\s*）$/)))
+        return raw.replace(core, ({ '金': 'G', '木': 'W', '石': 'S', '煤': 'Coal', '粮': 'F' }[m[1]]) + ' (have ' + m[2] + ')');
+      if ((m = core.match(/^份([金木石煤粮])$/)))
+        return raw.replace(core, ({ '金': 'G', '木': 'W', '石': 'S', '煤': 'Coal', '粮': 'F' }[m[1]]));
+      const U = { '金': 'G', '木': 'W', '石': 'S', '煤': 'Coal', '粮': 'F' };
+      if ((m = core.match(/^街面上 (\d+) 人 · 赶去上工 (\d+) 人 · 收工回家 (\d+) 人 · 在屋里 (\d+) 人$/)))
+        return raw.replace(core, 'On street ' + m[1] + ' · To work ' + m[2] + ' · Heading home ' + m[3] + ' · Indoors ' + m[4]);
+      if ((m = core.match(/^武器库：长矛 (\d+) 支 · 守备力 ([\d.]+)$/)))
+        return raw.replace(core, 'Armory: ' + m[1] + ' spears · Defense ' + m[2]);
+      if ((m = core.match(/^武 (\d+) · 敏 (\d+) · 智 (\d+)$/)))
+        return raw.replace(core, 'Str ' + m[1] + ' · Agi ' + m[2] + ' · Int ' + m[3]);
+      if ((m = core.match(/^赏金 (\d+) 金 · 幸福 \+2$/)))
+        return raw.replace(core, 'Bounty ' + m[1] + ' G · +2 Joy');
+      if ((m = core.match(/^交付\s*(\d+)\s*(.)\s*（现有\s*([^）]+)\s*）$/)))
+        return raw.replace(core, 'Deliver ' + m[1] + ' ' + (U[m[2]] || m[2]) + ' (have ' + m[3] + ')');
+      if ((m = core.match(/^要\s*(\d+)\s*份(.)\s*（现有\s*([^）]+)\s*）$/)))
+        return raw.replace(core, 'Needs ' + m[1] + ' ' + (U[m[2]] || m[2]) + ' (have ' + m[3] + ')');
+      if ((m = core.match(/^物流订单 (\d+) \/ (\d+) 单 · 快递员 (\d+)\/(\d+)$/)))
+        return raw.replace(core, 'Delivery orders ' + m[1] + ' / ' + m[2] + ' · Couriers ' + m[3] + '/' + m[4]);
+      if ((m = core.match(/^路上 · 还有 (\d+) 小时$/))) return raw.replace(core, 'On the road · ' + m[1] + 'h left');
+      if ((m = core.match(/^(\d+) \/ (\d+) 格 · 共 (.+) 件$/)))
+        return raw.replace(core, m[1] + ' / ' + m[2] + ' slots · ' + m[3] + ' items');
+      if ((m = core.match(/^行情 ([\d.]+) 金 · 卖出单价 (\d+) 金 · 全部卖出可得 (\d+) 金$/)))
+        return raw.replace(core, 'Market ' + m[1] + ' G · unit price ' + m[2] + ' G · sell all for ' + m[3] + ' G');
+      if ((m = core.match(/^卖出 (\d+) 个 · \+(\d+) 金$/)))
+        return raw.replace(core, 'Sell ' + m[1] + ' · +' + m[2] + ' G');
+      if ((m = core.match(/^第 (\d+) 章 · (.+)$/))) return raw.replace(core, 'Chapter ' + m[1] + ' · ' + (ENX[m[2]] || (window.LH_LOCALE ? window.LH_LOCALE.lex(m[2]) : null) || m[2]));
+      if ((m = core.match(/^(\d+) \/ (\d+) 单 · 快递员 (\d+)\/(\d+)$/)))
+        return raw.replace(core, m[1] + ' / ' + m[2] + ' orders · couriers ' + m[3] + '/' + m[4]);
+      if ((m = core.match(/^(.+) · (\d+)×(\d+) · (\d+) 座 · 门牌 (.+)$/)))
+        return raw.replace(core, m[1] + ' · ' + m[2] + '×' + m[3] + ' · ' + m[4] + ' buildings · Nos. ' + m[5].replace(/号/g, ''));
+      if ((m = core.match(/^(\d+) 张$/))) return raw.replace(core, m[1] + ' cards');
+      if ((m = core.match(/^(\d+) 金$/))) return raw.replace(core, m[1] + ' G');
+      if (core.indexOf('金 1 张。') === 0) return raw.replace('金 1 张。', 'G each. ');
+      if ((m = core.match(/^全卖 · \+(\d+) 金$/))) return raw.replace(core, 'Sell all · +' + m[1] + ' G');
+      if ((m = core.match(/^(买入|卖出) (木材|石料|煤炭|粮食)$/)))
+        return raw.replace(core, ENX[m[1]] + ' ' + ENX[m[2]]);
+      if ((m = core.match(/^(木材|石料|煤炭|粮食) ([\d.]+) 金$/)))
+        return raw.replace(core, ENX[m[1]] + ' ' + m[2] + ' G');
+      if ((m = core.match(/^(木材|石料|煤炭|粮食) ×(.+)$/)))
+        return raw.replace(core, ENX[m[1]] + ' ×' + m[2]);
+      if ((m = core.match(/^木材、石料、煤炭、粮食都收在这里；点格子看行情，可以直接变现。累计收成 (\d+) 份。$/)))
+        return raw.replace(core, 'Wood, stone, coal and food are stored here. Tap a slot for prices and sell right away. Harvested so far: ' + m[1] + '.');
+      if ((m = core.match(/^上架 (\d+) 个$/))) return raw.replace(core, 'List ' + m[1]);
+      if ((m = core.match(/^摊位 (\d+) \/ (\d+) 种$/))) return raw.replace(core, 'Stall ' + m[1] + ' / ' + m[2] + ' kinds');
+      if ((m = core.match(/^摊位 (\d+) \/ (\d+) 种 · (.+)$/))) return raw.replace(core, 'Stall ' + m[1] + ' / ' + m[2] + ' kinds · ' + m[3]);
+      /* 建筑详情 */
+      if ((m = core.match(/^每天：(.+?) · (.+)$/)))
+        return raw.replace(core, 'Per day: ' + m[1] + ' · ' + (ENX[m[2]] || m[2]));
+      if ((m = core.match(/^每天：(.+)$/))) return raw.replace(core, 'Per day: ' + m[1]);
+      if ((m = core.match(/^当前：(.+)$/))) return raw.replace(core, 'Now: ' + m[1]);
+      if ((m = core.match(/^岗位：(\d+) \/ (\d+) 人（已满）$/))) return raw.replace(core, 'Jobs: ' + m[1] + ' / ' + m[2] + ' (full)');
+      if ((m = core.match(/^缺工人 (\d+)\/(\d+)（空闲 (\d+) 人）$/))) return raw.replace(core, 'Needs workers ' + m[1] + '/' + m[2] + ' (' + m[3] + ' idle)');
+      if ((m = core.match(/^(.+) · 正在当(.+)$/))) return raw.replace(core, TRX(m[1]) + ' · working as ' + TRX(m[2]));
+      if ((m = core.match(/^已经到顶了（Lv\.(\d+)）。$/))) return raw.replace(core, 'Already maxed (Lv.' + m[1] + ').');
+      if ((m = core.match(/^持有门牌号卡 (\d+) 张。$/))) return raw.replace(core, 'Holding ' + m[1] + ' house-no. cards.');
+      if ((m = core.match(/^现在叫「(.+)」。持有改名卡 (\d+) 张。$/))) return raw.replace(core, 'Called “' + TRX(m[1]) + '”. Holds ' + m[2] + ' rename cards.');
+      if ((m = core.match(/^持有改名卡 (\d+) 张。$/))) return raw.replace(core, 'Holds ' + m[1] + ' rename cards.');
+      if ((m = core.match(/^花 ([\d.]+) 金$/))) return raw.replace(core, 'Cost ' + m[1] + ' G');
+      if ((m = core.match(/^得 ([\d.]+) 金$/))) return raw.replace(core, 'Get ' + m[1] + ' G');
+      if ((m = core.match(/^([\d.]+) 金$/))) return raw.replace(core, m[1] + ' G');
+      if ((m = core.match(/^×(\d+) · (\d+) ([木石煤粮].+)$/)))
+        return raw.replace(core, '×' + m[1] + ' · ' + m[2] + ' ' + (ENX[m[3]] || m[3]));
+      if ((m = core.match(/^第 (\d+) 年 · (春|夏|秋|冬)季行情$/)))
+        return raw.replace(core, 'Year ' + m[1] + ' · ' + ['Spring', 'Summer', 'Autumn', 'Winter'][['春', '夏', '秋', '冬'].indexOf(m[2])] + ' market');
+      const hit = window.LH_I18N.tr(core);
+      if (hit !== core) return raw.replace(core, hit);
+      let out = core;
+      for (const [a, b] of ENX_WORDS) out = out.split(a).join(b);
+      if (out !== core) return raw.replace(core, out);
+      return raw;
+    }
+    /* 把一段 DOM 里的中文文字节点过一遍英文表 */
+    function LOC(root) {
+      if (!root || !root.nodeType) return;
+      if (!(window.LH_I18N && window.LH_I18N.getLang() === 'en')) return;
+      try {
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (w.nextNode()) nodes.push(w.currentNode);
+        for (const n of nodes) {
+          const v = n.nodeValue;
+          if (!v || !/[\u4e00-\u9fa5]/.test(v)) continue;
+          const lead = (v.match(/^\s*/) || [''])[0];
+          const tail = (v.match(/\s*$/) || [''])[0];
+          const out = TRX(v.trim());
+          if (out !== v.trim()) n.nodeValue = lead + out + tail;
+        }
+        root.querySelectorAll('[title],[placeholder]').forEach(el => {
+          ['title', 'placeholder'].forEach(k => {
+            const t = el.getAttribute(k);
+            if (t && /[\u4e00-\u9fa5]/.test(t)) {
+              const o = TRX(t);
+              if (o !== t) el.setAttribute(k, o);
+            }
+          });
+        });
+      } catch (e) { }
+    }
+    /* 面板渲染完统一过一次英文（renderPanel 内部会调 renderModify，两层都兜住） */
+    const renderPanelRaw = renderPanel, renderModifyRaw = renderModify;
+    renderPanel = function () { const r = renderPanelRaw.apply(null, arguments); LOC(panelEl); return r; };
+    renderModify = function () { const r = renderModifyRaw.apply(null, arguments); LOC(panelEl); return r; };
+    /* 其余各标签页（商店/背包/订单/任务/村民）也是直接写 panel，一并兜住 */
+    const _rShop = renderShopPanel, _rBag = renderBagPanel, _rOrders = renderOrdersPanel,
+      _rQuest = renderQuestPanel, _rPeople = renderPeople;
+    renderShopPanel = function () { const r = _rShop.apply(null, arguments); LOC(panelEl); return r; };
+    renderBagPanel = function () { const r = _rBag.apply(null, arguments); LOC(panelEl); return r; };
+    renderOrdersPanel = function () { const r = _rOrders.apply(null, arguments); LOC(panelEl); return r; };
+    renderQuestPanel = function () { const r = _rQuest.apply(null, arguments); LOC(panelEl); return r; };
+    renderPeople = function () { const r = _rPeople.apply(null, arguments); LOC(panelEl); return r; };
     function renderPanel() {
       if (!panelEl) return;
+      /* 选中了某座建筑：建造标签下直接显示这座建筑的详情 / 升级 / 拆除 */
+      if (state.modifyMode && !state.placing && selBuilding()) { renderModify(); return; }
       const keepScroll = panelEl.scrollTop;
       if (state.placing) {
         const def = FullArt.BUILD[state.placing];
@@ -2635,7 +3406,7 @@
     LOOKS.forEach((l, i) => { LOOK_AT[lookKey(l)] = i; });
 
     /* ---- 作息：住处 / 上班地点 / 门口的路格 ---- */
-    let housesList = buildings.filter(b => b.type === 'house');
+    let housesList = buildings.filter(isResidence);
     let worksList = buildings.filter(b => ((FullArt.BUILD[b.type] || {}).jobs || 0) > 0);
     function doorOf(b) {
       if (!b) return null;
@@ -2875,7 +3646,7 @@
     function toast(msg) {
       const el = document.getElementById('toast');
       if (!el) return;
-      el.textContent = msg;
+      el.textContent = (typeof TRX === 'function') ? TRX(msg) : msg;
       el.classList.add('on');
       clearTimeout(toast._t);
       toast._t = setTimeout(() => el.classList.remove('on'), 1900);
@@ -3155,16 +3926,32 @@
 
     /* 顶栏 / 时间 */
     const $ = id => document.getElementById(id);
-    const fmt = n => n >= 10000 ? (n / 10000).toFixed(1) + '万' : String(n);
+    const fmt = n => {
+      const en = (window.LH_I18N ? window.LH_I18N.getLang() : 'zh') === 'en';
+      const v = Number(n) || 0;
+      if (en) {
+        const units = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
+        for (const [u, s] of units) if (Math.abs(v) >= u) return (v / u).toFixed(1) + s;
+        return String(Math.round(v));
+      }
+      return v >= 10000 ? (v / 10000).toFixed(1) + '万' : String(v);
+    };
     /* 把动画/面板钩子交给前面的宝箱逻辑 */
     CHEST_UI.fly = flyResource; CHEST_UI.float = floatText; CHEST_UI.hud = syncHUD; CHEST_UI.repaint = repaintGround; CHEST_UI.toast = toast;
     CHEST_UI.quest = (typeof runQuestChecks === 'function') ? runQuestChecks : null;
     if (typeof saveNow === 'function') CHEST_UI.save = saveNow;
+    const SEASON_EN = ['Spring', 'Summer', 'Autumn', 'Winter'];
+    function en18() { return !!(window.LH_I18N && window.LH_I18N.getLang() === 'en'); }
     function syncHUD() {
-      if ($('dayChip')) $('dayChip').textContent = '第 ' + state.day + ' 天';
-      if ($('phaseChip')) $('phaseChip').textContent = ((state.hour >= 19 || state.hour < 6) ? '🌙 夜晚 ' : '☀ 白天 ') + String(state.hour).padStart(2, '0') + ':00';
-      if ($('seasonChip')) $('seasonChip').textContent = SEASON_NAME[state.season];
-      if ($('weatherChip')) $('weatherChip').textContent = WEATHER_NAME[state.season][state.weather] + (XMAS ? ' · 🎄圣诞' : '');
+      if ($('dayChip')) $('dayChip').textContent = (en18() ? ('Day ' + state.day) : ('第 ' + state.day + ' 天'));
+      if ($('phaseChip')) $('phaseChip').textContent = ((state.hour >= 19 || state.hour < 6)
+        ? (en18() ? '🌙 Night ' : '🌙 夜晚 ') : (en18() ? '☀ Day ' : '☀ 白天 ')) + String(state.hour).padStart(2, '0') + ':00';
+      if ($('seasonChip')) $('seasonChip').textContent = en18() ? (SEASON_EN[state.season] || SEASON_NAME[state.season]) : SEASON_NAME[state.season];
+      if ($('weatherChip')) {
+        const wn = WEATHER_NAME[state.season][state.weather];
+        const wEn = { '晴': 'Clear', '雨': 'Rain', '风': 'Wind', '雪': 'Snow' }[wn] || wn;
+        $('weatherChip').textContent = (en18() ? wEn : wn) + (XMAS ? (' · ' + (en18() ? FEST.chipEn : FEST.chipZh)) : '');
+      }
       if ($('rCoins')) $('rCoins').textContent = fmt(state.coins);
       if ($('rWood')) $('rWood').textContent = fmt(state.wood);
       if ($('rStone')) $('rStone').textContent = fmt(state.stone);
@@ -3181,8 +3968,10 @@
           if (state.pros >= tiers[i].goal) idx = Math.min(i + 1, tiers.length - 1); else { idx = i; break; }
         }
         const t = tiers[idx];
-        /* 仓储：仓库数 × 1000 为上限；入仓量 = min(总量, 上限)，超出的只能堆在地上（盗匪只摸得到仓里的） */
-        const cap = (buildings.filter(b => b.type === 'warehouse').length) * 1000;
+        const tierEn = ['Beginner', 'Growing', 'Famous'][idx] || t.name;
+        /* 仓储：每座仓库 1000 为基数，仓库每升一级再 +25% 容量；入仓量 = min(总量, 上限) */
+        let cap = 0;
+        for (const b of buildings) if (b.type === 'warehouse') cap += Math.round(1000 * lvMulOf(bLvOf(b)));
         state.wstore = state.wstore || { wood: 0, stone: 0, coal: 0, food: 0 };
         let stored = 0;
         for (const k of ['wood', 'stone', 'coal', 'food']) {
@@ -3191,9 +3980,11 @@
           stored += v;
         }
         state.cap = cap;
-        $('goalMini').innerHTML = '小镇目标·' + t.name + '：繁荣 <span>' + state.pros + '</span> / ' + fmt(t.goal)
-          + '<span style="color:#cfe2ff;margin-left:12px">改造券 ' + (state.tickets | 0) + ' 张</span>'
-          + '<span style="color:#ffd86a;margin-left:12px" title="仓库里存得住的上限；超出的东西只能堆在地上">仓储 ' + fmt(stored) + ' / ' + fmt(cap) + '</span>';
+        $('goalMini').innerHTML = (en18() ? ('Town goal · ' + tierEn + ': prosperity ') : ('小镇目标·' + t.name + '：繁荣 '))
+          + '<span>' + state.pros + '</span> / ' + fmt(t.goal)
+          + '<span style="color:#cfe2ff;margin-left:12px">' + (en18() ? ('Cards ' + (state.tickets | 0)) : ('改造券 ' + (state.tickets | 0) + ' 张')) + '</span>'
+          + '<span style="color:#ffd86a;margin-left:12px" title="' + (en18() ? 'How much warehouses can hold; the rest sits on the ground' : '仓库里存得住的上限；超出的东西只能堆在地上') + '">'
+          + (en18() ? 'Storage ' : '仓储 ') + fmt(stored) + ' / ' + fmt(cap) + '</span>';
       }
       try { updateQuestUI(); refreshAIFab(); } catch (e) {}
     }
@@ -3268,7 +4059,7 @@
       if (b) {
         const def = FullArt.BUILD[b.type] || {};
         let t = (b.customName || def.name || b.type) + ' · ' + (def.out || '');
-        if (b.type === 'house') t = (b.customName || '住宅') + ' · 床位 ' + HOUSE_BED[Math.min(5, (b.houseLevel || 1) - 1)] + ' 人';
+        if (isResidence(b)) t = (b.customName || (TOWER_CAP[b.type] ? (FullArt.BUILD[b.type] || {}).name || '住宅' : '住宅')) + (TOWER_CAP[b.type] ? (' · ' + bLvOf(b) + ' 层') : '') + ' · 床位 ' + resCapOf(b) + ' 人';
         if (b.type === 'gateSide') t += ' · ' + SIDE_GATE_DIRS[(b.dir | 0) % 4].cn + ' · 按 R 转动';
         if (b.harvestReady) t += ' · 成熟可收，点击收获';
         if (def.jobs) t += ' · 岗位 ' + (Array.isArray(b.workers) ? b.workers.length : (b.workers | 0)) + '/' + def.jobs;
@@ -3312,6 +4103,17 @@
       for (const b of buildings) {
         const lvMul = 1 + Math.min(9, Math.max(0, (parseInt(b.prodLevel, 10) || 1) - 1)) * 0.25;
         const lvN = (v) => Math.max(0, Math.round(v * lvMul));
+        /* 小店 / 餐馆 / 娱乐：照原版按「每天进账 income 金」结算，等级每级 +25%；
+           有人值守才算全款，缺人只做半价生意（店照样开着，但赚不满） */
+        const sdef = shopDefOf(b);
+        if (sdef) {
+          const shopBase = shopIncomeAt(b, bLvOf(b));
+          const bdef = FullArt.BUILD[b.type] || {};
+          const wn = Array.isArray(b.workers) ? b.workers.length : (b.workers | 0);
+          const staffed = !(bdef.jobs > 0) || wn > 0;
+          state.coins += staffed ? shopBase : Math.max(1, Math.round(shopBase * 0.5));
+          continue;
+        }
         switch (b.type) {
           case 'lumber':   state.wood += lvN(4); break;
           case 'quarry':   state.stone += lvN(3); break;
@@ -3320,11 +4122,11 @@
             if (state.food >= 2) { state.food -= 2; state.coins += lvN(12); }
             break;
           case 'market':   state.coins += lvN(Math.floor(state.pop / 2) + 2); break;
-          case 'school':   state.happy += 4; break;
-          case 'clinic':   state.happy += 6; break;
+          case 'school':   state.happy += lvN(4); break;
+          case 'clinic':   state.happy += lvN(6); break;
           case 'petHospital':
-            state.happy += 6; state.pros = (state.pros | 0) + 6;
-            petsEnsure().vetCured = (petsEnsure().vetCured | 0) + (1 + Math.floor(Math.random() * 2));
+            state.happy += lvN(6); state.pros = (state.pros | 0) + lvN(6);
+            petsEnsure().vetCured = (petsEnsure().vetCured | 0) + (1 + Math.floor(Math.random() * 2)) + Math.round((lvMul - 1) * 2);
             break;
           case 'weapon': {
             /* 武器工厂：有工人就每天打 1 支矛，库满自动停工 */
@@ -3343,10 +4145,12 @@
               state.nextBuyAnimal = next === 'chicken' ? 'cow' : 'chicken';
               if (CHEST_UI && CHEST_UI.toast) CHEST_UI.toast('养殖场添了' + (next === 'cow' ? '一头牛' : '一只鸡'));
             }
-            state.food += 5;
+            state.food += lvN(5);
             break;
           }
-          case 'park':     state.happy += 5; break;
+          case 'park':     state.happy += lvN(5); break;
+          case 'hotel':    state.coins += lvN(25); break;
+          case 'inn':      state.coins += lvN(11); break;
           case 'farm': {
             const crop = FullArt.CROPS[b.crop] || FullArt.CROPS[FullArt.DEFAULT_CROP];
             if (!b.harvestReady) {
@@ -3370,13 +4174,15 @@
       state.weather = rnd() > 0.7 ? 1 - state.weather : 0;
       /* 有空房就有人搬进来 */
       if (state.bed > state.pop && rnd() > 0.35) state.pop++;
-      /* 圣诞档期：每天一份礼物 */
+      /* 节日档期：每天一份礼物（元旦/春节发红包，端午送粽子，中秋送月饼…） */
       if (XMAS) {
+        const G = FEST.giftZh;
+        const pre = (en18() ? (FEST.en + ' gift: ') : (FEST.zh + '礼物：'));
         const gifts = [
-          () => { state.coins += 40 + ri(0, 40); toast('圣诞礼物：镇口放着一袋金币'); },
-          () => { state.food += 20 + ri(0, 15); toast('圣诞礼物：门口多了一篮面包'); },
-          () => { state.wood += 15 + ri(0, 10); toast('圣诞礼物：柴房堆满了木柴'); },
-          () => { state.happy = Math.min(100, state.happy + 6); toast('圣诞礼物：镇上热闹了一天，幸福 +6'); }
+          () => { state.coins += 40 + ri(0, 40); toast(pre + G[0]); },
+          () => { state.food += 20 + ri(0, 15); toast(pre + G[1]); },
+          () => { state.wood += 15 + ri(0, 10); toast(pre + G[2]); },
+          () => { state.happy = Math.min(100, state.happy + 6); toast(pre + G[3] + (en18() ? ' (Joy +6)' : '，幸福 +6')); }
         ];
         gifts[ri(0, gifts.length - 1)]();
       }
@@ -3483,6 +4289,7 @@
       /* 每天 08:00 起一卦（同一天只起一次） */
       if (state.hour >= 8 && state.hour < 12 && !guaToday()) drawGua(false);
       try { if (state.day !== prevDay) pushLog('进入第 ' + state.day + ' 天'); } catch (e) { }
+      try { sfx(state.day !== prevDay ? 'day' : 'click'); } catch (e) { }
       try { autoSaveSoon(); } catch (e) { }
     }
     syncHUD();
@@ -3495,9 +4302,10 @@
     let autoTimer = null, autoNextAt = 0;
     function paintAuto() {
       if (!btnAuto) return;
-      if (!autoTimer) { btnAuto.textContent = '自动 · 关'; btnAuto.classList.remove('on'); return; }
+      const en = (window.LH_I18N ? window.LH_I18N.getLang() : 'zh') === 'en';
+      if (!autoTimer) { btnAuto.textContent = en ? 'Auto · Off' : '自动 · 关'; btnAuto.classList.remove('on'); return; }
       const left = Math.max(0, Math.ceil((autoNextAt - performance.now()) / 1000));
-      btnAuto.textContent = '自动 · 开 ' + left + 's';
+      btnAuto.textContent = en ? ('Auto · On ' + left + 's') : ('自动 · 开 ' + left + 's');
       btnAuto.classList.add('on');
     }
     function autoReset() { if (autoTimer) autoNextAt = performance.now() + AUTO_MS; paintAuto(); }
@@ -3518,6 +4326,7 @@
       paintAuto();
     }
     if (btnAuto) btnAuto.onclick = () => { if (autoTimer) autoStop(); else autoStart(); };
+    paintAuto(); /* 开机就按当前语言把「自动 · 关 / Auto · Off」写上 */
 
     /* ---- 点建筑：农田收成 / 看信息 ---- */
     const HOUSE_NAME = ['农舍', '平房', '楼房', '别墅', '豪华别墅', '城堡'];
@@ -3841,6 +4650,7 @@
       const ov = ensureOverlay();
       const box = document.getElementById('dlgBox');
       box.innerHTML = html;
+      try { if (typeof LOC === 'function') LOC(box); } catch (e) { }
       ov.style.display = 'flex';
       dlgHandler = handler || null;
       box.querySelectorAll('[data-dlg]').forEach(btn => {
@@ -4238,8 +5048,8 @@
     function talkTo(p) {
       const job = p.work ? p.work.type : 'default';
       const pool = TALK_POOL[job] || TALK_POOL.default;
-      const nm = p.name || '乡亲';
-      floatText(p.px, p.py - 26, nm + '：' + pool[ri(0, pool.length - 1)], '#fff3cf');
+      const nm = p.name ? NPCN(p.name) : '乡亲';
+      floatText(p.px, p.py - 26, nm + '：' + TALK(pool[ri(0, pool.length - 1)]), '#fff3cf');
     }
 
     /* ================= NPC 表演层（纯视觉，绝不碰结算数值） ================= */
@@ -4249,7 +5059,14 @@
       racecourse:1, flowerShop:1, petShop:1, temple:1, hotel:1, inn:1, arcade:1,
       ktv:1, footMassage:1, hairSalon:1, hotpot:1, bbq:1, koreanBbq:1, wonton:1,
       skewers:1, ramen:1, dumpling:1, drinks:1, deli:1, friedChicken:1, snacks:1,
-      grilledFish:1, fruitStore:1, bank:1, market:1, ranch:1, petShelter:1
+      grilledFish:1, fruitStore:1, bank:1, market:1, ranch:1, petShelter:1,
+      /* 政务 / 公共 / 大型设施：办事的、上班的、参观的都得有人进出 */
+      townhall:1, townPlanning:1, financeTower:1, cityHall:1, taxOffice:1, police:1,
+      school:1, vocational:1, clinic:1, agriBureau:1, powerCo:1, gasCo:1,
+      tvStation:1, techTower:1, securities:1, travelAgency:1, logistics:1,
+      haoyaMarket:1, herbShop:1, herbTrade:1, vegTrade:1, fruitTrade:1, grainTrade:1,
+      fishTrade:1, meatTrade:1, petHospital:1, sportsGear:1, sportsWear:1,
+      ticketBooth:1
     };
     /* 街口闲聊段子（表演台词，说过的尽量不重复） */
     const CHAT_LINES = [
@@ -4289,19 +5106,101 @@
       state.modifyMode = true;
       selBox.graphics.clear();
       selBox.graphics.drawRect(b.x * T, b.y * T, b.w * T, b.h * T, null, '#f0c464', 2);
-      const tabBtn = document.querySelector('nav.tabs button[data-tab="renov"]');
+      /* 点建筑看详情：留在「建造」标签下，不跳到「改造」 */
+      curTab = 'build';
+      const tabBtn = document.querySelector('nav.tabs button[data-tab="build"]');
       if (tabBtn) {
         document.querySelectorAll('nav.tabs button').forEach(x => x.classList.remove('active'));
         tabBtn.classList.add('active');
       }
-      renderModify();
+      renderPanel();
     }
     const selBuilding = () => {
       const id = (state.selId !== undefined && state.selId !== null) ? state.selId : selId;
       return buildings.find(x => x.id === id) || null;
     };
     const HOUSE_BED = [2, 4, 8, 14, 22, 34];
-    const prodCap = (t) => (t === 'house' ? 6 : (['farm', 'lumber', 'quarry', 'coalMine', 'bakery', 'market', 'warehouse'].includes(t) ? 10 : 3));
+    /* ---- 等级：上限（按建筑类型；不依赖后面的 const，烘焙阶段也能调） ---- */
+    function bLvCapOf(t) {
+      if (t === 'house') return 6;
+      if (TOWER_CAP[t]) return TOWER_CAP[t].max;
+      if (t === 'planning') return 10;
+      if (t === 'townhall') return 5;
+      if (t === 'hotel' || t === 'inn') return 3;
+      if (t === 'park') return 5;
+      if (t === 'logistics') return 5;
+      if (['farm', 'lumber', 'quarry', 'coalMine', 'bakery', 'market', 'warehouse'].includes(t)) return 10;
+      if (window.FullArt && FullArt.SMALL_SHOPS && FullArt.SMALL_SHOPS[t]) return 5;
+      return 3;
+    }
+    const prodCap = (t) => bLvCapOf(t);
+    /* ---- 等级：一栋楼现在是几级、每级加成多少（生产/小店/服务/仓储都按这一套算） ---- */
+    function bLvOf(b) {
+      if (!b) return 1;
+      const capL = bLvCapOf(b.type);
+      if (b.type === 'house' || TOWER_CAP[b.type]) return Math.max(1, Math.min(capL, parseInt(b.houseLevel, 10) || 1));
+      if (b.type === 'logistics') return Math.max(1, Math.min(capL, parseInt(b.logiLevel, 10) || 1));
+      if (b.type === 'planning' || b.type === 'townhall') return Math.max(1, Math.min(capL, parseInt(b.level, 10) || parseInt(b.prodLevel, 10) || 1));
+      if (b.type === 'hotel' || b.type === 'inn') return Math.max(1, Math.min(capL, parseInt(b.hotelLevel, 10) || parseInt(b.prodLevel, 10) || 1));
+      return Math.max(1, Math.min(capL, parseInt(b.prodLevel, 10) || 1));
+    }
+    /* 升级要把等级写回这栋楼「自己那个字段」，否则美术读不到、看着跟没升一样 */
+    function bLvSet(b, lv) {
+      if (b.type === 'house' || TOWER_CAP[b.type]) { b.houseLevel = lv; return; }
+      if (b.type === 'logistics') { b.logiLevel = lv; return; }
+      if (b.type === 'planning' || b.type === 'townhall') { b.level = lv; b.prodLevel = lv; return; }
+      if (b.type === 'hotel' || b.type === 'inn') { b.hotelLevel = lv; b.prodLevel = lv; return; }
+      b.prodLevel = lv;
+      if (window.FullArt && FullArt.SMALL_SHOPS && FullArt.SMALL_SHOPS[b.type]) b.shopLevel = lv;
+    }
+    function lvMulOf(lv) { return 1 + Math.min(9, Math.max(0, (parseInt(lv, 10) || 1) - 1)) * 0.25; }
+    function shopDefOf(b) { return (b && window.FullArt && FullArt.SMALL_SHOPS) ? (FullArt.SMALL_SHOPS[b.type] || null) : null; }
+    /* 小店本级的每天进账（原版 income × 等级加成） */
+    function shopIncomeAt(b, lv) {
+      const s = shopDefOf(b);
+      if (!s) return 0;
+      return Math.max(1, Math.round((s.income || 0) * lvMulOf(lv)));
+    }
+    /* 每天产出/福利的真实数值（按等级换算，面板上直接显示，不再照抄静态文案） */
+    function prodDailyText(b) {
+      if (!b) return '';
+      const m = lvMulOf(bLvOf(b));
+      const R = (v) => Math.round(v * m);
+      switch (b.type) {
+        case 'lumber': return '木 +' + R(4) + '/天';
+        case 'quarry': return '石 +' + R(3) + '/天';
+        case 'coalMine': return '煤 +' + R(2) + '/天';
+        case 'bakery': return '金 +' + R(12) + '/天（耗粮 2）';
+        case 'market': return '金 +' + R(Math.floor(state.pop / 2) + 2) + '/天';
+        case 'school': return '幸福 +' + R(4) + '/天';
+        case 'clinic': return '幸福 +' + R(6) + '/天';
+        case 'park': return '幸福 +' + R(5) + '/天';
+        case 'petHospital': return '幸福 +' + R(6) + ' · 繁荣 +' + R(6) + '/天';
+        case 'ranch': return '粮 +' + R(5) + '/天';
+        default: return '';
+      }
+    }
+    /* 升级卡上「升了能得到什么」的一句话，按建筑类型给真实数字 */
+    function levelGainText(b, lvNow, lvNext) {
+      const t = b.type;
+      const cur = (v) => Math.round(v * lvMulOf(lvNow)), nxt = (v) => Math.round(v * lvMulOf(lvNext));
+      if (shopDefOf(b)) return '每天进账 <b>' + cur(shopDefOf(b).income) + ' 金</b> → <b>' + nxt(shopDefOf(b).income) + ' 金</b>（缺人手时只做半价生意）';
+      if (t === 'house') return '床位 <b>' + HOUSE_BED[lvNow - 1] + ' 人</b> → <b>' + HOUSE_BED[lvNext - 1] + ' 人</b>';
+      if (TOWER_CAP[t]) return '层数 <b>' + lvNow + ' 层</b> → <b>' + lvNext + ' 层</b> · 人口上限 <b>' + TOWER_CAP[t].cap(lvNow) + '</b> → <b>' + TOWER_CAP[t].cap(lvNext) + '</b>';
+      if (t === 'lumber') return '木材 <b>+' + cur(4) + '/天</b> → <b>+' + nxt(4) + '/天</b>';
+      if (t === 'quarry') return '石料 <b>+' + cur(3) + '/天</b> → <b>+' + nxt(3) + '/天</b>';
+      if (t === 'coalMine') return '煤 <b>+' + cur(2) + '/天</b> → <b>+' + nxt(2) + '/天</b>';
+      if (t === 'bakery') return '每日烤面包 <b>+' + cur(12) + ' 金</b> → <b>+' + nxt(12) + ' 金</b>';
+      if (t === 'market') return '集市进账 <b>+' + cur(Math.floor(state.pop / 2) + 2) + '/天</b> → <b>+' + nxt(Math.floor(state.pop / 2) + 2) + '/天</b>';
+      if (t === 'warehouse') return '仓容 <b>' + fmt(cur(1000)) + '</b> → <b>' + fmt(nxt(1000)) + '</b>';
+      if (t === 'farm') return '这块田收成 <b>×' + lvMulOf(lvNow).toFixed(2) + '</b> → <b>×' + lvMulOf(lvNext).toFixed(2) + '</b>（等级每级 +25%）';
+      if (t === 'school') return '每天幸福 <b>+' + cur(4) + '</b> → <b>+' + nxt(4) + '</b>';
+      if (t === 'clinic') return '每天幸福 <b>+' + cur(6) + '</b> → <b>+' + nxt(6) + '</b>';
+      if (t === 'park') return '每天幸福 <b>+' + cur(5) + '</b> → <b>+' + nxt(5) + '</b>';
+      if (t === 'petHospital') return '每天幸福/繁荣 <b>+' + cur(6) + '</b> → <b>+' + nxt(6) + '</b>';
+      if (t === 'ranch') return '每天出粮 <b>+' + cur(5) + '</b> → <b>+' + nxt(5) + '</b>';
+      return '产能等级 +1 · 每天产出 +25%（现在 ×' + lvMulOf(lvNow).toFixed(2) + ' → ×' + lvMulOf(lvNext).toFixed(2) + '）';
+    }
     function upgradeCost(b) {
       const lv = b.type === 'house' ? (b.houseLevel || 1) : (b.prodLevel || 1);
       return { coins: 60 * lv, wood: 30 * lv, stone: 20 * lv };
@@ -4345,7 +5244,7 @@
       for (const id of ids) {
         const v = villagerById(id);
         rows.push('<div style="display:flex;align-items:center;gap:6px;padding:3px 0">'
-          + '<span style="flex:1">' + (v ? (v.name || '村民') : ('村民#' + id)) + ' · 正在当' + def.name + '</span>'
+          + '<span style="flex:1">' + (v ? NPCN(v.name || '村民') : ('村民#' + id)) + ' · 正在当' + def.name + '</span>'
           + '<button class="mini" data-action="restWorker" data-id="' + b.id + '" data-vid="' + id + '">让他休息</button></div>');
       }
       if (ids.length < def.jobs) {
@@ -4367,7 +5266,7 @@
       v.assigned = b.id; v.jobType = b.type;
       ids.push(v.id);
       for (const p of people) if (p.vid === v.id) p.work = b;
-      toast((v.name || '村民') + '开始当' + def.name);
+      toast(NPCN(v.name || '村民') + '开始当' + def.name);
       renderModify();
     }
     function restWorker(b, vid) {
@@ -4376,7 +5275,7 @@
       const v = villagerById(vid);
       if (v) { v.assigned = null; v.jobType = null; }
       for (const p of people) if (p.vid === vid) p.work = null;
-      toast((v && v.name ? v.name : '村民') + '回去歇着了');
+      toast(NPCN(v && v.name ? v.name : '村民') + '回去歇着了');
       renderModify();
     }
     function setFarmCrop(b, crop) {
@@ -4646,26 +5545,38 @@
           + '<div class="desc">返还一半造价。</div></div></div>';
         return;
       }
-      const lv = isHouse ? (b.houseLevel || 1) : (b.prodLevel || 1);
+      const lv = bLvOf(b);
       const cap = prodCap(b.type);
       const cost = upgradeCost(b);
       const afford = canAfford(cost);
-      const lvName = isHouse ? ('第 ' + lv + ' 级') : ('Lv.' + lv);
-      const outText = isHouse ? ('床位 ' + HOUSE_BED[lv - 1] + ' 人') : def.out;
+      const lvName = isHouse ? ('第 ' + lv + ' 级') : TOWER_CAP[b.type] ? (lv + ' 层') : ('Lv.' + lv);
+      const outText = isResidence(b) ? ('床位 ' + resCapOf(b) + ' 人')
+        : shopDefOf(b) ? ('金 +' + shopIncomeAt(b, lv) + '/天')
+          : b.type === 'warehouse' ? ('仓容 ' + fmt(Math.round(1000 * lvMulOf(lv))))
+            : (prodDailyText(b) || def.out);
       const dInfo = districtOf(b);
       /* 产出与岗位：照原版把「这栋楼干什么、要几个人、一天出多少」直接写在面板上 */
       const jobN = Array.isArray(b.workers) ? b.workers.length : (b.workers | 0);
-      let perDay = isHouse
-        ? (state.pop + '/' + HOUSE_BED[Math.min(5, lv - 1)] + ' 人入住')
+      let perDay = isResidence(b)
+        ? (state.pop + '/' + resCapOf(b) + ' 人入住')
         : (def.out || '—');
       const petLine = petsPanelText(b);
       if (petLine) perDay = (def.out || '') + ' · ' + petLine;
       if (b.type === 'logistics') {
         perDay = '接单派件 · 快递员名额 ' + logiCapOf(b) + ' 位（' + logiLevelOf(b) + ' 级）';
       }
+      if (shopDefOf(b)) {
+        const sdc = shopDefOf(b);
+        const sc = shopIncomeAt(b, lv);
+        perDay = '金 +' + sc + '/天（Lv.' + lv + ' 加成 ×' + lvMulOf(lv).toFixed(2) + '）· 主营 ' + (sdc.goods || []).slice(0, 2).join('、');
+      }
+      if (b.type === 'warehouse') {
+        perDay = '仓容 ' + fmt(Math.round(1000 * lvMulOf(lv))) + '（每级 +25%）';
+      }
+      if (prodDailyText(b)) perDay = prodDailyText(b) + (def.desc ? ' · ' + def.desc : '');
       if (b.type === 'ranch') {
         const ls = state.livestock || { chicken: 0, cow: 0 };
-        perDay = '粮 +5/天 · 本镇购入 ' + (ls.chicken || 0) + ' 只鸡 · ' + (ls.cow || 0) + ' 头牛';
+        perDay = '粮 +' + Math.round(5 * lvMulOf(lv)) + '/天 · 本镇购入 ' + (ls.chicken || 0) + ' 只鸡 · ' + (ls.cow || 0) + ' 头牛';
       }
       const jobCapB = b.type === 'logistics' ? logiCapOf(b) : def.jobs;
       const prodRow = jobCapB
@@ -4682,7 +5593,7 @@
         + (b.type === 'logistics' ? logiUpgradeHTML(b) : '')
         + ((b.type === 'logistics' || b.edge) ? '' : (lv < cap
           ? '<div class="card bcard" id="modUp"><div class="binfo"><div class="n">升级到 ' + (isHouse ? HOUSE_NAME[Math.min(5, lv)] : ('Lv.' + (lv + 1)))
-          + '</div><div class="desc">' + (isHouse ? ('床位 ' + HOUSE_BED[lv] + ' 人') : ('产能等级 +1 · 每天产出 +25% · 店面外观跟着变样')) + '</div>'
+          + '</div><div class="desc">' + levelGainText(b, lv, lv + 1) + ' · 外观跟着变样</div>'
           + '<div class="cost">' + costHTML(cost) + '</div></div></div>'
           : '<div class="hintbox" style="margin:0 0 8px">已经到顶了（' + lvName + '）。</div>'))
         + (b.type === 'farm' ? farmModifyHTML(b) : '')
@@ -4709,20 +5620,22 @@
       const b = selBuilding();
       if (!b) return;
       const cost = upgradeCost(b);
-      if (!canAfford(cost)) { toast('资源不够'); return; }
+      if (!canAfford(cost)) { toast('资源不够'); sfx('error'); return; }
       const cap = prodCap(b.type);
-      const lv = b.type === 'house' ? (b.houseLevel || 1) : (b.prodLevel || 1);
+      const lv = bLvOf(b);
       if (lv >= cap) { toast('已经到顶了'); return; }
       payCost(cost);
-      if (b.type === 'house') { b.houseLevel = lv + 1; state.bed += HOUSE_BED[lv] - HOUSE_BED[lv - 1]; }
-      else b.prodLevel = lv + 1;
+      if (b.type === 'house') { bLvSet(b, lv + 1); state.bed += HOUSE_BED[lv] - HOUSE_BED[lv - 1]; }
+      else if (TOWER_CAP[b.type]) { const wasB = resCapOf(b); bLvSet(b, lv + 1); state.bed += resCapOf(b) - wasB; }
+      else bLvSet(b, lv + 1);
       b.sprite && b.sprite.destroy();
       b.sprite = null;
       attachSprite(b);
       syncHUD(); renderModify();
       try { autoSaveSoon(); } catch (e) { }
-      try { pushLog('「' + ((FullArt.BUILD[b.type] || {}).name || b.type) + '」升到 ' + (b.type === 'house' ? HOUSE_NAME[Math.min(5, b.houseLevel - 1)] : ('Lv.' + b.prodLevel))); } catch (e) { }
-      toast('升级完成：' + (b.type === 'house' ? HOUSE_NAME[Math.min(5, b.houseLevel - 1)] : ('Lv.' + b.prodLevel)));
+      try { pushLog('「' + ((FullArt.BUILD[b.type] || {}).name || b.type) + '」升到 ' + (b.type === 'house' ? HOUSE_NAME[Math.min(5, b.houseLevel - 1)] : ('Lv.' + bLvOf(b)))); } catch (e) { }
+      toast('升级完成：' + (b.type === 'house' ? HOUSE_NAME[Math.min(5, b.houseLevel - 1)] : ('Lv.' + bLvOf(b))) + (shopDefOf(b) ? (' · 每天金 +' + shopIncomeAt(b, bLvOf(b))) : ''));
+      sfx('build');
     }
     function doDemolish() {
       const b = selBuilding();
@@ -4731,7 +5644,7 @@
       const back = {};
       for (const k in (def.cost || {})) back[k] = Math.floor(def.cost[k] * 0.5);
       for (const k in back) state[k] += back[k];
-      if (b.type === 'house') state.bed = Math.max(0, state.bed - HOUSE_BED[(b.houseLevel || 1) - 1]);
+      if (isResidence(b)) state.bed = Math.max(0, state.bed - resCapOf(b));
       if (!b.edge) {
         for (let dy = 0; dy < b.h; dy++) for (let dx = 0; dx < b.w; dx++) {
           const tile = map[b.y + dy] && map[b.y + dy][b.x + dx];
@@ -4926,11 +5839,11 @@
         + '<button data-action="bagSell" data-good="' + sel + '" data-n="1"' + (n >= 1 ? '' : ' disabled') + '>卖出 1 个 · +' + unit + ' 金</button>'
         + '<button data-action="bagSell" data-good="' + sel + '" data-n="10"' + (n >= 10 ? '' : ' disabled') + '>卖出 10 个 · +' + (unit * 10) + ' 金</button>'
         + '<button data-action="bagSell" data-good="' + sel + '" data-n="all"' + (n >= 1 ? '' : ' disabled') + '>全卖 · +' + (unit * n) + ' 金</button>'
-        + '<button data-action="stallAdd" data-good="' + sel + '" data-n="1"' + (n >= 1 ? '' : ' disabled') + '>上架 1 个 · ' + stallPriceOf(sel) + ' 金/个</button>'
-        + '<button data-action="stallAdd" data-good="' + sel + '" data-n="10"' + (n >= 10 ? '' : ' disabled') + '>上架 10 个</button>'
+        + '<button data-action="stallAdd" data-good="' + sel + '" data-n="1"' + (n >= 1 ? '' : ' disabled') + '>' + (en18() ? ('List 1 · ' + stallPriceOf(sel) + ' G each') : ('上架 1 个 · ' + stallPriceOf(sel) + ' 金/个')) + '</button>'
+        + '<button data-action="stallAdd" data-good="' + sel + '" data-n="10"' + (n >= 10 ? '' : ' disabled') + '>' + (en18() ? 'List 10' : '上架 10 个') + '</button>'
         + '</div></div>';
       const st = stallEnsure();
-      const stallBox = '<div class="recruitbox" style="margin-top:8px"><div class="rt">摊位 <span class="size">' + st.length + ' / ' + STALL_SIZE + ' 种</span></div>'
+      const stallBox = '<div class="recruitbox" style="margin-top:8px"><div class="rt">' + (en18() ? 'Stall ' : '摊位 ') + '<span class="size">' + st.length + ' / ' + STALL_SIZE + (en18() ? ' kinds' : ' 种') + '</span></div>'
         + '<div class="rd">摆到镇口摊位上按两倍行情卖，每天清晨慢慢出手（约四成五的机会卖出一两件）。</div>'
         + (st.length
           ? st.map((e, i) => '<div class="card bcard"><div class="binfo"><div class="n">' + RES_NAME[e.k] + ' ×' + e.n + ' <span class="size">' + e.price + ' 金/个</span></div>'
@@ -4982,7 +5895,8 @@
     ];
     function logiEnsure() {
       if (!Array.isArray(state.logiOrders)) state.logiOrders = [];
-      state.logiOrders = state.logiOrders.filter(o => o && buildings.some(b => b.id === o.houseId));
+      /* 只要还挂在真实住家、且货物是当前资源表里认得的单子；老存档里 veg/cloth 之类的旧货物直接清掉 */
+      state.logiOrders = state.logiOrders.filter(o => o && RES_NAME[o.key || o.k] && buildings.some(b => b.id === o.houseId));
       if (state.logiOrders.length > LOGI_MAX) state.logiOrders.length = LOGI_MAX;
       return state.logiOrders;
     }
@@ -5066,11 +5980,12 @@
       if (!logiCompany()) { toast('先建一座物流公司'); return; }
       if (o.stage === 'carry') { toast('这一单已经在路上了'); return; }
       if (logiCarrying() >= logiCouriers()) { toast('快递员都出门了，等他们回来'); return; }
-      if ((state[o.k] | 0) < o.qty) { toast(RES_NAME[o.k] + '不够，凑齐 ' + o.qty + ' 份再派'); return; }
-      state[o.k] -= o.qty;
+      const rk = o.key || o.k;
+      if ((state[rk] | 0) < o.qty) { toast((RES_NAME[rk] || rk) + '不够，凑齐 ' + o.qty + ' 份再派'); return; }
+      state[rk] -= o.qty;
       o.stage = 'carry';
       o.left = 2;
-      toast('派件：' + o.qty + ' 份' + RES_NAME[o.k] + ' → ' + o.addr + '，约 8 小时送到');
+      toast('派件：' + o.qty + ' 份' + (RES_NAME[rk] || rk) + ' → ' + o.addr + '，约 8 小时送到');
       syncHUD(); renderOrdersPanel();
     }
     function logiTick(h) {
@@ -5096,12 +6011,15 @@
       const list = logiEnsure();
       const cap = logiCouriers(), busy = logiCarrying();
       const rows = list.map(o => {
-        const enough = (state[o.k] | 0) >= o.qty;
+        /* 兼容两种字段名：老存档写 key，中间版本写过 k */
+        const rk = o.key || o.k;
+        if (o.left == null || isNaN(o.left)) o.left = 2;   /* 一单约 8 小时 = 2 个 4 小时格 */
+        const enough = (state[rk] | 0) >= o.qty;
         const btn = o.stage === 'carry'
           ? '<button class="mini" disabled style="opacity:.5">路上 · 还有 ' + (o.left * 4) + ' 小时</button>'
           : '<button class="mini" data-action="logiSend" data-lid="' + o.id + '"' + (has && enough && busy < cap ? '' : ' disabled style="opacity:.45"') + '>派件</button>';
         return '<div class="order"><div class="t">' + o.addr + '</div>'
-          + '<div class="req">要 <b>' + o.qty + '</b> 份' + RES_NAME[o.k] + '（现有 ' + fmt(Math.floor(state[o.k] || 0)) + '）</div>'
+          + '<div class="req">要 <b>' + o.qty + '</b> 份' + (RES_NAME[rk] || rk || '货') + '（现有 ' + fmt(Math.floor(state[rk] || 0)) + '）</div>'
           + '<div class="rw">' + (o.qty * o.price) + ' 金 · 单价 ' + o.price + ' 金</div>'
           + '<div class="btnline">' + btn + '</div></div>';
       }).join('');
@@ -5287,7 +6205,7 @@
       const v = villagerById(vid);
       if (!v) { toast('找不到这位乡亲'); return; }
       const rec = state.studyDay || (state.studyDay = {});
-      if (rec[vid] === state.day) { toast(v.name + '今天已经进过学堂了，明天再来'); return; }
+      if (rec[vid] === state.day) { toast(NPCN(v.name) + '今天已经进过学堂了，明天再来'); return; }
       if (state.coins < STUDY_COST.coins || state.food < STUDY_COST.food) {
         toast('进修要 ' + STUDY_COST.coins + ' 金 ' + STUDY_COST.food + ' 粮，现在不够');
         return;
@@ -5301,17 +6219,27 @@
       rec[vid] = state.day;
       const real = ab[key] - before;
       studyLogEnsure().unshift({ d: state.day, h: state.hour, n: v.name, k: key, g: real, now: ab[key] });
-      toast(v.name + '去学堂进修，' + ABILITY_NAME[key] + ' +' + real + '（现 ' + ab[key] + '）');
+      toast(NPCN(v.name) + '去学堂进修，' + ABILITY_NAME[key] + ' +' + real + '（现 ' + ab[key] + '）');
       syncHUD();
       renderPeople();
     }
     function studyLogHTML() {
       const list = studyLogEnsure().slice(0, 8);
       if (!list.length) return '';
-      return '<div class="recruitbox" style="margin-top:8px"><div class="rt">学习日志 <span class="size">最近 ' + list.length + ' 条</span></div>'
-        + '<div class="rd">每天每位乡亲只能进修一次：35 金 4 粮，随机涨 1～2 点武力 / 敏捷 / 智力。</div>'
-        + list.map(e => '<div class="kv"><b>第 ' + e.d + ' 天 ' + String(e.h || 0).padStart(2, '0') + ':00 · ' + e.n + '</b><i>'
-          + ABILITY_NAME[e.k] + ' +' + e.g + ' → ' + e.now + '</i></div>').join('')
+      const en = localeOn();
+      const fmtRow = (e) => {
+        const dd = (e.d == null || isNaN(e.d)) ? '—' : e.d;
+        const hh = String(e.h == null ? 0 : e.h).padStart(2, '0');
+        if (en) return '<div class="kv"><b>Day ' + dd + ' ' + hh + ':00 · ' + NPCN(e.n || '') + '</b><i>'
+          + (window.LH_I18N ? window.LH_I18N.tr(ABILITY_NAME[e.k] || e.k) : ABILITY_NAME[e.k]) + ' +' + e.g + ' → ' + e.now + '</i></div>';
+        return '<div class="kv"><b>第 ' + dd + ' 天 ' + hh + ':00 · ' + NPCN(e.n || '') + '</b><i>'
+          + ABILITY_NAME[e.k] + ' +' + e.g + ' → ' + e.now + '</i></div>';
+      };
+      return '<div class="recruitbox" style="margin-top:8px"><div class="rt">' + (en ? 'Study log' : '学习日志') + ' <span class="size">' + (en ? 'latest ' + list.length : '最近 ' + list.length + ' 条') + '</span></div>'
+        + '<div class="rd">' + (en
+          ? 'Each villager can study once a day: 35 G + 4 F, and one of Strength / Agility / Intellect rises by 1–2.'
+          : '每天每位乡亲只能进修一次：35 金 4 粮，随机涨 1～2 点武力 / 敏捷 / 智力。') + '</div>'
+        + list.map(fmtRow).join('')
         + '</div>';
     }
     /* ---- 联防队 / 武器库 / 夜里御敌（照原版 tower + weapon + 夜袭的思路做了简化版） ---- */
@@ -5496,6 +6424,372 @@
       if (btn) btn.onclick = () => mailOpen();
       mailEnsure();
       mailBadge();
+    })();
+    /* ================= 顶栏：中英文 / 设置 / 帮助 / 下载中心 ================= */
+    const I18N = window.LH_I18N || null;
+    const localeOn = () => !!(window.LH_LOCALE && window.LH_LOCALE.getLang() !== 'zh');
+    const langNow = () => (I18N ? I18N.getLang() : 'zh');
+    /* 语言包里的建筑名/说明先贴一遍（中文时回退到原文，等于没改） */
+    try { applyBldLocale(); } catch (e) { }
+    const TR = (s) => (I18N ? I18N.tr(s) : s);
+    function applyStaticLang() {
+      const en = langNow() === 'en';
+      document.body.dataset.lang = en ? 'en' : 'zh';
+      document.documentElement.lang = en ? 'en' : 'zh-CN';
+      document.title = en ? 'Love My Hometown' : '我爱家乡';
+      const brand = document.querySelector('.brand .title');
+      if (brand) brand.textContent = en ? 'Love My Hometown' : '我爱家乡';
+      const sub = document.querySelector('.brand .sub');
+      if (sub) sub.textContent = en ? 'Cozy town builder' : '小镇建设 · 经营';
+      /* 标签页 */
+      document.querySelectorAll('nav.tabs button').forEach(btn => {
+        const pair = I18N && I18N.TAB_LABEL && I18N.TAB_LABEL[btn.dataset.tab];
+        if (!pair) return;
+        const node = Array.from(btn.childNodes).find(n => n.nodeType === 3);
+        if (node) node.nodeValue = en ? pair[1] : pair[0];
+      });
+      /* 底栏按钮（推进按钮里带 <kbd>，不改） */
+      const setBtn = (id, zh, enT) => { const b = document.getElementById(id); if (b && !b.querySelector('kbd')) b.textContent = en ? enT : zh; };
+      setBtn('btnSave', '保存', 'Save');
+      setBtn('btnLoad', '读取', 'Load');
+      setBtn('btnNew', '新开', 'New');
+      setBtn('btnLog', '记录', 'Log');
+      setBtn('btnBuildQuick', '建造', 'Build');
+      setBtn('btnVisit', '邻镇样板', 'Model Town');
+      /* 推进按钮文字（保留 <kbd>N</kbd>） */
+      const nb = document.getElementById('btnNext');
+      if (nb) {
+        const kbd = nb.querySelector('kbd');
+        nb.textContent = '';
+        nb.appendChild(document.createTextNode(en ? 'Advance 4h ' : '推进 4 小时 '));
+        if (kbd) nb.appendChild(kbd);
+      }
+      /* 时间流 / 卦象 chip 的静态态 */
+      const flow = document.getElementById('flowChip');
+      if (flow && /运行中|已暂停|Running|Paused/.test(flow.textContent)) {
+        flow.textContent = en ? (/暂停|Paused/.test(flow.textContent) ? '⏸ Paused' : '▶ Running') : (/暂停|Paused/.test(flow.textContent) ? '⏸ 已暂停' : '▶ 运行中');
+        flow.title = en ? 'No income while time is paused' : '时间暂停时不产生任何收益';
+      }
+      const gc = document.getElementById('guaChip');
+      if (gc && /未起卦|No reading/.test(gc.textContent)) {
+        gc.textContent = en ? '☯ No reading yet' : '☯ 未起卦';
+        gc.title = en ? "See today's hexagram" : '查看今天这一卦';
+      }
+      const langBtn = document.getElementById('btnLang');
+      if (langBtn) { langBtn.textContent = en ? '中文' : 'EN'; langBtn.title = en ? 'Switch to Chinese' : '切换中英文'; }
+      try { if (typeof paintAuto === 'function') paintAuto(); } catch (e) { }
+      const setB = document.getElementById('btnSettings'); if (setB) { setB.title = en ? 'Settings' : '设置'; }
+      const helpB = document.getElementById('btnHelp'); if (helpB) { helpB.title = en ? 'How to play' : '玩法说明'; }
+      const dlB = document.getElementById('btnExportData');
+      if (dlB) { dlB.title = en ? 'Downloads' : '下载'; dlB.setAttribute('aria-label', en ? 'Downloads' : '下载'); }
+      /* 镇长助理（NPC 小禾）与工具条、抽屉标题等静态文案 */
+      const AIN = NPCN('小禾');
+      const setTxt = (id, zh, enT) => { const e = document.getElementById(id); if (e) e.textContent = en ? enT : zh; };
+      setTxt('aiFabName', '小禾', AIN);
+      setTxt('aiName', '小禾', AIN);
+      setTxt('aiRole', '镇长助理', 'Town Assistant');
+      setTxt('aiSend', '发送', 'Send');
+      const fab = document.getElementById('aiFab'); if (fab) fab.setAttribute('aria-label', en ? 'Town Assistant' : '镇长助理');
+      const aiPanel = document.getElementById('aiPanel'); if (aiPanel) aiPanel.setAttribute('aria-label', en ? 'Town Assistant' : '镇长助理');
+      const aiIn = document.getElementById('aiInput');
+      if (aiIn) aiIn.placeholder = en ? 'Say something to the Town Assistant…' : '和镇长助理说点什么…';
+      const CHIP_EN = { '收作物': 'Harvest', '起卦': 'Read the gua', '算算种什么': 'What to plant' };
+      document.querySelectorAll('#aiChips button').forEach(b => {
+        const zh = b.dataset.zhLabel || b.textContent.trim();
+        if (!b.dataset.zhLabel) b.dataset.zhLabel = zh;
+        b.textContent = en ? (CHIP_EN[zh] || zh) : zh;
+      });
+      const sheetHead = document.querySelector('.sheethead > b');
+      if (sheetHead) sheetHead.textContent = en ? 'Build & Manage' : '建造与经营';
+      const sheetClose = document.getElementById('btnSheetClose');
+      if (sheetClose) sheetClose.textContent = en ? 'Close' : '关闭';
+      const aiFabHint = document.getElementById('aiFabHint');
+      if (aiFabHint) aiFabHint.textContent = en ? 'Unlocks at 100 Pros' : '繁荣100解锁';
+      /* 资源单位 */
+      document.querySelectorAll('.resitem').forEach(el => {
+        const u = I18N && I18N.RES_UNIT && I18N.RES_UNIT[el.dataset.res];
+        const span = el.querySelector('span:not(.resico)');
+        if (span && u) span.textContent = en ? u[1] : u[0];
+      });
+      if (typeof syncHUD === 'function') { try { syncHUD(); } catch (e) { } }
+    }
+    function toggleLang() {
+      if (!I18N) return;
+      I18N.setLang(langNow() === 'en' ? 'zh' : 'en');
+      if (window.LH_LOCALE) window.LH_LOCALE.setLang(I18N.getLang());
+      try { localStorage.setItem('lovehome_lang', I18N.getLang()); } catch (e) { }
+      try { applyBldLocale(); } catch (e) { }
+      applyStaticLang();
+      try { renderPanel(); } catch (e) { }
+      try { renderModify(); } catch (e) { }
+      try { updateHint(); } catch (e) { }
+      try { renderShopPanel(); } catch (e) { }
+      try { renderOrdersPanel(); } catch (e) { }
+      try { refreshAIFab(); } catch (e) { }
+      try { paintAuto(); } catch (e) { }
+      toast(langNow() === 'en' ? 'Language: English' : '语言：中文');
+    }
+    /* ---- 帮助：怎么玩 ---- */
+    function showHelp() {
+      const en = langNow() === 'en';
+      if (en) {
+        dlgOpen('<h2 style="font-size:24px;letter-spacing:2px">How to Play</h2>'
+          + '<div class="rule">'
+          + '1. Pick a building in <b>Build</b>. On a phone, drag the marker, nudge with the arrows, then tap <b>Place</b>; Esc / the on-screen cancel quits.<br>'
+          + '2. Production buildings need <b>staff</b>: tap the building and assign the trade it asks for (loggers, quarriers, miners, bakers…). Workers only work inside the building; on the road they just walk.<br>'
+          + '3. Every day costs food, and the town burns coal in winter. Running out hits morale.<br>'
+          + '4. Tap a building to see its detail, upgrade it and demolish it — all inside the <b>Build</b> tab, no need to switch.<br>'
+          + '5. <b>Advance 4h</b> (or the N key) moves time; <b>Auto</b> repeats it on a timer with a countdown.<br>'
+          + '6. <b>Save / Load</b> keep slots on this device. Saving opens a slot page where you can overwrite or delete a save.<br>'
+          + '7. <b>Terraform</b> paves roads, lays lawns, digs rivers, moves buildings and plans districts (name a block, and homes inside get house numbers).<br>'
+          + '8. Districts: draw a block, name it, and every home inside gets a number; couriers use district + number as the address.<br>'
+          + '9. <b>Orders</b> trade goods for coins; new orders arrive each day. <b>Quests</b> pay starter rewards.<br>'
+          + '10. Night runs 20:00–08:00: boars raid farms, bandits hit warehouses, and the militia answers. Wounded members go to the clinic and rest 30+ days.<br>'
+          + '11. Festivals: temple fairs every ten days, and the street decor follows the real calendar — New Year, Spring Festival, Lantern Festival, Dragon Boat, Mid-Autumn, National Day, Christmas.<br>'
+          + '12. The mailbox (✉) keeps night battle reports and town notices; a server can push letters later.<br>'
+          + '13. The Gua stall draws one hexagram each morning after 08:00; it sets the day\'s weather, harvest and luck, then closes itself after a few seconds.<br>'
+          + '14. The town goal goes beginner → mid → advanced at 120 / 50,000 / 1,000,000 prosperity.'
+          + '</div>'
+          + '<div class="dbtns"><button class="primary" data-dlg="close">Got it</button></div>');
+        return;
+      }
+      dlgOpen('<h2 style="font-size:24px;letter-spacing:4px">怎么玩</h2>'
+        + '<div class="rule">'
+        + '1. 右侧「建造」选建筑；手机上是拖动地图上的准星、用箭头微调，再点「放置」确认。想取消按 Esc，或点界面上的「取消」——手机没有 Esc。<br>'
+        + '2. 生产建筑需要<b>人手</b>：点建筑，按它要的称呼安排（伐木工、采石工、煤矿工、面包师…）。工人只在建筑里干活，路上只走路闲逛。<br>'
+        + '3. 每天消耗粮食，冬天所有设施还要烧煤取暖；不够会掉民心。<br>'
+        + '4. 点建筑就能在「建造」页看它的详情、升级、拆除——不会跳到「改造」页。<br>'
+        + '5. 「推进 4 小时」或 N 键推进时间；「自动」按倒计时自己推进，开着的时候按钮上会显示还剩多久。<br>'
+        + '6. 「保存 / 读取」把存档存在本机：点保存会弹出存档页，可以覆盖、删除、另存。<br>'
+        + '7. 「改造」页可以铺路、铺草、挖河、移建筑，还能<b>规划小区</b>：划一块地起个名字，里面的住宅自动分到不重复的门牌号。<br>'
+        + '8. 物流公司按「小区 + 门牌」派单：住家下单，快递员骑摩托取货再送过去。<br>'
+        + '9. 「订单」用资源换金币，每天交付一批，交完要等第二天；「任务」页有新手任务发金币。<br>'
+        + '10. 夜里 20:00–08:00：野猪拱田、盗匪抢仓库，联防队员迎击。受伤的队员送卫生院急救，再躺病床至少 30 天。<br>'
+        + '11. 节日：庙会每十天一次；逢元旦、春节、元宵、端午、中秋、国庆按真实日期自动布置节日街景（红灯笼、红包、鞭炮），还有财神爷和舞狮沿街送礼。<br>'
+        + '12. 顶栏 ✉ 是信箱：夜袭战报和镇公所通知都收在里面，以后架了服务端还能收到外面的信。<br>'
+        + '13. 卦摊每天早上 08:00 之后起一卦，管当天的天时、收成和吉凶，卦象显示几秒后自己收起来。<br>'
+        + '14. 小镇目标分初级 / 中级 / 高级，繁荣度 120 / 5 万 / 100 万各进一档。<br>'
+        + '15. 小镇里的居民会从楼门出来在楼下活动、回屋、去市政府和电视台办事；办事的人会在门口报一句自己来办什么。<br>'
+        + '16. 左下角的像素小人「小禾」是镇长助理，繁荣度够了就解锁；顶栏 EN 切中英文，⚙ 是设置，⤓ 是下载中心。'
+        + '</div>'
+        + '<div class="dbtns"><button class="primary" data-dlg="close">知道了</button></div>');
+    }
+    /* ================= 音效 + 背景音乐（照原版搬：全部程序化合成，不依赖音频文件） ================= */
+    const AUD_KEY = 'lovehome_audio';
+    const AUD = (() => {
+      try {
+        const o = JSON.parse(localStorage.getItem(AUD_KEY) || '{}') || {};
+        const cl = (v, d) => (Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : d);
+        return { sound: o.sound !== false, music: o.music !== false, sfxVol: cl(o.sfxVol, 0.7), musicVol: cl(o.musicVol, 0.5) };
+      } catch (e) { return { sound: true, music: true, sfxVol: 0.7, musicVol: 0.5 }; }
+    })();
+    const audSave = () => { try { localStorage.setItem(AUD_KEY, JSON.stringify(AUD)); } catch (e) { } };
+    let actx = null, sfxGain = null, musicGain = null, musicMode = '', musicStep = 0, musicNext = 0;
+    function ensureAudio() {
+      try {
+        if (!actx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          actx = new AC();
+          sfxGain = actx.createGain();
+          musicGain = actx.createGain();
+          sfxGain.connect(actx.destination);
+          musicGain.connect(actx.destination);
+        }
+        if (actx.state === 'suspended') actx.resume();
+        applyAudioVolumes();
+        return actx;
+      } catch (e) { return null; }
+    }
+    function applyAudioVolumes() {
+      if (!actx) return;
+      const t = actx.currentTime;
+      if (sfxGain) sfxGain.gain.setTargetAtTime(AUD.sound ? AUD.sfxVol : 0, t, 0.05);
+      if (musicGain) musicGain.gain.setTargetAtTime(AUD.music ? 0.17 * AUD.musicVol : 0, t, 0.18);
+    }
+    function tone(freq, when, dur, type, vol, dest, glideTo) {
+      if (!actx) return;
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || 'triangle';
+      o.frequency.setValueAtTime(freq, when);
+      if (glideTo) o.frequency.exponentialRampToValueAtTime(Math.max(30, glideTo), when + dur);
+      g.gain.setValueAtTime(Math.max(0.0001, vol), when);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      o.connect(g); g.connect(dest || sfxGain || actx.destination);
+      o.start(when); o.stop(when + dur + 0.03);
+    }
+    function sfx(kind) {
+      if (!AUD.sound) return;
+      const c = ensureAudio();
+      if (!c) return;
+      try {
+        const t0 = c.currentTime;
+        let f1 = 440, f2 = 440, dur = 0.09, type = 'square', vol = 0.04;
+        if (kind === 'coin') { f1 = 880; f2 = 1320; dur = 0.12; type = 'triangle'; }
+        if (kind === 'build') { f1 = 330; f2 = 660; dur = 0.2; type = 'square'; }
+        if (kind === 'error') { f1 = 180; f2 = 120; dur = 0.16; type = 'sawtooth'; vol = 0.035; }
+        if (kind === 'day') { f1 = 520; f2 = 780; dur = 0.16; type = 'triangle'; }
+        if (kind === 'click') { f1 = 620; f2 = 620; dur = 0.05; vol = 0.025; }
+        if (kind === 'alarm') {
+          [740, 660, 740, 520].forEach((f, i) => {
+            tone(f, t0 + i * 0.16, i === 3 ? 0.28 : 0.11, i === 3 ? 'square' : 'sawtooth', i === 3 ? 0.05 : 0.035, sfxGain, f - 90);
+          });
+          return;
+        }
+        tone(f1, t0, dur, type, vol, sfxGain, f2);
+      } catch (e) { }
+    }
+    /* ---- 程序化背景音乐：白天 / 夜里 / 危险三套 ---- */
+    const MUSIC_DAY = { step: 0.31, len: 16, mel: [72, 74, 76, 79, 76, 74, 72, 0, 69, 72, 76, 74, 72, 69, 67, 0], bass: [48, 48, 53, 55], chords: [[60, 64, 67], [57, 60, 64], [65, 69, 72], [55, 59, 62]] };
+    const MUSIC_NIGHT = { step: 0.72, len: 16, mel: [57, 0, 60, 0, 64, 0, 60, 0, 55, 0, 59, 0, 62, 0, 59, 0], bass: [45, 45, 41, 43], chords: [[57, 60, 64], [53, 57, 60], [50, 54, 57], [52, 55, 59]] };
+    const MUSIC_DANGER = { step: 0.22, len: 8, mel: [45, 45, 47, 45, 45, 49, 47, 45], bass: [40, 40, 40, 40], chords: [[45, 49, 52], [45, 49, 52], [44, 48, 51], [45, 49, 52]] };
+    function resetMusicClock() {
+      musicMode = '';
+      musicStep = 0;
+      musicNext = actx ? actx.currentTime + 0.08 : 0;
+    }
+    function musicTick() {
+      if (!actx || !musicGain || !state.started) return;
+      if (!AUD.music) { musicGain.gain.setTargetAtTime(0, actx.currentTime, 0.2); return; }
+      if (document.hidden) return;
+      const mode = nightNow() ? 'night' : 'day';
+      const cfg = mode === 'night' ? MUSIC_NIGHT : MUSIC_DAY;
+      if (mode !== musicMode) { musicMode = mode; musicStep = 0; musicNext = actx.currentTime + 0.08; }
+      const ahead = actx.currentTime + 0.7;
+      let guard = 0;
+      while (musicNext < ahead && guard++ < 6) {
+        const t = musicNext, s = musicStep, c = cfg;
+        const mid = c.mel[s % c.len];
+        if (mid) {
+          const freq = 440 * Math.pow(2, (mid - 69) / 12);
+          tone(freq, t, c.step * 1.35, 'triangle', mode === 'night' ? 0.055 : 0.07, musicGain);
+          if (mode === 'day' && s % 4 === 0) tone(freq * 1.25, t + 0.02, c.step * 0.9, 'sine', 0.035, musicGain);
+        }
+        if (s % 4 === 0) {
+          const bi = Math.floor(s / 4) % c.bass.length;
+          const bf = 440 * Math.pow(2, (c.bass[bi] - 69) / 12);
+          tone(bf, t, c.step * 3.4, 'sine', 0.05, musicGain);
+          for (const n of c.chords[bi % c.chords.length]) tone(440 * Math.pow(2, (n - 69) / 12), t, c.step * 3.2, 'triangle', 0.018, musicGain);
+        }
+        if (mode === 'day' && s % 8 === 4) tone(1040, t + 0.06, 0.12, 'sine', 0.02, musicGain);
+        musicStep = (musicStep + 1) % c.len;
+        musicNext += c.step;
+      }
+    }
+    /* 第一次点击再开声音（浏览器要求用户手势才能起 AudioContext） */
+    document.addEventListener('pointerdown', function () { ensureAudio(); }, { once: true });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) { ensureAudio(); applyAudioVolumes(); resetMusicClock(); }
+    });
+    try { setInterval(musicTick, 150); } catch (e) { }
+    window.__AUDIO = { get: () => AUD, set: (k, v) => { if (k in AUD) { AUD[k] = v; audSave(); applyAudioVolumes(); if (k === 'music') resetMusicClock(); } }, sfx, ensureAudio };
+
+    /* ---- 设置 ---- */
+    function openSettings() {
+      const en = langNow() === 'en';
+      const autoOn = !!autoTimer;
+      const sfxPct = Math.round(AUD.sfxVol * 100), musicPct = Math.round(AUD.musicVol * 100);
+      const rows = ''
+        + '<div class="setrow"><span class="slabel">' + (en ? 'Sound FX' : '音效') + '</span>'
+        + '<input type="checkbox" class="audsw" data-aud="sound"' + (AUD.sound ? ' checked' : '') + '>'
+        + '<input type="range" class="audrg" min="0" max="100" step="1" value="' + sfxPct + '" data-aud="sfxVol">'
+        + '<span class="sval" id="sfxVal">' + sfxPct + '%</span></div>'
+        + '<div class="setrow"><span class="slabel">' + (en ? 'Music' : '音乐') + '</span>'
+        + '<input type="checkbox" class="audsw" data-aud="music"' + (AUD.music ? ' checked' : '') + '>'
+        + '<input type="range" class="audrg" min="0" max="100" step="1" value="' + musicPct + '" data-aud="musicVol">'
+        + '<span class="sval" id="musicVal">' + musicPct + '%</span></div>'
+        + '<div class="setrow"><span class="slabel">' + (en ? 'Language' : '语言') + '</span>'
+        + '<button class="mini" data-dlg="lang">' + (en ? 'English' : '中文') + '</button>'
+        + '<span style="font-size:11px;color:#7a5a34;margin-left:auto">' + (en ? 'Interface switches instantly' : '点一下立刻切换界面语言') + '</span></div>'
+        + '<div class="setrow"><span class="slabel">' + (en ? 'Auto' : '自动推进') + '</span>'
+        + '<button class="mini" data-dlg="auto">' + (autoOn ? (en ? 'On' : '已开启') : (en ? 'Off' : '已关闭')) + '</button>'
+        + '<span style="font-size:11px;color:#7a5a34;margin-left:auto">' + (en ? 'Tap to toggle; countdown shows on the button' : '点一下开关；开着时按钮上显示倒计时') + '</span></div>'
+        + '<div class="setrow"><span class="slabel">' + (en ? 'Saves' : '本机存档') + '</span>'
+        + '<button class="mini" data-dlg="slots">' + (en ? 'Slot page' : '存档页') + '</button>'
+        + '<button class="mini" data-dlg="export">' + (en ? 'Export JSON' : '导出 JSON') + '</button></div>'
+        + '<div class="setrow"><span class="slabel">' + (en ? 'Help' : '玩法') + '</span>'
+        + '<button class="mini" data-dlg="help">' + (en ? 'How to play' : '玩法说明') + '</button>'
+        + '<button class="mini" data-dlg="download">' + (en ? 'Downloads' : '下载中心') + '</button></div>'
+        + '<div class="setnote">' + (en
+          ? 'Version ' + (window.GAME_VERSION || '') + ' · saves stay on this device (IndexedDB) and never leave it.'
+          : '版本 ' + (window.GAME_VERSION || '') + ' · 存档只存在这台设备的浏览器里（IndexedDB），不会上传。') + '</div>';
+      const box = dlgOpen('<h2 style="font-size:22px;letter-spacing:3px">' + (en ? 'Settings' : '设置') + '</h2>'
+        + '<div class="settings">' + rows + '</div>'
+        + '<div class="dbtns"><button class="primary" data-dlg="close">' + (en ? 'Done' : '好了') + '</button></div>',
+        (act) => {
+          if (act === 'lang') { toggleLang(); openSettings(); return; }
+          if (act === 'auto') { if (autoTimer) autoStop(); else autoStart(); openSettings(); return; }
+          if (act === 'slots') { dlgClose(); openLoadDialog(); return; }
+          if (act === 'export') { downloadJSON(buildSaveJSON(), 'lovehome-laya-day' + state.day + '.json'); toast(en ? 'Save exported as JSON' : '已导出存档 JSON'); return; }
+          if (act === 'help') { showHelp(); return; }
+          if (act === 'download') { openDownloadPage(); return; }
+        });
+      /* ---- 音效 / 音乐：开关 + 音量滑杆（存本机，切换即时生效） ---- */
+      if (box) {
+        box.querySelectorAll('input[data-aud]').forEach(el => {
+          const k = el.getAttribute('data-aud');
+          const isSw = el.type === 'checkbox';
+          if (isSw) {
+            el.onchange = () => {
+              window.__AUDIO.set(k, !!el.checked);
+              ensureAudio();
+              if (el.checked) sfx('click');
+            };
+          } else {
+            const lab = box.querySelector(k === 'sfxVol' ? '#sfxVal' : '#musicVal');
+            el.oninput = () => {
+              const v = Math.max(0, Math.min(1, (+el.value) / 100));
+              window.__AUDIO.set(k, v);
+              if (lab) lab.textContent = Math.round(v * 100) + '%';
+              if (k === 'sfxVol') sfx('click');
+            };
+          }
+        });
+      }
+      return box;
+    }
+    /* ---- 下载中心：以后放 App / 小游戏的下载入口 ---- */
+    function openDownloadPage() {
+      const en = langNow() === 'en';
+      const ver = window.GAME_VERSION || '';
+      const card = (icon, title, desc, badge) => ''
+        + '<div class="dlcard">'
+        + '<div class="dlico">' + icon + '</div>'
+        + '<div class="dlinfo"><div class="dlt">' + title + '</div><div class="dld">' + desc + '</div></div>'
+        + '<div class="dlact"><button class="mini" disabled>' + badge + '</button></div>'
+        + '</div>';
+      const html = ''
+        + '<div class="dlhead">'
+        + '<div><div class="dlh1">' + (en ? 'Download Center' : '下载中心') + '</div>'
+        + '<div class="dlh2">' + (en ? 'Get Love My Hometown on your phone, tablet or desktop' : '把《我爱家乡》装到手机、平板或电脑上') + '</div></div>'
+        + '<div class="dlver">' + (en ? 'Web build ' : '网页版 ') + ver + '</div>'
+        + '</div>'
+        + '<div class="dlgrid">'
+        + card('📱', en ? 'WeChat mini program' : '微信小游戏', en ? 'Search “Love My Hometown” in WeChat, or scan the QR code once it ships.' : '在微信里搜「我爱家乡」，或等上线后扫二维码直接进。', en ? 'Coming soon' : '即将开放')
+        + card('🤖', en ? 'Android APK' : '安卓 APK', en ? 'Install the full game, works offline with local saves.' : '下载安装包，离线也能玩，存档留在手机本地。', en ? 'Coming soon' : '即将开放')
+        + card('🍎', en ? 'iOS / iPadOS' : 'iOS / iPadOS', en ? 'App Store build in review.' : 'App Store 版本准备中。', en ? 'Coming soon' : '即将开放')
+        + card('🖥', en ? 'Windows desktop' : 'Windows 桌面版', en ? 'Standalone client with a bigger view and hotkeys.' : '独立客户端，画面更大，键盘操作更顺。', en ? 'Coming soon' : '即将开放')
+        + '</div>'
+        + '<div class="dlnote">' + (en
+          ? 'Every build shares the same save format: export a JSON here (Settings → Export) and carry it over. Meanwhile you can play right in the browser.'
+          : '所有端共用同一种存档格式：在「设置 → 导出 JSON」把存档导出，换端后导回去就能接着玩。现在先用浏览器直接玩。') + '</div>'
+        + '<div class="dbtns">'
+        + '<button data-dlg="help">' + (en ? 'How to play' : '玩法说明') + '</button>'
+        + '<button class="primary" data-dlg="close">' + (en ? 'Back to town' : '回到小镇') + '</button>'
+        + '</div>';
+      const box = dlgOpen(html, (act) => { if (act === 'help') showHelp(); });
+      box.classList.add('dlpage');
+    }
+    (function bindTopButtons() {
+      applyStaticLang();
+      const lb = document.getElementById('btnLang');
+      if (lb) lb.onclick = () => toggleLang();
+      const sb = document.getElementById('btnSettings');
+      if (sb) sb.onclick = () => openSettings();
+      const hb = document.getElementById('btnHelp');
+      if (hb) hb.onclick = () => showHelp();
+      const db = document.getElementById('btnExportData');
+      if (db) db.onclick = () => openDownloadPage();
     })();
     /* 对外推送接口：以后架了服务端，直接把信推给玩家 */
     window.__MAIL = { push: (m) => sendMail(m || {}), list: mailEnsure, open: mailOpen, unread: mailUnread };
@@ -5688,10 +6982,20 @@
         const k = v.jobType || 'idle';
         byJob[k] = (byJob[k] || 0) + 1;
       }
-      const jobLabel = (k) => PEOPLE_JOB[k] || (FullArt.BUILD[k] ? FullArt.BUILD[k].name + '工' : (k === 'idle' ? '闲居' : k));
+      const jobLabel = (k) => {
+        if (k === 'idle') return localeOn() ? 'Idle' : '闲居';
+        const zh = PEOPLE_JOB[k] || (FullArt.BUILD[k] ? FullArt.BUILD[k].name + '工' : k);
+        if (!localeOn()) return zh;
+        const L = window.LH_LOCALE;
+        const jt = L && L.t('job.' + k);
+        if (jt) return jt;
+        if (PEOPLE_JOB[k] && L) { const lx = L.lex(PEOPLE_JOB[k]); if (lx) return lx; }
+        if (FullArt.BUILD[k]) return FullArt.BUILD[k].name + ' staff';
+        return zh;
+      };
       const rows = Object.keys(byJob).sort((a, b) => byJob[b] - byJob[a]).slice(0, 12)
-        .map(k => '<div class="kv"><b>' + jobLabel(k) + '</b><i>' + byJob[k] + ' 人</i></div>').join('');
-      const names = src.slice(0, 18).map(v => ({ n: v.name, j: v.jobType })).filter(x => x.n);
+        .map(k => '<div class="kv"><b>' + jobLabel(k) + '</b><i>' + byJob[k] + (localeOn() ? ' people' : ' 人') + '</i></div>').join('');
+      const names = src.slice(0, 18).map(v => ({ n: NPCN(v.name), j: v.jobType })).filter(x => x.n);
       panelEl.innerHTML = '<div class="hintbox" style="margin:0 0 8px">'
         + '人口 <b>' + state.pop + '</b> / 床位 <b>' + state.bed + '</b> · 幸福 <b>' + state.happy + '</b> · 繁荣 <b>' + state.pros + '</b></div>'
         + '<div class="hintbox" style="margin:0 0 8px">街面上 ' + onRoad + ' 人 · 赶去上工 ' + working + ' 人 · 收工回家 ' + goingHome + ' 人 · 在屋里 ' + onSite + ' 人</div>'
@@ -5706,7 +7010,7 @@
         + VILS.map(v => {
             const ab = abilitiesOf(v.id);
             const done = (state.studyDay || {})[v.id] === state.day;
-            return '<div class="card bcard"><div class="binfo"><div class="n">' + v.name
+            return '<div class="card bcard"><div class="binfo"><div class="n">' + NPCN(v.name)
               + ' <span class="size">武 ' + ab.str + ' · 敏 ' + ab.agi + ' · 智 ' + ab.int + '</span></div>'
               + '<div class="desc">' + (v.jobType ? (PEOPLE_JOB[v.jobType] || v.jobType) : '闲居')
               + (done ? ' · 今天已进修' : '') + '</div></div>'
@@ -5838,13 +7142,14 @@
       bar.classList.toggle('all', state.quest >= total);
       const dots = QUESTS.map((q, i) => '<span class="qdot' + (i < state.quest ? ' on' : '') + '"></span>').join('');
       const text = state.quest >= total
-        ? '新手任务已全部完成'
-        : ('第 ' + (state.quest + 1) + '/' + total + ' 步 · ' + QUESTS[state.quest].t);
-      bar.innerHTML = '<span class="qbadge">新手引导</span>'
+        ? (en18() ? 'All starter quests done' : '新手任务已全部完成')
+        : (en18() ? ('Step ' + (state.quest + 1) + '/' + total + ' · ' + TRX(QUESTS[state.quest].t))
+          : ('第 ' + (state.quest + 1) + '/' + total + ' 步 · ' + QUESTS[state.quest].t));
+      bar.innerHTML = '<span class="qbadge">' + (en18() ? 'Guide' : '新手引导') + '</span>'
         + dots
         + '<span class="qtext">' + text + '</span>'
-        + '<span class="qgo">' + (state.quest >= total ? '查看' : '去完成 ›') + '</span>'
-        + (state.quest >= total ? '<button class="qclose" type="button" data-qclose="1" title="关闭新手任务提示" aria-label="关闭">×</button>' : '');
+        + '<span class="qgo">' + (state.quest >= total ? (en18() ? 'View' : '查看') : (en18() ? 'Do it ›' : '去完成 ›')) + '</span>'
+        + (state.quest >= total ? '<button class="qclose" type="button" data-qclose="1" title="' + (en18() ? 'Hide the guide' : '关闭新手任务提示') + '" aria-label="' + (en18() ? 'Close' : '关闭') + '">×</button>' : '');
       const close = bar.querySelector('[data-qclose]');
       if (close) close.onclick = (ev) => { ev.stopPropagation(); state.questBarClosed = true; bar.style.display = 'none'; };
       bar.onclick = (ev) => {
@@ -5865,9 +7170,10 @@
       fab.classList.toggle('hidden', !state.started);
       fab.classList.toggle('locked', !unlock);
       const hint = document.getElementById('aiFabHint');
-      if (hint) hint.textContent = '繁荣' + AI_UNLOCK_PR + '解锁';
+      const enR = langNow() === 'en';
+      if (hint) hint.textContent = enR ? ('Unlocks at ' + AI_UNLOCK_PR + ' Pros') : ('繁荣' + AI_UNLOCK_PR + '解锁');
       const nm = document.getElementById('aiFabName');
-      if (nm) nm.textContent = '小禾';
+      if (nm) nm.textContent = NPCN('小禾');
     }
     function aiRender() {
       const box = document.getElementById('aiMsgs');
@@ -6244,7 +7550,7 @@
           await IDB.set('active', json);
           await IDB.del('pending');
           location.reload();
-        } catch (e) { alert('这份存档读不了：' + e.message); }
+        } catch (e) { alert((langNow() === 'en' ? 'Cannot open this save: ' : '这份存档读不了：') + e.message); }
       });
     }
     if (btnSave) btnSave.onclick = () => openSaveDialog();
@@ -6279,51 +7585,60 @@
     }
     async function loadSlot(key) {
       const rec = await IDB.get('save_' + key);
-      if (!rec) { toast('这份本机存档已经找不到了'); return; }
+      if (!rec) { toast(langNow() === 'en' ? 'This save is gone from this device' : '这份本机存档已经找不到了'); return; }
       const json = typeof rec === 'string' ? JSON.parse(rec) : rec;
       try {
         adoptSavePreview(json);
         await IDB.set('active', json);
         await IDB.del('pending');
         location.reload();
-      } catch (e) { alert('这份存档读不了：' + e.message); }
+      } catch (e) { alert((langNow() === 'en' ? 'Cannot open this save: ' : '这份存档读不了：') + e.message); }
     }
     async function deleteSlot(i) {
       await IDB.del('save_slot' + i);
       setSlotMeta('slot' + i, null);
-      toast('存档位 ' + i + ' 已删除');
+      toast(langNow() === 'en' ? ('Slot ' + i + ' deleted') : ('存档位 ' + i + ' 已删除'));
     }
     let pendingOverwrite = 0;
     function slotCardHTML(i) {
       const m = slotMetaAll(), s = m['slot' + i];
+      const en = langNow() === 'en';
       const info = s
-        ? ('第 ' + (s.day || '?') + ' 天 · 人口 ' + (s.pop || '?') + ' · ' + (s.buildings || 0) + ' 座建筑 · ' + fmtSaveAt(s.ts))
-        : '空存档位，点「存入」把现在的小镇存在这里';
+        ? (en
+          ? ('Day ' + (s.day || '?') + ' · Pop ' + (s.pop || '?') + ' · ' + (s.buildings || 0) + ' buildings · ' + fmtSaveAt(s.ts))
+          : ('第 ' + (s.day || '?') + ' 天 · 人口 ' + (s.pop || '?') + ' · ' + (s.buildings || 0) + ' 座建筑 · ' + fmtSaveAt(s.ts)))
+        : (en ? 'Empty slot — tap “Save here” to store the town as it is now' : '空存档位，点「存入」把现在的小镇存在这里');
       let acts;
-      if (!s) acts = '<button class="mini" data-dlg="save:' + i + '">存入</button>';
-      else if (pendingOverwrite === i) acts = '<button class="mini danger" data-dlg="over:' + i + '">确认覆盖</button><button class="mini" data-dlg="cancel">取消</button>';
-      else acts = '<button class="mini" data-dlg="save:' + i + '">覆盖</button><button class="mini" data-dlg="load:' + i + '">读取</button><button class="mini danger" data-dlg="del:' + i + '">删除</button>';
-      return '<div class="card bcard" style="margin:0 0 6px"><div class="binfo"><div class="n">存档位 ' + i
-        + (s ? ' <span class="size">已占用</span>' : ' <span class="size">空</span>') + '</div>'
+      if (!s) acts = '<button class="mini" data-dlg="save:' + i + '">' + (en ? 'Save here' : '存入') + '</button>';
+      else if (pendingOverwrite === i) acts = '<button class="mini danger" data-dlg="over:' + i + '">' + (en ? 'Overwrite?' : '确认覆盖') + '</button><button class="mini" data-dlg="cancel">' + (en ? 'Cancel' : '取消') + '</button>';
+      else acts = '<button class="mini" data-dlg="save:' + i + '">' + (en ? 'Overwrite' : '覆盖') + '</button>'
+        + '<button class="mini" data-dlg="load:' + i + '">' + (en ? 'Load' : '读取') + '</button>'
+        + '<button class="mini danger" data-dlg="del:' + i + '">' + (en ? 'Delete' : '删除') + '</button>';
+      return '<div class="card bcard" style="margin:0 0 6px"><div class="binfo"><div class="n">' + (en ? 'Slot ' : '存档位 ') + i
+        + (s ? ' <span class="size">' + (en ? 'used' : '已占用') + '</span>' : ' <span class="size">' + (en ? 'empty' : '空') + '</span>') + '</div>'
         + '<div class="desc">' + esc(info) + '</div></div>'
         + '<div style="align-self:center;display:flex;gap:6px">' + acts + '</div></div>';
     }
     function openSaveDialog(keepPending) {
       if (!keepPending) pendingOverwrite = 0;
+      const enS = langNow() === 'en';
       const m = slotMetaAll();
       const used = Object.keys(m).length;
       let body = '';
       for (let i = 1; i <= SLOT_N; i++) body += slotCardHTML(i);
       dlgOpen(
-        '<h2 style="font-size:26px;letter-spacing:4px">存档</h2>'
-          + '<div class="en">存在这台设备里 · 已用 ' + used + ' / ' + SLOT_N + ' 个存档位</div>'
+        '<h2 style="font-size:26px;letter-spacing:4px">' + (enS ? 'Saves' : '存档') + '</h2>'
+          + '<div class="en">' + (enS
+            ? ('Stored on this device · ' + used + ' / ' + SLOT_N + ' slots used')
+            : ('存在这台设备里 · 已用 ' + used + ' / ' + SLOT_N + ' 个存档位')) + '</div>'
           + body
-          + '<div class="dbtns"><button data-dlg="export">导出 JSON 文件</button><button data-dlg="close">关闭</button></div>',
+          + '<div class="dbtns"><button data-dlg="export">' + (enS ? 'Export JSON' : '导出 JSON 文件') + '</button>'
+          + '<button data-dlg="close">' + (enS ? 'Close' : '关闭') + '</button></div>',
         (act) => {
           if (act === 'close') { dlgClose(); return; }
           if (act === 'export') {
             downloadJSON(buildSaveJSON(), 'lovehome-laya-day' + state.day + '.json');
-            toast('已导出存档 JSON，可以拿到线上原版载入对照');
+            toast(enS ? 'Save JSON exported — you can load it in the original build' : '已导出存档 JSON，可以拿到线上原版载入对照');
             return;
           }
           if (act === 'cancel') { reopenSave(); return; }
@@ -6345,12 +7660,13 @@
       if (m['slot' + i] && !force) { pendingOverwrite = i; reopenSave(); return; }
       try {
         await writeSlot('slot' + i, buildSaveJSON());
-        toast('已存到存档位 ' + i + ' · 第 ' + state.day + ' 天');
-        try { pushLog('存了一次档（存档位 ' + i + '）'); } catch (e) { }
+        const enS = langNow() === 'en';
+        toast(enS ? ('Saved to slot ' + i + ' · day ' + state.day) : ('已存到存档位 ' + i + ' · 第 ' + state.day + ' 天'));
+        try { pushLog(enS ? ('Saved to slot ' + i) : ('存了一次档（存档位 ' + i + '）')); } catch (e) { }
         reopenSave();
       } catch (e) {
-        try { downloadJSON(buildSaveJSON(), 'lovehome-laya-day' + state.day + '.json'); toast('本机存档位写不进去，已导出 JSON 文件'); }
-        catch (e2) { alert('保存失败：' + ((e && e.message) || e)); }
+        try { downloadJSON(buildSaveJSON(), 'lovehome-laya-day' + state.day + '.json'); toast(langNow() === 'en' ? 'Slots are not writable — exported a JSON file instead' : '本机存档位写不进去，已导出 JSON 文件'); }
+        catch (e2) { alert((langNow() === 'en' ? 'Save failed: ' : '保存失败：') + ((e && e.message) || e)); }
       }
     }
     let autoSaveTimer = 0;
@@ -6815,8 +8131,10 @@
     /* 顶部提示当前是存档模式 */
     if (SAVE) {
       const dt = document.getElementById('dayChip');
-      if (dt) dt.textContent = '第 ' + state.day + ' 天（存档）';
-      toast('已载入存档：第 ' + state.day + ' 天 · ' + (SAVE.buildings || []).length + ' 座建筑');
+      const enS = (window.LH_I18N && window.LH_I18N.getLang() === 'en');
+      if (dt) dt.textContent = enS ? ('Day ' + state.day + ' (saved)') : ('第 ' + state.day + ' 天（存档）');
+      toast(enS ? ('Loaded save: day ' + state.day + ' · ' + (SAVE.buildings || []).length + ' buildings')
+        : ('已载入存档：第 ' + state.day + ' 天 · ' + (SAVE.buildings || []).length + ' 座建筑'));
     }
 
     /* ================= NPC 表演层：有目的的消费 / 旅游 / 闲聊 / 货郎 =================
@@ -6876,8 +8194,26 @@
       /* 快消失时淡出（原版同款收尾） */
       b.el.style.opacity = b.life < 0.35 ? String(Math.max(0, b.life / 0.35)) : '1';
     }
+    /* 台词本地化：整句查语言包 talk.<中文原文>；「名字：台词」形式的只翻台词那半句 */
+    function TALK(text) {
+      if (!text) return text;
+      const L = window.LH_LOCALE;
+      if (!L || L.getLang() === 'zh') return text;
+      const s = String(text);
+      const whole = L.lex(s);
+      if (whole) return whole;
+      const k = s.indexOf('：');
+      if (k > 0) {
+        const head = s.slice(0, k), body = s.slice(k + 1);
+        const lb = L.lex(body);
+        if (lb) return NPCN(head) + ': ' + lb;
+      }
+      return s;
+    }
+    window.__TALK = TALK;
     function popBubble(text, px, py, life, force) {
       if (!PERF_ON || !text || !talkLayerDom) return;
+      text = TALK(text);
       /* 有人正在对聊时，别的表演（上班、跑腿、游客）不插话，免得一组变好几组 */
       try { if (!force && typeof convos !== 'undefined' && convos && convos.length) return; } catch (e) { }
       if (!force) {
@@ -6903,7 +8239,7 @@
 
     /* 游客 / 货郎：独立于 people 的表演精灵，不进结算、不进人口统计 */
     const performers = [];
-    const PERF_CAP = 30;   /* 同屏表演人数上限，性能优先（居民楼区要多给几个人，否则整片小区空荡荡） */
+    const PERF_CAP = 96;   /* 同屏表演人数上限（jsMs 实测 ~1ms，人再多也扛得住；屏幕外的只跑逻辑不画） */
     /* 每个小区院子里至少要有几个人，按小区面积给名额，够大就多给 */
     function districtQuota(d) {
       const area = Math.max(1, (d.w || 1) * (d.h || 1));
@@ -6925,6 +8261,7 @@
       pad = pad == null ? 2 : pad;
       return { x: d.x - pad, y: d.y - pad, w: d.w + pad * 2, h: d.h + pad * 2, name: d.name, id: d.id, pad: pad };
     }
+    /* （isResidence 定义在文件顶部，读档时就要用） */
     function venueList() {
       const out = [];
       for (const b of buildings) {
@@ -6934,7 +8271,7 @@
       }
       return out;
     }
-    function makePerformer(kind, wantYard) {
+    function makePerformer(kind, wantYard, wantHouse, wantSite) {
       if (!PERF_ON || performers.length >= PERF_CAP) return null;
       const s = new Laya.Sprite();
       const lookIdx = ri(0, LOOKS.length - 1);
@@ -6944,7 +8281,31 @@
       let t0 = null;
       if (kind === 'pilgrim') t0 = roadTileNearTemple(5);
       if (kind === 'fairgoer') t0 = roadTileNearTemple(7);
-      let yard = null, port = null, course = null;
+      let yard = null, port = null, course = null, site = null, house = null;
+      if (kind === 'logger' || kind === 'stoneman' || kind === 'miner') {
+        /* 伐木 / 采石 / 挖煤：指定的场子优先，否则挑人最少的那一处 */
+        const sites = wantSite ? [wantSite] : siteOfKind(kind).slice();
+        const busy = new Map();
+        for (const q of performers) if (q.site) busy.set(q.site, (busy.get(q.site) || 0) + 1);
+        sites.sort((a, b2) => (busy.get(a) || 0) - (busy.get(b2) || 0));
+        for (const b2 of sites) {
+          const sps = siteWorkSpots(b2);
+          if (!sps.length) continue;
+          const q = sps[ri(0, sps.length - 1)];
+          site = b2;
+          /* 直接站到干活位上开工：一线排开的场子（采石场在 y=0 那排）从别处绕过来容易被楼挡住、看着像没人 */
+          t0 = { x: q.x, y: q.y };
+          break;
+        }
+      }
+      if (kind === 'homer') {
+        /* 居民楼 / 别墅 / 城堡：从自家楼门口出来（楼前没有路就从楼门口那块空地出来） */
+        const hb = wantHouse || pickHomerHouse();
+        if (hb) {
+          const dd = entrySpot(hb);
+          if (dd) { house = hb; t0 = dd; }
+        }
+      }
       if (kind === 'fisher') {
         /* 渔港岸边：挨个渔港试，挑一个临水的岸格站定 */
         const ports = buildings.filter(b => b.type === 'fishingPort').slice();
@@ -6991,8 +8352,10 @@
         spd: 20 + rnd() * 18, goal: null, path: null, hold: 0, mode: 'seek', visits: 0, callIdx: 0,
         /* 游客钱包：只影响「演出来花多少」，真正的钱在推进结算里已经算过，这里绝不加钱 */
         budget: kind === 'tourist' ? (12 + Math.round(rnd() * 20)) : 0,
-        venueUses: {}, spent: 0, yard, port, course,
-        life: kind === 'fisher' ? (70 + rnd() * 70) : kind === 'golfer' ? (60 + rnd() * 40) : kind === 'greenkeeper' ? (80 + rnd() * 50) : 0
+        venueUses: {}, spent: 0, yard, port, course, site, house,
+        life: (kind === 'fisher' || kind === 'golfer' || kind === 'greenkeeper' || kind === 'homer')
+          ? (kind === 'fisher' ? (70 + rnd() * 70) : kind === 'golfer' ? (80 + rnd() * 50)
+            : kind === 'greenkeeper' ? (90 + rnd() * 60) : (80 + rnd() * 70)) : 0
       };
       performers.push(p);
       if (kind === 'golfer') golfClub(p);
@@ -7018,10 +8381,10 @@
     /* 小区院子里的居民：站在楼下说两句家常 */
     const YARD_LINES = ['这院子晒得着太阳。', '谁家又在晒被子。', '门口这棵树又高了。', '晚上有点凉，得加件衣裳。', '楼上孩子又开始练琴了。', '这楼道灯又坏了。', '菜市场今天有新鲜的。'];
     const smokes = [];
-    function smokePuff(x, y) {
-      if (smokes.length > 70) return;
+    function smokePuff(x, y, color) {
+      if (smokes.length > 90) return;
       const s = new Laya.Sprite();
-      s.graphics.drawCircle(0, 0, 2 + rnd() * 2, '#e9e7e1');
+      s.graphics.drawCircle(0, 0, 2 + rnd() * 2, color || '#e9e7e1');
       s.alpha = 0.8;
       world.addChild(s);
       s.pos(Math.round(x), Math.round(y));
@@ -7216,10 +8579,43 @@
     /* 门口那格 → 场地内那格：直接按行列差一格一格走进场，故意不走路面 BFS */
     function stepTiles(from, to) {
       const out = [];
-      let x = from.x, y = from.y, guard = 0;
-      while ((x !== to.x || y !== to.y) && guard++ < 60) {
-        if (x !== to.x) x += to.x > x ? 1 : -1;
-        else if (y !== to.y) y += to.y > y ? 1 : -1;
+      if (!from || !to) return out;
+      const sx = from.x, sy = from.y, gx = to.x, gy = to.y;
+      if (sx === gx && sy === gy) return out;
+      /* 先按「能站的格子」做一次广度优先：别让路线横穿建筑/水面（采石场这种一线排开的场地，
+         直线走法会从楼顶穿过去，人就永远卡在原地）。找不到可走的路再退回原来的直线走法 */
+      const key = (x, y) => x + ',' + y;
+      const prev = new Map();
+      prev.set(key(sx, sy), null);
+      const q = [{ x: sx, y: sy }];
+      let head = 0, found = false;
+      while (head < q.length && head < 2600) {
+        const cur = q[head++];
+        if (cur.x === gx && cur.y === gy) { found = true; break; }
+        for (let i = 0; i < 4; i++) {
+          const nx = cur.x + (i === 0 ? 1 : i === 1 ? -1 : 0);
+          const ny = cur.y + (i === 2 ? 1 : i === 3 ? -1 : 0);
+          if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS) continue;
+          const k = key(nx, ny);
+          if (prev.has(k)) continue;
+          if (!(nx === gx && ny === gy) && !canStand(nx, ny)) continue;
+          prev.set(k, cur);
+          q.push({ x: nx, y: ny });
+        }
+      }
+      if (found) {
+        const rev = [];
+        let cur = { x: gx, y: gy };
+        while (cur && !(cur.x === sx && cur.y === sy)) {
+          rev.push({ x: cur.x, y: cur.y });
+          cur = prev.get(key(cur.x, cur.y));
+        }
+        return rev.reverse();
+      }
+      let x = sx, y = sy, guard = 0;
+      while ((x !== gx || y !== gy) && guard++ < 60) {
+        if (x !== gx) x += gx > x ? 1 : -1;
+        else if (y !== gy) y += gy > y ? 1 : -1;
         out.push({ x, y });
       }
       return out;
@@ -7250,6 +8646,23 @@
       tvStation: 1, techTower: 1, powerCo: 1, gasCo: 1, agriBureau: 1
     };
     function isHallType(t) { return !!HALL_TYPES[t]; }
+    /* 办事的人各自办什么事：站到台阶上先报一句，再去推门 */
+    const HALL_WHAT = {
+      cityHall: ['来问宅基地登记的事。', '办建房许可，还差一个章。', '迁户口，跑第二趟了。'],
+      townhall: ['开个证明，村里要。', '来问问今年的补贴。', '把这表交上去。'],
+      townPlanning: ['申报扩建用地。', '问问规划红线到哪。', '来核一下地界。'],
+      taxOffice: ['报税，账本带来了。', '补交去年的税。', '问问税率怎么算。'],
+      financeTower: ['核对一下财政报表。', '来问拨款进度。'],
+      tvStation: ['来投个广告。', '录段话，给家乡做宣传。'],
+      techTower: ['网络报装。', '问问宽带什么时候进村。'],
+      powerCo: ['电表过户。', '申请拉条线到田头。'],
+      gasCo: ['燃气报装，管道啥时候到。', '来交燃气费。'],
+      agriBureau: ['领农田补贴。', '申请农机补助。', '问问轮班怎么排。']
+    };
+    function hallWhat(t) {
+      const a = HALL_WHAT[t];
+      return a ? a[ri(0, a.length - 1)] : '来办点事。';
+    }
     /* 建筑正门外那格（门口台阶），站得住才算 */
     function frontSpot(b) {
       if (!b) return null;
@@ -7477,34 +8890,69 @@
     function golfClub(p) {
       if (p.club) return;
       const s = new Laya.Sprite();
-      s.graphics.drawLine(0, 0, 1, -14, '#6b4a2f', 3);      /* 杆身描边 */
-      s.graphics.drawLine(0, 0, 1, -14, '#e6e6e6', 2);      /* 银色杆身 */
-      s.graphics.drawRect(-2, -18, 5, 4, '#8a8a8a');        /* 杆头 */
-      s.graphics.drawRect(-1, -17, 3, 2, '#e2e2e2');
-      s.pos(V_OX + 9, V_OY - 13);
+      s.graphics.drawLine(0, 0, 1, -13, '#3b2a1c', 3);      /* 杆身外描边 */
+      s.graphics.drawLine(0, 0, 1, -13, '#cfd6dd', 2);      /* 银色杆身 */
+      s.graphics.drawRect(-2, -4, 4, 4, '#7a4a2b');         /* 握把 */
+      s.graphics.drawRect(-2, -16, 6, 4, '#6f7a86');        /* 杆头 */
+      s.graphics.drawRect(-1, -16, 4, 2, '#dfe6ee');
+      s.pos(V_OX + 7, V_OY - 8);                            /* 杆从手上长出来 */
       s.zOrder = 5;
       p.s.addChild(s);
       p.club = s;
     }
     function golfPose(p, dt) {
       if (!p.club) return;
+      if (p.ballWait > 0) {
+        p.ballWait -= dt;
+        if (p.ballWait <= 0) golfLaunch(p);
+      }
+      const dur = p.swingDur || 0.72;
       if (p.swingT > 0) {
         p.swingT -= dt;
-        const k = Math.max(0, Math.min(1, 1 - p.swingT / 0.5));
-        p.club.rotation = (-52 + 96 * k);                /* 上举 → 挥下 */
+        const t = Math.max(0, Math.min(1, 1 - p.swingT / dur));
+        let r;
+        if (t < 0.45) r = -18 - 96 * (t / 0.45);                      /* 上杆：慢慢举到身后 */
+        else if (t < 0.66) r = -114 + 190 * ((t - 0.45) / 0.21);      /* 下杆：一杆抽下去 */
+        else r = 76 - 96 * ((t - 0.66) / 0.34);                       /* 收杆：扛回肩上 */
+        p.club.rotation = r;
       } else {
-        p.club.rotation = -38;                            /* 闲着就搭在肩上 */
+        p.club.rotation = -18;                                       /* 站着时搭在肩上 */
       }
     }
+    /* 杆打出去：杆头带起草屑，白球飞一两格就落地（球场里打球，不用打得满场都是） */
+    function golfLaunch(p) {
+      const a = p.aim || { x: 1, y: -1 };
+      const pw = 0.42 + rnd() * 0.28;
+      golfBall(p.px + a.x * 5, p.py - 3, a.x, a.y, pw);
+      for (let i = 0; i < 3; i++) smokePuff(p.px + rnd() * 10 - 5, p.py - 1, '#e8f2c9');
+      if (rnd() < 0.5) popBubble(GOLF_LINES[ri(0, GOLF_LINES.length - 1)], p.px, p.py - 34, 2.2);
+    }
+    /* 往球场中间方向打，球不至于飞出球场 */
+    function golfAim(p) {
+      const cb = p.course;
+      if (!cb) return { x: 1, y: -1 };
+      const dx = (cb.x + cb.w / 2) - p.tx, dy = (cb.y + cb.h / 2) - p.ty;
+      const ax = Math.abs(dx), ay = Math.abs(dy);
+      if (ax < 0.6 && ay < 0.6) return { x: 0, y: -1 };
+      if (ax > ay * 1.6) return { x: dx > 0 ? 1 : -1, y: 0 };
+      if (ay > ax * 1.6) return { x: 0, y: dy > 0 ? 1 : -1 };
+      return { x: dx > 0 ? 1 : -1, y: dy > 0 ? 1 : -1 };
+    }
     const balls = [];
-    function golfBall(x, y, dirX, dirY) {
+    function golfBall(x, y, dirX, dirY, power) {
+      const pw = power || 1;
       const s = new Laya.Sprite();
-      s.graphics.drawCircle(0, 0, 2.2, '#ffffff');
-      s.graphics.drawCircle(0, 0, 3.4, 'rgba(255,255,255,.28)');
+      s.graphics.drawCircle(0, 0, 6, 'rgba(0,0,0,.16)');        /* 地上影子 */
+      s.graphics.drawCircle(-2, -3, 2.4, '#ffffff');
+      s.graphics.drawCircle(0, 0, 3.6, 'rgba(255,255,255,.24)');
       world.addChild(s);
       s.pos(Math.round(x), Math.round(y));
       s.zOrder = Math.round(y) + 40;
-      balls.push({ s, x, y, vx: dirX * (46 + rnd() * 30), vy: dirY * (34 + rnd() * 22), t: 0, life: 1.25 });
+      balls.push({
+        s, x, y, dirX, dirY, pw,
+        vx: dirX * (46 + rnd() * 30) * pw, vy: dirY * (34 + rnd() * 22) * pw,
+        t: 0, life: 1.1 + pw * 0.6
+      });
     }
     function ballTick(dt) {
       for (let i = balls.length - 1; i >= 0; i--) {
@@ -7513,12 +8961,81 @@
         if (b.t >= b.life) { b.s.removeSelf(); balls.splice(i, 1); continue; }
         const k = b.t / b.life;
         const x = b.x + b.vx * b.t, y = b.y + b.vy * b.t;
-        b.s.pos(Math.round(x), Math.round(y - Math.sin(k * Math.PI) * 26));
-        b.s.zOrder = Math.round(y) + 40;
+        const h = Math.sin(k * Math.PI) * (18 + 14 * b.pw);      /* 抛物线：起、飞、落 */
+        b.s.pos(Math.round(x), Math.round(y - h));
+        b.s.zOrder = Math.round(y - h) + 40;
+        if (k > 0.82) b.s.alpha = Math.max(0, 1 - (k - 0.82) / 0.18);  /* 落地淡出 */
       }
     }
     const GOLF_LINES = ['这一杆打远了。', '风向有点偏。', '果岭就在前面。', '又进沙坑了…', '这球打得漂亮！'];
     const GREENKEEPER_LINES = ['把这排草剪平。', '洒点水，草才绿。', '球道上又有脚印。'];
+    /* ===== 伐木场 / 采石场 / 煤矿：真有人到场里干活（挥斧、砸石、刨煤） ===== */
+    const SITE_KIND = { lumber: 'logger', quarry: 'stoneman', coalMine: 'miner' };
+    const SITE_DUST = { logger: '#d8b271', stoneman: '#c9c3b6', miner: '#5f5f5f' };
+    const SITE_LINES = {
+      logger: ['这一片成材了。', '再锯两棵就收工。', '木头得码整齐。', '斧头该磨了。'],
+      stoneman: ['这块石头该开了。', '再砸两锤。', '石料码到那边去。', '石头没脾气，我有。'],
+      miner: ['这层煤还不错。', '把车推过来。', '矿道得撑一下。', '煤面子糊一脸。']
+    };
+    function siteOfKind(kind) {
+      const t = kind === 'logger' ? 'lumber' : kind === 'stoneman' ? 'quarry' : 'coalMine';
+      return buildings.filter(b => b.type === t);
+    }
+    /* 干活的位置：只在建筑本体里（照原版「工人必须在建筑内干活」）——路上只走路、不抡家伙，
+       所以门口那圈路不再当干活位；占地小的场子就站在最下面那排（像刚进门站在门里） */
+    function siteWorkSpots(b) {
+      const out = [];
+      for (let x = b.x; x < b.x + b.w; x++) out.push({ x: x, y: b.y + b.h - 1 });
+      for (let y = b.y; y < b.y + b.h - 1; y++)
+        for (let x = b.x; x < b.x + b.w; x++) out.push({ x: x, y: y });
+      if (!out.length) out.push({ x: b.x, y: b.y });
+      return out;
+    }
+    /* 手里的家伙：伐木工拿斧头，采石 / 挖煤的拿镐 */
+    function siteTool(p) {
+      if (p.tool) return;
+      const s = new Laya.Sprite();
+      s.graphics.drawLine(0, 0, 2, -13, '#6b4a2f', 2);
+      if (p.kind === 'logger') {
+        s.graphics.drawRect(-3, -18, 9, 6, '#b9c0c6');
+        s.graphics.drawRect(-3, -18, 9, 2, '#e6ecf0');
+      } else {
+        s.graphics.drawLine(1, -14, -6, -17, '#9aa2a8', 2);
+        s.graphics.drawLine(3, -14, 10, -17, '#9aa2a8', 2);
+      }
+      s.pos(V_OX + 9, V_OY - 13);
+      s.zOrder = 5;
+      p.s.addChild(s);
+      p.tool = s;
+    }
+    function sitePose(p, dt) {
+      if (!p.tool) return;
+      if (p.swingT > 0) {
+        p.swingT -= dt;
+        const k = Math.max(0, Math.min(1, 1 - p.swingT / 0.6));
+        p.tool.rotation = (-64 + 118 * k);
+      } else p.tool.rotation = -24;
+    }
+    /* ===== 居民楼 / 别墅 / 城堡：有人推门出来、在楼前晃两步、再回去 ===== */
+    const HOMER_LINES = ['倒个垃圾就回。', '出来透口气。', '去路口看看有人没。', '买点菜就回。', '这楼道灯又坏了。', '晒会儿太阳。'];
+    function pickHomerHouse() {
+      const hs = buildings.filter(b => isResidence(b) && entrySpot(b));
+      if (!hs.length) return null;
+      /* 先挑现在没人的楼：居民楼那片就不会永远冷清，人也散得开 */
+      const busy = new Map();
+      for (const q of performers) if (q.house && q.kind === 'homer') busy.set(q.house, (busy.get(q.house) || 0) + 1);
+      const free = hs.filter(b => !busy.get(b));
+      if (free.length && rnd() < 0.85) return free[ri(0, free.length - 1)];
+      /* 大房子（别墅 / 豪华别墅 / 城堡）其次，那边看着最该有人进出 */
+      const big = hs.filter(b => bLvOf(b) >= 4);
+      const pool = (big.length && rnd() < 0.35) ? big : hs;
+      return pool[ri(0, pool.length - 1)];
+    }
+    /* 楼门口那块能站人的地：先找贴着的路，没有路就用楼前一格空地（居民楼常建在草坪上） */
+    function entrySpot(b) {
+      /* 住宅的门朝下（楼是往上画的）：先取楼底那一排，再退到最近的楼门路格 */
+      return frontSpot(b) || doorOf(b) || null;
+    }
     /* ===== 寺庙：香炉前的跪拜位置 ===== */
     function praySpot(b) {
       if (!b) return null;
@@ -7544,7 +9061,8 @@
         return;
       }
       if (p.kind === 'golfer') {
-        /* 打球的在球场里换一个位子：从球道这头走到那头 */
+        /* 站在这个击球位没打完就接着打；打完了再走到球道另一头换位子 */
+        if (p.swingLeft > 0) { p.goal = { x: p.tx, y: p.ty }; p.path = []; return; }
         const cb = p.course;
         if (!cb) { p.life = 0; return; }
         const sp = courseSpots(cb);
@@ -7558,6 +9076,7 @@
         p.goal = best;
         p.path = stepTiles({ x: p.tx, y: p.ty }, best);
         p.strokes = 0;
+        p.swingLeft = 3 + ri(0, 2);      /* 到点连挥 3~4 杆 */
         return;
       }
       if (p.kind === 'greenkeeper') {
@@ -7612,6 +9131,57 @@
         for (const [ox, oy] of ROAD_NB) { if (free(p.tx + ox, p.ty + oy)) { step = { x: p.tx + ox, y: p.ty + oy }; break; } }
         p.goal = step || { x: p.tx, y: p.ty };
         p.path = step ? [step] : [];
+        return;
+      }
+      if (p.kind === 'logger' || p.kind === 'stoneman' || p.kind === 'miner') {
+        /* 场里的人：换一个干活位，别钉在一格上 */
+        const b = p.site;
+        if (!b || buildings.indexOf(b) < 0) { p.life = 0; return; }
+        const sps = siteWorkSpots(b);
+        if (!sps.length) { p.life = 0; return; }
+        /* 别跟同场的另一个人站一格上（不然两个人叠在一起） */
+        const taken = {};
+        for (const q of performers) if (q !== p && q.site === b) taken[q.tx + ',' + q.ty] = 1;
+        const freeSp = sps.filter(q => !taken[q.x + ',' + q.y]);
+        const poolS = freeSp.length ? freeSp : sps;
+        let best = poolS[ri(0, poolS.length - 1)];
+        for (let i = 0; i < 10; i++) {
+          const q = poolS[ri(0, poolS.length - 1)];
+          if (Math.abs(q.x - p.tx) + Math.abs(q.y - p.ty) >= 1) { best = q; break; }
+        }
+        p.goal = best;
+        p.path = stepTiles({ x: p.tx, y: p.ty }, best);
+        p.strokes = 0;
+        siteTool(p);
+        return;
+      }
+      if (p.kind === 'homer') {
+        /* 楼里的居民：出门在楼前晃一小圈，然后回门口推门进屋 */
+        const hb = p.house;
+        const door = hb ? entrySpot(hb) : null;
+        if (!door) { p.life = 0; return; }
+        const home = { x: door.x, y: door.y };
+        if (p.goHome || rnd() < 0.45) {
+          p.goHome = false;
+          p.enterNext = true;
+          p.goal = home;
+          const rp = roadPath(p.tx, p.ty, home.x, home.y);
+          p.path = (rp && rp.length) ? rp : stepTiles({ x: p.tx, y: p.ty }, home);
+          return;
+        }
+        let best = null;
+        for (let i = 0; i < 30; i++) {
+          /* 只往楼门口下面那一带走：楼是往上画的，人站到楼上方就被楼体挡住了 */
+          const q = { x: door.x + ri(-3, 3), y: door.y + ri(0, 2) };
+          if (!canStand(q.x, q.y)) continue;
+          const dd = Math.abs(q.x - door.x) + Math.abs(q.y - door.y);
+          if (dd < 1) continue;
+          best = q; break;
+        }
+        if (!best) { p.goHome = true; perfGoal(p); return; }
+        const rp2 = roadPath(p.tx, p.ty, best.x, best.y);
+        p.goal = best;
+        p.path = (rp2 && rp2.length) ? rp2 : stepTiles({ x: p.tx, y: p.ty }, best);
         return;
       }
       const occ = occupancyMap();
@@ -7710,6 +9280,24 @@
     let neighborClock = 4;
     let fisherClock = 5;
     let golfClock = 6;
+    let siteClock = 1.5;
+    let homerClock = 2;
+    /* 关键角色（工人 / 球手 / 住户）要占名额：满了就先请走一位游客，别让游客把同屏人数吃干 */
+    function makeRoom() {
+      if (performers.length < PERF_CAP) return true;
+      const order = ['tourist', 'fairgoer', 'neighbor', 'pilgrim'];
+      for (const k of order) {
+        const idx = performers.findIndex(q => q.kind === k && !q.hidden);
+        if (idx < 0) continue;
+        const q = performers[idx];
+        if (q.club) q.club.removeSelf();
+        if (q.tool) q.tool.removeSelf();
+        q.s.removeSelf();
+        performers.splice(idx, 1);
+        return true;
+      }
+      return false;
+    }
     function ensurePeddler() {
       if (!PERF_ON) return;
       if (!performers.some(p => p.kind === 'peddler')) {
@@ -7738,7 +9326,7 @@
         if (dayNow && vsN) {
           const pros = Math.max(0, Number(state.pros) || 0);
           /* 给香客/钓客/球手/小区居民留出名额，别让游客把同屏人数全吃光 */
-          const want = Math.min(PERF_CAP - 12, 3 + Math.floor(pros / 60) + Math.min(6, vsN));
+          const want = Math.min(Math.floor(PERF_CAP * 0.45), 6 + Math.floor(pros / 60) + Math.min(10, vsN));
           const have = performers.filter(q => q.kind === 'tourist').length;
           if (have < want) { const np = makePerformer('tourist'); if (np) perfGoal(np); }
         }
@@ -7799,18 +9387,80 @@
           }
         }
       }
-      /* 高尔夫：球道上挥杆的 + 一位养护工 */
+      /* 高尔夫：球道上挥杆的 + 一两位养护工。一片球场就摆一批人，别只剩管理员 */
       golfClock -= dt;
       if (golfClock <= 0) {
-        golfClock = 5 + rnd() * 4;
+        golfClock = 1.6 + rnd() * 1.4;
         const cs = buildings.filter(b => b.type === 'golf');
         if (cs.length && state.hour >= 7 && state.hour < 19) {
-          const wantG = Math.min(3, cs.length), wantK = Math.min(1, cs.length);
+          const wantG = Math.min(10, cs.length + 1);
+          const wantK = Math.min(3, cs.length + 1);
           const haveG = performers.filter(q => q.kind === 'golfer').length;
           const haveK = performers.filter(q => q.kind === 'greenkeeper').length;
-          if (haveG < wantG) { const np = makePerformer('golfer'); if (np) perfGoal(np); }
-          else if (haveK < wantK) { const np = makePerformer('greenkeeper'); if (np) perfGoal(np); }
-          else if (haveK < wantK + 1) { const np = makePerformer('greenkeeper'); if (np) perfGoal(np); }
+          if (haveG < wantG) { makeRoom(); const np = makePerformer('golfer'); if (np) perfGoal(np); }
+          else if (haveK < wantK) { makeRoom(); const np = makePerformer('greenkeeper'); if (np) perfGoal(np); }
+        } else if (!cs.length) {
+          /* 球场没了就把球手、养护工收掉 */
+          for (let i = performers.length - 1; i >= 0; i--) {
+            const q = performers[i];
+            if (q.kind !== 'golfer' && q.kind !== 'greenkeeper') continue;
+            if (q.club) q.club.removeSelf();
+            q.s.removeSelf(); performers.splice(i, 1);
+          }
+        }
+      }
+      /* 伐木场 / 采石场 / 煤矿：每座有岗位的场子都要有工人到场里干活（没岗位的场子留一个闲手看着） */
+      siteClock -= dt;
+      if (siteClock <= 0) {
+        siteClock = 1.2 + rnd() * 1;
+        const dayNow = (state.hour >= 6 && state.hour < 19);
+        for (const kind of ['logger', 'stoneman', 'miner']) {
+          const sites = siteOfKind(kind);
+          if (!sites.length) continue;
+          if (!dayNow) {
+            for (let i = performers.length - 1; i >= 0; i--) {
+              const q = performers[i];
+              if (q.kind !== kind) continue;
+              if (q.tool) q.tool.removeSelf();
+              q.s.removeSelf(); performers.splice(i, 1);
+            }
+            continue;
+          }
+          const isStaffed = b => (Array.isArray(b.workers) ? b.workers.length : (b.workers | 0)) > 0;
+          const staffed = sites.filter(isStaffed);
+          /* 有岗位的场子逐个派人；一座场子都没有岗位时，留一个闲手站在那儿 */
+          const need = staffed.length ? staffed : sites.slice(0, 1);
+          for (const b of need) {
+            if (performers.some(q => q.site === b)) continue;
+            makeRoom();
+            if (performers.length >= PERF_CAP) break;
+            const np = makePerformer(kind, null, null, b);
+            if (np) perfGoal(np);
+          }
+        }
+      }
+      /* 居民楼 / 别墅 / 城堡：有人推门出来在楼前走动，再回去（房子越多越热闹） */
+      homerClock -= dt;
+      if (homerClock <= 0) {
+        const dayNow = (state.hour >= 6 && state.hour < 23);
+        /* 居民楼常建在草坪上、没有贴路的门牌，门口判定要退到 entrySpot（门 / 楼前空地） */
+        const houses = buildings.filter(b => isResidence(b) && entrySpot(b));
+        if (dayNow && houses.length) {
+          const have = performers.filter(q => q.kind === 'homer').length;
+          /* 每栋住宅都要有人在楼前走动（居民楼 / 错层楼 / 叠加楼一座都不落下） */
+          const want = Math.min(houses.length, 56);
+          if (have < Math.min(want, houses.length) && performers.length < PERF_CAP - 8) {
+            makeRoom(); const np = makePerformer('homer', null, pickHomerHouse()); if (np) perfGoal(np);
+            homerClock = 0.12 + rnd() * 0.16;
+          } else {
+            homerClock = 0.7 + rnd() * 0.8;
+          }
+        } else if (!dayNow) {
+          for (let i = performers.length - 1; i >= 0; i--) {
+            const q = performers[i];
+            if (q.kind !== 'homer') continue;
+            q.s.removeSelf(); performers.splice(i, 1);
+          }
         }
       }
       ballTick(dt);
@@ -7856,6 +9506,9 @@
         if (p.hold > 0) {
           p.hold -= dt; p.moving = false;
           if (p.kind === 'fisher') fisherTick(p, dt);
+          /* 站着也要动：球手挥杆、工人抡家伙的动画不能停在原地 */
+          if (p.kind === 'golfer') golfPose(p, dt);
+          if (p.tool) sitePose(p, dt);
           if (p.hold <= 0) {
             /* 从店里出来：在门口重新显形再挑下一处 */
             if (p.hidden) { p.hidden = false; p.s.visible = true; }
@@ -7908,17 +9561,16 @@
             p.hold = 3.5 + rnd() * 2.5;
             continue;
           } else if (p.kind === 'golfer' && !more) {
-            /* 站位摆好，挥一杆，白球飞出去 */
+            /* 站位摆好，抡杆——杆头抽下去那一刻白球才飞出去 */
             golfClub(p);
-            p.swingT = 0.5;
+            p.aim = golfAim(p);
+            p.swingDur = 0.9;
+            p.swingT = p.swingDur;
+            p.ballWait = 0.48;
             p.strokes = (p.strokes || 0) + 1;
-            const dirs = [[1, -1], [1, 0], [-1, -1], [0, -1], [1, 1], [-1, 1]];
-            const dv = dirs[ri(0, dirs.length - 1)];
-            golfBall(p.px + dv[0] * 8, p.py - 4, dv[0], dv[1]);
-            if (rnd() < 0.55) popBubble(GOLF_LINES[ri(0, GOLF_LINES.length - 1)], p.px, p.py - 34, 2.4);
-            p.hold = 1.6 + rnd() * 1.4;
-            /* 打够四杆就换到球道另一头 */
-            if (p.strokes >= 4) { p.strokes = 0; }
+            p.swingLeft = Math.max(0, (p.swingLeft | 0) - 1);
+            /* 站的时间 ＝ 一杆的时间 + 一点点喘息，看起来一直在打，而不是站着发呆 */
+            p.hold = p.swingDur + 0.22 + rnd() * 0.26;
             continue;
           } else if (p.kind === 'greenkeeper' && !more) {
             if (rnd() < 0.4) popBubble(GREENKEEPER_LINES[ri(0, GREENKEEPER_LINES.length - 1)], p.px, p.py - 32, 2.4);
@@ -7929,6 +9581,30 @@
             p.visits = (p.visits || 0) + 1;
             if (rnd() < 0.55) popBubble(YARD_LINES[ri(0, YARD_LINES.length - 1)], p.px, p.py - 32, 2.8);
             p.hold = 4 + rnd() * 5;
+            continue;
+          } else if (p.kind === 'logger' || p.kind === 'stoneman' || p.kind === 'miner') {
+            /* 到场里开工：家伙抡下去，地上起木屑 / 石粉 / 煤灰 */
+            siteTool(p);
+            p.swingT = 0.6;
+            const dc = SITE_DUST[p.kind];
+            for (let i = 0; i < 2; i++) smokePuff(p.px + rnd() * 12 - 6, p.py - 2 - rnd() * 5, dc);
+            if (rnd() < 0.4) popBubble(SITE_LINES[p.kind][ri(0, SITE_LINES[p.kind].length - 1)], p.px, p.py - 32, 2.6);
+            p.hold = 1.8 + rnd() * 1.4;
+            /* 还有下一格就接着走（不然人一到干活位就钉死，永远换不了干活位置） */
+            if (more) { const nx = p.path.shift(); p.tx = nx.x; p.ty = nx.y; }
+            continue;
+          } else if (p.kind === 'homer' && !more) {
+            if (p.enterNext) {
+              /* 走到楼门口：推门进屋（藏起来一会儿，再出来） */
+              p.enterNext = false;
+              p.hidden = true; p.s.visible = false;
+              p.hold = 3.0 + rnd() * 3.5;
+              continue;
+            }
+            p.visits = (p.visits || 0) + 1;
+            if (rnd() < 0.5) popBubble(HOMER_LINES[ri(0, HOMER_LINES.length - 1)], p.px, p.py - 32, 2.6);
+            p.hold = 3.0 + rnd() * 3.0;
+            p.goHome = rnd() < 0.6;
             continue;
           } else if (!more && p.target) {
             /* 走到场馆门口：玩一会儿、爆金币（钱在推进结算里已算过，这里只演） */
@@ -7954,7 +9630,10 @@
         const step = d > 2 ? (Math.floor(p.anim) % 4) : 0;
         p.s.texture = vTex[p.lookIdx * FRAMES_PER_LOOK + dir * 4 + step];
         if (p.kind === 'golfer') golfPose(p, dt);
-        p.s.pos(Math.round(p.px) - V_OX, Math.round(p.py) - V_OY);
+        if (p.tool) sitePose(p, dt);
+        /* 干活的工人是站在建筑本体里的：往下压一点，看着像站在门里干活，而不是骑在房顶上 */
+        const inY = (p.kind === 'logger' || p.kind === 'stoneman' || p.kind === 'miner') ? 8 : 0;
+        p.s.pos(Math.round(p.px) - V_OX, Math.round(p.py) - V_OY + inY);
         p.s.zOrder = Math.round(p.py) + 12;
       }
     }
@@ -7970,6 +9649,8 @@
       wave: (n) => spawnPerfWave(n || 2),
       list: () => performers.map(p => ({ kind: p.kind, target: p.target ? p.target.type : null, uses: p.venueUses, spent: p.spent | 0, budget: p.budget | 0, visits: p.visits | 0, px: Math.round(p.px), py: Math.round(p.py), tx: p.tx, ty: p.ty })),
       chat: () => doChat(),
+      balls: () => balls.length,
+      swing: () => performers.filter(p => p.kind === 'golfer').map(p => ({ t: p.goal && (p.goal.x + ',' + p.goal.y), r: p.club ? Math.round(p.club.rotation) : null, left: p.swingLeft | 0, hold: Math.round(p.hold * 10) / 10 })),
       dbg: () => performers.map(p => ({ k: p.kind, tx: p.tx, ty: p.ty, sx: Math.round(p.s.x), sy: Math.round(p.s.y), vis: p.s.visible, tex: !!p.s.texture, z: p.s.zOrder, live: p.s.parent != null }))
     };
 
@@ -8302,7 +9983,9 @@
     }
     /* ===================== 村民跑腿 / 逛设施 / 街口闲聊（照原版 5735-5960、13475-13715 搬） ===================== */
     /* 原版那 20 类「可以进去玩」的场所与台词 */
-    const RESIDENT_VISIT_TYPES = ['park','temple','chessRoom','mahjong','ktv','arcade','restaurant','hotpot','bakery','drinks','flowerShop','sportsGear','sportsWear','footMassage','hairSalon','fruitStore','snacks','golf','amusement','racecourse'];
+    const RESIDENT_VISIT_TYPES = ['park','temple','chessRoom','mahjong','ktv','arcade','restaurant','hotpot','bakery','drinks','flowerShop','sportsGear','sportsWear','footMassage','hairSalon','fruitStore','snacks','golf','amusement','racecourse',
+      /* 政务 / 公共 / 大型商贸：办事、参观、买东西的都往里走 */
+      'school','vocational','police','securities','haoyaMarket','market','logistics','travelAgency','petHospital','ticketBooth','herbShop','hotel','inn','bank','tvStation','techTower','cityHall'];
 const VISIT_TEXT = {
   park:{go:'去公园散散步', at:'公园里真凉快', enGo:'Stroll in the park', enAt:'Nice breeze in the park'},
   temple:{go:'去寺庙上炷香', at:'上了炷香，求个平安', enGo:'Pray at the temple', enAt:'Said a prayer'},
@@ -8323,7 +10006,24 @@ const VISIT_TEXT = {
   snacks:{go:'买点零食', at:'嘴馋解决了', enGo:'Buy snacks', enAt:'Snack run done'},
   golf:{go:'去打高尔夫', at:'挥了几杆', enGo:'Play golf', enAt:'A few swings'},
   amusement:{go:'去游乐园玩', at:'玩得像个孩子', enGo:'Visit the amusement park', enAt:'Felt like a kid'},
-  racecourse:{go:'去看赛马', at:'看得热血沸腾', enGo:'Watch the races', enAt:'Thrilling race'}
+  racecourse:{go:'去看赛马', at:'看得热血沸腾', enGo:'Watch the races', enAt:'Thrilling race'},
+  school:{go:'去学堂接孩子', at:'孩子又认了几个字', enGo:'Pick up the kid at school', enAt:'The kid learned new words'},
+  vocational:{go:'去技校听堂课', at:'学了两手机修', enGo:'Attend a class at the trade school', enAt:'Learned some repair skills'},
+  police:{go:'去公安局办个证明', at:'跑了一趟总算办成', enGo:'Go to the police station', enAt:'Paperwork done'},
+  securities:{go:'去证券公司看行情', at:'红绿一片，心跳', enGo:'Check the market', enAt:'All red and green'},
+  haoyaMarket:{go:'去好鸭超市买菜', at:'拎了两袋子回来', enGo:'Shop at Haoya Market', enAt:'Two bags full'},
+  market:{go:'去集市上转转', at:'顺手买了点东西', enGo:'Visit the market', enAt:'Bought a few things'},
+  logistics:{go:'去物流公司取个包裹', at:'包裹拿到了', enGo:'Pick up a parcel', enAt:'Got the parcel'},
+  travelAgency:{go:'去旅行社问问行程', at:'定下了去外地的票', enGo:'Ask about a trip', enAt:'Booked a trip'},
+  petHospital:{go:'带猫去打疫苗', at:'猫有点不乐意', enGo:'Take the cat to the vet', enAt:'The cat was not amused'},
+  ticketBooth:{go:'去买张门票', at:'票买到了', enGo:'Buy a ticket', enAt:'Got the ticket'},
+  herbShop:{go:'去药铺抓副药', at:'药师叮嘱了半天', enGo:'Get herbs at the shop', enAt:'Got some herbs'},
+  hotel:{go:'去大酒店订间房', at:'房间挺气派', enGo:'Book a room at the hotel', enAt:'A fancy room'},
+  inn:{go:'去酒店住一晚', at:'床挺软', enGo:'Stay at the inn', enAt:'Soft bed'},
+  bank:{go:'去银行取点钱', at:'队伍排得挺长', enGo:'Go to the bank', enAt:'Long queue'},
+  tvStation:{go:'去电视台录个节目', at:'演播室灯真亮', enGo:'Record a show', enAt:'Bright studio lights'},
+  techTower:{go:'去科技大厦谈个合作', at:'这楼的电梯真快', enGo:'Visit the tech tower', enAt:'Fast elevator'},
+  cityHall:{go:'去市政府办个手续', at:'窗口办得挺顺', enGo:'Go to city hall', enAt:'Smooth paperwork'}
 };
     function visitText(type, at) {
       const t = VISIT_TEXT[type] || { go: '出去转转', at: '逛了逛' };
@@ -8489,6 +10189,76 @@ const VISIT_TEXT = {
       const pool = near.length ? near : (mid.length ? mid : list);
       return pool[ri(0, pool.length - 1)];
     }
+    /* ===== 楼下活动：住户从楼门里出来，在楼前走动、站一会儿，再回楼里 =====
+       居民楼 / 错层楼 / 叠加楼 这些高层楼门口必须看得见人进出（原版楼门口总有人） */
+    const YARD_CAP = 26;
+    let resYardClock = 0, resYardNext = 2;
+    /* 楼外贴着的一圈空地：不是建筑、不是水面，能站人 */
+    function yardSpot(b) {
+      if (!b) return null;
+      const cands = [];
+      /* 楼是往上画的：只在楼底那一排和下面一格走动，站到楼上方会被楼体挡住 */
+      for (let y = b.y + b.h; y <= b.y + b.h + 1; y++) {
+        for (let x = b.x - 2; x < b.x + b.w + 2; x++) {
+          if (x < 0 || y < 0 || x >= COLS || y >= ROWS) continue;
+          const t = map[y] && map[y][x];
+          if (!t || t.b) continue;
+          if (t.t === 'water' || t.t === 'river' || t.t === 'pond' || t.t === 'lake' || t.t === 'sea') continue;
+          cands.push({ x, y });
+        }
+      }
+      if (!cands.length) return null;
+      return cands[ri(0, cands.length - 1)];
+    }
+    /* 从当前位置走到楼外某个点（先走路网，再迈几步进去） */
+    function goYardSpot(p2, spot) {
+      if (!spot) return false;
+      if (spot.x === p2.tx && spot.y === p2.ty) { p2.goal = spot; p2.path = []; p2.stuck = 0; return true; }
+      const dr = nearestRoad(spot.x, spot.y);
+      if (!dr) return false;
+      let td = [];
+      if (!(dr.x === p2.tx && dr.y === p2.ty)) {
+        td = roadPath(p2.tx, p2.ty, dr.x, dr.y);
+        if (!td) return false;
+      }
+      p2.goal = spot;
+      p2.path = td.concat(stepTiles(dr, spot));
+      p2.stuck = 0;
+      return true;
+    }
+    function yardDirector() {
+      if (!PERF_ON) return;
+      const hh = ((state.hour % 24) + 24) % 24;
+      if (hh < 6 || hh >= 22) return;
+      let yardN = 0;
+      for (const q of people) if (q.mode === 'yard') yardN++;
+      if (yardN >= YARD_CAP) return;
+      const cands = people.filter(q => q.inside && q.home && isResidence(q.home) &&
+        q.mode !== 'yard' && q.mode !== 'farm' && q.mode !== 'visit' && q.mode !== 'watch' && q.mode !== 'work');
+      if (!cands.length) return;
+      /* 尽量挑现在没人在楼下的楼，让每座楼的门口轮流有人 */
+      const busy = new Map();
+      for (const q of people) if (q.mode === 'yard' && q.home) busy.set(q.home, (busy.get(q.home) || 0) + 1);
+      let pick = null;
+      for (let i = 0; i < 30; i++) {
+        const q = cands[ri(0, cands.length - 1)];
+        if (!busy.get(q.home) || rnd() < 0.22) { pick = q; break; }
+      }
+      if (!pick) pick = cands[ri(0, cands.length - 1)];
+      const b = pick.home;
+      const d = doorOf(b);
+      if (!d) return;
+      pick.tx = d.x; pick.ty = d.y;
+      pick.px = d.x * T + T / 2; pick.py = d.y * T + T / 2;
+      pick.inside = false; pick.s.visible = true;
+      pick.mode = 'yard'; pick.yardExit = false;
+      pick.hold = 0; pick.path = null; pick.goal = null;
+      pick.talk = null; pick.fromVisit = false;
+      pick.workHold = 0; pick.doorWait = 0; pick.porchDone = false;
+      pick.moving = false; pick.stuck = 0;
+      if (!goYardSpot(pick, yardSpot(b))) { pick.inside = true; pick.s.visible = false; pick.mode = 'indoor'; return; }
+      busy.set(b, (busy.get(b) || 0) + 1);
+    }
     let visitClock = 0, visitNext = 3;
     function visitDirector() {
       if (!PERF_ON) return;
@@ -8496,7 +10266,7 @@ const VISIT_TEXT = {
       /* 同时最多 4 个人在外面办事：街上有活气，但不成片 */
       /* 同时在外面办事的最多 6 个人（香客不算：庙里的人数由 templeCrowdTick 单独管，
          否则庙会日香客一挤，市政府 / 渔港 / 场馆就永远派不出人） */
-      if (people.filter(q => q.visit && !(q.visit.b && q.visit.b.type === 'temple')).length >= 9) return;
+      if (people.filter(q => q.visit && !(q.visit.b && q.visit.b.type === 'temple')).length >= 36) return;
       const cands = people.filter(q => !q.visit && !q.talk && q.mode !== 'farm' && q.mode !== 'watch' && q.mode !== 'visit');
       if (!cands.length) return;
       const visits = visitFacilities();
@@ -9086,7 +10856,7 @@ const VISIT_TEXT = {
     }
     let crowdHour = -1;
     /* 通勤上限：原版人多时会一大片人同时上下班，这条街上看着像赶集；限流后只留十来个走路的 */
-    const MAX_COMMUTERS = 14;
+    const MAX_COMMUTERS = 40;
     let commuters = 0;
     let roadWalkers = 0;
     /* 一屏最多画多少人：超出预算的乡亲照常走动、只是不画，性能优先 */
@@ -9134,17 +10904,24 @@ const VISIT_TEXT = {
       const hourChanged = state.hour !== crowdHour;
       if (hourChanged) {
         crowdHour = state.hour;
-        housesList = buildings.filter(b => b.type === 'house');
+        housesList = buildings.filter(isResidence);
         worksList = buildings.filter(b => ((FullArt.BUILD[b.type] || {}).jobs || 0) > 0);
       }
       /* 视野剔除 + 渲染预算：屏幕外/超量的人只跑逻辑不画，人再多帧率也不塌 */
       const vw0 = viewW() / cam.zoom, vh0 = viewH() / cam.zoom;
       const vx0 = cam.x - 60, vy0 = cam.y - 80, vx1 = cam.x + vw0 + 60, vy1 = cam.y + vh0 + 80;
       /* 表演导演：病号去卫生院、客人去宠物店 / 收容站（纯表演，不碰数值） */
+      /* 楼下活动导演：住户不断从楼门里出来、在楼前站一会儿、再回楼里 */
+      resYardClock += dt;
+      if (resYardClock > resYardNext) {
+        resYardClock = 0;
+        resYardNext = 1.0 + rnd() * 1.2;
+        try { yardDirector(); } catch (e) { }
+      }
       visitClock += dt;
       if (visitClock > visitNext) {
         visitClock = 0;
-        visitNext = 3.2 + rnd() * 3.4;   /* 原版 errandT = 4~8 秒派一个 */
+        visitNext = 0.8 + rnd() * 1.2;   /* 原版 errandT = 4~8 秒派一个，这里再勤一点，街上才有人气 */
         try { visitDirector(); } catch (e) { /* 表演层出错不影响主循环 */ }
       }
       /* 香客导演：庙里有庙会一样的日常 —— 隔一会儿就有人去上香（跟逛店分开排，庙才不会空着） */
@@ -9227,6 +11004,22 @@ const VISIT_TEXT = {
         /* 专门去一处：站够时间就回去，mode 置空会重算作息 */
         if (p2.mode === 'visit' && p2.hold > 0) {
           p2.hold -= dt; p2.moving = false;
+          /* 办事的推门进出：台阶上站一会儿 → 闪进屋里（看不见）→ 办完再出来说一句 */
+          if (p2.ioGo) {
+            p2.ioT = (p2.ioT || 0) + dt;
+            if (p2.ioPhase === 0 && p2.ioT > 1.6) {
+              p2.ioPhase = 1;
+              p2.s.visible = false;
+            } else if (p2.ioPhase === 1 && p2.ioT > 4.4) {
+              p2.ioPhase = 2;
+              p2.s.visible = true;
+              if (PERF_ON && typeof popBubble === 'function' && p2.visit && p2.visit.at && rnd() < 0.75) {
+                popBubble(p2.visit.at, p2.px, p2.py - 34, 2.6);
+              }
+            }
+            /* 兜底：办完的人绝不许一直隐身 */
+            if (p2.ioPhase === 2 && !p2.s.visible) p2.s.visible = true;
+          }
           /* 上香中的：香炉一直冒烟 */
           if (p2.praying) {
             p2.praySmoke = (p2.praySmoke || 0) + dt;
@@ -9235,6 +11028,9 @@ const VISIT_TEXT = {
           if (p2.hold <= 0) {
             p2.hold = 0; p2.visit = null;
             p2.praying = false;
+            p2.ioGo = false; p2.ioT = 0; p2.ioPhase = 0;
+            /* 办完事一定显形再走：进门那一下可能还藏着 */
+            p2.s.visible = true;
             /* 从屋里出来：先回到门口显形，再上路回家 */
             if (p2.inside) { p2.inside = false; p2.s.visible = true; }
             /* 逛完回家（原版 errand 的回程）：到家门口再进屋 */
@@ -9242,6 +11038,25 @@ const VISIT_TEXT = {
             p2.mode = (p2.home && doorOf(p2.home)) ? 'home' : 'indoor';
             if (p2.mode === 'indoor') { p2.inside = true; p2.s.visible = false; p2.fromVisit = false; }
             else planGoal(p2);
+          }
+          continue;
+        }
+        /* 楼下活动：站一会儿 → 要么换个地方继续逛，要么走回楼门进屋 */
+        if (p2.mode === 'yard' && p2.hold > 0) {
+          p2.hold -= dt; p2.moving = false;
+          if (p2.hold <= 0) {
+            p2.hold = 0;
+            const dd = p2.home && doorOf(p2.home);
+            const goAnother = !p2.yardExit && rnd() < 0.55;
+            const sp = goAnother ? yardSpot(p2.home) : null;
+            if (sp && goYardSpot(p2, sp)) {
+              /* 换个位置接着逛 */
+            } else if (dd && goYardSpot(p2, dd)) {
+              p2.yardExit = true;      /* 走回楼门口，到了就进屋 */
+            } else {
+              p2.inside = true; p2.s.visible = false; p2.mode = 'indoor';
+              p2.path = null; p2.goal = null; p2.yardExit = false; p2.moving = false;
+            }
           }
           continue;
         }
@@ -9278,7 +11093,21 @@ const VISIT_TEXT = {
         const d = Math.hypot(dx, dy);
         if (d < 2) {
           p2.px = tx; p2.py = ty;
-          /* 到门口：上班先在门口「办事」表演一会儿再进屋；回家直接进屋 */
+          /* 楼下活动：到点站一会儿（楼门口靠着门框、跟邻居搭两句话），逛够了回屋 */
+          if (g && p2.tx === g.x && p2.ty === g.y && p2.mode === 'yard') {
+            if (p2.yardExit) {
+              p2.inside = true; p2.s.visible = false; p2.mode = 'indoor';
+              p2.moving = false; p2.path = null; p2.goal = null; p2.yardExit = false;
+            } else {
+              p2.hold = 4 + rnd() * 7;
+              p2.moving = false; p2.path = null;
+              if (PERF_ON && typeof popBubble === 'function' && rnd() < 0.4) {
+                popBubble(YARD_LINES[ri(0, YARD_LINES.length - 1)], p2.px, p2.py - 34, 2.4);
+              }
+            }
+            continue;
+          }
+
           if (g && p2.tx === g.x && p2.ty === g.y && p2.mode === 'work' && !p2.workHold && !p2.workEntered) {
             p2.workHold = 3 + rnd() * 4;
             p2.moving = false;
@@ -9331,7 +11160,20 @@ const VISIT_TEXT = {
           if (g && p2.tx === g.x && p2.ty === g.y && p2.mode === 'visit' && !(p2.hold > 0)) {
             p2.hold = (p2.visit && p2.visit.dur) || 6;
             p2.moving = false; p2.path = null; p2.faceWork = true;
-            if (PERF_ON && typeof popBubble === 'function' && p2.visit && p2.visit.at) popBubble(p2.visit.at, p2.px, p2.py - 34, 2.8);
+            /* 办事的：先说出自己来办什么事，再推门进去、办完再出来（门口来回进出一次） */
+            const vb0 = p2.visit && p2.visit.b;
+            p2.ioGo = false; p2.ioT = 0; p2.ioPhase = 0;
+            if (vb0 && isHallType(vb0.type)) {
+              p2.ioGo = true;
+              p2.hold += 4;
+              const what = hallWhat(vb0.type);
+              if (PERF_ON && typeof popBubble === 'function') {
+                if (what && rnd() < 0.7) popBubble(what, p2.px, p2.py - 34, 2.8);
+                else if (p2.visit.at) popBubble(p2.visit.at, p2.px, p2.py - 34, 2.8);
+              }
+            } else if (PERF_ON && typeof popBubble === 'function' && p2.visit && p2.visit.at) {
+              popBubble(p2.visit.at, p2.px, p2.py - 34, 2.8);
+            }
         /* 到庙里上香的：门口香炉冒烟，人跪下磕头 */
         if (p2.visit && p2.visit.b && p2.visit.b.type === 'temple') {
           templeIncense(p2.visit.b);
@@ -9430,7 +11272,7 @@ const VISIT_TEXT = {
         /* 边走边送礼物：每隔一小会儿往街边放一份，偶尔放到某家门口 */
         santaGiftClock -= dt;
         if (santaGiftClock <= 0) {
-          santaGiftClock = 0.55 + Math.random() * 0.5;
+          santaGiftClock = 2.1 + Math.random() * 1.6;
           let giftX = lead.x + (Math.random() * 26 - 13);
           let giftY = lead.y + 6 + (Math.random() * 10 - 5);
           const toDoor = santaGiftDoors.length && Math.random() < 0.35;
@@ -9567,6 +11409,8 @@ const VISIT_TEXT = {
   if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', boot);
   else setTimeout(boot, 0);
 })();
+
+
 
 
 

@@ -248,6 +248,10 @@
   .talkbub .nb{display:block; color:#9c3f24; font:700 12px/16px "Microsoft YaHei UI","Microsoft YaHei",sans-serif; margin-bottom:2px;}
   .talkbub.tiny{max-width:150px; padding:3px 7px 4px; font:700 13px/18px "Microsoft YaHei UI","Microsoft YaHei",sans-serif;}
   .talkbub.tiny .nb{display:none;}
+  /* 英文/其它拉丁语言的台词气泡：按词换行，别按字断开 */
+  body[data-lang="en"] .talkbub,
+  body[data-lang="en"] .talkbub.tiny{max-width:230px; word-break:normal; overflow-wrap:break-word; letter-spacing:0;}
+  body[data-lang="en"] .talkbub .nb{font-size:11px;}
   .talkbub::after{content:""; position:absolute; left:var(--tail,50%); bottom:-8px; margin-left:-7px;
     border-left:7px solid transparent; border-right:7px solid transparent; border-top:8px solid #3b2a1c;}
   .talkbub::before{content:""; position:absolute; left:var(--tail,50%); bottom:-4px; margin-left:-5px; z-index:1;
@@ -830,6 +834,8 @@
   .setrow .sval{font-family:Consolas,monospace; font-size:11px; color:#7a5a34; flex:0 0 34px; text-align:right;}
   .setrow input[type="range"]{flex:1; min-width:0; accent-color:#c98a2a; height:22px;}
   .setrow input[type="checkbox"]{width:22px; height:22px; accent-color:#c98a2a; margin-left:auto;}
+.setrow input.audsw{margin-left:0; flex:0 0 auto;}
+.setrow input.audrg{flex:1; min-width:0;}
   .setrow input[type="text"], .setrow input[type="password"]{flex:1; min-width:0; font:12px/1.4 Consolas,"Microsoft YaHei",sans-serif; padding:6px 8px; border:2px solid #c3ae88; border-radius:5px; background:#fffdf3; color:#3a2410; outline:none;}
   .setrow input[type="text"]:focus, .setrow input[type="password"]:focus{border-color:#c0503f;}
   .setnote{font-size:11px; line-height:1.6; color:#7a6244; text-align:left; background:#f2e6c7; border:2px dashed #b99a6a; padding:7px 9px; margin:6px 0 0;}
@@ -850,6 +856,21 @@
   .aiplan .pbtn{display:inline-block; width:auto; min-width:104px; margin-top:8px; padding:6px 14px; font:700 12px/1 "Microsoft YaHei UI",sans-serif; border:2px solid #b98a4a; background:#f3e3c1; color:#6b4a2f; border-radius:6px; cursor:not-allowed;}
   .aiplan .pbtn.on{border-color:#3f7d3a; background:#dcefcd; color:#2f5b26; cursor:default;}
   .dialog .rule{text-align:left; font-size:12px; line-height:1.9; color:#4a3a28; background:#efe2c0; border:2px solid #bda57f; padding:10px 12px; margin:10px 0;}
+  /* 下载中心页 */
+  .dialog.dlpage{width:min(760px, calc(100vw - 20px)); text-align:left; padding:20px 22px;}
+  .dlhead{display:flex; justify-content:space-between; align-items:flex-end; gap:10px; border-bottom:3px solid #c3ae88; padding-bottom:8px; margin-bottom:12px;}
+  .dlh1{font-size:22px; font-weight:900; letter-spacing:3px; color:#33210f;}
+  .dlh2{font-size:11px; color:#8a6a45; margin-top:3px; line-height:1.5;}
+  .dlver{font:800 11px/1 Consolas,monospace; color:#7a5a34; background:#f2e6c7; border:2px solid #c3ae88; padding:5px 7px; white-space:nowrap;}
+  .dlgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  @media(max-width:520px){ .dlgrid{grid-template-columns:1fr;} }
+  .dlcard{display:flex; align-items:center; gap:10px; background:#fff8e8; border:2px solid #c3ae88; padding:10px;}
+  .dlico{font-size:24px; line-height:1;}
+  .dlinfo{flex:1; min-width:0;}
+  .dlt{font-size:14px; font-weight:900; color:#3a2410;}
+  .dld{font-size:11px; color:#7a6244; line-height:1.5; margin-top:2px;}
+  .dlact button{white-space:nowrap;}
+  .dlnote{font-size:11px; line-height:1.7; color:#7a6244; background:#f2e6c7; border:2px dashed #b99a6a; padding:8px 10px; margin:10px 0 0;}
   .statsline{display:flex; justify-content:center; gap:14px; flex-wrap:wrap; font-size:12px; color:#6b4a2f; margin:10px 0;}
   .statsline b{font-family:Consolas,monospace; font-size:16px; color:#2f4f2f;}
   .reportsec{background:#f2e6c7; border:2px dashed #a88a62; padding:8px 9px; margin:8px 0; text-align:left;}
@@ -1587,8 +1608,13 @@ html,body{margin:0;height:100%;overflow:hidden}
 <script src="js/buildings-art.js?v=8"></script>
 <script src="js/full-art.js?v=0.8.26"></script>
 <script src="js/villager-art.js?v=1"></script>
-<script>window.GAME_VERSION="v0.8.55";</script>
-<script src="js/town.js?v=0.8.55"></script>
+<script src="js/i18n-locale-en.js?v=1"></script>
+<script src="js/i18n-locale-en-game.js?v=1"></script>
+<script src="js/i18n-locale-en-talk.js?v=1"></script>
+<script src="js/i18n-locale.js?v=1"></script>
+<script src="js/i18n.js?v=1"></script>
+<script>window.GAME_VERSION="v0.8.77";</script>
+<script src="js/town.js?v=0.8.77"></script>
 <style>
 .buildsearch{width:100%;margin:6px 0 4px;padding:5px 7px;font-size:12px;border:2px solid #9a7a55;background:#fffaf0;color:#3a2a12;font-family:inherit;box-sizing:border-box;}
 .cropgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin:4px 0 8px;}
@@ -1756,7 +1782,7 @@ window.__LOAD = (function () {
       <span id="fpsBadge" class="fpsbadge hidden" aria-hidden="true">FPS --</span>
       <button id="btnLang" title="切换中英文">EN</button>
       <button id="btnSettings" type="button" title="设置" aria-label="设置">⚙</button>
-      <button id="btnExportData" type="button" title="导出游戏数据" aria-label="导出游戏数据">⤓</button>
+      <button id="btnExportData" type="button" title="下载" aria-label="下载">⤓</button>
       <button id="btnMail" type="button" title="信箱" aria-label="信箱">✉<i id="mailDot" class="maildot hidden"></i></button>
       <button id="btnHelp" title="玩法说明">?</button>
     </div>
