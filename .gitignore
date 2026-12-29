@@ -26,6 +26,7 @@ game-library-data/
 examples/
 .backup-vite/
 *.skill
+*.miora
 next-env.d.ts
 tsconfig.tsbuildinfo
 plan/
