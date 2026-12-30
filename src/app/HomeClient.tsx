@@ -510,7 +510,7 @@ export default function Homepage({
             </p>
             <div className="mb-8 mx-auto max-w-2xl aspect-video rounded-xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
               <iframe
-                src="//player.bilibili.com/player.html?isOutside=true&aid=116787626642838&bvid=BV1wR2Mz8EA4&cid=39288112754&p=1"
+                src="//player.bilibili.com/player.html?bvid=BV1wR2Mz8EA4&page=1"
                 title="ZD Tech 工作室介绍视频"
                 scrolling="no"
                 frameBorder="no"
