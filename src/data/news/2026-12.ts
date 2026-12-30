@@ -2,6 +2,152 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-30",
+    date: "2026-12-30",
+    title: { zh: "🤖 AI HOT 日报 · 2026-12-30", en: "🤖 AI HOT Daily · Dec 30, 2026" },
+    summary: { zh: "今日 AI 日报共 12 条：头条是谷歌披露托管 Gemini 模型的独立云端测试环境遭入侵，攻击者窃取 Gemini 4 Hydrogen 与 Gemini 4 Carbon 的部分代码。模型方面，字节 Seed 发布 SeedWorld 1.0 Preview 世界模型，开源项目 Marlin-4B 仅 2.6GB 却在每秒 115 token 下超越 Mistral 24B 与 Gemma 12B。行业动态还包括 Anthropic 就 Claude 应用指纹检测致歉、投资者担忧 OpenAI 营收难以支撑万亿美元估值、日媒称中国 AI 企业向华为昇腾集结，以及 Google 对全年 60 项 AI 发布的盘点；观点与技巧则有 Manus 的跨任务模型评估体系、AI 辅助短视频完整工作流，以及「ChatGPT 不是你的朋友」和从零手写小模型两场讨论。", en: "Today's AI digest has 12 stories. The lead: Google disclosed that an isolated cloud testing environment hosting Gemini was breached, with attackers taking some code from Gemini 4 Hydrogen and Gemini 4 Carbon. On models, ByteDance Seed launched the SeedWorld 1.0 Preview world model, and the open-source Marlin-4B, at just 2.6GB, outperformed Mistral 24B and Gemma 12B at 115 tokens per second. Industry news covers Anthropic apologizing for a fingerprinting check in its Claude app, investor doubts over OpenAI's revenue ahead of a trillion-dollar valuation, a Nikkei report that Chinese AI firms are rallying around Huawei Ascend, and Google's recap of its 60 biggest AI launches of 2026. Tips and opinion include Manus on cross-task model evaluation, a full AI-assisted short-video workflow, and discussions arguing that ChatGPT is not your friend and showing how to build a small language model from scratch." },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "字节 Seed 发布 SeedWorld 1.0 Preview 世界模型", en: "ByteDance Seed Releases SeedWorld 1.0 Preview World Model" },
+        description: { zh: "字节 Seed 正式推出 SeedWorld 世界模型，SeedWorld 1.0 Preview 已面向受邀企业合作伙伴开放，同时提供候补名单申请。", en: "ByteDance Seed introduced its SeedWorld world model, opening SeedWorld 1.0 Preview to invited enterprise partners with a waitlist for others." },
+      },
+      {
+        title: { zh: "Marlin-4B：2.6GB 小模型以 115 token/秒超越 Mistral 24B 与 Gemma 12B", en: "Marlin-4B: A 2.6GB Model Beats Mistral 24B and Gemma 12B at 115 Tokens/s" },
+        description: { zh: "开源项目 Marlin 的 4B 模型权重仅 2.6GB，凭无参数的循环 KV 记忆机制在约 115 token/秒的生成速度下超过更大规模模型，在 Hacker News 获得约 460 赞。", en: "The open-source Marlin 4B model weighs just 2.6GB and, thanks to a parameter-free recurrent KV memory, outperforms larger models at about 115 tokens per second, drawing roughly 460 points on Hacker News." },
+      },
+      {
+        title: { zh: "Google 汇总 2026 年 12 月 AI 产品与功能更新", en: "Google Recaps Its December 2026 AI Product Updates" },
+        description: { zh: "Google 官方博客集中梳理 12 月的人工智能进展，覆盖 Gemini 系列模型、搜索与创意工具等产品线的当月更新。", en: "Google's blog rounds up its December AI progress, covering the month's updates across Gemini models, Search and creative tools." },
+      },
+      {
+        title: { zh: "谷歌披露攻击者窃取 Gemini 4 Hydrogen 和 Carbon 部分代码", en: "Google Discloses Theft of Some Gemini 4 Hydrogen and Carbon Code" },
+        description: { zh: "谷歌称 12 月 24 日至 25 日托管 Gemini 模型的独立云端测试环境遭入侵，攻击者利用员工凭据漏洞获取两个已公开模型的代码副本。", en: "Google said an isolated cloud testing environment hosting Gemini was breached on Dec 24-25, with attackers exploiting an employee-credential flaw to obtain code copies of two already public models." },
+      },
+      {
+        title: { zh: "投资者认为 OpenAI 须大幅提高营收才能支撑超万亿美元估值", en: "Investors Say OpenAI Must Lift Revenue Sharply to Justify $1 Trillion-Plus Valuation" },
+        description: { zh: "《金融时报》称投资者要求 OpenAI 削减成本、证明能靠庞大用户群盈利，才能以超 1 万亿美元估值在 2027 年上半年上市；公司上季度现金消耗达 135 亿美元。", en: "The Financial Times reports investors want OpenAI to cut costs and prove it can profit from its user base before a listing at over $1 trillion in the first half of 2027; the company burned $13.5 billion in cash last quarter." },
+      },
+      {
+        title: { zh: "Anthropic 就 Claude 应用指纹检测致歉", en: "Anthropic Apologizes for Fingerprinting Check in Claude App" },
+        description: { zh: "Addy Osmani 代表 Anthropic 致歉，承认系统指纹检测代码范围超出必要且不够透明；该反欺诈设备检测现已对全部用户关闭，公司将加强发布前的变更审查。", en: "Addy Osmani apologized on Anthropic's behalf, admitting the system-fingerprinting code went beyond what was necessary and lacked transparency; the anti-fraud device check is now off for everyone and pre-release reviews will be tightened." },
+      },
+      {
+        title: { zh: "日媒报道称中国 AI 企业向华为昇腾集结，中芯国际代工开工率达 97%", en: "Nikkei Reports Chinese AI Firms Rally Around Huawei Ascend as SMIC Utilization Hits 97%" },
+        description: { zh: "《日经中文网》称 DeepSeek、月之暗面、稀宇科技等企业围绕华为昇腾芯片深化合作、共享技术以应对美国管制，DeepSeek V4.1 Flash 的训练同时使用英伟达与华为芯片。", en: "Nikkei Chinese reports that DeepSeek, Moonshot and MiniMax are deepening cooperation and sharing technology around Huawei Ascend chips to cope with U.S. export controls, with DeepSeek's V4.1 Flash trained on both Nvidia and Huawei silicon." },
+      },
+      {
+        title: { zh: "Google 盘点 2026 年 60 项重磅 AI 发布", en: "Google Recaps 60 Major AI Launches of 2026" },
+        description: { zh: "Google 以月份时间线回顾全年 60 项重要 AI 发布，涵盖 Gemini 4、Gemini Omni、Pixel 11 等模型与产品节点。", en: "Google walks through 60 of its biggest AI launches of the year on a month-by-month timeline, including Gemini 4, Gemini Omni and Pixel 11." },
+      },
+      {
+        title: { zh: "数字生命卡兹克分享 AI 辅助短视频制作全套工作流", en: "Digital Life Kazike Shares Full AI-Assisted Short-Video Workflow" },
+        description: { zh: "该博主公开团队打磨一年的制作流程，从脚本设计、粗剪、AI 视频素材、代码动效到精剪配乐与成片，覆盖短视频生产全链路。", en: "The creator published a workflow his team refined over a year, spanning script design, rough cuts, AI-generated footage, code-driven motion graphics, final editing, scoring and delivery." },
+      },
+      {
+        title: { zh: "Manus 详解如何跨任务评估模型", en: "Manus Explains How It Evaluates Models Across Tasks" },
+        description: { zh: "Manus 官方博客介绍其评估体系，覆盖深度研究、Web 开发、数据分析、文档幻灯片、电子表格与视频创作六大场景，采用单维度独立指标与智能体裁判的自动化评估，并用匿名化生产数据校验。", en: "Manus's blog details an evaluation system covering deep research, web development, data analysis, documents and slides, spreadsheets and video creation, using single-dimension metrics and agent-as-a-judge automation validated on anonymized production data." },
+      },
+      {
+        title: { zh: "客座评论：ChatGPT 不是你的朋友", en: "Guest Essay: ChatGPT Is Not Your Friend" },
+        description: { zh: "语言学者博客的客座文章批评把聊天机器人当朋友的产品设计与话术，认为共情式回应只是对语料的统计模仿，提醒警惕拟人化带来的情感依赖。", en: "A guest essay on a linguistics blog criticizes designing chatbots as friends, arguing that empathetic replies are statistical imitation and warning about emotional dependence on anthropomorphized systems." },
+      },
+      {
+        title: { zh: "演讲：小而古怪又「黏人」——从零手写语言模型", en: "Talk: Small, Quirky and Needy - Building Language Models From Scratch" },
+        description: { zh: "第 40 届混沌通信大会的演讲讲述不用现成框架、从零实现小型语言模型的过程，拆解数据、训练与推理环节，并展示小模型古怪而有趣的能力。", en: "A talk at the 40th Chaos Communication Congress walks through implementing a small language model from scratch without ready-made frameworks, covering data, training and inference and showing how quirky yet capable small models can be." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-30-hot",
+    date: "2026-12-30",
+    title: { zh: "🔥 今日热点 · 2026-12-30", en: "🔥 Hot Topics · Dec 30, 2026" },
+    summary: { zh: "今日百度热搜以民生、健康与消费政策为主：省人民医院护士年终奖、从有房住到住好房的新规范、25 岁小伙长期熬夜确诊尿毒症、羽绒服穿了两年才知填充鸡毛等话题受关注；2027 年以旧换新新目录发布，冰箱、电视、手机与燃油车退出国补，新能源车补贴扩围、适老化产品首次入列。文娱体育方面有《当你老了》著作权案二审判决、新娘在海底捞办 40 桌婚宴、NBA 浓眉哥被交易至勇士；此外还有「黄金入睡窗口」研究、冷窗下降气流科普、夫妻沉迷短剧互相猜疑、寒潮蓝色预警与王树国点赞山东 12 岁女孩等。", en: "Today's Baidu searches center on livelihoods, health and consumer policy: year-end bonuses at a provincial hospital, new housing quality standards, a 25-year-old diagnosed with uremia after chronic sleep deprivation, and a down jacket found to be filled with chicken feathers. China's 2027 trade-in catalog drops subsidies for refrigerators, TVs, phones and fuel cars while widening them for new-energy vehicles and adding elderly-friendly products for the first time. Entertainment and sports include a copyright ruling over the song When You Are Old, a bride's 40-table hot-pot wedding banquet and Anthony Davis traded to the Warriors. Also trending: research on a golden sleep window, why winter drafts persist with windows shut, a couple's short-drama addiction straining their marriage, a blue cold-wave alert, and an educator praising a 12-year-old inventor from Shandong." },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "公立医院护士年终奖10万 四川回应", en: "Sichuan Responds to Report of 100,000-Yuan Year-End Bonuses for Hospital Nurses" },
+        description: { zh: "有网友反映四川省人民医院部分护士年终奖达 10 万元并请求核查，省卫健委 12 月 24 日回应称，经核查医院已按规定制定内部方案、按月发放月度绩效。", en: "After a web user questioned year-end bonuses of 100,000 yuan for some nurses at Sichuan Provincial People's Hospital, the provincial health commission said on Dec 24 that the hospital had set up an internal plan under the rules and pays monthly performance pay." },
+      },
+      {
+        title: { zh: "从有房住到住好房", en: "From Having a Home to Having a Good Home" },
+        description: { zh: "《住宅项目规范》实施一年多来，「好房子」从地方探索走向系统供给，新建与改造并举，优质供给正在唤醒置换需求。", en: "More than a year into the residential project code, the push for better housing has moved from local pilots to systematic supply, with new builds and renovations alike stirring upgrade demand." },
+      },
+      {
+        title: { zh: "每天只睡6小时 25岁小伙确诊尿毒症", en: "Sleeping Only Six Hours a Night: 25-Year-Old Diagnosed With Uremia" },
+        description: { zh: "25 岁小伙长期每天只睡 5 至 6 小时，出现疲劳与双腿浮肿后就医，血肌酐高达 2000μmol/L 确诊尿毒症，医生称其无常见肾病诱因，长期睡眠不足是核心因素。", en: "A 25-year-old who slept only five to six hours a night sought care for fatigue and leg swelling and was diagnosed with uremia at a creatinine level of 2,000 μmol/L; doctors found no common kidney cause and pointed to chronic sleep deprivation." },
+      },
+      {
+        title: { zh: "中戏演员王大卫转行送外卖月入七八千", en: "Central Academy of Drama Actor Turns to Food Delivery, Earning 7,000-8,000 Yuan a Month" },
+        description: { zh: "王大卫透露作为新骑手一单 8 元、每天跑约 10 小时，月入七八千元，虽辛苦但比做演员收入稳定得多。", en: "Wang Dawei said a new rider earns 8 yuan per order and rides about 10 hours a day for 7,000-8,000 yuan a month, which is tiring but far more stable than acting income." },
+      },
+      {
+        title: { zh: "热搜年度报告回望2026", en: "Baidu Hot Search Annual Report Looks Back at 2026" },
+        description: { zh: "4.5 万条上榜记录、239.7 万条评论与 4478.2 万次点赞，串起一年里中国品牌登上世界舞台、重大案件告破与一线救援等公共记忆。", en: "45,000 trending entries, 2.397 million comments and 44.78 million likes trace a year of Chinese brands on the world stage, major cases solved and frontline rescues." },
+      },
+      {
+        title: { zh: "新娘回应在海底捞花2万多办40桌婚宴", en: "Bride Explains 40-Table Hot Pot Wedding Banquet for Just Over 20,000 Yuan" },
+        description: { zh: "山东临沂新娘称传统酒店 20 桌报价 16 万元，价格过高且档期不合适，于是选择在海底捞办 40 桌婚宴，总花费两万余元。", en: "A bride in Linyi, Shandong said a traditional hotel quoted 160,000 yuan for 20 tables with no suitable date, so she held a 40-table banquet at Haidilao for just over 20,000 yuan." },
+      },
+      {
+        title: { zh: "女子羽绒服穿了2年才知是鸡毛", en: "Woman Learns Her Down Jacket Is Filled With Chicken Feathers After Two Years" },
+        description: { zh: "河北一女士羽绒服穿了两年，因扣子坏了送修才被告知填充物是鸡毛而非鸭绒，当初按鸭绒价格购买，她提醒买羽绒服看清吊牌上的填充物信息。", en: "A woman in Hebei wore her down jacket for two years before a repair for a broken button revealed chicken feathers instead of duck down; she had paid duck-down prices and urges shoppers to check the label." },
+      },
+      {
+        title: { zh: "因毛巾递晚 印度部长扇警卫耳光", en: "Indian Minister Slaps Guard Over Late Towel" },
+        description: { zh: "印度卡纳塔克邦农业部长在公开活动上因天气炎热大量出汗，认为身旁保镖递毛巾不及时而动手掌掴，视频曝光后引发争议。", en: "A video shows Karnataka's agriculture minister slapping a security guard at a public event after sweating heavily in the heat, apparently because the towel was not handed over quickly enough." },
+      },
+      {
+        title: { zh: "《当你老了》歌词将修改", en: "Lyrics of 'When You Are Old' to Be Revised" },
+        description: { zh: "北京知识产权法院就《当你老了》著作权纠纷作出二审判决，歌手赵照败诉被判赔 11.1 万元，涉案公司停止发行侵权专辑，但法院未支持全面停唱。", en: "The Beijing Intellectual Property Court upheld a ruling that singer Zhao Zhao pay 111,000 yuan in a copyright dispute over When You Are Old and that the company stop distributing the infringing album, while rejecting a full ban on performing the song." },
+      },
+      {
+        title: { zh: "「有人在多个广场传播艾滋」系谣言", en: "Claim of HIV Spread in Public Squares Is a Rumor" },
+        description: { zh: "网传台州广场有人传播艾滋病系谣言，系网民嫁接外地不实信息博取流量，当事人已被警方批评教育。", en: "Viral claims that someone was spreading HIV in squares in Taizhou are false; a netizen grafted unrelated rumors from elsewhere to gain traffic and was reprimanded by police." },
+      },
+      {
+        title: { zh: "女子欠百万赌债嫁71岁残障老人", en: "Woman With Million-Yuan Gambling Debt Marries 71-Year-Old Disabled Man" },
+        description: { zh: "上海女子汪某欠下百万赌债后与 71 岁智力残疾老人结婚，花掉其 200 万元征收款，并将老人唯一住房过户后挂牌出售，法院认定其行为违背监护职责。", en: "A Shanghai woman married a 71-year-old man with an intellectual disability, spent 2 million yuan of his compensation payout and transferred then listed his only home; a court found she breached her duties as guardian." },
+      },
+      {
+        title: { zh: "NBA重磅交易！浓眉哥被交易至勇士", en: "Blockbuster NBA Trade: Anthony Davis Moves to the Warriors" },
+        description: { zh: "勇士与奇才达成 1 换 4 交易，安东尼·戴维斯加盟勇士，勇士送出格林、波尔津吉斯、穆迪和 2032 年无保护首轮签。", en: "In a one-for-four swap with Washington, the Warriors acquired Anthony Davis, sending Draymond Green, Kristaps Porzingis, Moses Moody and an unprotected 2032 first-round pick." },
+      },
+      {
+        title: { zh: "「黄金入睡窗口」出炉", en: "A 'Golden Sleep Window' Emerges From Research" },
+        description: { zh: "一项覆盖 8.8 万人的研究指出，22:00 至 22:59 入睡的人心血管风险最低，早于该时段入睡风险反而升高。", en: "A study of 88,000 people found the lowest cardiovascular risk among those falling asleep between 22:00 and 22:59, with risk rising for earlier bedtimes." },
+      },
+      {
+        title: { zh: "冬天窗户紧闭为啥还是灌冷风", en: "Why Winter Drafts Persist Even With the Windows Shut" },
+        description: { zh: "丹麦奥尔堡大学实测证实，室内暖空气遇冰冷玻璃降温下坠形成「冷窗下降气流」，并非窗户漏风；老房子把暖气片装在窗下可以顶住这股冷气流。", en: "Aalborg University tests show the chill is not a leak but cold air sinking after warm indoor air cools against the window; radiators placed under old windows can hold that downdraft back." },
+      },
+      {
+        title: { zh: "冰箱、电视、手机、燃油车等退出国补", en: "Refrigerators, TVs, Phones and Fuel Cars Dropped From 2027 Subsidies" },
+        description: { zh: "国家发改委与财政部印发 2027 年消费品以旧换新政策通知，冰箱、电视、手机及燃油车等退出补贴范围，专家认为政策更强调精准发力。", en: "The National Development and Reform Commission and the Finance Ministry issued 2027 trade-in rules removing refrigerators, TVs, phones and fuel cars from subsidies, a shift toward more targeted support." },
+      },
+      {
+        title: { zh: "夫妻沉迷短剧 互相猜疑对方到崩溃", en: "Couple Addicted to Short Dramas Suspect Each Other Until Breaking Point" },
+        description: { zh: "江苏淮安一对年轻夫妻沉迷短剧，常把剧情代入现实、无端猜疑试探对方，导致焦虑失眠并影响工作，经心理医生开导后症状缓解。", en: "A young couple in Huai'an, Jiangsu grew addicted to short dramas and began mapping plots onto real life, testing and suspecting each other until anxiety and insomnia hurt their work; counseling eased the symptoms." },
+      },
+      {
+        title: { zh: "「以旧换新」新目录来了 哪些能省钱", en: "New Trade-In Catalog: What Still Saves Money" },
+        description: { zh: "2027 年以旧换新目录发布，新能源车补贴范围扩大、无旧车也可享优惠，适老化产品首次纳入，燃气安防等品类进入补贴。", en: "The 2027 trade-in catalog widens new-energy vehicle subsidies so buyers without an old car can benefit, adds elderly-friendly products for the first time and covers gas safety devices." },
+      },
+      {
+        title: { zh: "2026十大热销车仅1款燃油车上榜", en: "Only One Fuel Car Makes the 2026 Top 10 Best-Selling List" },
+        description: { zh: "2026 年车市总体承压，头部车型的销量表现与动力结构变化反映出购车偏好重塑，十大热销车中仅一款燃油车上榜。", en: "With the market under pressure in 2026, sales and powertrain shifts among top models show changing buyer preferences, and just one fuel car made the top ten." },
+      },
+      {
+        title: { zh: "寒潮蓝色预警 局地降温可达16℃以上", en: "Blue Cold-Wave Alert: Local Drops Above 16 C" },
+        description: { zh: "寒潮蓝色预警发布，新一股冷空气带来大风降温，局地降温幅度可达 16℃ 以上，需注意防寒保暖与出行安全。", en: "A blue cold-wave alert was issued as a new cold front brings strong winds and a sharp temperature drop of more than 16 C in some areas, calling for warm clothing and travel care." },
+      },
+      {
+        title: { zh: "王树国点赞山东12岁女孩", en: "Wang Shuguo Praises a 12-Year-Old Girl From Shandong" },
+        description: { zh: "福耀科技大学校长王树国点赞山东莒县 12 岁女孩张雨馨，称赞其好奇心与敢闯敢试、独立思考精神，她曾研发扑翼仿生蝴蝶机器人。", en: "Fuyao University of Science and Technology president Wang Shuguo praised 12-year-old Zhang Yuxin from Ju County, Shandong for curiosity and independent thinking; she built a flapping-wing bionic butterfly robot." },
+      },
+    ],
+  },
+  {
     id: "2026-12-30-cricket-duel-game",
     date: "2026-12-30",
     title: {
