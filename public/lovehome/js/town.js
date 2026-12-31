@@ -8166,7 +8166,9 @@
       if (!el) {
         el = document.createElement('div');
         el.id = 'talkLayerFixed';
-        el.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9997;overflow:hidden;';
+        /* z-index 必须落在「画布之上、弹窗之下」：原来是 9997，气泡会飘到存档页/卦象弹窗/
+           设置面板这些弹出框上面。这里取 90（画布与地图层都在 80 以下，各种弹窗从 120 起） */
+        el.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:90;overflow:hidden;';
         document.body.appendChild(el);
       }
       return el;
