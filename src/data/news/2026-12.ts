@@ -2,6 +2,184 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2026-12-31",
+    date: "2026-12-31",
+    title: { zh: "🤖 AI HOT 日报 · 2026-12-31", en: "🤖 AI HOT Daily · Dec 31, 2026" },
+    summary: { zh: "今日 AI 日报共 20 条：头条是阿里 Qwen 发布 Qwen-Image-3.5 图像生成与编辑模型，支持文生图、多轮编辑、最多 10 张参考图与原生透明图像输出，可连续上百轮编辑保持像素级一致。模型方面，面壁智能开源全双工全模态智能体 MiniCPM-o 5.5，蚂蚁 inclusionAI 发布千亿参数视觉语言模型 LLaDA3.0-Air-Preview，Kimi K3.2 Flash 上线 Fireworks 并登顶 Harvey LAB: Contracts，Grok 5 beta 向部分用户开放。行业动态包括纽约时报报道 SpaceX 用 Claude 回答训练 Grok 遭封禁、英伟达获批 AI 控制浸没式冷却喷嘴专利；论文研究涵盖耶鲁与 Google 关于隐藏状态预测模型错误、DeepMind 的 MemOrch 记忆治理及 AI 宫颈癌前病变检出；观点与技巧则涉及训练知识产权泄露、AI 支出集中度、人与 Agent 协作模式及 LLM 可视化指南等。", en: "Today's AI digest has 20 stories. The lead: Alibaba Qwen released Qwen-Image-3.5 for image generation and editing, supporting text-to-image, multi-turn editing, up to 10 reference images and native alpha-channel output while keeping pixel-level consistency across hundreds of edits.On models, ModelBest open-sourced the full-duplex omnimodal agent MiniCPM-o 5.5, Ant inclusionAI unveiled the 100B-parameter vision-language model LLaDA3.0-Air-Preview, Kimi K3.2 Flash launched on Fireworks and topped Harvey LAB: Contracts, and Grok 5 beta opened to selected users.Industry news covers a New York Times report that SpaceX trained Grok on Claude answers and was banned, plus a Nvidia patent for AI-controlled immersion cooling. Papers cover hidden states predicting model errors from Yale and Google, DeepMind's MemOrch memory governance, and AI detecting precancerous cervical lesions. Tips and opinion include training-IP leakage, concentrated AI spending, human-agent collaboration modes and a visual guide to LLMs." },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "阿里 Qwen 发布 Qwen-Image-3.5 图像生成与编辑模型", en: "Alibaba Qwen Releases Qwen-Image-3.5 Image Model" },
+        description: { zh: "支持文生图、图生图与多轮编辑，生成更快、指令遵循更准，可连续上百轮编辑仍保持像素级一致，单次最多支持 10 张参考图，并原生生成透明背景图像与多语言文字。", en: "Supports text-to-image, image-to-image and multi-turn editing with faster generation, better instruction following and pixel-level consistency across hundreds of edits, up to 10 reference images, native alpha-channel output and multilingual text rendering." },
+      },
+      {
+        title: { zh: "面壁智能发布并开源全双工全模态智能体 MiniCPM-o 5.5", en: "ModelBest Releases and Open-Sources MiniCPM-o 5.5" },
+        description: { zh: "采用 35B-A3B MoE 架构，将实时视听流、语音表达、深度思考与工具调用统一在同一时间线，刷新开源全双工全模态模型表现。", en: "Built on a 35B-A3B MoE architecture, it unifies real-time audio-visual streams, speech output, deep reasoning and tool calls on one timeline, advancing open-source full-duplex omnimodal agents." },
+      },
+      {
+        title: { zh: "蚂蚁 inclusionAI 发布 LLaDA3.0-Air-Preview 千亿参数视觉语言模型", en: "Ant inclusionAI Releases 100B-Parameter LLaDA3.0-Air-Preview" },
+        description: { zh: "超过千亿参数，采用 Self-Spec 自投机解码，用块扩散并行起草 token 再以单次自回归验证，无需独立草稿模型。", en: "With over 100 billion parameters, it uses Self-Spec decoding: block diffusion drafts tokens in parallel and one autoregressive pass verifies them, removing the need for a separate draft model." },
+      },
+      {
+        title: { zh: "Kimi K3.2 Flash 上线 Fireworks：在 Harvey LAB: Contracts 排名第一", en: "Kimi K3.2 Flash Launches on Fireworks, Tops Harvey LAB: Contracts" },
+        description: { zh: "Moonshot AI 的 Kimi K3.2 Flash 上线 Fireworks serverless，支持 100 万 token 上下文、图文输入与工具调用。", en: "Moonshot AI's Kimi K3.2 Flash is now on Fireworks serverless with a 1M-token context window, image-and-text input and tool calling." },
+      },
+      {
+        title: { zh: "纽约时报报道 SpaceX 用 Claude 回答训练 Grok，Anthropic 封禁后双方仍保持算力合作", en: "NYT Reports SpaceX Trained Grok on Claude Answers While Compute Ties Continued" },
+        description: { zh: "报道称 SpaceX 团队曾长期对比 Grok 与 Anthropic 模型，并将部分 Claude 回复用作训练数据，违反服务条款；被封禁后相关训练项目关停，但双方仍有算力合作。", en: "The report says SpaceX staff compared Grok with Anthropic models for over a year and at times used Claude replies as training data, violating terms of service; the project was shut down after the ban, though compute cooperation continued." },
+      },
+      {
+        title: { zh: "Redwood Research 分析 AI 训练知识产权泄露对前沿模型追赶时间的影响", en: "Redwood Research on How Training-IP Leaks Affect Frontier Catch-Up" },
+        description: { zh: "文章测算在模型权重安全前提下，代码、数据管线与算法洞察等知识产权泄露对追赶时间与稳态差距的影响，高严重度情景下追赶或仅需数月。", en: "The analysis estimates how leaks of code, data pipelines and algorithmic insights, with weights kept secure, affect catch-up time and the steady-state gap, finding a high-severity leak could shorten catch-up to months." },
+      },
+      {
+        title: { zh: "Grok 5 beta 向部分用户开放", en: "Grok 5 Beta Opens to Selected Users" },
+        description: { zh: "xAI 向部分用户开放 Grok 5 beta 以收集反馈，称新模型在部分真实 Tesla 与 SpaceX 工程基准上超过所有公开前沿模型。", en: "xAI opened Grok 5 beta to selected users for feedback, saying the model beats all public frontier models on some real Tesla and SpaceX engineering benchmarks." },
+      },
+      {
+        title: { zh: "Artificial Analysis 绘制智能与任务耗时前沿图", en: "Artificial Analysis Maps Intelligence Against Task Duration" },
+        description: { zh: "前沿图显示仅 Anthropic、OpenAI 与 Google 位于帕累托前沿，几乎全部模型都在上月发布；GPT-6 Luna 是 12 月前唯一留在前沿的模型。", en: "The chart places only Anthropic, OpenAI and Google on the Pareto frontier, with nearly all models released in the past month; GPT-6 Luna is the sole pre-December frontier model." },
+      },
+      {
+        title: { zh: "Perplexity Code with Astra 使用量达 5T", en: "Perplexity Code with Astra Reaches 5T" },
+        description: { zh: "Perplexity CEO 披露编码平台使用量升至 5T，4T 时日环比增长 33%；用户可在应用或命令行调用 Astra 6.3、Opus 5.6、Neon、DeepSeek 等模型编码。", en: "Perplexity's CEO said usage on its coding platform hit 5T after 33% day-over-day growth at 4T, with Astra 6.3, Opus 5.6, Neon and DeepSeek available in the app or CLI." },
+      },
+      {
+        title: { zh: "英伟达获批 AI 控制浸没式冷却喷嘴专利", en: "Nvidia Granted Patent for AI-Controlled Immersion Cooling Nozzles" },
+        description: { zh: "专利提出用 AI 控制可旋转喷嘴将冷却液直喷服务器热点，并按实时负载与环境温度动态调节阀门、流速与泵速。", en: "The patent covers AI-controlled rotating nozzles spraying coolant directly onto server hotspots, dynamically adjusting valves, flow rates and pump speed by live load and ambient temperature." },
+      },
+      {
+        title: { zh: "耶鲁与 Google 论文：LLM 隐藏状态能预测自身错误", en: "Yale and Google: LLM Hidden States Predict Their Own Errors" },
+        description: { zh: "对 5 个开源模型的探测显示，隐藏状态预测自我判断的 AUROC 最高达 0.96，提前识别失败回复最高达 0.93，提示不要轻信长对话中模型自述的置信度。", en: "Probing five open models, hidden states predicted self-judgments at up to 0.96 AUROC and flagged failing replies in advance at up to 0.93, warning against trusting stated confidence in long chats." },
+      },
+      {
+        title: { zh: "Google DeepMind 论文：聊天机器人会误用已有记忆，MemOrch 可降低失败率", en: "DeepMind: Chatbots Misuse Stored Memory, MemOrch Cuts Failures" },
+        description: { zh: "论文指出聊天机器人即便加载正确事实也可能过度个性化或泄露隐私；MemOrch 生成前分类记忆并由 AI 复核，使 5 个模型平均失败率从 24.4%–37.7% 降至 17.5%–19.9%。", en: "The paper finds chatbots can over-personalize or leak privacy even with correct facts loaded; MemOrch classifies memory before generation and adds an AI checker, cutting average failure rates from 24.4%–37.7% to 17.5%–19.9% across five models." },
+      },
+      {
+        title: { zh: "研究：AI 检出宫颈癌前病变与专家相当，单张切片仅需 8 秒", en: "Study: AI Matches Experts at Detecting Cervical Precancer in 8 Seconds" },
+        description: { zh: "覆盖 2959 名 HPV 阳性女性的研究中，AI 与人类专家均检出 91.2% 的严重癌前病变，但 AI 每张切片耗时约 8 秒，远快于专家近 2 分钟。", en: "In a study of 2,959 HPV-positive women, AI and human experts both detected 91.2% of severe precancerous lesions, while AI took about 8 seconds per slide versus nearly 2 minutes for experts." },
+      },
+      {
+        title: { zh: "论文《当模型偏好人类强烈排斥的内容：开放域中的修正》", en: "Paper: When Models Prefer What Humans Strongly Reject in Open Domains" },
+        description: { zh: "Hacker News 热议的 arXiv 论文探讨开放式任务中模型输出与人类强烈排斥偏好冲突时的修正机制，引发对齐讨论。", en: "A trending arXiv paper on Hacker News examines how models should revise outputs when they prefer content humans strongly reject in open-ended domains, sparking alignment debate." },
+      },
+      {
+        title: { zh: "OpenAI 硬件副总裁：模型正推动算力基础设施进化，不排除自建晶圆厂", en: "OpenAI Hardware VP: Models Are Reshaping Compute Infrastructure, Fab Not Ruled Out" },
+        description: { zh: "Richard Ho 称 AI 优化芯片设计才刚开始，模型已在自有 ASIC 与 AMD 处理器改进上见效，不排除与芯片厂商合作甚至自建晶圆厂。", en: "Richard Ho said AI-driven chip design has only begun, with models already improving in-house ASICs and AMD processors, and ruled neither chip partnerships nor building a fab out." },
+      },
+      {
+        title: { zh: "Ramp 数据：约 1% 初创贡献 80% AI 支出", en: "Ramp Data: About 1% of Startups Account for 80% of AI Spend" },
+        description: { zh: "Y Combinator CEO 转述 Ramp 信用卡数据称约 1% 初创贡献 80% AI 支出；DoorDash 联合创始人举例称过去一队人一季度的迁移如今一人两周可完成。", en: "Citing Ramp card data, Y Combinator's CEO said roughly 1% of startups drive 80% of AI spending; DoorDash's co-founder noted a migration once taking a team a quarter now takes one person two weeks." },
+      },
+      {
+        title: { zh: "人与 Agent 协作的三种模式", en: "Three Modes of Human-Agent Collaboration" },
+        description: { zh: "作者把协作分为按 issue 人工介入、完全由智能体闭环，以及把单位升级为 project 并由编排智能体协调三种模式。", en: "The author outlines three modes: human-in-the-loop per issue, human-out-of-the-loop automation, and project-level work coordinated by an orchestrator agent." },
+      },
+      {
+        title: { zh: "2027，欢迎来到 AI 时代的乱纪元", en: "2027: Welcome to the Chaotic Era of AI" },
+        description: { zh: "文章用《三体》的「乱纪元」形容技术更新快于人类成长周期的当下，建议以持续行动与实验应对不确定性。", en: "Borrowing the Chaotic Era from The Three-Body Problem, the essay argues tech cycles now outpace human growth cycles and recommends continuous action and experimentation." },
+      },
+      {
+        title: { zh: "图文指南：大语言模型如何工作", en: "A Visual, Intuitive Guide to How LLMs Work" },
+        description: { zh: "一篇用直观图示讲解大语言模型原理的入门指南，在 Hacker News 获得约 749 赞与 164 条讨论。", en: "An intuitive, illustrated primer explaining how large language models work, drawing about 749 points and 164 comments on Hacker News." },
+      },
+      {
+        title: { zh: "Shrooms.md：给智能体加上「迷幻」人格设定的开源项目", en: "Shrooms.md: An Open-Source Project Giving Agents a Trippy Persona" },
+        description: { zh: "项目以幽默方式提供改变智能体行为与说话风格的 Markdown 设定文件，调侃「换一种状态」的提示词玩法，在 Hacker News 获约 402 赞。", en: "The project humorously offers Markdown persona files that alter an agent's behavior and tone, poking fun at prompt tricks for changing an agent's state, with about 402 points on Hacker News." },
+      },
+    ],
+  },
+  {
+    id: "2026-12-31-hot",
+    date: "2026-12-31",
+    title: { zh: "🔥 今日热点 · 2026-12-31", en: "🔥 Hot Topics · Dec 31, 2026" },
+    summary: { zh: "今日百度热搜聚焦岁末盘点与民生服务：2026 年被视为养老服务机器人「元年」，但能照护的机器人价格高昂，老人直呼买不起；央视及各大卫视跨年晚会阵容官宣，复兴号「跨年 CP」与年度创新时刻同登热榜。社会与法治话题包括湖南醴陵教师服刑五年仍领 37 万薪酬、演员袁冰妍因偷逃税被判赔偿片方 2489 万余元、耒阳供水投毒系谣言、小米 SU7 对撞测试博主获刑，以及中国香港金管局提醒银行系统遭网络攻击增多。生活与消费方面，2027 年度个税专项附加扣除确认今日截止、499.9 元羊毛大衣再度售罄、寒潮大风致局地降温超 18℃；此外还有明星公布病情不该成流量生意、AI 破坏性扫描纸质书训练模型与 2026 年票房前十解读等讨论。", en: "Today's Baidu searches center on year-end retrospectives and public services: 2026 was touted as the first year of eldercare robots, yet truly assistive models remain too expensive for seniors, while New Year's Eve gala lineups, a coupled Fuxing train \"CP\" and China's innovation milestones also trended.Legal and social stories include a teacher in Hunan who drew 370,000 yuan in pay during a five-year prison term, actress Yuan Bingyan ordered to pay over 24.89 million yuan to a studio after a tax-evasion penalty, a debunked water-contamination rumor in Leiyang, a blogger sentenced over a staged Xiaomi SU7 crash test, and a warning from Hong Kong, China's monetary authority about rising cyberattacks on banks.Lifestyle and consumer topics include today's deadline for 2027 personal income tax special deductions, a 499.9-yuan wool coat selling out again, and a cold wave bringing drops of over 18°C locally, alongside debate over turning celebrity illness disclosures into traffic and AI firms destructively scanning printed books for training." },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "这一届老年人可能用不上机器人养老了", en: "This Generation of Seniors May Miss Out on Robot Care" },
+        description: { zh: "媒体调查称 2026 年虽被视为养老服务机器人「元年」，但养老驿站里多是几百元、只会简单陪聊的设备，能照护的机器人动辄几十万元，老人直呼买不起。", en: "A media investigation finds that although 2026 is billed as the year of eldercare robots, care stations mostly carry cheap chat-only devices while assistive robots cost hundreds of thousands of yuan, out of reach for seniors." },
+      },
+      {
+        title: { zh: "跨年晚会阵容", en: "New Year's Eve Gala Lineups" },
+        description: { zh: "央视及各大卫视陆续官宣 2026-2027 跨年晚会嘉宾，周深将参加央视、江苏、北京卫视及 B 站四场晚会，五月天阿信将在 B 站连唱五首，各台晚会于 12 月 31 日晚播出。", en: "CCTV and major broadcasters announced 2026-2027 New Year's Eve lineups, with Zhou Shen on four galas and Mayday's Ashin singing five songs on Bilibili, all airing the evening of Dec 31." },
+      },
+      {
+        title: { zh: "2026 看中国创新滚烫时刻", en: "China's Standout Innovation Moments of 2026" },
+        description: { zh: "回望 2026 年，从航天探测、量子求索到江河通途与海上能源，一系列科研攻关与重大工程取得突破，盘点这一年的硬核创新瞬间。", en: "Looking back at 2026, breakthroughs in space exploration, quantum research, river and coastal engineering and offshore energy marked a year of intense innovation." },
+      },
+      {
+        title: { zh: "教师服刑5年仍领37万薪酬", en: "Teacher Received 370,000 Yuan in Pay While Serving Five Years in Prison" },
+        description: { zh: "湖南醴陵一名在编教师因猥亵儿童罪服刑五年，未到岗期间仍领取工资 37 万余元；学校起诉要求返还被法院以程序理由驳回，暴露事业单位人事管理漏洞。", en: "A tenured teacher in Liling, Hunan drew over 370,000 yuan in salary during a five-year prison sentence for child molestation; a court dismissed the school's refund suit on procedural grounds, exposing personnel-management gaps." },
+      },
+      {
+        title: { zh: "这一年你最难忘的记忆是什么", en: "What Was Your Most Unforgettable Memory This Year?" },
+        description: { zh: "从诗人王计兵获鲁迅文学奖、「超人冷」走上米兰秀场，到普通人的年度瞬间，网友共同回望 2026 年最难忘的记忆。", en: "From poet Wang Jibing winning the Lu Xun Literary Prize to a runway moment in Milan, netizens share the moments that defined 2026 for them." },
+      },
+      {
+        title: { zh: "297万到2489万！明星偷逃税的代价", en: "From 2.97 Million to 24.89 Million: The Cost of Tax Evasion" },
+        description: { zh: "上海法院判决演员袁冰妍赔偿片方 2489 万余元；她此前因偷逃税被追缴罚款 297.38 万元，导致主演剧集无法上线、片方换角补拍后起诉索赔。", en: "A Shanghai court ordered actress Yuan Bingyan to pay over 24.89 million yuan to a production company; after a 2.9738-million-yuan tax evasion penalty left her drama unable to air, the studio recast and reshot and sued for losses." },
+      },
+      {
+        title: { zh: "地表最强「跨年CP」", en: "The Ultimate New Year's Eve Train CP" },
+        description: { zh: "复兴号 CR400AF-2026 与 CR400AF-2027 两列动车组首尾相连组成「跨年 CP」，以满载运力迎接新年，网友送上旅途祝福。", en: "Two Fuxing high-speed trains, CR400AF-2026 and CR400AF-2027, coupled nose-to-tail to form a New Year CP, carrying full capacity into the new year with netizens' well-wishes." },
+      },
+      {
+        title: { zh: "湖南耒阳供水注入有害物质系谣言", en: "Water Contamination Rumor in Leiyang, Hunan Debunked" },
+        description: { zh: "网传耒阳供水被注入有害物质经查为谣言，当地水质检测达标，造谣网民李某已被公安依法处罚。", en: "Authorities debunked claims that harmful substances had been injected into the water supply in Leiyang, Hunan; water quality met standards and the rumor-monger was punished by police." },
+      },
+      {
+        title: { zh: "「你喜欢2026年吗」", en: "\"Did You Like 2026?\"" },
+        description: { zh: "《人物》年度瞬间征集收到近千份来稿，投稿者年龄从 14 岁到 71 岁，「自己」被提及 212 次、「朋友」164 次，共同叙事是努力生活、找回自己。", en: "Renwu's year-end collection drew nearly a thousand submissions from contributors aged 14 to 71; \"self\" appeared 212 times and \"friends\" 164 times, with a shared theme of living earnestly and finding oneself." },
+      },
+      {
+        title: { zh: "孙俪自曝曾焦虑到每晚都睡不着", en: "Sun Li Opens Up About Anxiety That Once Kept Her Awake" },
+        description: { zh: "孙俪在采访中透露曾因同一时段安排两三件事而焦虑失眠，后来坚持十几年睡前把待办与烦恼写在本子上，不再把思绪带进睡眠时间。", en: "Sun Li said packing two or three tasks into the same slot once left her anxious and sleepless; for over a decade she has written worries in a notebook by her bed to keep them out of her sleep." },
+      },
+      {
+        title: { zh: "女生1天躺20小时刷视频分不清星期几", en: "Young Woman Scrolls Videos 20 Hours a Day, Loses Track of the Week" },
+        description: { zh: "杭州一名 19 岁女生因阴雨天气导致情绪障碍复发，一天躺床 20 多小时刷短视频、分不清星期几；经调整作息一周后明显好转，医生提醒冬季情绪问题高发应及时就医。", en: "A 19-year-old in Hangzhou relapsed into a mood disorder amid gloomy weather, spending over 20 hours a day in bed scrolling short videos; she improved after a week of adjusted routines, and doctors urged timely care for winter mood problems." },
+      },
+      {
+        title: { zh: "科技巨头承认破坏性扫描纸质书训练 AI", en: "Tech Giants Admit Destructively Scanning Printed Books for AI" },
+        description: { zh: "美国两家 AI 公司被曝破坏性扫描图书训练模型：Anthropic 从韩国、日本及中国台湾地区采购约 851 吨书籍切脊销毁，Meta 的「羊皮纸计划」拟扫描 2000 万册、预计投入约 10 亿美元。", en: "Two U.S. AI firms were reported to have destructively scanned books for training: Anthropic bought about 851 tons of books from South Korea, Japan and Taiwan, China and cut off their spines, while Meta's Parchment Project plans to scan 20 million volumes at roughly $1 billion." },
+      },
+      {
+        title: { zh: "「雪饼猴」的新单位公布", en: "New Workplace Announced for Snowcake Monkey Performer" },
+        description: { zh: "吉林省戏曲剧院公告称「雪饼猴」扮演者王铁柱已调离，王铁柱回应已正常调动至长春市群众艺术馆，并承诺继续在公园演出、服务长春文旅。", en: "Jilin Provincial Opera Theatre confirmed that Wang Tiezhu, known as the Snowcake Monkey, has transferred to the Changchun Mass Art Center, promising to keep performing at the park for local tourism." },
+      },
+      {
+        title: { zh: "2026年票房前十的电影到底凭啥赚钱", en: "Why 2026's Top Ten Films Made Big Money" },
+        description: { zh: "截至 12 月 30 日，2026 年度票房前十出炉，《飞驰人生3》以 44.21 亿元居首；国产片占八成，沈腾主演包揽冠亚军，暑期档吸金超越春节档，情绪共鸣成高票房关键。", en: "As of Dec 30, Pegasus 3 leads 2026's box office with 4.421 billion yuan; domestic titles take 80% of the top ten, Shen Teng stars in the top two, summer out-earned the Spring Festival slot and emotional resonance drove ticket sales." },
+      },
+      {
+        title: { zh: "策划小米SU7对撞测试博主获刑", en: "Blogger Behind Staged Xiaomi SU7 Crash Test Sentenced" },
+        description: { zh: "百万粉丝汽车博主损害小米汽车商誉案二审维持原判，被判有期徒刑一年八个月并罚金 10 万元；此前其团队发布小米 SU7 对撞测试视频，小米澄清并报案维权。", en: "An appeals court upheld a 20-month prison sentence and 100,000-yuan fine for a car blogger with millions of followers who damaged Xiaomi's reputation with a staged SU7 collision-test video; Xiaomi had clarified and filed a police report." },
+      },
+      {
+        title: { zh: "越来越多攻击者尝试入侵银行系统", en: "More Attackers Targeting Bank Systems" },
+        description: { zh: "中国香港金融管理局披露，近期十多宗网络安全事故通报中约八成针对银行系统，并提醒 AI 正加快网络攻击速度、提高攻击精密程度。", en: "The Hong Kong, China Monetary Authority said about 80% of recent cyber-incident notifications targeted banking systems, warning that AI is making attacks faster and more sophisticated." },
+      },
+      {
+        title: { zh: "明星「公布病情」不该成流量生意", en: "Celebrity Health Disclosures Should Not Become a Traffic Business" },
+        description: { zh: "评论指出，多位明星公开病情虽有助提升疾病认知，但平台与算法将其包装成流量生意，消费公众同情并挤占基层医疗议题，呼吁关注落实到公共卫生建设。", en: "A commentary argues that while celebrity health disclosures can raise awareness, platforms and algorithms turn them into a traffic business that exploits public sympathy and crowds out grassroots healthcare concerns, urging focus on public health infrastructure." },
+      },
+      {
+        title: { zh: "事关个税专项附加扣除 今天截止", en: "Deadline Today for Tax Special Deductions" },
+        description: { zh: "2027 年度个税专项附加扣除信息确认于 12 月 31 日截止，纳税人需通过「个人税费」App 确认子女教育、赡养老人等扣除，未及时填报将影响明年每月抵扣。", en: "Confirmation of 2027 special additional deductions closes on Dec 31 via the personal income tax app; items cover children's education and elderly support, and missing the deadline affects next year's monthly deductions." },
+      },
+      {
+        title: { zh: "499.9元的羊毛大衣又被抢断货", en: "499.9-Yuan Wool Coat Sells Out Again" },
+        description: { zh: "某超市一款 499.9 元、含 90% 绵羊毛与 10% 山羊绒的大衣走红被抢断货；专家称若成分未虚标，性价比确实较高。", en: "A supermarket coat priced at 499.9 yuan, labeled 90% sheep wool and 10% cashmere, sold out again after going viral; an expert said the value is strong if the label is accurate." },
+      },
+      {
+        title: { zh: "寒潮+大风！部分地区降温将超18℃", en: "Cold Wave and Gales: Temperatures to Drop Over 18°C Locally" },
+        description: { zh: "中央气象台 12 月 31 日继续发布寒潮蓝色与大风蓝色预警，预计至 1 月 3 日中东部大部降温 6℃ 至 8℃，局地超 18℃，部分海域阵风可达 10 至 11 级。", en: "China's meteorological authority kept blue cold-wave and gale warnings in force on Dec 31, forecasting drops of 6–8°C across much of central and eastern China through Jan 3, over 18°C locally, with gusts up to force 10–11 over some seas." },
+      },
+    ],
+  },
+  {
     id: "2026-12-30",
     date: "2026-12-30",
     title: { zh: "🤖 AI HOT 日报 · 2026-12-30", en: "🤖 AI HOT Daily · Dec 30, 2026" },
