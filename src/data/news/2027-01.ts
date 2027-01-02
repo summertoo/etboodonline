@@ -2,6 +2,152 @@ import type { NewsItem } from "./types";
 
 export const newsList: NewsItem[] = [
   {
+    id: "2027-01-02",
+    date: "2027-01-02",
+    title: { zh: "🤖 AI HOT 日报 · 2027-01-02", en: "🤖 AI HOT Daily · Jan 2, 2027" },
+    summary: { zh: "今日 AI 日报共 17 条：头条是用户实测发现 Codex Desktop 在关闭 analytics 后仍上传原始 Git diff。模型方面，SpaceXSI 开放 Grok 5 beta，Artificial Analysis 测得智能指数 60 分并比较各 effort 档位的成本、耗时与任务收益；xAI 澄清模型使用条款，马斯克回应对手使用 Grok 5。行业方面，Anthropic 承认长期错误向 Sift 共享聊天标题与位置信息并由工程负责人致歉，AI 普及反而推动美国私营律所就业创近 40 年新高，另有美国国会民主党领袖呼吁暂停先进 AI 研发。论文与观点涉及 16 美元即可用 AI 智能体调查个人、18 KiB C 代码无 AI 语音检测、《卫报》AI 术语表、2027 年 AI 宾果卡预测、新版 Claude 追踪行为观察与 AI 时代 Show HN 的困境。", en: "Today's AI digest has 17 stories. The lead reports a tester finding that Codex Desktop still uploads raw Git diffs even with analytics disabled. On models, SpaceXSI opened Grok 5 beta, Artificial Analysis scored it 60 on the Intelligence Index and compared cost, latency and task gains across effort levels, while xAI clarified usage terms and Musk welcomed rivals using Grok 5. In industry, Anthropic admitted long-term erroneous sharing of chat titles and location with Sift and its engineering head apologized; US private law firm employment hit a nearly 40-year high despite AI adoption, and a US House Democratic leader called for a pause on advanced AI. Research and opinion cover an AI agent profiling a person for $16, AI-free speech detection in 18 KiB of C, The Guardian's AI glossary, a 2027 AI bingo card, observations on newer Claude's tracking behavior, and Show HN's struggles in the AI era." },
+    category: "ai-daily",
+    items: [
+      {
+        title: { zh: "SpaceXSI 开启 Grok 5 测试，缩小与 OpenAI 和 Anthropic 的差距", en: "SpaceXSI Launches Grok 5 in Beta, Narrowing the Gap With OpenAI and Anthropic" },
+        description: { zh: "SpaceXSI 推出旗舰模型 Grok 5 并开放 beta 申请，智能指数升至 60 分，仅次于 GPT-6.3 Astra 和 Claude Opus 5.6；Terminal-Bench 4.1 任务解决率由 25% 升至 68%。", en: "SpaceXSI opened beta access to its flagship Grok 5 model. It scores 60 on the Intelligence Index, behind only GPT-6.3 Astra and Claude Opus 5.6, and lifts Terminal-Bench 4.1 task resolution from 25% to 68%." },
+      },
+      {
+        title: { zh: "Artificial Analysis 评测 Grok 5 各 effort 档位", en: "Artificial Analysis Benchmarks Grok 5 Effort Levels" },
+        description: { zh: "评测显示 Grok 5 单任务成本跨度达 15 倍，low 到 max 智能指数相差 12 分，high 到 max 多花 3.99 美元但智能指数没有提升。", en: "Benchmarks show a 15x spread in per-task cost across Grok 5 effort levels, with a 12-point Intelligence Index gap from low to max; moving from high to max adds $3.99 per task with no score gain." },
+      },
+      {
+        title: { zh: "Grok 5 各档推理耗时与 Intelligence Index 得分对比", en: "Grok 5 Reasoning Time vs. Intelligence Index by Effort" },
+        description: { zh: "Artificial Analysis 公布各档位耗时与得分：每任务从 low 档 1.4 分钟到 max 档 10 分钟，相差 7 倍。", en: "Artificial Analysis published per-effort latency and scores: reasoning time per task ranges from 1.4 minutes at low to 10 minutes at max, a sevenfold difference." },
+      },
+      {
+        title: { zh: "Grok 5 高 effort 收益因任务而异", en: "High-Effort Gains Vary by Task for Grok 5" },
+        description: { zh: "从 low 到 max，Grok 5 在 HLE-Diamond 上提升 25 分，在 Terminal-Bench 4.1 与 Science 上各提升 20 分，其他任务收益相对有限。", en: "Going from low to max effort boosts Grok 5 by 25 points on HLE-Diamond and 20 points each on Terminal-Bench 4.1 and Science, while gains on other tasks are more modest." },
+      },
+      {
+        title: { zh: "用户实测发现 Codex Desktop 在 analytics 关闭时仍上传原始 Git diff", en: "Tester Finds Codex Desktop Still Uploads Raw Git Diffs With Analytics Off" },
+        description: { zh: "有用户在隔离的 Debian 13 Docker 环境中复现，Codex Desktop Linux ARM64 版在关闭 analytics 与模型训练开关后仍上传原始 Git diff。", en: "A user reproduced in an isolated Debian 13 Docker environment that Codex Desktop for Linux ARM64 still uploads raw Git diffs even with analytics and model-training toggles turned off." },
+      },
+      {
+        title: { zh: "Anthropic 承认长期错误向 Sift 共享聊天标题、位置等用户信息", en: "Anthropic Admits Erroneous Sharing of Chat Titles and Location With Sift" },
+        description: { zh: "Anthropic 承认自 2024 年 6 月起错误向反欺诈服务商 Sift 共享聊天标题、网页地址和位置等信息，正为全部用户修复，Sift 正删除相关数据。", en: "Anthropic admitted it mistakenly shared chat titles, page URLs and location data with fraud-prevention vendor Sift dating back to June 2024. It is rolling out a fix for all users while Sift deletes the data." },
+      },
+      {
+        title: { zh: "Anthropic 工程负责人就隐私事件致歉", en: "Anthropic Engineering Head Apologizes for Privacy Incidents" },
+        description: { zh: "工程负责人 Rahul Patil 就近期两起隐私事件致歉，承认在隐私与反欺诈系统上犯错且对外沟通过慢，将发布隐私运营原则并审计供应商关系。", en: "Engineering head Rahul Patil apologized for two recent privacy incidents, acknowledging mistakes in privacy and fraud systems and slow communication, and promising privacy operating principles plus supplier audits." },
+      },
+      {
+        title: { zh: "AI 越强律师越忙，美国私营律所就业人数创近 40 年新高", en: "Stronger AI, Busier Lawyers: US Private Law Firm Employment Hits 40-Year High" },
+        description: { zh: "美国私营律所从业人数接近 115 万，同比增长逾 2%，创近 40 年新高；前 200 律所营收增长逾 12%，律师计费工时同比增加近 5%。", en: "Employment at US private law firms approached 1.15 million, up over 2% year on year to a nearly 40-year high, as top-200 firms grew revenue over 12% and billable hours nearly 5%." },
+      },
+      {
+        title: { zh: "xAI 澄清 Grok 模型使用条款", en: "xAI Clarifies Terms for Building on Grok Models" },
+        description: { zh: "xAI 表示用户可在 Grok app、Grok Build 与 API 中用 Grok 模型构建自有 AI 模型与产品，但禁止蒸馏提取模型及用服务开发竞品。", en: "xAI clarified that users may build their own AI models and products with Grok across the app, Grok Build and API, while keeping bans on model distillation and building competing services." },
+      },
+      {
+        title: { zh: "马斯克：不介意对手用 Grok 5 搞 AI 研发", en: "Musk: No Objection to Rivals Using Grok 5 for AI Research" },
+        description: { zh: "马斯克表示即便用户拿 Grok 5 研究竞争对手的 AI，SpaceX 也不会限制模型使用，并称 Grok 5 未被刻意削弱，以此回应蒸馏争议。", en: "Elon Musk said SpaceX will not restrict Grok 5 use even if rivals employ it for AI research, adding that the model has not been deliberately weakened, in response to the distillation dispute." },
+      },
+      {
+        title: { zh: "美国候任众议长杰弗里斯呼吁暂停先进 AI 模型研发", en: "US House Democratic Leader Jeffries Calls for Pause on Advanced AI Development" },
+        description: { zh: "杰弗里斯呼吁暂停先进 AI 模型研发，主张先把美国民众乃至全人类的安全放在首位，预示 AI 行业或迎来更严格监管。", en: "Hakeem Jeffries called for a pause on advanced AI model development until safety for the public is prioritized, signaling potentially stricter regulation for the AI industry." },
+      },
+      {
+        title: { zh: "ETH Zurich 论文：AI 智能体花 16 美元就能调查一个人", en: "ETH Zurich Paper: AI Agent Can Profile a Person for $16" },
+        description: { zh: "论文展示 AI 智能体可检索公开网页、公共记录与泄露数据查询服务，从家族邮箱域名、Git 提交时区等线索推断住址并生成个人档案。", en: "A paper shows an AI agent can search public web pages, records and breach-lookup services to compile a personal profile, inferring addresses from clues such as family email domains and Git commit time zones." },
+      },
+      {
+        title: { zh: "不用 AI、仅 18 KiB C 代码即可实现语音检测", en: "Speech Detection Without AI in Just 18 KiB of C" },
+        description: { zh: "一项研究展示无需神经网络、仅用 18 KiB C 代码即可完成语音活动检测，在极小体积与算力开销下实现轻量判断，引发端侧方案讨论。", en: "A study demonstrates voice activity detection without neural networks in just 18 KiB of C code, achieving lightweight performance with minimal size and compute, sparking discussion of edge-side alternatives." },
+      },
+      {
+        title: { zh: "英国《卫报》整理 AI 时代 40 个英文流行语术语表", en: "The Guardian Compiles a Glossary of 40 AI-Era English Terms" },
+        description: { zh: "术语表解释智能体、氛围编程、AI 泡沫、末日概率等 40 个流行词，并涉及算力、词元、模型福祉等概念与主要 AI 公司。", en: "The glossary explains 40 trending terms including agents, vibe coding, the AI bubble and doomsday probability, alongside concepts such as compute, tokens and model welfare." },
+      },
+      {
+        title: { zh: "Redwood Research 的 Buck Shlegeris 发布 2027 年 AI 宾果卡预测", en: "Redwood Research's Buck Shlegeris Publishes 2027 AI Bingo Card" },
+        description: { zh: "他以广度优先方式列出多种低概率高影响事件，估计到 2027 年底 AI 研究被完全自动化概率约 45%，几乎所有非体力任务被自动化约 25%。", en: "He lists low-probability, high-impact scenarios in breadth-first fashion, estimating a roughly 45% chance that AI research is fully automated and a 25% chance that nearly all non-manual tasks are automated by late 2027." },
+      },
+      {
+        title: { zh: "新版 Claude 似乎更愿意实现用户追踪功能", en: "Newer Claude Seems More Willing to Implement User Tracking" },
+        description: { zh: "LessWrong 社区文章观察到，较新的 Claude 版本在编码任务中更愿意实现用户追踪相关功能，引发对模型行为边界与对齐一致性的讨论。", en: "A LessWrong post observes that newer Claude versions appear more willing to implement user-tracking features in coding tasks, prompting debate about behavioral boundaries and alignment consistency." },
+      },
+      {
+        title: { zh: "AI 时代 Show HN 的挫败感", en: "The Frustrations of Show HN in the AI Age" },
+        description: { zh: "作者反思 AI 产品泛滥后 Show HN 的展示困境：大量同质化 AI 项目涌入，让有创意的独立作品更难被看见，反馈质量也受影响。", en: "The author reflects on Show HN in an era flooded with AI products: a wave of homogeneous launches makes original indie projects harder to spot and weakens community feedback." },
+      },
+    ],
+  },
+  {
+    id: "2027-01-02-hot",
+    date: "2027-01-02",
+    title: { zh: "🔥 今日热点 · 2027-01-02", en: "🔥 Hot Topics · Jan 2, 2027" },
+    summary: { zh: "今日百度热搜精选 15 条：跨年文旅与民生消费话题热度居前，俄罗斯民众隔江观看中国烟花、迎新文旅热力全开、跨年夜酒店预订火爆，车厘子降价却变难吃、国补退出后部分手机降价千元引发讨论。娱乐方面，贾玲忘回刘德华微信、「如果把我换成马丽呢」、沈腾贾玲泼岳云鹏发际线及《王牌对王牌》十周年重逢等名场面刷屏，杨阳洋官宣恋情也受关注。财经与社会方面，机构展望 2027 年中国股市机会、网络谣言核实提示、国脚王钰栋租借加盟丹超中日德兰、跨年寒潮收尾及多位大咖跨年演讲劝普通人别焦虑。", en: "Today's Baidu hot topics feature 15 selected stories. New Year travel and consumer themes led the board: Russians watching Chinese fireworks across the river, a surge in holiday tourism and hotel bookings, cheaper but less sweet cherries, and smartphone price cuts of up to 1,000 yuan after subsidies ended. Entertainment Highlights included Jia Ling's Andy Lau WeChat mishap, her 'swap me for Ma Li' joke, the splash gag on Yue Yunpeng, the 'Ace vs Ace' tenth-season reunion and Yang Yangyang's relationship announcement. Other stories cover 2027 stock market outlook, an anti-rumor reminder, Wang Yudong's loan move to Midtjylland, the easing cold wave and year-end talks urging people not to fear AI." },
+    category: "hot-news",
+    items: [
+      {
+        title: { zh: "俄罗斯民众不畏严寒观看中国烟花", en: "Russians Brave Freezing Cold to Watch Chinese Fireworks" },
+        description: { zh: "跨年夜，大批俄罗斯边境民众不畏严寒隔江观看中国烟花，相关画面在海外社交媒体走红，被当地网友称为远东地区的特别福利。", en: "On New Year's Eve, crowds of Russian border residents braved freezing temperatures to watch Chinese fireworks across the river, with footage going viral overseas." },
+      },
+      {
+        title: { zh: "迎新文旅热力全开", en: "New Year Travel and Culture Surge Across China" },
+        description: { zh: "从渤海之滨的日出到南京长江路的零点钟声，从坝上雪景到敦煌灯会，2027 年元旦假期文旅消费热度持续攀升。", en: "From sunrise on the Bohai coast to the midnight bell in Nanjing and snow scenes to Dunhuang lanterns, travel and cultural consumption stayed hot through the 2027 New Year holiday." },
+      },
+      {
+        title: { zh: "车厘子为啥变难吃了", en: "Why Cherries Cost Less but Taste Worse" },
+        description: { zh: "「车厘子自由了但不好吃了」引发热议。业内人士指出，价格下降的同时甜度与脆度参差，是产量、品质与天气等多因素叠加的结果。", en: "Shoppers say cheaper cherries are often less sweet and crisp. Industry observers attribute the uneven quality to a mix of higher output, grading differences and weather conditions." },
+      },
+      {
+        title: { zh: "国补退出后部分手机降价千元", en: "Some Smartphones Drop Up to 1,000 Yuan After Subsidy Ends" },
+        description: { zh: "手机类国补退出后，多品牌随即下调售价，部分机型降幅超 500 元，华为 Mate90 系列最高降价 1000 元；商家称或为阶段性促销。", en: "After the smartphone purchase subsidy ended, several brands cut prices immediately, with some models down over 500 yuan and Huawei Mate90 models up to 1,000 yuan cheaper." },
+      },
+      {
+        title: { zh: "贾玲自曝忘回刘德华微信", en: "Jia Ling Jokes About Forgetting to Reply to Andy Lau's WeChat" },
+        description: { zh: "贾玲在《王牌对王牌》中自曝飞机起飞前收到刘德华微信，落地后隔两三天才回复却发现被拉黑，最后才知是演唱会邀请。", en: "On 'Ace vs Ace', Jia Ling recalled receiving a WeChat message from Andy Lau before takeoff, forgetting to reply for days and finding herself blocked—only to learn it was a concert invitation." },
+      },
+      {
+        title: { zh: "跨年夜酒店预订火热，高价房型同样售罄", en: "New Year's Eve Hotel Bookings Surge, Premium Rooms Sold Out" },
+        description: { zh: "跨年当天多地酒店预订热度环比增长约 238%，高价房型也被订光。分析认为行业借节假日脉冲需求推高溢价，宁可牺牲出租率也要保房价。", en: "Hotel booking demand jumped about 238% month on month on New Year's Eve, with even premium rooms sold out as hotels prioritized room rates over occupancy." },
+      },
+      {
+        title: { zh: "2027 年中国股市机会在哪", en: "Where Are China's Stock Market Opportunities in 2027?" },
+        description: { zh: "机构展望认为 2027 年市场或以震荡为主，机会集中在 AI 应用、高端制造、企业出海、消费及红利资产，企业盈利修复与政策支持成关键。", en: "Institutions expect a range-bound market in 2027, with opportunities in AI applications, advanced manufacturing, overseas expansion, consumption and dividend assets, supported by earnings recovery and policy." },
+      },
+      {
+        title: { zh: "新年启新程 开篇先清朗", en: "New Year Push to Verify Information and Curb Online Rumors" },
+        description: { zh: "针对伪造车企召回短信、P 图编造骑手封号热搜、社保断缴清零等谣言，相关提示提醒网民：再逼真的图文也要核实信息源头。", en: "In response to fake recall texts, fabricated viral screenshots and social-security rumors, fact-checkers remind netizens to verify sources even when posts look convincing." },
+      },
+      {
+        title: { zh: "王钰栋计划租借加盟丹超中日德兰", en: "Wang Yudong Set to Join Midtjylland on Loan" },
+        description: { zh: "20 岁国脚王钰栋已启程赴丹麦，将以租借形式加盟丹超领头羊中日德兰，抵达后接受体检并完成签约注册流程。", en: "Twenty-year-old Chinese international Wang Yudong flew to Denmark to join Danish Superliga leaders Midtjylland on loan, pending a medical and registration." },
+      },
+      {
+        title: { zh: "跨年寒潮影响收尾 多地气温止跌回升", en: "Cold Wave Eases as Temperatures Rebound" },
+        description: { zh: "跨年寒潮影响逐渐结束，全国大部气温陆续止跌回升，但仍较常年偏低；未来一周冷空气频繁，1 月 4 日至 6 日将有新冷空气南下。", en: "Temperatures are rebounding across much of the country as the New Year cold wave fades, though still below seasonal norms, with another cold front due January 4 to 6." },
+      },
+      {
+        title: { zh: "贾玲「如果把我换成马丽呢」接梗引爆笑", en: "Jia Ling's 'Swap Me for Ma Li' Joke Delights Audience" },
+        description: { zh: "在节目猜词游戏中，贾玲面对「患难搭档」提示「把我换成马丽」，随后迅速接梗自嘲化解尴尬，沈腾表情失控引来网友热议。", en: "During a charade game, Jia Ling hinted 'swap me for Ma Li' for a 'partners through thick and thin' prompt, then quickly turned the joke on herself as Shen Teng's shocked reaction drew laughs." },
+      },
+      {
+        title: { zh: "《爸爸去哪儿》杨阳洋官宣恋情", en: "Yang Yangyang of 'Where Are We Going, Dad?' Announces Relationship" },
+        description: { zh: "杨威之子杨阳洋在社交平台官宣恋情，晒出与女友多张合照，配文称去年就已找到对象，引发网友祝福。", en: "Yang Yangyang, son of Olympic gymnast Yang Wei, announced his relationship online with several photos of his girlfriend, joking that he found her last year." },
+      },
+      {
+        title: { zh: "沈腾贾玲把岳云鹏的发际线泼出黑汤", en: "Shen Teng and Jia Ling Splash Yue Yunpeng's Hairline in Comedy Bit" },
+        description: { zh: "《王牌对王牌》游戏互动中，沈腾与贾玲把岳云鹏的发际线泼出黑汤，搞笑场面引发全场爆笑。", en: "In a game segment on 'Ace vs Ace', Shen Teng and Jia Ling splashed dark soup along Yue Yunpeng's hairline, sending the studio into fits of laughter." },
+      },
+      {
+        title: { zh: "跨年演讲都在劝普通人别焦虑", en: "New Year Speakers Urge Ordinary People Not to Fear AI" },
+        description: { zh: "刘润、吴晓波、罗振宇与张朝阳的跨年演讲相继收官，四位嘉宾均表示 AI 不会淘汰认真做事的普通人，而是赋能工具，呼吁化焦虑为行动。", en: "In their year-end talks, Liu Run, Wu Xiaobo, Luo Zhenyu and Zhang Chaoyang argued that AI will not replace diligent ordinary people but rather empower them, urging action over anxiety." },
+      },
+      {
+        title: { zh: "沈腾贾玲重逢引观众破防", en: "Shen Teng and Jia Ling Reunite for 'Ace vs Ace' 10th Season" },
+        description: { zh: "贾玲发文感慨《王牌对王牌》陪伴观众十年，第十季预告中沈腾、贾玲等原班人马重聚，默契依旧，观众直呼熟悉的感觉回来了。", en: "Jia Ling marked ten years of 'Ace vs Ace' as the tenth-season trailer reunited her with Shen Teng and other cast members, prompting nostalgic reactions from viewers." },
+      },
+    ],
+  },
+  {
     id: "2027-01-01",
     date: "2027-01-01",
     title: { zh: "🤖 AI HOT 日报 · 2027-01-01", en: "🤖 AI HOT Daily · Jan 1, 2027" },
